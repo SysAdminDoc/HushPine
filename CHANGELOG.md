@@ -10,6 +10,7 @@
 ### Bug Fixes
 
 * `Hide floating promotions` also hides the reward task card that slides down over the feed ("You have completed 10% of the task...", with a Claim button) and the coin toast at the top. They just don't show up. Nothing gets claimed for you.
+* `Force original dub` works on dramas that come with PineDrama's AI dub in your app language, like Vietnamese. The copy those play has the same dub mixed into its sound, so the dubbed voice kept playing with the switch on. They now switch to the original voices from PineDrama's own download file, and so do dramas that stream picture and sound separately.
 
 ## 0.3.0 (2026-11-25)
 
