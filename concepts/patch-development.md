@@ -1,12 +1,12 @@
 # App and patch development map
 
-This guide maps the PineDrama app HushPine modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-11-25. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
+This guide maps the PineDrama app HushPine modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-11-28. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
 
 ## What HushPine ships
 
 HushPine is a Morphe patch bundle, not a PineDrama APK. Morphe Manager takes a PineDrama bundle chosen by the user, applies the selected patches, and signs the result with the user's existing key. The patch definitions and the runtime code they inject live in separate Gradle modules.
 
-Source snapshot: version 0.3.0, 103 patch entries. Those come from gradle.properties and patches-list.json.
+Source snapshot: version 0.4.0, 103 patch entries. Those come from gradle.properties and patches-list.json.
 
 Published bundle: version 0.3.0, 103 patches.
 
