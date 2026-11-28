@@ -46,6 +46,15 @@ public final class OriginalSound {
             }
         });
 
+    /** The copies whose own audio the debug log has described, so it says so once each. */
+    private static final Map<String, Boolean> REPORTED = Collections.synchronizedMap(
+        new LinkedHashMap<String, Boolean>() {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                return size() > REMEMBERED;
+            }
+        });
+
     private OriginalSound() {}
 
     /**
@@ -53,7 +62,15 @@ public final class OriginalSound {
      * for a copy made for the app's language, which comes with none.
      */
     public static Object audio(Object aweme, Object stock) {
-        if (stock != null || aweme == null || !Settings.FORCE_ORIGINAL_DUB.get()) return stock;
+        if (aweme == null || !Settings.FORCE_ORIGINAL_DUB.get()) return stock;
+        if (stock != null) {
+            // Once per copy: which tracks a copy that brings its own audio lists (#8).
+            if (REPORTED.put(Reflect.string(aweme, "getAid", "aid") + "#own" + System.identityHashCode(stock), Boolean.TRUE) == null) {
+                Logger.printDebug(() -> "Original sound: " + Reflect.string(aweme, "getAid", "aid")
+                    + " brings its own audio " + languages(stock) + ", " + shape(aweme, Reflect.invoke(aweme, "getVideo")));
+            }
+            return stock;
+        }
         HookStatus.bound(TrackPreference.FAMILY, "original sound");
         Object video = Reflect.invoke(aweme, "getVideo");
         if (video == null) return null;
@@ -65,9 +82,44 @@ public final class OriginalSound {
             MADE.put(key, made == null ? NO_TRACK : made);
             if (made != null) {
                 Logger.printDebug(() -> "Original sound: " + key + " gets the download file as a track");
+            } else {
+                Logger.printDebug(() -> "Original sound: " + key + " gets no track, " + shape(aweme, video));
             }
         }
         return made == NO_TRACK ? null : made;
+    }
+
+    /** The language codes of an audio's tracks, for the debug log. */
+    static List<Object> languages(Object audio) {
+        List<Object> codes = new ArrayList<>();
+        Object infos = Reflect.invoke(audio, "getTtsInfos");
+        if (infos instanceof List<?>) {
+            for (Object info : (List<?>) infos) codes.add(Reflect.readField(info, "languageCode"));
+        }
+        return codes;
+    }
+
+    /**
+     * What a copy holds that decides whether it gets an original track, for the debug log: its
+     * kind of rendition, the address it plays, its two download files, its separate audio
+     * files and its translated copy.
+     */
+    static String shape(Object aweme, Object video) {
+        if (video == null) return "no video";
+        StringBuilder out = new StringBuilder("dash=").append(Reflect.invoke(video, "hasDashBitrate"))
+            .append(" played=").append(Reflect.string(played(video), "getUri", "uri"));
+        for (String field : new String[]{"downloadNoWatermarkAddr", "downloadAddr"}) {
+            Object address = Reflect.readField(video, field);
+            out.append(' ').append(field).append('=').append(Reflect.string(address, "getUri", "uri"))
+                .append('/').append(VideoDownloads.urls(address).size());
+        }
+        Object tracks = Reflect.readField(video, "bitRateAudio");
+        out.append(" audioFiles=").append(tracks instanceof List<?> ? ((List<?>) tracks).size() : 0);
+        Object translated = Reflect.invoke(aweme, "getTranslatedVideo");
+        out.append(" translated=").append(translated == null ? "none"
+            : Reflect.readField(translated, "languageCode")
+                + (Reflect.readField(translated, "video") == null ? " (no video)" : ""));
+        return out.toString();
     }
 
     /** Whether the video's audio is the original sound made here. */
@@ -171,5 +223,6 @@ public final class OriginalSound {
     /** Forgets every track made, for tests. */
     static void forget() {
         MADE.clear();
+        REPORTED.clear();
     }
 }
