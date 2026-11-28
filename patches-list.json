@@ -3064,7 +3064,7 @@
     },
     {
       "name": "Hide floating promotions",
-      "description": "Hides the floating promotion badges, coins and timers on the feed, and can hide the rewards button on your profile. Starts off. Turn it on in HushPine settings > Feed screen, and App for the rewards button.",
+      "description": "Hides the floating promotion badges, coins, timers and reward pop-ups on the feed, and can hide the rewards button on your profile. Starts off. Turn it on in HushPine settings > Feed screen, and App for the rewards button.",
       "category": "Feed",
       "use": true,
       "dependencies": [
