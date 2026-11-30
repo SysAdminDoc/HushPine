@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changes
+
+* The patches are built with Morphe patcher 2.7.0, which stable Morphe Manager 2.9.0, morphe-desktop 2.5.0 and morphe-cli 2.5.0 ship with. The next bundle needs Manager 2.9.0 or newer, or morphe-desktop 2.5.0 on a computer. Older Managers won't load it.
+
 ## 0.4.0 (2026-11-28)
 
 ### Changes
