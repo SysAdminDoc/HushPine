@@ -1849,6 +1849,8 @@ Force dub	Dublajı zorla
 Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Dublaj kapalı olsa bile videoda bulunan, listendeki ilk dublajı her zaman kullanır. Hiçbiri olmayan video normal oynar.
 Force original dub	Orijinal sesi zorla
 Always play the video's own audio, never an AI dub.	Her zaman videonun kendi sesini oynatır, asla yapay zeka dublajını değil.
+Original voices on dubbed copies	Dublajlı kopyalarda orijinal sesler
+With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.	Orijinal sesi zorla açıkken, kopyasının sesine dublaj karışmış bir dizi orijinal sesleri videonun ikinci bir kopyasından oynatır. Daha fazla veri kullanır ve yavaş bağlantıda takılabilir.
 Hide videos without a preferred subtitle	Tercih edilen altyazısı olmayan videoları gizle
 Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.	Oynatma bölümündeki Altyazı önceliği listesinden altyazısı olmayan videoları, hiç altyazısı olmayanlar dahil gizler. Bütün sayfa gizlenecekse, akış yüklenmeye devam etsin diye bir video kalır. Liste boşken hiçbir şey yapmaz.
 Hide videos without a preferred dub	Tercih edilen dublajı olmayan videoları gizle

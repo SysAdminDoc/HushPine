@@ -1849,6 +1849,8 @@ Force dub	Forzar doblaje
 Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Usa siempre el primer doblaje de tu lista que tenga el video, aunque el doblaje esté desactivado. Un video sin ninguno se reproduce como siempre.
 Force original dub	Forzar audio original
 Always play the video's own audio, never an AI dub.	Reproduce siempre el audio propio del video, nunca un doblaje con IA.
+Original voices on dubbed copies	Voces originales en copias dobladas
+With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.	Con Forzar audio original activado, un drama cuya copia trae el doblaje mezclado en su sonido reproduce las voces originales desde una segunda copia del video. Usa más datos y puede entrecortarse con una conexión lenta.
 Hide videos without a preferred subtitle	Ocultar videos sin un subtítulo preferido
 Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.	Oculta los videos sin un subtítulo de Prioridad de subtítulos en Reproducción, incluidos los que no tienen ningún subtítulo. Si se ocultara una página entera, queda un video para que el feed siga cargando. No hace nada mientras la lista esté vacía.
 Hide videos without a preferred dub	Ocultar videos sin un doblaje preferido

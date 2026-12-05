@@ -443,6 +443,7 @@
       "dub_priority",
       "force_dub",
       "force_original_dub",
+      "original_sound_track",
       "hide_no_preferred_subtitle",
       "hide_no_preferred_dub"
     ],
@@ -1843,6 +1844,12 @@
       "key": "open_on_home",
       "type": "boolean",
       "default": true
+    },
+    "original_sound_track": {
+      "field": "ORIGINAL_SOUND_TRACK",
+      "key": "original_sound_track",
+      "type": "boolean",
+      "default": false
     },
     "photo_video_seconds": {
       "field": "PHOTO_VIDEO_SECONDS",

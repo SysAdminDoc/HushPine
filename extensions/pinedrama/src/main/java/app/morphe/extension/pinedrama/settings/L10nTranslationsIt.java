@@ -15,7 +15,7 @@ final class L10nTranslationsIt {
     }
 
     static Map<String, String> build() {
-        Map<String, String> table = new HashMap<>(3680);
+        Map<String, String> table = new HashMap<>(3684);
         fill0(table);
         fill1(table);
         fill2(table);
@@ -2093,6 +2093,8 @@ final class L10nTranslationsIt {
                 "Foto originali");
         table.put("Original sound",
                 "Audio originale");
+        table.put("Original voices on dubbed copies",
+                "Voci originali sulle copie doppiate");
         table.put("Other",
                 "Altro");
         table.put("Other feed filters",
@@ -2137,11 +2139,11 @@ final class L10nTranslationsIt {
                 "Post con foto e immagini");
         table.put("Photo destination",
                 "Destinazione foto");
-        table.put("Photo filename",
-                "Nome file foto");
     }
 
     private static void fill17(Map<String, String> table) {
+        table.put("Photo filename",
+                "Nome file foto");
         table.put("Photos and stickers",
                 "Foto e sticker");
         table.put("Photos can't be saved to the folder in that file, so your photo folder was kept",
@@ -2260,11 +2262,11 @@ final class L10nTranslationsIt {
                 "Pubblicazione");
         table.put("Prefer H.264 video",
                 "Preferisci video H.264");
-        table.put("Preferred dubs",
-                "Doppiaggi preferiti");
     }
 
     private static void fill18(Map<String, String> table) {
+        table.put("Preferred dubs",
+                "Doppiaggi preferiti");
         table.put("Preferred subtitles",
                 "Sottotitoli preferiti");
         table.put("Preset applied",
@@ -2383,11 +2385,11 @@ final class L10nTranslationsIt {
                 "Aggiorna i valori");
         table.put("Refreshing PineDrama's current values…",
                 "Aggiornamento dei valori attuali di PineDrama…");
-        table.put("Region",
-                "Regione");
     }
 
     private static void fill19(Map<String, String> table) {
+        table.put("Region",
+                "Regione");
         table.put("Remember the last speed",
                 "Ricorda l'ultima velocità");
         table.put("Remembers up to %1$s videos you saved here. If the file is still there, you get Open or Save again instead of a second copy.",
@@ -2506,11 +2508,11 @@ final class L10nTranslationsIt {
                 "Didascalia di esempio da provare");
         table.put("Sample category to test",
                 "Categoria di esempio da provare");
-        table.put("Save",
-                "Salva");
     }
 
     private static void fill20(Map<String, String> table) {
+        table.put("Save",
+                "Salva");
         table.put("Save a profile picture on a long press",
                 "Salva la foto del profilo con una pressione prolungata");
         table.put("Save again",
@@ -2629,11 +2631,11 @@ final class L10nTranslationsIt {
                 "Salva su questo telefono l'ultimo report di arresto anomalo di PineDrama, così può finire nel report diagnostico.");
         table.put("Saves at once",
                 "Salvataggi contemporanei");
-        table.put("Saves right now",
-                "Salvataggi in corso");
     }
 
     private static void fill21(Map<String, String> table) {
+        table.put("Saves right now",
+                "Salvataggi in corso");
         table.put("Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by HushPine.",
                 "Salva didascalia, creator, link e data di pubblicazione in un file di testo accanto al video, o in un unico file per le foto originali di un post di foto. Da Android 10 in poi, vanno in Download o Documents con lo stesso nome di cartella. Vale per i salvataggi fatti da HushPine.");
         table.put("Saves the details file in JSON format instead of plain text. Useful if another tool will read it.",
@@ -2752,11 +2754,11 @@ final class L10nTranslationsIt {
                 "Invio del messaggio in corso");
         table.put("Sends PineDrama's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from HushPine also connect directly, after their own address checks. Other apps aren't affected.",
                 "Invia feed, ricerca, commenti e il resto del traffico di PineDrama attraverso il proxy qui sotto. Video e dirette LIVE si collegano comunque in modo diretto. Anche i salvataggi e la risoluzione dei link brevi di HushPine si collegano direttamente, dopo i loro controlli sull'indirizzo. Le altre app non sono interessate.");
-        table.put("Sends one message a day to each person below at the time below, so your streaks keep going on days you don't open PineDrama.",
-                "Invia un messaggio al giorno a ciascuna persona qui sotto all'orario indicato, per mantenere le serie anche nei giorni in cui non apri PineDrama.");
     }
 
     private static void fill22(Map<String, String> table) {
+        table.put("Sends one message a day to each person below at the time below, so your streaks keep going on days you don't open PineDrama.",
+                "Invia un messaggio al giorno a ciascuna persona qui sotto all'orario indicato, per mantenere le serie anche nei giorni in cui non apri PineDrama.");
         table.put("Sends today's message right away. The daily one then waits for tomorrow.",
                 "Invia subito il messaggio di oggi. Quello giornaliero aspetterà poi fino a domani.");
         table.put("Sent to %1$d/%2$d chats. The rest still need a message.",
@@ -2875,11 +2877,11 @@ final class L10nTranslationsIt {
                 "Mostra la barra di avanzamento");
         table.put("Show the progress bar thumbnail",
                 "Mostra la miniatura nella barra di avanzamento");
-        table.put("Show the search entry inside PineDrama's LIVE drawer, where available. This doesn't add a search box to video comments.",
-                "Mostra la voce di ricerca nel menu laterale LIVE di PineDrama, dove disponibile. Questo non aggiunge una casella di ricerca ai commenti dei video.");
     }
 
     private static void fill23(Map<String, String> table) {
+        table.put("Show the search entry inside PineDrama's LIVE drawer, where available. This doesn't add a search box to video comments.",
+                "Mostra la voce di ricerca nel menu laterale LIVE di PineDrama, dove disponibile. Questo non aggiunge una casella di ricerca ai commenti dei video.");
         table.put("Show the switch",
                 "Mostra l'interruttore");
         table.put("Show the time beside the progress bar",
@@ -2998,11 +3000,11 @@ final class L10nTranslationsIt {
                 "Avvia la registrazione");
         table.put("Start the day at",
                 "Il giorno inizia alle");
-        table.put("Start today over",
-                "Ricomincia la giornata");
     }
 
     private static void fill24(Map<String, String> table) {
+        table.put("Start today over",
+                "Ricomincia la giornata");
         table.put("Start typing",
                 "Inizia a digitare");
         table.put("Starts after %1$s other saves",
@@ -3121,11 +3123,11 @@ final class L10nTranslationsIt {
                 "Storia salvata in %1$s");
         table.put("Streak",
                 "Serie");
-        table.put("Structured value observed",
-                "Valore strutturato osservato");
     }
 
     private static void fill25(Map<String, String> table) {
+        table.put("Structured value observed",
+                "Valore strutturato osservato");
         table.put("Subscriber-only posts",
                 "Post solo per abbonati");
         table.put("Subtitle priority",
@@ -3244,11 +3246,11 @@ final class L10nTranslationsIt {
                 "Questo backup delle impostazioni è incompleto e potrebbe essere stato interrotto. Non è stato modificato nulla.");
         table.put("That settings change didn't go through. Nothing was altered.",
                 "Questa modifica delle impostazioni non è andata a buon fine. Non è stato modificato nulla.");
-        table.put("That sticker is in a format HushPine can't read",
-                "HushPine non legge il formato di questo sticker");
     }
 
     private static void fill26(Map<String, String> table) {
+        table.put("That sticker is in a format HushPine can't read",
+                "HushPine non legge il formato di questo sticker");
         table.put("That watch-history file is damaged. Nothing was imported.",
                 "Il file della cronologia è danneggiato. Non è stato importato nulla.");
         table.put("The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.",
@@ -3367,11 +3369,11 @@ final class L10nTranslationsIt {
                 "La registrazione dello schermo non è terminata. I file possono essere esportati, ma potrebbero non essere riproducibili.");
         table.put("The server asked us to wait. Try again later.",
                 "Il server ci ha chiesto di aspettare. Riprova più tardi.");
-        table.put("The setting couldn't finish updating. Its saved value is shown.",
-                "Non è stato possibile completare l'aggiornamento dell'impostazione. Viene mostrato il valore salvato.");
     }
 
     private static void fill27(Map<String, String> table) {
+        table.put("The setting couldn't finish updating. Its saved value is shown.",
+                "Non è stato possibile completare l'aggiornamento dell'impostazione. Viene mostrato il valore salvato.");
         table.put("The settings backup was rejected. Nothing was altered.",
                 "Il backup delle impostazioni è stato rifiutato. Non è stato modificato nulla.");
         table.put("The smallest value is above the largest",
@@ -3490,11 +3492,11 @@ final class L10nTranslationsIt {
                 "Oggi: %1$d minuti");
         table.put("Today: %1$d video",
                 "Oggi: %1$d video");
-        table.put("Today: %1$d videos",
-                "Oggi: %1$d video");
     }
 
     private static void fill28(Map<String, String> table) {
+        table.put("Today: %1$d videos",
+                "Oggi: %1$d video");
         table.put("Too late to put the saved videos back",
                 "Troppo tardi per ripristinare i video salvati");
         table.put("Too many saves running. Try again soon.",
@@ -3613,11 +3615,11 @@ final class L10nTranslationsIt {
                 "Usa il preset anche per la regione che PineDrama segnala per il tuo account e per il suo shop. Potrebbe influire sulla ricerca.");
         table.put("Use this account's PineDrama JSON export, up to %1$s MB and %2$s entries. Dates without a time zone use this phone's time zone.",
                 "Usa l'esportazione JSON di PineDrama di questo account, fino a %1$s MB e %2$s voci. Le date senza fuso orario usano quello di questo telefono.");
-        table.put("Use value",
-                "Usa il valore");
     }
 
     private static void fill29(Map<String, String> table) {
+        table.put("Use value",
+                "Usa il valore");
         table.put("Use your own offline videos limit",
                 "Usa un limite personalizzato per i video offline");
         table.put("Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.",
@@ -3736,11 +3738,13 @@ final class L10nTranslationsIt {
                 "Mentre tieni premuto un video, scorri a sinistra o a destra per passare tra le velocità del menu velocità. Una bolla mostra quella attuale. La prossima pressione parte da lì. Quando lasci torna normale. Il blocco tirando giù mantiene la velocità scelta.");
         table.put("Who to message",
                 "A chi scrivere");
-        table.put("Wipe PineDrama's data and give it a new Android ID and advertising ID on the next start, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. HushPine's settings stay.",
-                "Cancella i dati di PineDrama e gli dà un nuovo ID Android e un nuovo ID pubblicitario al prossimo avvio, così vede un telefono che non conosce. Verrai disconnesso e perderai le bozze. Le impostazioni di HushPine restano.");
     }
 
     private static void fill30(Map<String, String> table) {
+        table.put("Wipe PineDrama's data and give it a new Android ID and advertising ID on the next start, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. HushPine's settings stay.",
+                "Cancella i dati di PineDrama e gli dà un nuovo ID Android e un nuovo ID pubblicitario al prossimo avvio, così vede un telefono che non conosce. Verrai disconnesso e perderai le bozze. Le impostazioni di HushPine restano.");
+        table.put("With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.",
+                "Con Forza audio originale attivo, un drama la cui copia ha il doppiaggio mixato nel suono riproduce le voci originali da una seconda copia del video. Usa più dati e può scattare con una connessione lenta.");
         table.put("Word rules only, not every feed filter:",
                 "Solo regole di parole, non tutti i filtri del feed:");
         table.put("Words, countries and languages",

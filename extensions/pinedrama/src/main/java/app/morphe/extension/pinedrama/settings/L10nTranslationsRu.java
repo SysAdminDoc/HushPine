@@ -15,7 +15,7 @@ final class L10nTranslationsRu {
     }
 
     static Map<String, String> build() {
-        Map<String, String> table = new HashMap<>(4004);
+        Map<String, String> table = new HashMap<>(4008);
         fill0(table);
         fill1(table);
         fill2(table);
@@ -2336,6 +2336,8 @@ final class L10nTranslationsRu {
                 "Оригинальные фото");
         table.put("Original sound",
                 "Оригинальный звук");
+        table.put("Original voices on dubbed copies",
+                "Оригинальные голоса в дублированных копиях");
         table.put("Other",
                 "Другое");
         table.put("Other feed filters",
@@ -2386,11 +2388,11 @@ final class L10nTranslationsRu {
                 "Фото и стикеры");
         table.put("Photos can't be saved to the folder in that file, so your photo folder was kept",
                 "Фото нельзя сохранить в папку из этого файла, поэтому ваша папка для фото осталась прежней");
-        table.put("Pick a .ttf or .otf file of up to %1$s MB.",
-                "Выберите файл .ttf или .otf размером до %1$s МБ.");
     }
 
     private static void fill19(Map<String, String> table) {
+        table.put("Pick a .ttf or .otf file of up to %1$s MB.",
+                "Выберите файл .ttf или .otf размером до %1$s МБ.");
         table.put("Pick a folder on internal storage, not an SD card",
                 "Выберите папку во внутренней памяти, не на SD-карте");
         table.put("Pick all",
@@ -2509,11 +2511,11 @@ final class L10nTranslationsRu {
                 "Предпочитаемые субтитры");
         table.put("Preset applied",
                 "Предустановка применена");
-        table.put("Preset doesn't match the gates. Nothing changed.",
-                "Предустановка не подходит. Ничего не изменено.");
     }
 
     private static void fill20(Map<String, String> table) {
+        table.put("Preset doesn't match the gates. Nothing changed.",
+                "Предустановка не подходит. Ничего не изменено.");
         table.put("Preset saved. Turn on overrides to use it.",
                 "Предустановка сохранена. Включите переопределения.");
         table.put("Press and hold a profile picture to save the full size original to your photo destination.",
@@ -2632,11 +2634,11 @@ final class L10nTranslationsRu {
                 "Запоминать последнюю скорость");
         table.put("Remembers up to %1$s videos you saved here. If the file is still there, you get Open or Save again instead of a second copy.",
                 "Запоминает до %1$s видео, сохранённых здесь. Если файл всё ещё на месте, вместо второй копии вы увидите «Открыть» или «Сохранить снова».");
-        table.put("Remind me every",
-                "Напоминать мне каждые");
     }
 
     private static void fill21(Map<String, String> table) {
+        table.put("Remind me every",
+                "Напоминать мне каждые");
         table.put("Remove",
                 "Удалить");
         table.put("Remove %1$s",
@@ -2755,11 +2757,11 @@ final class L10nTranslationsRu {
                 "Строки");
         table.put("Run the progress bar from one screen edge to the other, without the gap PineDrama leaves at each end.",
                 "Полоса прогресса идёт от одного края экрана до другого, без зазора, который PineDrama оставляет с каждого конца.");
-        table.put("SIM country preset",
-                "Предустановка страны SIM");
     }
 
     private static void fill22(Map<String, String> table) {
+        table.put("SIM country preset",
+                "Предустановка страны SIM");
         table.put("SOCKS5",
                 "SOCKS5");
         table.put("STEM",
@@ -2878,11 +2880,11 @@ final class L10nTranslationsRu {
                 "Сохранено %1$s видео");
         table.put("Saved %1$s videos|one",
                 "Сохранено %1$s видео");
-        table.put("Saved 1 seen video to the file",
-                "В файл сохранено 1 просмотренное видео");
     }
 
     private static void fill23(Map<String, String> table) {
+        table.put("Saved 1 seen video to the file",
+                "В файл сохранено 1 просмотренное видео");
         table.put("Saved in %1$s with %2$s of %3$s subtitles",
                 "Сохранено в %1$s с субтитрами: %2$s из %3$s");
         table.put("Saved one original photo",
@@ -3001,11 +3003,11 @@ final class L10nTranslationsRu {
                 "Секунды. Ноль сохраняет любую длину. Если бы всё, что лента только что прислала, оказалось отфильтровано, остаётся видео, ближе всего подходящее к вашему лимиту, чтобы лента не была пустой.");
         table.put("Seconds. Zero keeps every length. Photo posts and videos without a known length stay. If everything the feed just sent would be filtered out, the video closest to your limit is kept.",
                 "Секунды. Ноль сохраняет любую длину. Фотопосты и видео с неизвестной длительностью остаются. Если бы всё, что лента только что прислала, оказалось отфильтровано, остаётся видео, ближе всего подходящее к вашему лимиту.");
-        table.put("Seek bar on sound previews",
-                "Ползунок перемотки в превью звуков");
     }
 
     private static void fill24(Map<String, String> table) {
+        table.put("Seek bar on sound previews",
+                "Ползунок перемотки в превью звуков");
         table.put("Seek bar on video stories",
                 "Ползунок перемотки в видеоисториях");
         table.put("Seen",
@@ -3124,11 +3126,11 @@ final class L10nTranslationsRu {
                 "Показывать прогресс скачивания");
         table.put("Show each commenter's @username instead of the display name they chose. A reply to a reply names the person it answers the same way once their own comment has loaded.",
                 "Показывать @имя_пользователя каждого автора комментария вместо отображаемого имени, которое он выбрал. Ответ на ответ так же называет того, кому отвечает, когда загрузится его собственный комментарий.");
-        table.put("Show failures on screen",
-                "Показывать ошибки на экране");
     }
 
     private static void fill25(Map<String, String> table) {
+        table.put("Show failures on screen",
+                "Показывать ошибки на экране");
         table.put("Show gates",
                 "Показывать переключатели");
         table.put("Show how long each video runs under its view count on profile grids. Photo posts and videos PineDrama sent no length for show none.",
@@ -3247,11 +3249,11 @@ final class L10nTranslationsRu {
                 "Сортировать загруженные видео в сетках «Понравилось»");
         table.put("Sort loaded videos on profile grids",
                 "Сортировать загруженные видео в сетках профиля");
-        table.put("Sort this grid",
-                "Сортировка этой сетки");
     }
 
     private static void fill26(Map<String, String> table) {
+        table.put("Sort this grid",
+                "Сортировка этой сетки");
         table.put("Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to 300 videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.",
                 "Сортирует сетку профиля или раздела «Понравившиеся», закреплённые видео остаются первыми. Пока выбран порядок, сетка сама подгружает до 300 видео, чтобы порядок охватывал больше первого экрана. Кнопка в верхнем углу сетки меняет порядок прямо там.");
         table.put("Sound",
@@ -3370,11 +3372,11 @@ final class L10nTranslationsRu {
                 "Перестать ждать");
         table.put("Stopped after dismissing %1$s suggested accounts",
                 "Остановлено после %1$s отклонённых предложений");
-        table.put("Stopped after dismissing one suggested account",
-                "Остановлено после одного отклонённого предложения");
     }
 
     private static void fill27(Map<String, String> table) {
+        table.put("Stopped after dismissing one suggested account",
+                "Остановлено после одного отклонённого предложения");
         table.put("Stopped by an unexpected error",
                 "Остановлено из-за непредвиденной ошибки");
         table.put("Stopped waiting for the file app. It hasn't said yet whether the backup was saved.",
@@ -3493,11 +3495,11 @@ final class L10nTranslationsRu {
                 "Этот файл не является читаемым текстом и мог быть повреждён при передаче. Ничего не изменено.");
         table.put("That file lists more than %1$s videos. Nothing was restored.",
                 "В файле больше %1$s видео. Ничего не восстановлено.");
-        table.put("That file was saved by a newer HushPine. Update HushPine, then try again.",
-                "Файл сохранён более новой версией HushPine. Обновите HushPine и попробуйте ещё раз.");
     }
 
     private static void fill28(Map<String, String> table) {
+        table.put("That file was saved by a newer HushPine. Update HushPine, then try again.",
+                "Файл сохранён более новой версией HushPine. Обновите HushPine и попробуйте ещё раз.");
         table.put("That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.",
                 "В названии папки есть символ, который не разрешён в Android. Используйте буквы, цифры, пробелы или дефисы.");
         table.put("That is %1$d minutes today",
@@ -3616,11 +3618,11 @@ final class L10nTranslationsRu {
                 "Лента ждёт одного нажатия, прежде чем снова начать воспроизведение, когда вы возвращаетесь в приложение. Сообщения, профили и поиск по-прежнему в одном нажатии от вас.");
         table.put("The file app still has the last file. Try again once it lets go, or restart PineDrama.",
                 "Приложение для файлов всё ещё держит последний файл. Повторите попытку, когда оно его отпустит, или перезапустите PineDrama.");
-        table.put("The file hushpine-safe-mode couldn't be removed. Delete it from PineDrama's folder under Android/data to turn HushPine back on.",
-                "Не удалось удалить файл hushpine-safe-mode. Удалите его из папки PineDrama в Android/data, чтобы снова включить HushPine.");
     }
 
     private static void fill29(Map<String, String> table) {
+        table.put("The file hushpine-safe-mode couldn't be removed. Delete it from PineDrama's folder under Android/data to turn HushPine back on.",
+                "Не удалось удалить файл hushpine-safe-mode. Удалите его из папки PineDrama в Android/data, чтобы снова включить HushPine.");
         table.put("The frame couldn't be read. Try again.",
                 "Не удалось прочитать кадр. Повторите попытку.");
         table.put("The frame couldn't be saved. Try again.",
@@ -3739,11 +3741,11 @@ final class L10nTranslationsRu {
                 "Этого оригинального звука нет в YouTube Music");
         table.put("This phone has no file picker, so there's no way to choose a file here",
                 "На этом телефоне нет выбора файлов, поэтому выбрать файл здесь невозможно");
-        table.put("This preset isn't available for your installed PineDrama version.",
-                "Эта предустановка недоступна для установленной версии PineDrama.");
     }
 
     private static void fill30(Map<String, String> table) {
+        table.put("This preset isn't available for your installed PineDrama version.",
+                "Эта предустановка недоступна для установленной версии PineDrama.");
         table.put("This profile picture isn't available to save",
                 "Это фото профиля недоступно для сохранения");
         table.put("This screen recording has no sound",
@@ -3862,11 +3864,11 @@ final class L10nTranslationsRu {
                 "Выключено: %1$d из %2$d");
         table.put("Turned off %1$d of %2$d gates|few",
                 "Выключено: %1$d из %2$d");
-        table.put("Turned off %1$d of %2$d gates|many",
-                "Выключено: %1$d из %2$d");
     }
 
     private static void fill31(Map<String, String> table) {
+        table.put("Turned off %1$d of %2$d gates|many",
+                "Выключено: %1$d из %2$d");
         table.put("Turned off %1$d of %2$d gates|one",
                 "Выключено: %1$d из %2$d");
         table.put("Turned off 1 gate",
@@ -3985,11 +3987,11 @@ final class L10nTranslationsRu {
                 "Имя файла видео");
         table.put("Video frame",
                 "Кадр из видео");
-        table.put("Video info",
-                "Информация о видео");
     }
 
     private static void fill32(Map<String, String> table) {
+        table.put("Video info",
+                "Информация о видео");
         table.put("Video of photos",
                 "Видео из фото");
         table.put("Video playback quality",
@@ -4074,6 +4076,8 @@ final class L10nTranslationsRu {
                 "Кому писать");
         table.put("Wipe PineDrama's data and give it a new Android ID and advertising ID on the next start, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. HushPine's settings stay.",
                 "Стирает данные PineDrama и при следующем запуске выдаёт ему новый Android ID и рекламный ID, чтобы он видел незнакомый телефон. Вы выйдете из аккаунта, а черновики пропадут. Настройки HushPine сохранятся.");
+        table.put("With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.",
+                "Когда включено «Принудительно оригинальный звук», дорама, в копии которой озвучка вшита в звук, играет оригинальные голоса из второй копии видео. Расходует больше трафика и может подтормаживать при медленном соединении.");
         table.put("Word rules only, not every feed filter:",
                 "Только правила для слов, а не все фильтры ленты:");
         table.put("Words, countries and languages",
@@ -4106,13 +4110,13 @@ final class L10nTranslationsRu {
                 "YouTube Music не открылся. Откройте его сами и найдите.");
         table.put("YouTube Music isn't installed",
                 "YouTube Music не установлен");
+    }
+
+    private static void fill33(Map<String, String> table) {
         table.put("Your PineDrama account changed. Choose the file again for this account.",
                 "Аккаунт PineDrama изменился. Выберите файл заново для этого аккаунта.");
         table.put("Your downloader app isn't installed. Check Downloads.",
                 "Загрузчик не установлен. Проверьте «Загрузки».");
-    }
-
-    private static void fill33(Map<String, String> table) {
         table.put("Your filters hid everything PineDrama just sent. Most were %1$s.",
                 "Ваши фильтры скрыли всё, что только что прислал PineDrama. В основном это было %1$s.");
         table.put("Your filters hid everything PineDrama sent, %1$d times in a row. Most were %2$s.",

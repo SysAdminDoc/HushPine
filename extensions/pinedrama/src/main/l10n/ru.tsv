@@ -2011,6 +2011,8 @@ Force dub	Принудительная озвучка
 Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Всегда использует первую озвучку из вашего списка, которая есть у видео, даже если озвучка выключена. Видео без неё воспроизводится как обычно.
 Force original dub	Принудительно оригинальный звук
 Always play the video's own audio, never an AI dub.	Всегда воспроизводит собственный звук видео, а не озвучку ИИ.
+Original voices on dubbed copies	Оригинальные голоса в дублированных копиях
+With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.	Когда включено «Принудительно оригинальный звук», дорама, в копии которой озвучка вшита в звук, играет оригинальные голоса из второй копии видео. Расходует больше трафика и может подтормаживать при медленном соединении.
 Hide videos without a preferred subtitle	Скрывать видео без предпочитаемых субтитров
 Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.	Скрывает видео без субтитров из списка «Приоритет субтитров» в разделе «Воспроизведение», включая видео вообще без субтитров. Если скрылась бы вся страница, одно видео остаётся, чтобы лента продолжала загружаться. Пока список пуст, ничего не делает.
 Hide videos without a preferred dub	Скрывать видео без предпочитаемой озвучки

@@ -1852,6 +1852,8 @@ Force dub	Synchronfassung erzwingen
 Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Verwendet immer die erste Synchronfassung deiner Liste, die ein Video hat, auch wenn die Synchronisierung aus ist. Ein Video ohne diese Fassungen läuft wie gewohnt.
 Force original dub	Originalton erzwingen
 Always play the video's own audio, never an AI dub.	Spielt immer den eigenen Ton des Videos ab, nie eine KI-Synchronfassung.
+Original voices on dubbed copies	Originalstimmen bei synchronisierten Fassungen
+With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.	Mit Originalton erzwingen spielt ein Drama, dessen Fassung die Synchronstimme im Ton hat, die Originalstimmen aus einer zweiten Kopie des Videos. Braucht mehr Daten und kann bei langsamer Verbindung stocken.
 Hide videos without a preferred subtitle	Videos ohne bevorzugten Untertitel ausblenden
 Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.	Blendet Videos ohne einen Untertitel aus der Untertitel-Reihenfolge unter Wiedergabe aus, auch Videos ganz ohne Untertitel. Würde eine ganze Seite verschwinden, bleibt ein Video, damit der Feed weiterlädt. Tut nichts, solange die Liste leer ist.
 Hide videos without a preferred dub	Videos ohne bevorzugte Synchronfassung ausblenden

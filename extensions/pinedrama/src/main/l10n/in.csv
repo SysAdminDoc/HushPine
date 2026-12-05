@@ -1825,6 +1825,8 @@ Force dub,Paksa sulih suara
 "Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.","Selalu pakai sulih suara pertama di daftar Anda yang dimiliki video, meski sulih suara nonaktif. Video tanpa sulih suara itu diputar seperti biasa."
 Force original dub,Paksa audio asli
 "Always play the video's own audio, never an AI dub.","Selalu putar audio asli video, bukan sulih suara AI."
+Original voices on dubbed copies,Suara asli pada salinan sulih suara
+"With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.","Saat Paksa audio asli aktif, drama yang salinannya berisi sulih suara yang tercampur di audionya akan memutar suara asli dari salinan kedua video. Memakai lebih banyak data, dan bisa tersendat di koneksi lambat."
 Hide videos without a preferred subtitle,Sembunyikan video tanpa subtitel pilihan
 "Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.","Menyembunyikan video tanpa subtitel dari Prioritas subtitel di Pemutaran, termasuk video tanpa subtitel sama sekali. Jika seluruh halaman akan tersembunyi, satu video tetap ada agar feed terus dimuat. Tidak berpengaruh selama daftar kosong."
 Hide videos without a preferred dub,Sembunyikan video tanpa sulih suara pilihan

@@ -10,6 +10,7 @@
 ### Bug Fixes
 
 * `Show the progress bar` didn't apply with Morphe Manager 2.10 and newer. It applies again.
+* Dubbed dramas could stutter, or stall on a muted sound icon, after 0.3.0 and 0.4.0 added PineDrama's original voices as an extra sound track. That track has its own switch now, `Original voices on dubbed copies` under Playback. It starts off, so dubbed dramas play smoothly again like they did in 0.2.0. Turn it on along with `Force original dub` if you want the original voices.
 
 ## 0.4.0 (2026-11-28)
 

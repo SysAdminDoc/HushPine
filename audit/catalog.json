@@ -11473,6 +11473,12 @@
     "row": "Force original dub"
    },
    {
+    "key": "original_sound_track",
+    "default": false,
+    "type": "bool",
+    "row": "Original voices on dubbed copies"
+   },
+   {
     "key": "hide_no_preferred_subtitle",
     "default": false,
     "type": "bool",

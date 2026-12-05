@@ -1825,6 +1825,8 @@ Force dub,强制配音
 "Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.","即使配音已关闭,也始终使用视频拥有的、你的列表中的第一个配音。没有这些配音的视频照常播放."
 Force original dub,强制原始音频
 "Always play the video's own audio, never an AI dub.","始终播放视频自带的音频,绝不使用 AI 配音."
+Original voices on dubbed copies,配音副本播放原声
+"With Force original dub on, a drama whose copy has the dub mixed into its sound plays the original voices from a second copy of the video. Uses more data, and can stutter on a slow connection.","开启强制原始音频后,如果短剧副本的声音里混有配音,就从视频的第二份副本播放原声。会多用流量,网速慢时可能卡顿."
 Hide videos without a preferred subtitle,隐藏没有首选字幕的视频
 "Hides videos with no subtitle from Subtitle priority in Playback, and that includes videos with no subtitles at all. If a whole page would be hidden, one video stays so the feed keeps loading. Does nothing while the list is empty.","隐藏没有“播放”中“字幕优先顺序”所列字幕的视频,包括完全没有字幕的视频。如果整页都会被隐藏,会保留一个视频以便信息流继续加载。列表为空时不起作用."
 Hide videos without a preferred dub,隐藏没有首选配音的视频
