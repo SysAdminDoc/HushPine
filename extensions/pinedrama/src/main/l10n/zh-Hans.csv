@@ -1841,3 +1841,27 @@ Tap the tab you're on to go back to the top,点按当前标签返回顶部
 Tapping the tab you're already on in History or Favorites takes that list back to its first row.,"在历史记录或收藏中点按当前所在的标签,该列表会回到第一行."
 Search History and Favorites,搜索历史记录和收藏
 "Puts a search bar above these lists. It looks through the whole list, loading the rest as it goes, and tapping a result opens it.","在这些列表上方添加搜索栏。它会查看整个列表,边查看边加载其余部分,点按结果即可打开."
+About your PineDrama account,关于你的 PineDrama 账号
+Content,内容
+Media and storage,媒体和存储
+Look,外观
+Pause and diagnostics,暂停和诊断
+"Pause HushPine, logging, hook status and reports",暂停HushPine、日志记录、挂钩状态和报告
+Export settings,导出设置
+Import settings,导入设置
+Support,支持
+Show all settings as a list,以列表显示所有设置
+Show categories as a grid,以网格显示类别
+Read the warning from the top of these settings again,再次阅读设置顶部的警告
+Reset to defaults,恢复默认设置
+Page reset to defaults,页面已恢复默认设置
+This page is already at its defaults,此页面已是默认设置
+Tap to apply changes,点击以应用更改
+TikTok can see this.,TikTok 能看到这一点.
+If your account gets suspended,如果你的账号被封停
+What to do,怎么办
+TikTok's help page for banned accounts,TikTok 关于被封禁账号的帮助页面
+On,开启
+"Picture: %1$s, %2$s, then %3$s",图片：%1$s，%2$s，然后 %3$s
+"TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.",PineDrama 背后的公司 TikTok 不允许使用像这样修改过的应用版本。到目前为止，我们还没有看到任何 PineDrama 账号因使用 HushPine 而被封禁的报告。标有红色 ! 的开关会改变应用告诉 TikTok 的内容，因此 TikTok 能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
+"Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.",在 PineDrama 中打开封禁通知，如果有“申诉”选项就点击它。PineDrama 由 TikTok 开发，下方 TikTok 的帮助页面说明了复核是怎么进行的。等待期间请暂停 HushPine.

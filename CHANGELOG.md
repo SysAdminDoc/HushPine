@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Features
+
+* HushPine's settings have a new look, the same one the other Hush apps use. Categories sit on cards in five groups, each with a colored icon, and every category opens its own page with Search and chips to jump between pages. When a change needs a restart, a green `Tap to apply changes` button shows under the settings. A short notice at the top says what TikTok, which makes PineDrama, can see. For switches that change how PineDrama looks, the `?` help sheet shows a small before and after picture.
+
 ### Changes
 
 * The patches are built with Morphe patcher 2.8.2, which stable Morphe Manager 2.10.2 and morphe-desktop 2.6.3 ship with. The next bundle needs Manager 2.10.2 or newer, or morphe-desktop 2.6.3 on a computer. Older Managers won't load it.

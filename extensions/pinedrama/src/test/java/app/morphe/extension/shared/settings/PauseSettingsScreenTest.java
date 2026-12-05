@@ -99,7 +99,7 @@ public class PauseSettingsScreenTest {
                     status.getView(card, null).findViewWithTag(SettingsStatusPreference.TURN_BACK_ON_TAG).getVisibility());
             assertEquals(View.GONE, status.getView(null, null)
                     .findViewWithTag(SettingsStatusPreference.TURN_BACK_ON_TAG).getVisibility());
-            assertNotNull("no restart row", home.getPreferenceScreen().findPreference(RestartPendingPreference.KEY));
+            assertTrue("no restart button", home.restartButtonShown());
         }
     }
 
@@ -122,7 +122,7 @@ public class PauseSettingsScreenTest {
             assertEquals("the start the file paused owed no restart, or owed more than one",
                     "[" + HushPinePause.MARKER_FILE_NAME + "]",
                     String.valueOf(AbstractPreferenceFragment.restartPending));
-            assertNotNull("no restart row", home.getPreferenceScreen().findPreference(RestartPendingPreference.KEY));
+            assertTrue("no restart button", home.restartButtonShown());
             assertEquals("Restart PineDrama to apply this change", RestartPendingPreference.label(owner.get()));
             assertEquals(BACK_ON_AT_RESTART, String.valueOf(status.getSummary()));
             assertEquals(View.GONE, status.getView(card, null)
@@ -150,7 +150,7 @@ public class PauseSettingsScreenTest {
             // first, so the restart is still owed.
             assertEquals("[" + BaseSettings.PAUSED.key + "]",
                     String.valueOf(AbstractPreferenceFragment.restartPending));
-            assertNotNull("no restart row", home.getPreferenceScreen().findPreference(RestartPendingPreference.KEY));
+            assertTrue("no restart button", home.restartButtonShown());
             assertFalse(((TogglePreference) home.getPreferenceScreen().findPreference(BaseSettings.PAUSED.key)).isChecked());
             assertEquals(BACK_ON_AT_RESTART, String.valueOf(status.getSummary()));
         }
