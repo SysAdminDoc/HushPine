@@ -6,6 +6,10 @@
 
 * The patches are built with Morphe patcher 2.8.2, which stable Morphe Manager 2.10.2 and morphe-desktop 2.6.3 ship with. The next bundle needs Manager 2.10.2 or newer, or morphe-desktop 2.6.3 on a computer. Older Managers won't load it.
 
+### Bug Fixes
+
+* `Show the progress bar` didn't apply with Morphe Manager 2.10 and newer. It applies again.
+
 ## 0.4.0 (2026-11-28)
 
 ### Changes
