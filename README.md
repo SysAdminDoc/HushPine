@@ -49,7 +49,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 101 patches.
+There are 103 patches.
 
 | Patch | What it does |
 |---|---|
