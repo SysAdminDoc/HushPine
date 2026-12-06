@@ -8,7 +8,8 @@
 
 ### Changes
 
-* The patches are built with Morphe patcher 2.8.2, which stable Morphe Manager 2.10.2 and morphe-desktop 2.6.3 ship with. The next bundle needs Manager 2.10.2 or newer, or morphe-desktop 2.6.3 on a computer. Older Managers won't load it.
+* Retargeted to PineDrama 48.0.4 (version code 2024800040). All 103 patches apply to it. 48.0.3 isn't a target anymore, so update PineDrama before you repatch.
+* The patches are built with Morphe patcher 2.8.2, which stable Morphe Manager 2.10.2 and morphe-desktop 2.6.3 ship with. This bundle needs Manager 2.10.2 or newer, or morphe-desktop 2.6.3 on a computer. Older Managers won't load it.
 * **Tooling:** `patches-list.json` names each option's type again (like `kotlin.Boolean`). Patcher 2.7 stopped bringing kotlin-reflect, so the list generator gets its own copy and the bundle stays without it.
 * **Tooling:** The release notes, Morphe Manager's change list and What's new leave out bullets labeled `Tooling` or `Docs`. Those stay in this file only.
 
