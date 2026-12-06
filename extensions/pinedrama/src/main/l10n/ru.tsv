@@ -645,7 +645,6 @@ Loaded-value file export failed	Не удалось экспортировать
 Loading gates…	Загрузка переключателей…
 Creators hidden on this phone	Авторы, скрытые на этом телефоне
 Lock today's budget	Зафиксировать сегодняшний бюджет
-Logging, hook status and reports	Логирование, статус перехвата и отчёты
 Long press	Долгое нажатие
 Lowest	Самое низкое
 Manager	Менеджер
@@ -1831,7 +1830,6 @@ Unknown resolution	Разрешение неизвестно
 Your settings	Твои настройки
 Report a problem	Сообщить о проблеме
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Открывает отчёт на GitHub, где уже указаны ваши версии и настройки. Добавьте, что произошло.
-Support HushPine	Поддержать HushPine
 No app on this phone opens web links	На этом телефоне нет приложения для веб-ссылок
 # context: a heading on the settings home page, over HushPine's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
 HushPine	HushPine
@@ -2057,3 +2055,5 @@ Picture: %1$s, %2$s, then %3$s	Картинка: %1$s, %2$s, затем %3$s
 TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.	TikTok, компания, которой принадлежит PineDrama, не разрешает изменённые версии своих приложений, такие как эта. Пока мы не видели ни одного сообщения о блокировке аккаунта PineDrama из-за HushPine. Переключатели с красным ! меняют то, что приложение сообщает TikTok, поэтому TikTok видит, когда они включены. Если не хотите рисковать, не включайте их.
 # context: the steps under If your account gets suspended. Appeal is the button on PineDrama's ban notice, written as TikTok labels it in this language; the help page below is TikTok's, since PineDrama has none
 Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.	Откройте уведомление о блокировке в PineDrama и нажмите «Обжаловать», если такая кнопка есть. PineDrama делает TikTok, и его страница помощи ниже объясняет, как проходит пересмотр. Пока ждёте, поставьте HushPine на паузу.
+# context: what screen readers say for a setting an update added, next to its dot; %1$s is the setting's title
+%1$s, new	%1$s, новое

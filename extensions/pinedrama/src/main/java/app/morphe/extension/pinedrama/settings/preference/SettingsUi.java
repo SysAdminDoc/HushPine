@@ -95,11 +95,16 @@ public final class SettingsUi {
 
     /**
      * Section headings, the bar's back arrow, row icons and focus outlines: the pink, as HushPine's
-     * headings always were. 6.72:1 on black, 6.03:1 on the dark surface and 5.48:1 on the icon tile.
+     * headings always were, a touch lighter than the accent so a heading reaches 7:1. 7.27:1 on
+     * black, 6.53:1 on the dark surface and 5.94:1 on the icon tile (the accent itself is 6.72:1
+     * on black).
      */
-    public static final @ColorInt int DARK_HEADING = ACCENT;
-    /** The darker pink on a light page: 5.92:1 on it, 6.44:1 on white, 5.52:1 on its tile. */
-    public static final @ColorInt int LIGHT_HEADING = LIGHT_ACCENT;
+    public static final @ColorInt int DARK_HEADING = Color.rgb(255, 94, 147);
+    /**
+     * The pink a touch darker than the light accent on a light page: 7.29:1 on it, 7.93:1 on white,
+     * 6.80:1 on its tile.
+     */
+    public static final @ColorInt int LIGHT_HEADING = Color.rgb(160, 16, 66);
     /** A field's placeholder: 6.16:1 on black, 5.52:1 on the surface, quieter than a summary (8.92:1). */
     public static final @ColorInt int DARK_HINT = Color.rgb(138, 138, 150);
     /** 4.63:1 on the light page and 5.04:1 on white, quieter than a summary (9.43:1). */

@@ -118,11 +118,13 @@ The detailed in-app settings pages are separate from Morphe Manager's patch cate
 | Privacy | PrivacyPreferenceCategory |
 | App | ExtensionPreferenceCategory |
 | Region | SimSpoofPreferenceCategory |
-| Diagnostics | DebugPreferenceCategory |
+| Pause and diagnostics | DebugPreferenceCategory |
 
 FeedNavigationPreferenceCategory (Feed tabs) and ScreenTimePreferenceCategory (Screen time) are still in the source, but their isAvailable() returns false because their hooks don't exist on PineDrama. Their settings stay in Settings.java and do nothing until those pages come back.
 
-PineDramaPreferenceFragment.createMasterMenu builds the home page. Each section shows only if its page is available from the installed patches, so a small patch selection never shows an empty row. SettingsHeaderPreference holds the title and compact status, with SettingsSearchEntryPreference beneath it. Backup and restore and Feature Gate Lab sit after the pages, then the HushPine heading holds the status card, Pause, Diagnostics, About, Report a problem and the Ko-fi row. Search indexes individual controls and checklist members, including retained aliases for renamed settings, and a result opens the existing page and scrolls to the matching row.
+PineDramaPreferenceFragment.createMasterMenu builds the home page. The bar pinned above the list carries the back arrow and nothing else. SettingsHeader (logo, name and version) tops the list, followed by the risk notice until someone dismisses it and then SettingsSearchEntryPreference. The pages come next in five groups: Privacy, Content, Media and storage, Look and App. Each section shows only if its page is available from the installed patches, so a small patch selection never shows an empty row. The Feature Gate Lab (when it's installed) and About close the App group, and About folds open under its own row. After the groups sit the status card, Report a problem, the switch to the one-list view, Export settings and Import settings, If your account gets suspended, and the Ko-fi Support row last.
+
+A category row opens its page in place of the home page. The page's chips stay pinned under the bar, and its card ends with Reset to defaults. Back on a page returns home. Back on home leaves settings. Pause HushPine is the first row on Pause and diagnostics. While a change is waiting on a restart, a green Tap to apply changes button stays pinned under the list. Search indexes individual controls and checklist members, including retained aliases for renamed settings, and a result opens the existing page and scrolls to the matching row.
 
 Translations live in extensions/pinedrama/src/main/l10n/. The generator scripts/gen-l10n.py refreshes the English base table and generated translation class. Run it after editing translation tables. The tests compare the sources and generated output.
 

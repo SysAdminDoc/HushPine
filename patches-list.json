@@ -1331,7 +1331,7 @@
     },
     {
       "name": "Diagnostic tools",
-      "description": "Adds logs and reports you can save or share when something goes wrong, so a problem is easier to report and fix. Starts off. Turn it on in HushPine settings > Diagnostics.",
+      "description": "Adds logs and reports you can save or share when something goes wrong, so a problem is easier to report and fix. Starts off. Turn it on in HushPine settings > Pause and diagnostics.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -1951,7 +1951,7 @@
     },
     {
       "name": "Feature Gate Lab",
-      "description": "Adds an advanced page that lists the hidden settings PineDrama uses to test features and lets you change them. It's for people who like to experiment. Starts off. Turn it on in HushPine settings > Diagnostics.",
+      "description": "Adds an advanced page that lists the hidden settings PineDrama uses to test features and lets you change them. It's for people who like to experiment. Starts off. Turn it on in HushPine settings > Pause and diagnostics.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -1989,7 +1989,7 @@
     },
     {
       "name": "Feature Gate Recorder",
-      "description": "Records which hidden PineDrama settings the app reads while you use it, and which ones changed. It's a research tool and changes nothing in PineDrama. Start a recording in HushPine settings > Diagnostics.",
+      "description": "Records which hidden PineDrama settings the app reads while you use it, and which ones changed. It's a research tool and changes nothing in PineDrama. Start a recording in HushPine settings > Pause and diagnostics.",
       "category": "Settings",
       "use": false,
       "dependencies": [

@@ -15,7 +15,7 @@ final class L10nTranslationsIn {
     }
 
     static Map<String, String> build() {
-        Map<String, String> table = new HashMap<>(3732);
+        Map<String, String> table = new HashMap<>(3730);
         fill0(table);
         fill1(table);
         fill2(table);
@@ -231,6 +231,8 @@ final class L10nTranslationsIn {
                 "%1$s, %2$s, %3$s, %4$s, %5$s");
         table.put("%1$s, about %2$s",
                 "%1$s, sekitar %2$s");
+        table.put("%1$s, new",
+                "%1$s, baru");
         table.put("%1$s, selected",
                 "%1$s, dipilih");
         table.put("%1$s, size unknown",
@@ -293,11 +295,11 @@ final class L10nTranslationsIn {
                 "Nilai yang dipaksa berlaku untuk salinan PineDrama ini, akun mana pun yang masuk. Nilai itu tidak bisa melewati pemeriksaan yang dilakukan server.");
         table.put("A good place to stop, if you want one.",
                 "Tempat yang bagus untuk berhenti, kalau kamu mencarinya.");
-        table.put("A green square in the top corner while PineDrama has the camera open, and an orange diamond while it records sound. They go when the access ends.",
-                "Kotak hijau di pojok atas saat PineDrama membuka kamera, dan belah ketupat oranye saat merekam suara. Keduanya hilang saat akses berakhir.");
     }
 
     private static void fill2(Map<String, String> table) {
+        table.put("A green square in the top corner while PineDrama has the camera open, and an orange diamond while it records sound. They go when the access ends.",
+                "Kotak hijau di pojok atas saat PineDrama membuka kamera, dan belah ketupat oranye saat merekam suara. Keduanya hilang saat akses berakhir.");
         table.put("A message is already on its way",
                 "Sudah ada pesan yang sedang dikirim");
         table.put("A port is a whole number from 1 to 65535",
@@ -416,11 +418,11 @@ final class L10nTranslationsIn {
                 "Juga ada di daftar blokir, jadi tetap disembunyikan: %1$s");
         table.put("Also replaces the saved region and country code PineDrama sends with every request. Signing in still sends your real region. Your IP address and your account's own rules still apply.",
                 "Juga mengganti wilayah tersimpan dan kode negara yang dikirim PineDrama di setiap permintaan. Saat masuk, wilayah aslimu tetap dikirim. Alamat IP dan aturan akunmu sendiri tetap berlaku.");
-        table.put("Also turns on PineDrama's own Auto scroll for videos opened from search. Restart PineDrama to apply this.",
-                "Juga menyalakan gulir otomatis PineDrama sendiri untuk video yang dibuka dari pencarian. Mulai ulang PineDrama untuk menerapkannya.");
     }
 
     private static void fill3(Map<String, String> table) {
+        table.put("Also turns on PineDrama's own Auto scroll for videos opened from search. Restart PineDrama to apply this.",
+                "Juga menyalakan gulir otomatis PineDrama sendiri untuk video yang dibuka dari pencarian. Mulai ulang PineDrama untuk menerapkannya.");
         table.put("Always open on Home",
                 "Selalu buka di Beranda");
         table.put("Always play the video's own audio, never an AI dub.",
@@ -539,11 +541,11 @@ final class L10nTranslationsIn {
                 "Blokir notifikasi video yang disarankan");
         table.put("Block the advertising ID",
                 "Blokir ID iklan");
-        table.put("Block this commenter",
-                "Blokir pengomentar ini");
     }
 
     private static void fill4(Map<String, String> table) {
+        table.put("Block this commenter",
+                "Blokir pengomentar ini");
         table.put("Block this creator",
                 "Blokir kreator ini");
         table.put("Block this sound",
@@ -662,11 +664,11 @@ final class L10nTranslationsIn {
                 "Hapus pencarian");
         table.put("Cleared. Tap to undo before PineDrama closes.",
                 "Sudah dihapus. Ketuk untuk mengurungkan sebelum PineDrama ditutup.");
-        table.put("Clearing",
-                "Menghapus");
     }
 
     private static void fill5(Map<String, String> table) {
+        table.put("Clearing",
+                "Menghapus");
         table.put("Clearing seen videos",
                 "Menghapus video yang sudah ditonton");
         table.put("Clearing suggested accounts",
@@ -785,11 +787,11 @@ final class L10nTranslationsIn {
                 "Pengaturan tidak bisa diatur ulang. Coba lagi.");
         table.put("Couldn't reset this override. Try again.",
                 "Penggantian ini tidak bisa diatur ulang. Coba lagi.");
-        table.put("Couldn't restart PineDrama. Close it and open it again.",
-                "Tidak bisa memulai ulang PineDrama. Tutup lalu buka lagi.");
     }
 
     private static void fill6(Map<String, String> table) {
+        table.put("Couldn't restart PineDrama. Close it and open it again.",
+                "Tidak bisa memulai ulang PineDrama. Tutup lalu buka lagi.");
         table.put("Couldn't restore seen history. Your saved history is unchanged.",
                 "Tidak dapat memulihkan riwayat video yang dilihat. Riwayat yang tersimpan tidak berubah.");
         table.put("Couldn't restore the settings. Try again.",
@@ -908,11 +910,11 @@ final class L10nTranslationsIn {
                 "Detail: %1$s");
         table.put("Device access",
                 "Akses perangkat");
-        table.put("Diagnostic data cleared. Tap again to put it back.",
-                "Data diagnostik dihapus. Ketuk lagi untuk mengembalikannya.");
     }
 
     private static void fill7(Map<String, String> table) {
+        table.put("Diagnostic data cleared. Tap again to put it back.",
+                "Data diagnostik dihapus. Ketuk lagi untuk mengembalikannya.");
         table.put("Diagnostic data put back",
                 "Data diagnostik dikembalikan");
         table.put("Diagnostic report copied to the clipboard",
@@ -1031,11 +1033,11 @@ final class L10nTranslationsIn {
                 "Ekspor mungkin tak lengkap. Rekaman tetap disimpan.");
         table.put("Export recording files",
                 "Ekspor berkas rekaman");
-        table.put("Export settings",
-                "Ekspor setelan");
     }
 
     private static void fill8(Map<String, String> table) {
+        table.put("Export settings",
+                "Ekspor setelan");
         table.put("Exported %1$d comments and %2$d replies",
                 "%1$d komentar dan %2$d balasan diekspor");
         table.put("Exported %1$d loaded values",
@@ -1154,11 +1156,11 @@ final class L10nTranslationsIn {
                 "Melupakan video tersimpan");
         table.put("Forgotten. Tap to put them back.",
                 "Sudah dilupakan. Ketuk untuk mengembalikannya.");
-        table.put("Found %1$s in your chats.",
-                "%1$s ditemukan di obrolanmu.");
     }
 
     private static void fill9(Map<String, String> table) {
+        table.put("Found %1$s in your chats.",
+                "%1$s ditemukan di obrolanmu.");
         table.put("Frame saved to %1$s",
                 "Bingkai disimpan ke %1$s");
         table.put("Friends",
@@ -1277,11 +1279,11 @@ final class L10nTranslationsIn {
                 "Sembunyikan promosi mengambang");
         table.put("Hide gaming LIVEs",
                 "Sembunyikan LIVE game");
-        table.put("Hide inserted cards",
-                "Sembunyikan kartu sisipan");
     }
 
     private static void fill10(Map<String, String> table) {
+        table.put("Hide inserted cards",
+                "Sembunyikan kartu sisipan");
         table.put("Hide message requests",
                 "Sembunyikan permintaan pesan");
         table.put("Hide message streaks",
@@ -1400,11 +1402,11 @@ final class L10nTranslationsIn {
                 "Sembunyikan tombol hadiah di profilmu, jika PineDrama menampilkannya.");
         table.put("Hide the rewards shortcut",
                 "Sembunyikan pintasan hadiah");
-        table.put("Hide the save button in the right column.",
-                "Sembunyikan tombol simpan di kolom kanan.");
     }
 
     private static void fill11(Map<String, String> table) {
+        table.put("Hide the save button in the right column.",
+                "Sembunyikan tombol simpan di kolom kanan.");
         table.put("Hide the save button on the feed",
                 "Sembunyikan tombol simpan di feed");
         table.put("Hide the search bar below videos",
@@ -1523,11 +1525,11 @@ final class L10nTranslationsIn {
                 "Diimpor: %1$s. Pilih berkas lain untuk menggantinya.");
         table.put("Importing new history ended Undo for the earlier clear. You can clear the imported history.",
                 "Impor riwayat baru mengakhiri opsi Urungkan untuk penghapusan sebelumnya. Anda dapat menghapus riwayat yang diimpor.");
-        table.put("Importing watch history",
-                "Mengimpor riwayat tontonan");
     }
 
     private static void fill12(Map<String, String> table) {
+        table.put("Importing watch history",
+                "Mengimpor riwayat tontonan");
         table.put("In a chat",
                 "Di obrolan");
         table.put("Inbox",
@@ -1646,11 +1648,11 @@ final class L10nTranslationsIn {
                 "Tata letak tak terekam. Coba lagi dari Diagnostik.");
         table.put("Layout recorded. Export the report to send it.",
                 "Tata letak terekam. Ekspor laporan untuk mengirim.");
-        table.put("Least liked first",
-                "Paling sedikit disukai dulu");
     }
 
     private static void fill13(Map<String, String> table) {
+        table.put("Least liked first",
+                "Paling sedikit disukai dulu");
         table.put("Least viewed first",
                 "Paling sedikit ditonton dulu");
         table.put("Leave after no touch",
@@ -1723,8 +1725,6 @@ final class L10nTranslationsIn {
                 "Mencatat diagnostik sampai %1$s");
         table.put("Logging until %1$s. Tap to stop now.",
                 "Mencatat sampai %1$s. Ketuk untuk berhenti sekarang.");
-        table.put("Logging, hook status and reports",
-                "Log, status hook, dan laporan");
         table.put("Logs for 15 minutes, then stops on its own. Restarting PineDrama doesn't move the end, and the switch above stays as you set it.",
                 "Mencatat selama 15 menit, lalu berhenti sendiri. Memulai ulang PineDrama tidak menggeser waktu berakhirnya, dan sakelar di atas tetap seperti yang Anda atur.");
         table.put("Long press",
@@ -3171,8 +3171,6 @@ final class L10nTranslationsIn {
                 "Subtitel");
         table.put("Support",
                 "Dukungan");
-        table.put("Support HushPine",
-                "Dukung HushPine");
         table.put("Swap the website in shared links",
                 "Ganti situs di tautan yang dibagikan");
         table.put("Swipe up for the next episode and down for the previous one without leaving full screen. The next episode starts when one ends, instead of the same one looping.",
@@ -3247,11 +3245,11 @@ final class L10nTranslationsIn {
                 "File itu disimpan oleh HushPine versi lebih baru. Perbarui HushPine, lalu coba lagi.");
         table.put("That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.",
                 "Ada nama folder yang tidak sah di tujuannya.");
+        table.put("That is %1$d minutes today",
+                "Itu %1$d menit hari ini");
     }
 
     private static void fill26(Map<String, String> table) {
-        table.put("That is %1$d minutes today",
-                "Itu %1$d menit hari ini");
         table.put("That is %1$d videos today",
                 "Itu %1$d video hari ini");
         table.put("That is one minute today",
@@ -3370,11 +3368,11 @@ final class L10nTranslationsIn {
                 "Yang sebelumnya masih menunggu untuk dimulai");
         table.put("The last report is still being saved",
                 "Laporan terakhir masih disimpan");
+        table.put("The message didn't go through. It tries again at %1$s.",
+                "Pesan tidak terkirim. Akan dicoba lagi pukul %1$s.");
     }
 
     private static void fill27(Map<String, String> table) {
-        table.put("The message didn't go through. It tries again at %1$s.",
-                "Pesan tidak terkirim. Akan dicoba lagi pukul %1$s.");
         table.put("The network proxy from that file is off. Check its address before you turn it on",
                 "Proksi jaringan dari file itu mati. Periksa alamatnya sebelum kamu menyalakannya");
         table.put("The override changes no fields. Edit the field values, or reset the override.",
@@ -3493,11 +3491,11 @@ final class L10nTranslationsIn {
                 "Story ini tidak bisa disimpan");
         table.put("This value is required",
                 "Nilai ini wajib diisi");
+        table.put("This video has no cover to save",
+                "Video ini tidak punya sampul untuk disimpan");
     }
 
     private static void fill28(Map<String, String> table) {
-        table.put("This video has no cover to save",
-                "Video ini tidak punya sampul untuk disimpan");
         table.put("This video has no link to copy",
                 "Video ini tidak punya tautan untuk disalin");
         table.put("This video has no original sound to save",
@@ -3616,11 +3614,11 @@ final class L10nTranslationsIn {
                 "Tidak tersedia");
         table.put("Unblock",
                 "Buka blokir");
+        table.put("Unblock this commenter",
+                "Buka blokir pengomentar ini");
     }
 
     private static void fill29(Map<String, String> table) {
-        table.put("Unblock this commenter",
-                "Buka blokir pengomentar ini");
         table.put("Unblocked %1$s",
                 "%1$s dibuka blokirnya");
         table.put("Undid an interrupted change. Restart PineDrama to apply.",
@@ -3739,11 +3737,11 @@ final class L10nTranslationsIn {
                 "Menunggu Wi-Fi");
         table.put("Waiting for the file app to let go of the last file. Restart PineDrama if it doesn't.",
                 "Menunggu aplikasi file melepas file terakhir. Mulai ulang PineDrama jika tidak dilepas.");
+        table.put("Waiting to record. Go to the screen you want recorded.",
+                "Menunggu untuk merekam. Buka layar yang ingin kamu rekam.");
     }
 
     private static void fill30(Map<String, String> table) {
-        table.put("Waiting to record. Go to the screen you want recorded.",
-                "Menunggu untuk merekam. Buka layar yang ingin kamu rekam.");
         table.put("Waiting to save %1$s files",
                 "Menunggu untuk menyimpan %1$s berkas");
         table.put("Waiting to save one file",
@@ -3862,11 +3860,11 @@ final class L10nTranslationsIn {
                 "putar otomatis autoplay");
         table.put("collapsed",
                 "Diciutkan");
+        table.put("debug debugging logs logging",
+                "debug debugging log catatan");
     }
 
     private static void fill31(Map<String, String> table) {
-        table.put("debug debugging logs logging",
-                "debug debugging log catatan");
         table.put("expanded",
                 "Diperluas");
         table.put("picture in picture PiP",

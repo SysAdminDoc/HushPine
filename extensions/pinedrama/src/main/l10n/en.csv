@@ -87,6 +87,7 @@ source,target
 "%1$s, %2$s, %3$s or %4$s","%1$s, %2$s, %3$s or %4$s"
 "%1$s, %2$s, %3$s, %4$s, %5$s","%1$s, %2$s, %3$s, %4$s, %5$s"
 "%1$s, about %2$s","%1$s, about %2$s"
+"%1$s, new","%1$s, new"
 "%1$s, selected","%1$s, selected"
 "%1$s, size unknown","%1$s, size unknown"
 %1$s. %2$s,%1$s. %2$s
@@ -815,7 +816,6 @@ Log diagnostics,Log diagnostics
 Log diagnostics for 15 minutes,Log diagnostics for 15 minutes
 Logging diagnostics until %1$s,Logging diagnostics until %1$s
 Logging until %1$s. Tap to stop now.,Logging until %1$s. Tap to stop now.
-"Logging, hook status and reports","Logging, hook status and reports"
 "Logs for 15 minutes, then stops on its own. Restarting PineDrama doesn't move the end, and the switch above stays as you set it.","Logs for 15 minutes, then stops on its own. Restarting PineDrama doesn't move the end, and the switch above stays as you set it."
 Long press,Long press
 Long-press menu on every post,Long-press menu on every post
@@ -1521,7 +1521,6 @@ Subscriber-only posts,Subscriber-only posts
 Subtitle priority,Subtitle priority
 Subtitles,Subtitles
 Support,Support
-Support HushPine,Support HushPine
 Swap the website in shared links,Swap the website in shared links
 "Swipe up for the next episode and down for the previous one without leaving full screen. The next episode starts when one ends, instead of the same one looping.","Swipe up for the next episode and down for the previous one without leaving full screen. The next episode starts when one ends, instead of the same one looping."
 Swiping a message sideways no longer starts a reply to it. Taps and long presses work as before.,Swiping a message sideways no longer starts a reply to it. Taps and long presses work as before.

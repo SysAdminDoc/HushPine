@@ -752,7 +752,6 @@ Log diagnostics,日志诊断
 Log diagnostics for 15 minutes,记录诊断 15 分钟
 Logging diagnostics until %1$s,记录诊断直到 %1$s
 Logging until %1$s. Tap to stop now.,记录直到 %1$s。点击立即停止.
-"Logging, hook status and reports",日志记录、挂钩状态和报告
 "Logs for 15 minutes, then stops on its own. Restarting PineDrama doesn't move the end, and the switch above stays as you set it.",记录 15 分钟，然后自行停止。重新启动 PineDrama 不会移动结尾，并且上面的开关保持你设置的状态.
 Long press,长按
 Long-press menu on every post,在每个帖子上长按菜单
@@ -1353,7 +1352,6 @@ Story position,故事位置
 Story saved to %1$s,故事保存至 %1$s
 Streak,连胜
 Structured value observed,观察到的结构化价值
-Support HushPine,支持HushPine
 Swap the website in shared links,交换共享链接中的网站
 Swiping a message sideways no longer starts a reply to it. Taps and long presses work as before.,向侧面滑动消息不再开始回复。点击和长按的工作方式与以前一样.
 System,系统
@@ -1865,3 +1863,4 @@ On,开启
 "Picture: %1$s, %2$s, then %3$s",图片：%1$s，%2$s，然后 %3$s
 "TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.",PineDrama 背后的公司 TikTok 不允许使用像这样修改过的应用版本。到目前为止，我们还没有看到任何 PineDrama 账号因使用 HushPine 而被封禁的报告。标有红色 ! 的开关会改变应用告诉 TikTok 的内容，因此 TikTok 能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
 "Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.",在 PineDrama 中打开封禁通知，如果有“申诉”选项就点击它。PineDrama 由 TikTok 开发，下方 TikTok 的帮助页面说明了复核是怎么进行的。等待期间请暂停 HushPine.
+"%1$s, new","%1$s，新"

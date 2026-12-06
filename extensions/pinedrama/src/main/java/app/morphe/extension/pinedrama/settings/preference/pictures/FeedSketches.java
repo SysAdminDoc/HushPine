@@ -359,53 +359,12 @@ final class FeedSketches {
         p.text(32, 96.5f, 20, p.screen);
     }
 
-    static void filterFeedTabs(Phone p, boolean on) {
-        feed(p, on ? USUAL : USUAL | MORE_NAMES, MORE_NAMES);
-    }
-
-    static void hideFeedTabNames(Phone p, boolean on) {
-        hides(p, on, NAMES);
-    }
-
-    static void filterBottomTabs(Phone p, boolean on) {
-        feed(p, on ? USUAL | FILTERED_TABS : USUAL | MORE_TABS, MORE_TABS);
-    }
-
-    static void showFeedButtons(Phone p, boolean on) {
-        adds(p, on, BUTTONS);
-    }
-
-    static void hideTabBadges(Phone p, boolean on) {
-        hides(p, on, BADGES);
-    }
-
-    static void hideTako(Phone p, boolean on) {
-        hides(p, on, TAKO);
-    }
-
     static void filteredCount(Phone p, boolean on) {
         adds(p, on, COUNT);
     }
 
-    static void budgetCue(Phone p, boolean on) {
-        adds(p, on, CUE);
-    }
-
     static void downloadProgress(Phone p, boolean on) {
         adds(p, on, SAVING);
-    }
-
-    /** The feed, then the feed behind a calm panel with a lock. */
-    static void lockFeed(Phone p, boolean on) {
-        feed(p, USUAL, 0);
-        if (!on) return;
-        p.rect(0, 0, WIDTH, TABS, 0, p.screen);
-        p.statusBar(p.line);
-        p.rect(10, 50, 74, 104, 6, p.soft);
-        p.rect(37, 64, 47, 73, 1.6f, p.accent);
-        p.ring(42, 63, 3.6f, 1.2f, p.accent);
-        p.text(24, 82, 36, p.line);
-        p.text(28, 88, 28, p.line);
     }
 
     // The progress bar.

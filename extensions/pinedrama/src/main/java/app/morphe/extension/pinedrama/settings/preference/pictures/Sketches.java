@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Supplier;
 
 import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.preference.pictures.PicturePair.Phone;
@@ -48,15 +47,23 @@ public final class Sketches {
         void draw(Phone phone, boolean on);
     }
 
+    /**
+     * A frame's label, read when the sheet opens so it follows the settings' language. Not
+     * Supplier: java.util.function arrived at API 24, and the payload also runs on API 23.
+     */
+    public interface Label {
+        CharSequence get();
+    }
+
     /** A row's sketch, and what its two frames are called when they aren't Off and On. */
     public static final class Sketch {
         public final Drawer drawer;
         /** The first frame's label, or null for Off. */
-        @Nullable public final Supplier<CharSequence> off;
+        @Nullable public final Label off;
         /** The second frame's label, or null for On. */
-        @Nullable public final Supplier<CharSequence> on;
+        @Nullable public final Label on;
 
-        public Sketch(Drawer drawer, @Nullable Supplier<CharSequence> off, @Nullable Supplier<CharSequence> on) {
+        public Sketch(Drawer drawer, @Nullable Label off, @Nullable Label on) {
             this.drawer = drawer;
             this.off = off;
             this.on = on;
@@ -85,13 +92,7 @@ public final class Sketches {
         toggle("hide_unverified_notices", FeedSketches::hideUnverifiedNotices);
         toggle("hide_check_your_sources", FeedSketches::hideCheckYourSources);
         toggle("automatic_clear_display", FeedSketches::clearDisplay);
-        // Feed tabs and bottom tabs.
-        toggle("feed_navigation", FeedSketches::filterFeedTabs);
-        toggle("hide_feed_tab_strip", FeedSketches::hideFeedTabNames);
-        toggle("bottom_navigation", FeedSketches::filterBottomTabs);
-        toggle("show_feed_buttons", FeedSketches::showFeedButtons);
-        toggle("hide_tab_badges", FeedSketches::hideTabBadges);
-        toggle("hide_tako_ai", FeedSketches::hideTako);
+        // No Feed tabs or Screen time sketches: HushPine hides both pages, so their rows show nowhere.
         // Playback: the progress bar and how a video fills the screen.
         toggle("auto_advance_hide_panel_action", FeedSketches::hideAutoScroll);
         toggle("show_seekbar", FeedSketches::showSeekbar);
@@ -155,14 +156,12 @@ public final class Sketches {
         toggle("allow_add_to_story", PageSketches::allowAddToStory);
         toggle("save_cover_button", PageSketches::saveCoverButton);
         toggle("download_progress", FeedSketches::downloadProgress);
-        toggle("remove_download_watermark", PageSketches::removeWatermark);
+        toggle("down_watermark", PageSketches::removeWatermark);
         toggle("download_burn_caption", PageSketches::burnCaption);
         toggle("pick_grid_videos", PageSketches::pickGridVideos);
         toggle("mark_saved_videos", PageSketches::markSavedVideos);
-        // The feed filter's count, and screen time.
-        toggle("filtered_count_pill", FeedSketches::filteredCount);
-        toggle("feed_lock", FeedSketches::lockFeed);
-        toggle("session_budget_cue", FeedSketches::budgetCue);
+        // The feed filter's count.
+        toggle("feed_filter_count_pill", FeedSketches::filteredCount);
     }
 
     private Sketches() {
@@ -172,7 +171,7 @@ public final class Sketches {
         BY_KEY.put(key, new Sketch(drawer, null, null));
     }
 
-    private static void choice(String key, Drawer drawer, Supplier<CharSequence> first, Supplier<CharSequence> second) {
+    private static void choice(String key, Drawer drawer, Label first, Label second) {
         BY_KEY.put(key, new Sketch(drawer, first, second));
     }
 

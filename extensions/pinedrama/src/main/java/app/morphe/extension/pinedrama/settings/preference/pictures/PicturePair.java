@@ -25,8 +25,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import java.util.function.Consumer;
-
 /**
  * What a visual setting does, as two small phone sketches side by side: the setting off (or at one
  * end of its choices) and on (or at the other), each with its label under it. The sketches come from
@@ -48,6 +46,14 @@ public final class PicturePair extends LinearLayout {
     public static final int HALF_DP = 112;
     /** The gap between a phone and its label, in dp. */
     static final int LABEL_GAP_DP = 6;
+
+    /**
+     * Hears of a sketch that threw. Not Consumer: java.util.function arrived at API 24, and the
+     * payload also runs on API 23.
+     */
+    public interface Failed {
+        void failed(Throwable failure);
+    }
 
     /** The colors a picture is drawn in, all opaque. */
     public static final class Palette {
@@ -95,7 +101,7 @@ public final class PicturePair extends LinearLayout {
      */
     public PicturePair(Context context, Sketches.Sketch sketch, Palette palette,
             CharSequence offLabel, CharSequence onLabel, CharSequence description,
-            @Nullable Consumer<Throwable> failed) {
+            @Nullable Failed failed) {
         super(context);
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER_HORIZONTAL);
@@ -185,11 +191,11 @@ public final class PicturePair extends LinearLayout {
     static final class Frames extends View {
         private final Sketches.Sketch sketch;
         private final Palette palette;
-        @Nullable private final Consumer<Throwable> failedHere;
+        @Nullable private final Failed failedHere;
         private final RectF phone = new RectF();
         boolean failed;
 
-        Frames(Context context, Sketches.Sketch sketch, Palette palette, @Nullable Consumer<Throwable> failed) {
+        Frames(Context context, Sketches.Sketch sketch, Palette palette, @Nullable Failed failed) {
             super(context);
             this.sketch = sketch;
             this.palette = palette;
@@ -225,7 +231,7 @@ public final class PicturePair extends LinearLayout {
                 }
             } catch (Throwable failure) {
                 failed = true;
-                if (failedHere != null) failedHere.accept(failure);
+                if (failedHere != null) failedHere.failed(failure);
                 // Hidden after this draw, so the sheet shows the rest without it.
                 post(() -> {
                     if (getParent() instanceof View) ((View) getParent()).setVisibility(GONE);

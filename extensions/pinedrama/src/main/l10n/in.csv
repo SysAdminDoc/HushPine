@@ -592,7 +592,6 @@ Loaded-value file export failed,Ekspor berkas nilai yang dimuat gagal
 Loading gates…,Memuat gate…
 Creators hidden on this phone,Kreator yang disembunyikan di ponsel ini
 Lock today's budget,Kunci anggaran hari ini
-"Logging, hook status and reports","Log, status hook, dan laporan"
 Long press,Tekan lama
 Lowest,Terendah
 Manager,Manajer
@@ -1666,7 +1665,6 @@ Unknown resolution,Resolusi tidak diketahui
 Your settings,Pengaturanmu
 Report a problem,Laporkan masalah
 Opens a GitHub report with your versions and settings filled in. Add what happened.,Membuka laporan GitHub dengan versi dan pengaturanmu yang sudah terisi. Tambahkan apa yang terjadi.
-Support HushPine,Dukung HushPine
 No app on this phone opens web links,Tidak ada aplikasi di ponsel ini yang membuka tautan web
 HushPine,HushPine
 Open HushPine settings,Buka pengaturan HushPine
@@ -1865,3 +1863,4 @@ On,Hidup
 "Picture: %1$s, %2$s, then %3$s","Gambar: %1$s, %2$s, lalu %3$s"
 "TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.","TikTok, perusahaan di balik PineDrama, tidak mengizinkan versi aplikasinya yang diubah seperti ini. Sejauh ini kami belum melihat laporan akun PineDrama diblokir karena memakai HushPine. Sakelar bertanda ! merah mengubah apa yang dikirim aplikasi ke TikTok, jadi TikTok bisa melihat saat sakelar itu aktif. Biarkan mati kalau kamu ingin main aman."
 "Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.","Buka pemberitahuan blokir di PineDrama lalu ketuk Ajukan banding jika tersedia. PineDrama dibuat oleh TikTok, dan halaman bantuannya di bawah menjelaskan cara kerja peninjauan. Jeda HushPine selama menunggu."
+"%1$s, new","%1$s, baru"
