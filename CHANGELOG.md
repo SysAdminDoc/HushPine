@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* **Docs:** The README's install steps drop the notes about 0.4.0's older PineDrama and Manager versions now that 0.5.0 is out.
+
 ## 0.5.0 (2026-12-05)
 
 ### Features
