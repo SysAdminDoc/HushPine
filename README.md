@@ -20,9 +20,9 @@ HushPine is a set of [Morphe](https://morphe.software) patches for PineDrama, Ti
 
 Most switches start off, so a freshly patched PineDrama looks and works the way it ships until you turn something on. Changes are listed in the [changelog](CHANGELOG.md). This repo split off from [Hushfeed](https://github.com/SysAdminDoc/hushfeed), which now covers TikTok only.
 
-HushPine v0.4.0 contains 103 patches for PineDrama 48.0.3. New in this one: Support for PineDrama 48.0.3. The reward task card stays off the feed, and AI-dubbed dramas play their original voices with `Force original dub` on. It needs Morphe Manager 2.8.0 or newer.
+HushPine v0.5.0 contains 103 patches for PineDrama 48.0.4. New in this one: Support for PineDrama 48.0.4. Dubbed dramas play smoothly again, and the settings have the new Hush look. It needs Morphe Manager 2.10.2 or newer.
 
-The main branch contains 103 patches, the same set as v0.4.0, retargeted to PineDrama 48.0.4.
+The main branch contains 103 patches, the same set as v0.5.0.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
