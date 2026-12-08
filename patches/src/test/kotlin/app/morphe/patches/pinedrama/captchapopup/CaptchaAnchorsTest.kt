@@ -26,8 +26,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Holds every anchor of Hide CAPTCHA popups and the request recorder it uses to each declared
- * PineDrama build (48.0.4): one method per fingerprint,
+ * Holds every anchor of Hide CAPTCHA popups, Hide the risk control CAPTCHA and the request
+ * recorder they share to each declared PineDrama build (48.0.4): one method per fingerprint,
  * room for the scratch registers each hook writes, and every member the hooks call or the gate
  * reads by name present on the class the hook will hand it.
  */
@@ -83,7 +83,7 @@ class CaptchaAnchorsTest {
     @Test
     fun `each declared build has one method for every CAPTCHA anchor, with room for its hook`() {
         onEachDeclared {
-            val anchors = hideCaptchaPopupsAnchors
+            val anchors = hideCaptchaPopupsAnchors + RiskControlServiceExecuteFingerprint
             val taken = takeEach(anchors)
             for ((anchor, methods) in taken) {
                 assertEquals(
@@ -98,6 +98,7 @@ class CaptchaAnchorsTest {
                 hideCaptchaPopupsAnchors[1] to 1,
                 hideCaptchaPopupsAnchors[2] to 2,
                 hideCaptchaPopupsAnchors[3] to 2,
+                RiskControlServiceExecuteFingerprint to 3,
             )
             for ((anchor, wanted) in room) {
                 val method = taken.getValue(anchor).single().method
@@ -175,6 +176,23 @@ class CaptchaAnchorsTest {
                     }
                 }
             assertTrue("nothing files $request->LJIIJ() under \"mode\"", filedAsMode)
+        }
+    }
+
+    @Test
+    fun `the risk control service's request and callback carry what the hook calls`() {
+        onEachDeclared {
+            val execute = takeEach(listOf(RiskControlServiceExecuteFingerprint)).values.single().single().method
+            val request = execute.parameterTypes[0].toString()
+            val callback = execute.parameterTypes[1].toString()
+            // Throws with the missing member's name when one is gone.
+            requireRiskControlMembers(request, callback, ::resolve)
+            val requestClass = checkNotNull(resolve(request))
+            assertEquals(
+                "$request is called with invoke-virtual",
+                "invoke-virtual",
+                requestClass.instanceInvokeKind(),
+            )
         }
     }
 

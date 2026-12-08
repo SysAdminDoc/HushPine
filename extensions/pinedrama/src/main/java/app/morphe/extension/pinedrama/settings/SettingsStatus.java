@@ -588,6 +588,13 @@ public class SettingsStatus {
         app.morphe.extension.pinedrama.featurecontrols.CaptchaGate.installed();
     }
 
+    /** Hide the risk control CAPTCHA put the same switch in front of the risk control service. */
+    public static boolean riskControlCaptchaEnabled = false;
+
+    public static void enableRiskControlCaptcha() {
+        riskControlCaptchaEnabled = true;
+    }
+
     /** Enable voice comments put its switch in front of PineDrama's voice comment gate. */
     public static boolean voiceCommentsEnabled = false;
 

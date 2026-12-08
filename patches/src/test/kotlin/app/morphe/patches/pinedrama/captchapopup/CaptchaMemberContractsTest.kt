@@ -141,6 +141,22 @@ class CaptchaMemberContractsTest {
     }
 
     @Test
+    fun `the risk control execute fingerprint requires an instance receiver`() {
+        val instance = method("Ltest/Risk;", "execute", listOf("Ltest/R;", "Ltest/C;"), "Z")
+        val static = method(
+            "Ltest/Risk;",
+            "execute",
+            listOf("Ltest/R;", "Ltest/C;"),
+            "Z",
+            isStatic = true,
+        )
+        val owner = classDef("Ltest/Risk;", methods = listOf(instance, static))
+
+        assertTrue(RiskControlServiceExecuteFingerprint.custom!!(instance, owner))
+        assertFalse(RiskControlServiceExecuteFingerprint.custom!!(static, owner))
+    }
+
+    @Test
     fun `a malformed hierarchy cycle terminates without finding a member`() {
         val left = interfaceDef("Ltest/Left;", interfaces = listOf("Ltest/Right;"))
         val right = interfaceDef("Ltest/Right;", interfaces = listOf(left.type))

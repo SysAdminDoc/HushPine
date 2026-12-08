@@ -25,6 +25,7 @@ class DefaultSelectionPolicyTest {
         "Feature Gate Recorder" to "a developer tool for reading PineDrama's feature gates",
         "Hide CAPTCHA popups" to "skips puzzles TikTok asks for, which might get the account banned",
         "Hide Play Store update offer" to "raises the version code, so a lower-coded build won't install over it",
+        "Hide the risk control CAPTCHA" to "skips the account safety puzzle TikTok asks for, which might get the account banned",
         "Look like the store app" to "answers PineDrama's signature and installer checks as the store app",
         "Network request report" to "a research tool that counts every API request, with no switch",
         "Region spoof" to "rewrites every locale and timezone read, sign-in included, and its store region switch is experimental",
