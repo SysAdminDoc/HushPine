@@ -55,7 +55,7 @@ The delivered bundle contains classes.dex, extensions/pinedrama.mpe, and extensi
 | :extensions:shared | Shared runtime extension payload |
 | :extensions:shared:library | Shared settings, utility, and diagnostic code used by extensions and tests |
 
-The Morphe Gradle plugin and the default extension namespace are configured in settings.gradle.kts. The version catalog pins patcher 2.1.0 and the README holds the Manager floor at 2.3.0 (morphe-desktop 1.20.0 is on the same patcher). Keep those pins compatible, because Manager refuses a bundle built for a newer patcher. The PineDrama extension compiles for Java 11 with API 23 as its floor. The shared library compiles for Java 17, also with API 23 as its floor. Module build files declare which payload name each extension produces. The stub modules let source compile against host types, and they're no substitute for checking the real APK.
+The Morphe Gradle plugin and the default extension namespace are configured in settings.gradle.kts. Plugin 2.2.0 brings AGP 9.5.3 and Kotlin 2.4.21, and the build runs on Gradle 9.9.3. The version catalog pins patcher 2.8.2 and the README holds the Manager floor at 2.10.2 (morphe-desktop 2.6.3 is on the same patcher). Keep those pins compatible, because Manager refuses a bundle built for a newer patcher. The PineDrama extension compiles for Java 11 with API 23 as its floor. The shared library compiles for Java 17, also with API 23 as its floor. Module build files declare which payload name each extension produces. The stub modules let source compile against host types, and they're no substitute for checking the real APK.
 
 ## Where to look first
 
