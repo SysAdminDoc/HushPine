@@ -270,6 +270,77 @@ public class GestureActionsTest {
         }
     }
 
+    /**
+     * #136: a Long press choice that took the whole video stopped PineDrama's own press. Only on
+     * the sides hands the middle third back and keeps the choice on the outer thirds, and the
+     * edge hold the native component asks about follows the same line.
+     */
+    @Test public void onlyOnTheSidesLeavesTheMiddleOfTheVideoToPineDrama() {
+        try (var controller = Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            var activity = controller.get();
+            Utils.setContext(activity);
+            int width = activity.getResources().getDisplayMetrics().widthPixels;
+            int third = width / 3;
+            Settings.EDGE_SEEK.save(false);
+            Settings.LONG_PRESS_ACTION.save("nothing");
+
+            // Off: the choice takes the press everywhere, and the native edge hold stays off under it.
+            Settings.LONG_PRESS_SIDES_ONLY.save(false);
+            for (float at : new float[]{0f, width * 0.2f, width / 2f, width * 0.8f, width - 1f}) {
+                assertTrue("off, press at " + at, GestureActions.onLongPress(press(at)));
+                assertTrue("off, native press at " + at, GestureActions.onLongPress(at));
+                assertFalse("off, native hold at " + at, GestureActions.allowNativeEdgeSpeedup(at));
+            }
+
+            // On: the middle third is PineDrama's, the outer thirds are the choice's.
+            Settings.LONG_PRESS_SIDES_ONLY.save(true);
+            for (float at : new float[]{third, width / 2f, width - third - 1f}) {
+                assertFalse("middle press at " + at, GestureActions.onLongPress(press(at)));
+                assertFalse("middle native press at " + at, GestureActions.onLongPress(at));
+                assertTrue("PineDrama's hold may start at " + at, GestureActions.allowNativeEdgeSpeedup(at));
+            }
+            for (float at : new float[]{0f, third - 1f, width - third, width - 1f}) {
+                assertTrue("side press at " + at, GestureActions.onLongPress(press(at)));
+                assertTrue("side native press at " + at, GestureActions.onLongPress(at));
+                assertFalse("native hold at " + at, GestureActions.allowNativeEdgeSpeedup(at));
+            }
+
+            // No position to go by runs the choice.
+            assertTrue(GestureActions.onLongPress((MotionEvent) null));
+
+            // PineDrama's own choice has nothing to narrow: the switch changes nothing there.
+            Settings.LONG_PRESS_ACTION.save("default");
+            assertFalse(GestureActions.onLongPress(press(width / 2f)));
+            assertFalse(GestureActions.onLongPress(press(0f)));
+            assertTrue(GestureActions.allowNativeEdgeSpeedup(0f));
+        } finally {
+            Settings.LONG_PRESS_SIDES_ONLY.resetToDefault();
+            Settings.LONG_PRESS_ACTION.resetToDefault();
+            Settings.EDGE_SEEK.resetToDefault();
+        }
+    }
+
+    /** Seek from the edges keeps the sides when Only on the sides is on, and the native hold stays off there. */
+    @Test public void edgeSeekStillWinsOnTheSidesWithOnlyOnTheSides() {
+        try (var controller = Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            var activity = controller.get();
+            Utils.setContext(activity);
+            int width = activity.getResources().getDisplayMetrics().widthPixels;
+            Settings.EDGE_SEEK.save(true);
+            Settings.EDGE_SEEK_SECONDS.save(5);
+            Settings.LONG_PRESS_ACTION.save("nothing");
+            Settings.LONG_PRESS_SIDES_ONLY.save(true);
+            assertFalse("PineDrama's hold stays off on a seeking side", GestureActions.allowNativeEdgeSpeedup(width * 0.9f));
+            assertFalse("and on the other", GestureActions.allowNativeEdgeSpeedup(width * 0.1f));
+            assertTrue("the middle is PineDrama's", GestureActions.allowNativeEdgeSpeedup(width / 2f));
+        } finally {
+            Settings.LONG_PRESS_SIDES_ONLY.resetToDefault();
+            Settings.LONG_PRESS_ACTION.resetToDefault();
+            Settings.EDGE_SEEK.resetToDefault();
+            Settings.EDGE_SEEK_SECONDS.resetToDefault();
+        }
+    }
+
     @Test public void onlyTheOuterThirdsSeekAndOnlyWhenAskedTo() {
         try (var controller = Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
             var activity = controller.get();

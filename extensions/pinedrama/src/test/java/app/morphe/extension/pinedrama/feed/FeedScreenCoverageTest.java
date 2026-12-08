@@ -153,6 +153,11 @@ public class FeedScreenCoverageTest {
                 "double_tap_top_right_action", "double_tap_bottom_left_action", "double_tap_bottom_right_action"}) {
             put(corner, YES, UNCHECKED, NONE);
         }
+        put("long_press_action", YES, YES, NONE);
+        // The same press hook as the choice it narrows, so it reaches the same windows (#136).
+        put("long_press_sides_only", YES, YES, NONE);
+        put("edge_seek", YES, YES, NONE);
+        put("edge_seek_seconds", YES, YES, NONE);
         put("enable_long_press_speed_lock", YES, YES, NONE);
         put("disable_long_press_quick_share", YES, YES, NONE);
         put("disable_long_press_repost", YES, YES, NONE);

@@ -618,6 +618,14 @@ Loading gates…	Caricamento dei gate…
 Creators hidden on this phone	Creator nascosti su questo telefono
 Lock today's budget	Blocca il budget di oggi
 Long press	Pressione prolungata
+Like the video	Metti Mi piace al video
+Only on the sides of the video	Solo ai lati del video
+Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.	La tua scelta di Pressione prolungata vale solo sul terzo sinistro e destro del video. Una pressione al centro fa comunque quello che fa PineDrama. Serve una scelta di Pressione prolungata diversa da Predefinito di PineDrama.
+Seek from the edges	Salta dai margini
+Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.	Tieni premuto il terzo sinistro o destro dello schermo per saltare indietro o avanti. Il terzo centrale mantiene l'azione di pressione prolungata.
+Seek by	Intervallo di salto
+How far each edge press moves the video.	Quanto sposta il video ogni pressione sul bordo.
+%1$s s	%1$s s
 Lowest	Il più basso
 Manager	Manager
 Marked as not interested	Contrassegnato come “non mi interessa”

@@ -228,6 +228,15 @@ public final class GestureActions {
         }
     }
 
+    /** Eligibility callback from the native edge-speedup component before its 300 ms timer. */
+    public static boolean allowNativeEdgeSpeedup(float x) {
+        if (edgeSeekDelta(x) != 0) return false;
+        // Sides only: the middle third is PineDrama's, so its own hold may start there. On the
+        // sides the Long press choice runs, and the 2x hold must not start under it (#136).
+        if (leavesPressToTikTok(sideOf(x))) return true;
+        return !takesLongPress(Settings.LONG_PRESS_ACTION.get());
+    }
+
     /** Whether this Long press choice gives the press to an action of HushPine's, not PineDrama's. */
     public static boolean takesLongPress(String action) {
         return "nothing".equals(action) || "comments".equals(action) || "like".equals(action)

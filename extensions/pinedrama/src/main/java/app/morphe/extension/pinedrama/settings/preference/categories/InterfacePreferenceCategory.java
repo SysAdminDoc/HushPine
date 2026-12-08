@@ -44,6 +44,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.sensitiveWarningsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
                 || SettingsStatus.doubleTapEnabled
+                || SettingsStatus.longPressEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
                 || SettingsStatus.disableLongPressRepostEnabled;
@@ -274,6 +275,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addGestures(Context context) {
         boolean any = SettingsStatus.doubleTapEnabled
+                || SettingsStatus.longPressEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
                 || SettingsStatus.disableLongPressRepostEnabled;
@@ -317,6 +319,33 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION, tapLabelArray, tapValueArray));
             addPreference(new ChoicePreference(context, "Bottom right double tap",
                     Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION, tapLabelArray, tapValueArray));
+        }
+        if (SettingsStatus.longPressEnabled) {
+            // Double tap's actions and a like, which PineDrama's own double tap already does.
+            List<String> pressLabels = new ArrayList<>(Arrays.asList("PineDrama default",
+                    "Do nothing", "Like the video", "Open comments", "Save the original sound",
+                    "Copy the video link", "Copy the sound link", "Find the sound on YouTube Music",
+                    "Set a sleep timer that closes PineDrama", "Save the frame on screen as a photo",
+                    "Save the video's cover", "Open the search page"));
+            List<String> pressValues = new ArrayList<>(Arrays.asList("default", "nothing", "like", "comments",
+                    "original_sound", "copy_link", "copy_sound_link", "youtube_music", "sleep_timer", "save_frame",
+                    "save_cover", "open_search"));
+            if (SettingsStatus.automaticClearDisplayEnabled) {
+                pressLabels.add("Turn Clear display on or off");
+                pressValues.add("clear_display");
+            }
+            addPreference(new ChoicePreference(context, "Long press", Settings.LONG_PRESS_ACTION,
+                    pressLabels.toArray(new String[0]), pressValues.toArray(new String[0])));
+            addPreference(new TogglePreference(context, "Only on the sides of the video",
+                    "Your Long press choice runs only on the left and right thirds of the video. "
+                            + "A press in the middle still does what PineDrama does. "
+                            + "It needs a Long press choice other than PineDrama default.",
+                    Settings.LONG_PRESS_SIDES_ONLY));
+            addPreference(new TogglePreference(context, "Seek from the edges",
+                    "Press and hold the left or right third of the screen to jump back or forward. "
+                            + "The middle third keeps the Long press action.", Settings.EDGE_SEEK));
+            addPreference(new NumberInputPreference(context, "Seek by",
+                    "How far each edge press moves the video.", Settings.EDGE_SEEK_SECONDS, "%1$s s"));
         }
         // Three more long presses, each its own patch. They sat under Player on the App page,
         // two pages away from the Long press row they belong beside.

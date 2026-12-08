@@ -613,6 +613,14 @@ Loading gates…,Memuat gate…
 Creators hidden on this phone,Kreator yang disembunyikan di ponsel ini
 Lock today's budget,Kunci anggaran hari ini
 Long press,Tekan lama
+"Like the video","Sukai video"
+"Only on the sides of the video","Hanya di sisi video"
+"Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.","Pilihan Tekan lama hanya berjalan di sepertiga kiri dan kanan video. Tekan di tengah tetap melakukan apa yang dilakukan PineDrama. Perlu pilihan Tekan lama selain Bawaan PineDrama."
+"Seek from the edges","Lompat dari tepi layar"
+"Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.","Tekan dan tahan sepertiga kiri atau kanan layar untuk melompat mundur atau maju. Sepertiga bagian tengah tetap memakai aksi Tekan lama."
+"Seek by","Jarak lompatan"
+"How far each edge press moves the video.","Seberapa jauh setiap tekanan di tepi memindahkan video."
+"%1$s s","%1$s d"
 Lowest,Terendah
 Manager,Manajer
 Marked as not interested,Ditandai tidak tertarik

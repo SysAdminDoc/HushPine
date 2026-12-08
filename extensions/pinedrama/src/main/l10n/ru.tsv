@@ -666,6 +666,14 @@ Loading gates…	Загрузка переключателей…
 Creators hidden on this phone	Авторы, скрытые на этом телефоне
 Lock today's budget	Зафиксировать сегодняшний бюджет
 Long press	Долгое нажатие
+Like the video	Лайкнуть видео
+Only on the sides of the video	Только по бокам видео
+Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.	Выбранное действие для долгого нажатия работает только на левой и правой трети видео. Нажатие посередине по-прежнему работает так, как в PineDrama. Нужен вариант долгого нажатия, отличный от стандарта PineDrama.
+Seek from the edges	Перематывать от краёв экрана
+Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.	Нажмите и удерживайте левую или правую треть экрана, чтобы перемотать назад или вперёд. Средняя треть сохраняет действие долгого нажатия.
+Seek by	Перемотка на
+How far each edge press moves the video.	На сколько каждое нажатие у края сдвигает видео.
+%1$s s	%1$s с
 Lowest	Самое низкое
 Manager	Менеджер
 Marked as not interested	Отмечено как «не интересно»

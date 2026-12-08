@@ -618,6 +618,14 @@ Loading gates…	Schalter werden geladen …
 Creators hidden on this phone	Auf diesem Gerät ausgeblendete Creator
 Lock today's budget	Heutiges Budget sperren
 Long press	Langes Drücken
+Like the video	Video liken
+Only on the sides of the video	Nur an den Seiten des Videos
+Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.	Deine Auswahl bei Langes Drücken gilt nur im linken und rechten Drittel des Videos. Ein Druck in der Mitte macht weiterhin das, was PineDrama tut. Dafür muss Langes Drücken auf etwas anderes als PineDrama-Standard gestellt sein.
+Seek from the edges	Von den Rändern springen
+Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.	Halte das linke oder rechte Drittel des Bildschirms gedrückt, um zurück oder vorwärts zu springen. Im mittleren Drittel gilt weiterhin die Aktion für langes Drücken.
+Seek by	Sprungweite
+How far each edge press moves the video.	Wie weit ein Druck am Rand das Video bewegt.
+%1$s s	%1$s s
 Lowest	Niedrigste
 Manager	Manager
 Marked as not interested	Als „Kein Interesse“ markiert

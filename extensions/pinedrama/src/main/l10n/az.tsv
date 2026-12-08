@@ -618,6 +618,14 @@ Loading gates…	Qapılar yüklənir…
 Location-tagged videos	Məkan etiketli videolar
 Lock today's budget	Bugünkü büdcəni kilidləyin
 Long press	Uzun basma
+Like the video	Videonu bəyənin
+Only on the sides of the video	Yalnız videonun yanlarında
+Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.	Uzun basma seçiminiz yalnız videonun sol və sağ üçdə birində işləyir. Ortada basmaq yenə də PineDrama-nın etdiyini edir. Bunun üçün Uzun basma seçimi PineDrama defoltundan fərqli olmalıdır.
+Seek from the edges	Kənarlardan irəli-geri çəkmə
+Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.	Geri və ya irəli keçmək üçün ekranın sol və ya sağ üçdə birini basıb saxlayın. Orta üçdə bir Uzun basma əməliyyatını saxlayır.
+Seek by	İrəli-geri çəkmə addımı
+How far each edge press moves the video.	Hər kənar basışının videonu nə qədər irəli çəkdiyi.
+%1$s s	%1$s san
 Lowest	Ən aşağı
 Manager	Menecer
 Marked as not interested	Maraqlı deyil kimi qeyd edilib

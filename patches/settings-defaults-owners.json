@@ -293,6 +293,12 @@
     "Location access governor": [
       "BLOCK_LOCATION"
     ],
+    "Long-press controls": [
+      "LONG_PRESS_ACTION",
+      "LONG_PRESS_SIDES_ONLY",
+      "EDGE_SEEK",
+      "EDGE_SEEK_SECONDS"
+    ],
     "Look like the store app": [
       "STORE_IDENTITY",
       "STORE_IDENTITY_INSTALLER"
@@ -525,8 +531,6 @@
     "CONFIRM_COMMENT_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "CONFIRM_FOLLOW": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "CONFIRM_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "EDGE_SEEK": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "EDGE_SEEK_SECONDS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_AUTHOR_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_DESCRIPTION_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK": "No patch offers this on PineDrama. Only code that stays off reads it.",
@@ -555,8 +559,6 @@
     "LARGER_COMMENT_LIKE_TARGET": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LEAVE_ON_REST_REMINDER": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LOCAL_HIDE_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "LONG_PRESS_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "LONG_PRESS_SIDES_ONLY": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NOT_INTERESTED_BUTTON": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NOT_INTERESTED_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NO_RESUME_ON_FOREGROUND": "No patch offers this on PineDrama. Only code that stays off reads it.",

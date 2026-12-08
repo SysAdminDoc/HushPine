@@ -774,6 +774,14 @@ Logging diagnostics until %1$s,记录诊断直到 %1$s
 Logging until %1$s. Tap to stop now.,记录直到 %1$s。点击立即停止.
 "Logs for 15 minutes, then stops on its own. Restarting PineDrama doesn't move the end, and the switch above stays as you set it.",记录 15 分钟，然后自行停止。重新启动 PineDrama 不会移动结尾，并且上面的开关保持你设置的状态.
 Long press,长按
+"Like the video","喜欢视频"
+"Only on the sides of the video","仅在视频两侧"
+"Your Long press choice runs only on the left and right thirds of the video. A press in the middle still does what PineDrama does. It needs a Long press choice other than PineDrama default.","长按所选的操作只在视频的左侧和右侧三分之一生效。在中间长按仍按 PineDrama 自己的方式处理。需要把长按设为 PineDrama 默认以外的选项."
+"Seek from the edges","从边缘拖动"
+"Press and hold the left or right third of the screen to jump back or forward. The middle third keeps the Long press action.","按住屏幕的左侧或右侧三分之一可向后或向前跳。中间三分之一保持长按动作."
+"Seek by","寻找依据"
+"How far each edge press moves the video.","每次边缘按压会使视频移动多远."
+"%1$s s","%1$s s"
 Long-press menu on every post,在每个帖子上长按菜单
 Lowest,最低
 "Makes PineDrama see the country and carrier you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.",使 PineDrama 查看你选择作为 SIM 卡的国家/地区和运营商。你的 IP 地址、账号历史记录和语言不会改变，其中任何一项都可以使 PineDrama 保留你当前的地区。重新启动 PineDrama 以查看更改.
