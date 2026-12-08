@@ -298,6 +298,10 @@
     "Keep the screen's refresh rate": [
       "UNCAP_REFRESH_RATE"
     ],
+    "Keep unsent messages": [
+      "KEEP_UNSENT_MESSAGES",
+      "MARK_KEPT_UNSENT_MESSAGES"
+    ],
     "Limit background traffic": [
       "LIMIT_BACKGROUND_TRAFFIC"
     ],

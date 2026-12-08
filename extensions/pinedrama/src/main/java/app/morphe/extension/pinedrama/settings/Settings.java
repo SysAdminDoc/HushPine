@@ -843,6 +843,15 @@ public class Settings extends BaseSettings {
             new BooleanSetting("turn_off_chat_double_tap", FALSE);
     public static final BooleanSetting TURN_OFF_CHAT_SWIPE_REPLY =
             new BooleanSetting("turn_off_chat_swipe_reply", FALSE);
+    /**
+     * Leaves a message in the chat when the other person unsends it. Messages you unsend
+     * yourself are still removed. Off by default. See KeepUnsent.
+     */
+    public static final BooleanSetting KEEP_UNSENT_MESSAGES =
+            new BooleanSetting("keep_unsent_messages", FALSE);
+    /** Adds "unsent" after the text of a message Keep unsent messages kept. On by default. See KeepUnsent. */
+    public static final BooleanSetting MARK_KEPT_UNSENT_MESSAGES =
+            new BooleanSetting("mark_kept_unsent_messages", TRUE);
     public static final StringSetting HIDE_INBOX_CUSTOM_TITLES =
             new StringSetting("hide_inbox_custom_titles", "");
     // Feed filter additions. The list based ones are read live, so a sound blocked from

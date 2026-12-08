@@ -1943,3 +1943,24 @@ Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after
 Hide CAPTCHA popups in HushPine skips these	Bunu keçmək üçün: CAPTCHA pəncərələrini gizlədin
 # context: a toast when Hide CAPTCHA popups skipped a puzzle, naming that switch for anyone stuck
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	İlişsə, söndürün: CAPTCHA pəncərələrini gizlədin.
+# context: Inbox, the heading over the rows for messages someone unsent
+Unsent messages	Geri götürülən mesajlar
+Keep unsent messages	Geri götürülən mesajları saxlayın
+When someone unsends a message, it stays in your chat instead of disappearing. Messages you unsend yourself are still removed.	Kimsə mesajı geri götürəndə, o yox olmaq əvəzinə söhbətinizdə qalır. Özünüzün geri götürdüyünüz mesajlar yenə də silinir.
+# context: the status line under Keep unsent messages; %1$d is how many messages are kept
+Kept so far: %1$d	İndiyə qədər saxlanan: %1$d
+Mark kept messages	Saxlanan mesajları işarələ
+Adds (unsent) after the text of a message that was kept, so you can tell it apart from the rest.	Saxlanan mesajın mətninin sonuna (geri götürülüb) əlavə edir ki, onu digərlərindən ayıra biləsiniz.
+# context: the mark after the text of a kept message in a chat; use the same word as in Mark kept messages' summary
+(unsent)	(geri götürülüb)
+# context: Inbox, the row that removes every kept message, and its toasts
+Clear kept messages	Saxlanan mesajları təmizlə
+Removes every message that was kept. Each chat shows PineDrama's usual notice that a message was unsent.	Saxlanan bütün mesajları silir. Hər söhbətdə PineDrama-nın mesajın geri götürüldüyünü bildirən adi bildirişi görünür.
+Nothing has been kept	Heç nə saxlanmayıb
+Removing the kept messages	Saxlanan mesajlar silinir
+# context: toast after Clear kept messages removed them all; %1$d is how many
+Removed: %1$d	Silindi: %1$d
+# context: toast after Clear kept messages couldn't remove some; keep it within two short lines
+Some are still there. Open your Inbox, then try again.	Bəziləri qaldı. Gələnləri açıb yenidən yoxlayın.
+# context: toast when Clear kept messages is tapped before PineDrama's chat service has started; keep it within two short lines
+PineDrama isn't ready. Open your Inbox first.	PineDrama hazır deyil. Əvvəlcə Gələnləri açın.

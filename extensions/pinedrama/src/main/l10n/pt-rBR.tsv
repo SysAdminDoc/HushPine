@@ -1943,3 +1943,24 @@ Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after
 Hide CAPTCHA popups in HushPine skips these	Dá para pular com “Esconder as janelas de CAPTCHA”
 # context: a toast when Hide CAPTCHA popups skipped a puzzle, naming that switch for anyone stuck
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	Travou? Desligue “Esconder as janelas de CAPTCHA”.
+# context: Inbox, the heading over the rows for messages someone unsent
+Unsent messages	Mensagens retiradas
+Keep unsent messages	Manter mensagens retiradas
+When someone unsends a message, it stays in your chat instead of disappearing. Messages you unsend yourself are still removed.	Quando alguém retira uma mensagem, ela continua no seu chat em vez de sumir. As mensagens que você mesmo retira continuam sendo removidas.
+# context: the status line under Keep unsent messages; %1$d is how many messages are kept
+Kept so far: %1$d	Mantidas até agora: %1$d
+Mark kept messages	Marcar mensagens mantidas
+Adds (unsent) after the text of a message that was kept, so you can tell it apart from the rest.	Adiciona (retirada) depois do texto de uma mensagem mantida, para você distingui-la das outras.
+# context: the mark after the text of a kept message in a chat; use the same word as in Mark kept messages' summary
+(unsent)	(retirada)
+# context: Inbox, the row that removes every kept message, and its toasts
+Clear kept messages	Limpar mensagens mantidas
+Removes every message that was kept. Each chat shows PineDrama's usual notice that a message was unsent.	Remove todas as mensagens mantidas. Cada chat mostra o aviso habitual do PineDrama de que uma mensagem foi retirada.
+Nothing has been kept	Nada foi mantido
+Removing the kept messages	Removendo as mensagens mantidas
+# context: toast after Clear kept messages removed them all; %1$d is how many
+Removed: %1$d	Removidas: %1$d
+# context: toast after Clear kept messages couldn't remove some; keep it within two short lines
+Some are still there. Open your Inbox, then try again.	Algumas ficaram. Abra a caixa de entrada e repita.
+# context: toast when Clear kept messages is tapped before PineDrama's chat service has started; keep it within two short lines
+PineDrama isn't ready. Open your Inbox first.	O PineDrama não está pronto. Abra a caixa de entrada.
