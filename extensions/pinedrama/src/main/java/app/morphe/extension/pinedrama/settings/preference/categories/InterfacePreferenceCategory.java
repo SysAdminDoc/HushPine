@@ -15,6 +15,10 @@ import app.morphe.extension.pinedrama.settings.preference.NumberInputPreference;
 import app.morphe.extension.pinedrama.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.pinedrama.settings.preference.TogglePreference;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Everything drawn on the feed itself, grouped by where it sits: the right column, the buttons
  * HushPine adds, the text beside the video, what is around it, what pops over it, then
@@ -39,6 +43,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.sensitiveWarningsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
+                || SettingsStatus.doubleTapEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
                 || SettingsStatus.disableLongPressRepostEnabled;
@@ -268,11 +273,51 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     }
 
     private void addGestures(Context context) {
-        boolean any = SettingsStatus.longPressSpeedLockEnabled
+        boolean any = SettingsStatus.doubleTapEnabled
+                || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
                 || SettingsStatus.disableLongPressRepostEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Gestures"));
+        if (SettingsStatus.doubleTapEnabled) {
+            // Long press's actions, which GestureActions runs the same way for both gestures. The
+            // speed toggle changes the playing video's speed, so it needs the Playback speed patch's
+            // player bridge, and Clear display goes through Remember clear display's bridge (#136).
+            // Like or unlike is the double tap's own: PineDrama's default already likes, and only
+            // ever likes (#248).
+            List<String> tapLabels = new ArrayList<>(Arrays.asList("PineDrama default", "Do nothing",
+                    "Like or unlike the video", "Open comments",
+                    "Save the original sound", "Copy the video link", "Copy the sound link",
+                    "Find the sound on YouTube Music", "Set a sleep timer that closes PineDrama",
+                    "Save the frame on screen as a photo", "Save the video's cover", "Open the search page"));
+            List<String> tapValues = new ArrayList<>(Arrays.asList("default", "nothing", "like_toggle", "comments",
+                    "original_sound", "copy_link", "copy_sound_link", "youtube_music", "sleep_timer", "save_frame",
+                    "save_cover", "open_search"));
+            if (SettingsStatus.liveSpeedEnabled) {
+                tapLabels.add("Speed up this video, double tap again to undo");
+                tapValues.add("speed_toggle");
+            }
+            if (SettingsStatus.automaticClearDisplayEnabled) {
+                tapLabels.add("Turn Clear display on or off");
+                tapValues.add("clear_display");
+            }
+            String[] tapLabelArray = tapLabels.toArray(new String[0]);
+            String[] tapValueArray = tapValues.toArray(new String[0]);
+            addPreference(new ChoicePreference(context, "Double tap", Settings.DOUBLE_TAP_ACTION,
+                    tapLabelArray, tapValueArray));
+            // Four corners with the same choices, after OmerKurdi79's version (#232).
+            addPreference(new TogglePreference(context, "Double tap by corner",
+                    "Give each quarter of the video its own double tap choice. The Double tap row above is used while this is off.",
+                    Settings.DOUBLE_TAP_SPLIT_ZONES));
+            addPreference(new ChoicePreference(context, "Top left double tap",
+                    Settings.DOUBLE_TAP_TOP_LEFT_ACTION, tapLabelArray, tapValueArray));
+            addPreference(new ChoicePreference(context, "Top right double tap",
+                    Settings.DOUBLE_TAP_TOP_RIGHT_ACTION, tapLabelArray, tapValueArray));
+            addPreference(new ChoicePreference(context, "Bottom left double tap",
+                    Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION, tapLabelArray, tapValueArray));
+            addPreference(new ChoicePreference(context, "Bottom right double tap",
+                    Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION, tapLabelArray, tapValueArray));
+        }
         // Three more long presses, each its own patch. They sat under Player on the App page,
         // two pages away from the Long press row they belong beside.
         if (SettingsStatus.longPressSpeedLockEnabled) {

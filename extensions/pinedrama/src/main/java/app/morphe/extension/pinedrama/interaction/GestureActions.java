@@ -60,12 +60,36 @@ public final class GestureActions {
         return control;
     }
 
+    /** {@code VideoCommentAssem.onViewCreated}: the comment button's view, for each assem. */
+    public static void registerCommentView(Object owner, View view) {
+        for (Map.Entry<Object, CommentControl> entry : COMMENTS.entrySet()) {
+            if (entry.getKey() != owner && entry.getValue().view.get() == view) entry.getValue().view.clear();
+        }
+        commentControl(owner).view = new WeakReference<>(view);
+    }
+
+    /** The comment assem's bind, with the cell's item params: the post the button now belongs to. */
+    public static void bindCommentView(Object owner, Object params) {
+        Object aweme = Reflect.property(params, "getAweme", "aweme");
+        CommentControl control = commentControl(owner);
+        control.videoId = Reflect.string(aweme, "getAid", "aid");
+        control.aweme = new WeakReference<>(aweme);
+    }
+
     /**
      * Each heart's assem and its view, for Like the video. The heart needs no video id of its own:
      * it's found beside the comment button the gesture picked, and its assem likes the post it's
      * bound to.
      */
     private static final Map<Object, WeakReference<View>> HEARTS = new WeakHashMap<>();
+
+    /** {@code VideoDiggAssem.onViewCreated}, which PineDrama runs again as a cell's assems are reused. */
+    public static void registerLikeView(Object owner, View view) {
+        for (Map.Entry<Object, WeakReference<View>> entry : HEARTS.entrySet()) {
+            if (entry.getKey() != owner && entry.getValue().get() == view) entry.getValue().clear();
+        }
+        HEARTS.put(owner, new WeakReference<>(view));
+    }
 
     /**
      * Runs at the start of each method a double tap reaches on its way to PineDrama's like, on the
@@ -167,6 +191,26 @@ public final class GestureActions {
         boolean top = event.getY() < height / 2;
         if (top) return (left ? Settings.DOUBLE_TAP_TOP_LEFT_ACTION : Settings.DOUBLE_TAP_TOP_RIGHT_ACTION).get();
         return (left ? Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION : Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION).get();
+    }
+
+    /**
+     * The double tap window the feed's tap timer works with (#239). PineDrama holds each tap on a
+     * video back for this long before it pauses or plays, in case a second tap follows, and takes
+     * a touch inside it as that second tap. With every double tap set to do nothing there is
+     * nothing to wait for, so the window is zero: a tap acts as the finger lifts, and quick taps
+     * each count as taps.
+     */
+    public static int feedDoubleTapTimeout(int timeout) {
+        return doubleTapDoesNothing() ? 0 : timeout;
+    }
+
+    /** Whether a double tap anywhere on the video does nothing, with or without Double tap by corner. */
+    static boolean doubleTapDoesNothing() {
+        if (!Settings.DOUBLE_TAP_SPLIT_ZONES.get()) return "nothing".equals(Settings.DOUBLE_TAP_ACTION.get());
+        return "nothing".equals(Settings.DOUBLE_TAP_TOP_LEFT_ACTION.get())
+                && "nothing".equals(Settings.DOUBLE_TAP_TOP_RIGHT_ACTION.get())
+                && "nothing".equals(Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION.get())
+                && "nothing".equals(Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION.get());
     }
 
     /**

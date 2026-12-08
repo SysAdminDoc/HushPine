@@ -511,6 +511,26 @@ Gate data unavailable,门数据不可用
 Gate details,登机门详情
 Generated defaults,生成的默认值
 Gestures,手势
+"Double tap","双击"
+"Like or unlike the video","喜欢或取消喜欢视频"
+"Open comments","打开评论"
+"Do nothing","什么也不做"
+"Save the original sound","保存原始声音"
+"Copy the video link","复制视频链接"
+"Copy the sound link","复制声音链接"
+"Find the sound on YouTube Music","在 YouTube Music 上查找声音"
+"Set a sleep timer that closes PineDrama","设置关闭 PineDrama 的睡眠定时器"
+"Save the frame on screen as a photo","将屏幕上的帧保存为照片"
+"Save the video's cover","保存视频的封面"
+"Open the search page","打开搜索页面"
+"Speed up this video, double tap again to undo","加快该视频的速度，再次双击即可撤消"
+"Turn Clear display on or off","开启或关闭清除显示"
+"Double tap by corner","按角落双击"
+"Give each quarter of the video its own double tap choice. The Double tap row above is used while this is off.","为视频的四个角落区域分别设置双击操作。关闭时使用上方的“双击”一行."
+"Top left double tap","左上角双击"
+"Top right double tap","右上角双击"
+"Bottom left double tap","左下角双击"
+"Bottom right double tap","右下角双击"
 Ghost mode,幽灵模式
 Ghost mode diagnostics,幽灵模式诊断
 "Give each commenter's name a color of its own, the same one every time you see that account, so a long thread is easier to follow.",为每个评论者的名字赋予自己的颜色，每次你看到该账号时都使用相同的颜色，这样很长的线索就更容易理解.

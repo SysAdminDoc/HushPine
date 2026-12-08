@@ -94,7 +94,9 @@ public class FeedScreenCoverageTest {
      */
     static final Set<String> WAITING_FOR_A_DEVICE = Set.of(
             "hide_feed_search_button", "hide_playlist_bar", "hide_event_badge",
-            "hide_inserted_cards");
+            "hide_inserted_cards",
+            "double_tap_action", "double_tap_split_zones", "double_tap_top_left_action",
+            "double_tap_top_right_action", "double_tap_bottom_left_action", "double_tap_bottom_right_action");
 
     static final Map<String, Coverage> TABLE = new LinkedHashMap<>();
 
@@ -144,6 +146,13 @@ public class FeedScreenCoverageTest {
         put("automatic_clear_display_delay", YES, YES, NONE);
         put("remember_clear_display_on_scroll", YES, YES, NONE);
 
+        // The panels a double tap reaches, which the feed's cells share; an opened video's are open.
+        put("double_tap_action", YES, UNCHECKED, NONE);
+        // The same tap hook, read by where the tap landed (#232).
+        for (String corner : new String[]{"double_tap_split_zones", "double_tap_top_left_action",
+                "double_tap_top_right_action", "double_tap_bottom_left_action", "double_tap_bottom_right_action"}) {
+            put(corner, YES, UNCHECKED, NONE);
+        }
         put("enable_long_press_speed_lock", YES, YES, NONE);
         put("disable_long_press_quick_share", YES, YES, NONE);
         put("disable_long_press_repost", YES, YES, NONE);

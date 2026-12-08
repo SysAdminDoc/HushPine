@@ -36,6 +36,8 @@ public class SettingsStatus {
     public static void enableH264Playback() { h264PlaybackEnabled = true; }
     public static boolean advancedDownloadsEnabled;
     public static void enableAdvancedDownloads() { advancedDownloadsEnabled = true; }
+    public static boolean doubleTapEnabled;
+    public static void enableDoubleTap() { doubleTapEnabled = true; }
     public static boolean feedFilterEnabled = false;
     /** The LIVE feed's page handler was found, so its rows have something to act on. */
     public static boolean liveFeedFilterEnabled = false;

@@ -8,12 +8,14 @@ import android.os.SystemClock;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceScreen;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
 import app.morphe.extension.pinedrama.SettingsContextRule;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
 import app.morphe.extension.pinedrama.settings.preference.ChoicePreference;
+import app.morphe.extension.pinedrama.settings.preference.categories.InterfacePreferenceCategory;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.After;
@@ -111,6 +113,122 @@ public class GestureActionsTest {
             Settings.DOUBLE_TAP_ACTION.resetToDefault();
             Settings.LONG_PRESS_ACTION.resetToDefault();
             Settings.EDGE_SEEK.resetToDefault();
+        }
+    }
+
+    @Test public void commentsUseMatchingAttachedNativeControlAndFollowRebinding() {
+        try (var controller = Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            var activity = controller.get();
+            Utils.setContext(activity);
+            FrameLayout root = new FrameLayout(activity);
+            View first = new View(activity), second = new View(activity);
+            root.addView(first); root.addView(second);
+            activity.setContentView(root);
+            int[] clicks = {0, 0};
+            first.setOnClickListener(view -> clicks[0]++);
+            second.setOnClickListener(view -> clicks[1]++);
+            Object firstOwner = new Object(), secondOwner = new Object();
+            GestureActions.registerCommentView(firstOwner, first);
+            GestureActions.bindCommentView(firstOwner, new Params("one"));
+            GestureActions.bindCommentView(secondOwner, new Params("two"));
+            GestureActions.registerCommentView(secondOwner, second);
+            assertTrue(GestureActions.openComments("two"));
+            assertArrayEquals(new int[]{0, 1}, clicks);
+            GestureActions.bindCommentView(secondOwner, new Params("three"));
+            assertFalse(GestureActions.openComments("two"));
+            assertTrue(GestureActions.openComments("three"));
+            root.removeView(second);
+            assertFalse(GestureActions.openComments("three"));
+            Object newOwner = new Object();
+            GestureActions.registerCommentView(newOwner, first);
+            GestureActions.bindCommentView(newOwner, new Params("four"));
+            assertFalse(GestureActions.openComments("one"));
+            assertTrue(GestureActions.openComments("four"));
+            assertFalse(GestureActions.openComments(null));
+            Settings.DOUBLE_TAP_ACTION.save("nothing");
+            assertTrue(GestureActions.onDoubleTap());
+            Settings.DOUBLE_TAP_ACTION.save("default");
+            assertFalse(GestureActions.onDoubleTap());
+        } finally {
+            Settings.DOUBLE_TAP_ACTION.resetToDefault();
+        }
+    }
+
+    /**
+     * #239: with a double tap that does nothing there is nothing for a single tap to wait for, so
+     * the feed's tap timer gets a zero window. Any corner with an action keeps PineDrama's window.
+     */
+    @Test public void aTapOnlyWaitsWhenADoubleTapDoesSomething() {
+        try {
+            assertEquals("PineDrama's like still needs the window", 300, GestureActions.feedDoubleTapTimeout(300));
+            Settings.DOUBLE_TAP_ACTION.save("comments");
+            assertEquals(300, GestureActions.feedDoubleTapTimeout(300));
+            Settings.DOUBLE_TAP_ACTION.save("nothing");
+            assertEquals("nothing to wait for", 0, GestureActions.feedDoubleTapTimeout(300));
+
+            Settings.DOUBLE_TAP_SPLIT_ZONES.save(true);
+            Settings.DOUBLE_TAP_TOP_LEFT_ACTION.save("nothing");
+            Settings.DOUBLE_TAP_TOP_RIGHT_ACTION.save("nothing");
+            Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION.save("nothing");
+            Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION.save("copy_link");
+            assertEquals("one corner still acts on a double tap", 300, GestureActions.feedDoubleTapTimeout(300));
+            Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION.save("nothing");
+            assertEquals(0, GestureActions.feedDoubleTapTimeout(300));
+            Settings.DOUBLE_TAP_ACTION.save("default");
+            assertEquals("the plain row is set aside while corners are on", 0, GestureActions.feedDoubleTapTimeout(300));
+        } finally {
+            Settings.DOUBLE_TAP_ACTION.resetToDefault();
+            Settings.DOUBLE_TAP_SPLIT_ZONES.resetToDefault();
+            Settings.DOUBLE_TAP_TOP_LEFT_ACTION.resetToDefault();
+            Settings.DOUBLE_TAP_TOP_RIGHT_ACTION.resetToDefault();
+            Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION.resetToDefault();
+            Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION.resetToDefault();
+        }
+    }
+
+    /** Every choice the Double tap row offers is one the gesture runs, and only the default is PineDrama's. */
+    @Test public void everyDoubleTapChoiceButPineDramasTakesTheTap() {
+        try (var controller = Robolectric.buildActivity(TestActivity.class).setup().visible()) {
+            var activity = controller.get();
+            Utils.setContext(activity);
+            Utils.setActivity(activity);
+            SettingsStatus.doubleTapEnabled = true;
+            PreferenceScreen screen = activity.getPreferenceManager().createPreferenceScreen(activity);
+            new InterfacePreferenceCategory(activity, screen);
+            java.util.List<String> values = entryValues(screen, "double_tap_action");
+            assertTrue("the row offers " + values, values.size() > 10);
+            for (String value : values) {
+                Settings.DOUBLE_TAP_ACTION.save(value);
+                assertEquals(value, !"default".equals(value), GestureActions.onDoubleTap());
+                assertEquals(value + " is HushPine's on one gesture and PineDrama's on the other",
+                        GestureActions.takesLongPress(value), !"default".equals(value));
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            }
+            Settings.DOUBLE_TAP_ACTION.save("somewhere_new");
+            assertFalse("a choice this build doesn't know is PineDrama's like", GestureActions.onDoubleTap());
+        } finally {
+            SettingsStatus.doubleTapEnabled = false;
+            Settings.DOUBLE_TAP_ACTION.resetToDefault();
+        }
+    }
+
+    /** The edge seek stays with the long press: a double tap carries no place to seek from. */
+    @Test public void aDoubleTapNeverSeeks() {
+        try (var controller = Robolectric.buildActivity(android.app.Activity.class).setup().visible()) {
+            Utils.setContext(controller.get());
+            Settings.EDGE_SEEK.save(true);
+            Settings.EDGE_SEEK_SECONDS.save(5);
+            FakeController player = new FakeController();
+            FeedSeek.recordProgress(player, "no-seek", 10_000L, player.player.durationMs);
+            for (String action : new String[]{"default", "nothing"}) {
+                Settings.DOUBLE_TAP_ACTION.save(action);
+                assertEquals(action, !"default".equals(action), GestureActions.onDoubleTap());
+                assertTrue(action + " moved the video", Float.isNaN(player.player.sought));
+            }
+        } finally {
+            Settings.DOUBLE_TAP_ACTION.resetToDefault();
+            Settings.EDGE_SEEK.resetToDefault();
+            Settings.EDGE_SEEK_SECONDS.resetToDefault();
         }
     }
 

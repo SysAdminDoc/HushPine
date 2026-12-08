@@ -102,6 +102,14 @@
     "Disable the long press repost": [
       "DISABLE_LONG_PRESS_REPOST"
     ],
+    "Double-tap controls": [
+      "DOUBLE_TAP_SPLIT_ZONES",
+      "DOUBLE_TAP_ACTION",
+      "DOUBLE_TAP_TOP_LEFT_ACTION",
+      "DOUBLE_TAP_TOP_RIGHT_ACTION",
+      "DOUBLE_TAP_BOTTOM_LEFT_ACTION",
+      "DOUBLE_TAP_BOTTOM_RIGHT_ACTION"
+    ],
     "Downloads": [
       "KEEP_PHOTOS_AS_SENT",
       "DOWNLOAD_SAVES_AT_ONCE",
@@ -517,12 +525,6 @@
     "CONFIRM_COMMENT_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "CONFIRM_FOLLOW": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "CONFIRM_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_BOTTOM_LEFT_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_BOTTOM_RIGHT_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_SPLIT_ZONES": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_TOP_LEFT_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "DOUBLE_TAP_TOP_RIGHT_ACTION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "EDGE_SEEK": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "EDGE_SEEK_SECONDS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_AUTHOR_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
