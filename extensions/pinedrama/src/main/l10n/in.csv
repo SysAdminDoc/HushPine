@@ -1899,7 +1899,7 @@ What to do,Yang harus dilakukan
 TikTok's help page for banned accounts,Halaman bantuan TikTok untuk akun yang diblokir
 On,Hidup
 "Picture: %1$s, %2$s, then %3$s","Gambar: %1$s, %2$s, lalu %3$s"
-"TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.","TikTok, perusahaan di balik PineDrama, tidak mengizinkan versi aplikasinya yang diubah seperti ini. Sejauh ini kami belum melihat laporan akun PineDrama diblokir karena memakai HushPine. Sakelar bertanda ! merah mengubah apa yang dikirim aplikasi ke TikTok, jadi TikTok bisa melihat saat sakelar itu aktif. Biarkan mati kalau kamu ingin main aman."
+"TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on, and the ones that say so might get your account banned. Leave those off if you'd rather play it safe.","TikTok, perusahaan di balik PineDrama, tidak mengizinkan versi aplikasinya yang diubah seperti ini. Sejauh ini kami belum melihat laporan akun PineDrama diblokir karena memakai HushPine. Sakelar bertanda ! merah mengubah apa yang dikirim aplikasi ke TikTok, jadi TikTok bisa melihat saat sakelar itu aktif, dan yang menyebutkannya bisa membuat akunmu diblokir. Biarkan mati kalau kamu ingin main aman."
 "Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.","Buka pemberitahuan blokir di PineDrama lalu ketuk Ajukan banding jika tersedia. PineDrama dibuat oleh TikTok, dan halaman bantuannya di bawah menjelaskan cara kerja peninjauan. Jeda HushPine selama menunggu."
 "%1$s, new","%1$s, baru"
 Stop analytics and tracking,Hentikan analitik dan pelacakan
@@ -1922,3 +1922,4 @@ Removing the kept messages,Menghapus pesan yang disimpan
 Removed: %1$d,Dihapus: %1$d
 "Some are still there. Open your Inbox, then try again.","Sebagian masih ada. Buka Kotak Masuk, lalu coba lagi."
 PineDrama isn't ready. Open your Inbox first.,PineDrama belum siap. Buka Kotak Masuk dulu.
+TikTok can see this. Using it might get your account banned.,TikTok bisa melihat ini. Memakainya bisa membuat akunmu diblokir.
