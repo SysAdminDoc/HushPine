@@ -101,6 +101,9 @@
       "DEBUG_STACKTRACE",
       "DEBUG_TOAST_ON_ERROR"
     ],
+    "Disable telemetry": [
+      "DISABLE_ANALYTICS"
+    ],
     "Disable the long press quick share": [
       "DISABLE_LONG_PRESS_QUICK_SHARE"
     ],

@@ -572,6 +572,13 @@ public class SettingsStatus {
         aiProfilingEnabled = true;
     }
 
+    /** Disable telemetry put its switch in front of PineDrama's analytics and log sends. */
+    public static boolean disableTelemetryEnabled = false;
+
+    public static void enableDisableTelemetry() {
+        disableTelemetryEnabled = true;
+    }
+
     /** Enable voice comments put its switch in front of PineDrama's voice comment gate. */
     public static boolean voiceCommentsEnabled = false;
 

@@ -1902,3 +1902,5 @@ On,开启
 "TikTok, the company behind PineDrama, doesn't allow changed versions of its apps like this one. So far we haven't seen any reports of PineDrama accounts being banned for using HushPine. Switches with a red ! change what the app tells TikTok, so TikTok can see when they're on. Leave those off if you'd rather play it safe.",PineDrama 背后的公司 TikTok 不允许使用像这样修改过的应用版本。到目前为止，我们还没有看到任何 PineDrama 账号因使用 HushPine 而被封禁的报告。标有红色 ! 的开关会改变应用告诉 TikTok 的内容，因此 TikTok 能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
 "Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.",在 PineDrama 中打开封禁通知，如果有“申诉”选项就点击它。PineDrama 由 TikTok 开发，下方 TikTok 的帮助页面说明了复核是怎么进行的。等待期间请暂停 HushPine.
 "%1$s, new","%1$s，新"
+Stop analytics and tracking,停止分析和跟踪
+Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.,阻止 PineDrama 向 TikTok 及其使用的广告跟踪服务发送使用报告和崩溃报告。它自己的诊断工具也会安静下来。它为检查自身请求而下载的设置仍会照常送达.

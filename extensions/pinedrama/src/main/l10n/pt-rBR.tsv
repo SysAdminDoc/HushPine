@@ -1933,3 +1933,6 @@ TikTok, the company behind PineDrama, doesn't allow changed versions of its apps
 Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes PineDrama, and its help page below explains how a review works. Pause HushPine while you wait.	Abra o aviso de banimento no PineDrama e toque em Recorrer, se ele oferecer. O PineDrama é do TikTok, e a página de ajuda do TikTok abaixo explica como funciona uma revisão. Pause o HushPine enquanto espera.
 # context: what screen readers say for a setting an update added, next to its dot; %1$s is the setting's title
 %1$s, new	%1$s, novo
+# context: Privacy, the switch that stops PineDrama's analytics and crash reports
+Stop analytics and tracking	Parar a análise de uso e o rastreamento
+Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.	Impede o PineDrama de enviar relatórios de uso e de falhas ao TikTok e aos rastreadores de anúncios que ele usa. As ferramentas de diagnóstico do próprio app também ficam em silêncio. As configurações que ele baixa para verificar as próprias solicitações continuam chegando.

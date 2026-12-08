@@ -899,6 +899,8 @@ public class Settings extends BaseSettings {
     // Stop on-device AI profiling, in the default selection with this off. PineDrama starts the
     // engine during launch, so a restart applies it.
     public static final BooleanSetting STOP_AI_PROFILING = new BooleanSetting("stop_ai_profiling", FALSE, true);
+    // Disable telemetry, off by default. Read at each send, so no restart.
+    public static final BooleanSetting DISABLE_ANALYTICS = new BooleanSetting("disable_analytics", FALSE);
     // One switch per device-access patch, off by default: the patches are in the default selection,
     // so PineDrama reads as it ships until the reader turns a block on. Each is read at the
     // intercepted call, so none needs a restart.
