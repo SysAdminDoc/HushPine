@@ -364,6 +364,12 @@ Keep For You on a Home tap	„Für dich“ beim Tippen auf Startseite behalten
 Keep For You on a pull down	„Für dich“ beim Herunterziehen behalten
 Keep long press from quick sharing	Langes Drücken nicht schnell teilen lassen
 Keep long press from reposting	Langes Drücken nicht reposten lassen
+Confirm before following	Vor dem Folgen bestätigen
+Confirm before liking	Vor dem Liken bestätigen
+Confirm before liking a comment	Vor dem Liken eines Kommentars bestätigen
+Tap the feed Follow button twice within %1$d seconds.	Tippe die Folgen-Schaltfläche im Feed innerhalb von %1$d Sekunden zweimal an.
+Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	Tippe das Like-Herz innerhalb von %1$d Sekunden zweimal an. Das Entfernen eines Likes bleibt sofort.
+Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.	Tippe das Herz eines Kommentars innerhalb von %1$d Sekunden zweimal an. Auch ein Doppeltippen auf den Kommentar braucht ein zweites. Das Entfernen eines Likes bleibt sofort.
 Disabled	Ausgeschaltet
 Discard edits	Änderungen verwerfen
 Dismissed %1$s suggested accounts	%1$s Kontovorschläge entfernt

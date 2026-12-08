@@ -123,6 +123,24 @@ internal object LikeViewFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/View;"), returnType = "V",
 )
 
+/**
+ * The feed's comment and heart buttons, registered as each cell makes them, with the post each
+ * comment button is bound to. Double-tap controls presses them, and Confirm feed interactions
+ * names the post a Follow or heart was tapped on with them, since PineDrama's playing post isn't
+ * tracked. It has no row of its own, so either patch can bring it without the other.
+ */
+internal val feedButtonsPatch = bytecodePatch {
+    dependsOn(sharedExtensionPatch)
+    execute {
+        CommentViewFingerprint.method.addInstruction(0,
+            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->registerCommentView(Ljava/lang/Object;Landroid/view/View;)V")
+        CommentBindFingerprint.method.addInstruction(0,
+            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->bindCommentView(Ljava/lang/Object;Ljava/lang/Object;)V")
+        LikeViewFingerprint.method.addInstruction(0,
+            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->registerLikeView(Ljava/lang/Object;Landroid/view/View;)V")
+    }
+}
+
 @Suppress("unused")
 val doubleTapPatch = bytecodePatch(
     name = "Double-tap controls",
@@ -133,7 +151,7 @@ val doubleTapPatch = bytecodePatch(
 ) {
     category("Interaction")
     compatibleWith(*AppCompatibilities.pineDrama())
-    dependsOn(settingsPatch, sharedExtensionPatch)
+    dependsOn(settingsPatch, sharedExtensionPatch, feedButtonsPatch)
     execute {
         doubleTapRouteMethods.forEach { (owner, name) ->
             doubleTapRoute(owner, name).method.apply {
@@ -174,12 +192,6 @@ val doubleTapPatch = bytecodePatch(
                 """)
             }
         }
-        CommentViewFingerprint.method.addInstruction(0,
-            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->registerCommentView(Ljava/lang/Object;Landroid/view/View;)V")
-        CommentBindFingerprint.method.addInstruction(0,
-            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->bindCommentView(Ljava/lang/Object;Ljava/lang/Object;)V")
-        LikeViewFingerprint.method.addInstruction(0,
-            "invoke-static/range { p0 .. p1 }, $GESTURE_ACTIONS->registerLikeView(Ljava/lang/Object;Landroid/view/View;)V")
         // The playing video's position, for the frame a save names and the edge seek.
         PlayerProgressAidFingerprint.method.addInstruction(0,
             "invoke-static/range { p0 .. p5 }, $FEED_SEEK->recordProgress(Ljava/lang/Object;Ljava/lang/String;JJ)V")

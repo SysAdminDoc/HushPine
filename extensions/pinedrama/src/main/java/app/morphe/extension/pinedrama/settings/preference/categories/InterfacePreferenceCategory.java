@@ -8,6 +8,8 @@ import android.content.Context;
 import android.preference.PreferenceScreen;
 
 
+import app.morphe.extension.pinedrama.interaction.TapConfirmation;
+import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
 import app.morphe.extension.pinedrama.settings.preference.ChoicePreference;
@@ -48,7 +50,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.longPressEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
-                || SettingsStatus.disableLongPressRepostEnabled;
+                || SettingsStatus.disableLongPressRepostEnabled
+                || SettingsStatus.confirmInteractionsEnabled;
     }
 
     @Override
@@ -280,7 +283,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.longPressEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
-                || SettingsStatus.disableLongPressRepostEnabled;
+                || SettingsStatus.disableLongPressRepostEnabled
+                || SettingsStatus.confirmInteractionsEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Gestures"));
         if (SettingsStatus.doubleTapEnabled) {
@@ -380,6 +384,20 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Stop a long press on Like from opening PineDrama's repost action.",
                     Settings.DISABLE_LONG_PRESS_REPOST
             ));
+        }
+        if (SettingsStatus.confirmInteractionsEnabled) {
+            addPreference(new TogglePreference(context, "Confirm before following",
+                    L10n.f(context, "Tap the feed Follow button twice within %1$d seconds.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_FOLLOW));
+            addPreference(new TogglePreference(context, "Confirm before liking",
+                    L10n.f(context, "Tap the like heart twice within %1$d seconds. Removing a like stays immediate.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_LIKE));
+            addPreference(new TogglePreference(context, "Confirm before liking a comment",
+                    L10n.f(context, "Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_COMMENT_LIKE));
         }
     }
 }

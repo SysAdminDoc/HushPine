@@ -75,6 +75,11 @@
     "Comment sort controls": [
       "COMMENT_SORT_CONTROLS"
     ],
+    "Confirm feed interactions": [
+      "CONFIRM_FOLLOW",
+      "CONFIRM_LIKE",
+      "CONFIRM_COMMENT_LIKE"
+    ],
     "Copy comments without username": [
       "COPY_COMMENTS_WITHOUT_USERNAME"
     ],
@@ -531,9 +536,6 @@
     "COMMENT_SEARCH": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "COMMENT_SEARCH_FOLDED": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "COMPACT_COMMENT_HEADER": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "CONFIRM_COMMENT_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "CONFIRM_FOLLOW": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "CONFIRM_LIKE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_AUTHOR_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_DESCRIPTION_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK": "No patch offers this on PineDrama. Only code that stays off reads it.",

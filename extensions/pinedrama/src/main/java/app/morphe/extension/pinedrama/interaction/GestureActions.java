@@ -642,6 +642,26 @@ public final class GestureActions {
     }
 
     /**
+     * The post bound to the comment button that shares a cell with {@code view}, found the way
+     * {@link #heartBeside} finds a heart: up through the view's parents, ending at its cell. Null
+     * when no registered button shares it. Confirm feed interactions names the video a Follow or
+     * a heart was tapped on with it, since PineDrama's playing post isn't tracked here.
+     */
+    static Object awemeBeside(View view) {
+        if (view == null) return null;
+        for (ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent()) {
+            if (holdsCells(parent)) break;
+            for (CommentControl control : COMMENTS.values()) {
+                View button = control.view.get();
+                if (button != null && button.isAttachedToWindow() && isInside(button, (View) parent)) {
+                    return control.aweme.get();
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * Whether this parent lays out cells of its own: PineDrama's feed pager, or a ViewPager,
      * RecyclerView or AdapterView, TikTok's subclasses included. On 47.1.4 the rail between a
      * comment button and its heart is a LinearLayout, which isn't one.

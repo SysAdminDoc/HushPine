@@ -397,6 +397,12 @@ Keep For You on a Home tap	Оставлять Рекомендации при н
 Keep For You on a pull down	Оставлять Рекомендации при свайпе вниз
 Keep long press from quick sharing	Отключить быстрое «Поделиться» по долгому нажатию
 Keep long press from reposting	Отключить репост по долгому нажатию
+Confirm before following	Подтверждать перед подпиской
+Confirm before liking	Подтверждать перед лайком
+Confirm before liking a comment	Подтверждать перед лайком комментария
+Tap the feed Follow button twice within %1$d seconds.	Дважды нажмите кнопку «Подписаться» в ленте в течение %1$d секунд.
+Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	Дважды нажмите на сердечко лайка в течение %1$d секунд. Снятие лайка остаётся мгновенным.
+Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.	Дважды нажмите на сердечко комментария в течение %1$d секунд. Двойное нажатие на сам комментарий тоже потребует повтора. Снятие лайка остаётся мгновенным.
 Disabled	Отключено
 Discard edits	Отменить изменения
 Dismissed %1$s suggested accounts	Отклонено предложенных аккаунтов: %1$s

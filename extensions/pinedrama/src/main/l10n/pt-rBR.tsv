@@ -361,6 +361,12 @@ Keep For You on a Home tap	Manter Para você ao tocar em Início
 Keep For You on a pull down	Manter Para você ao puxar para baixo
 Keep long press from quick sharing	Não deixar o toque longo compartilhar rápido
 Keep long press from reposting	Não deixar o toque longo repostar
+Confirm before following	Confirmar antes de seguir
+Confirm before liking	Confirmar antes de curtir
+Confirm before liking a comment	Confirmar antes de curtir um comentário
+Tap the feed Follow button twice within %1$d seconds.	Toque no botão Seguir do feed duas vezes dentro de %1$d segundos.
+Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	Toque no coração de curtir duas vezes dentro de %1$d segundos. Tirar uma curtida continua sendo imediato.
+Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.	Toque no coração de um comentário duas vezes dentro de %1$d segundos. Um toque duplo no comentário também precisa de um segundo. Tirar uma curtida continua sendo imediato.
 Disabled	Desligados
 Discard edits	Descartar as edições
 Dismissed %1$s suggested accounts	%1$s contas sugeridas dispensadas

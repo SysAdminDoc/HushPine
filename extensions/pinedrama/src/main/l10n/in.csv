@@ -358,6 +358,12 @@ Keep For You on a Home tap,Pertahankan Untuk Kamu saat mengetuk Beranda
 Keep For You on a pull down,Pertahankan Untuk Kamu saat tarik ke bawah
 Keep long press from quick sharing,Jangan biarkan tekan lama membagikan cepat
 Keep long press from reposting,Jangan biarkan tekan lama me-repost
+"Confirm before following","Konfirmasi sebelum mengikuti"
+"Confirm before liking","Konfirmasi sebelum menyukai"
+"Confirm before liking a comment","Konfirmasi sebelum menyukai komentar"
+"Tap the feed Follow button twice within %1$d seconds.","Ketuk tombol Ikuti di feed dua kali dalam %1$d detik."
+"Tap the like heart twice within %1$d seconds. Removing a like stays immediate.","Ketuk ikon hati dua kali dalam %1$d detik. Membatalkan suka tetap langsung berlaku."
+"Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.","Ketuk ikon hati komentar dua kali dalam %1$d detik. Ketuk dua kali pada komentar juga perlu diulang. Membatalkan suka tetap langsung berlaku."
 Disabled,Nonaktif
 Discard edits,Buang perubahan
 Dismissed %1$s suggested accounts,%1$s akun saran dihapus

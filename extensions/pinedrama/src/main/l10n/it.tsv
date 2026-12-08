@@ -364,6 +364,12 @@ Keep For You on a Home tap	Mantieni “Per te” con un tocco su Home
 Keep For You on a pull down	Mantieni “Per te” con uno scorrimento verso il basso
 Keep long press from quick sharing	Impedisci che la pressione prolungata condivida rapidamente
 Keep long press from reposting	Impedisci che la pressione prolungata ripubblichi
+Confirm before following	Conferma prima di seguire
+Confirm before liking	Conferma prima di mettere Mi piace
+Confirm before liking a comment	Conferma prima di mettere Mi piace a un commento
+Tap the feed Follow button twice within %1$d seconds.	Tocca due volte il pulsante Segui nel feed entro %1$d secondi.
+Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	Tocca due volte il cuore del Mi piace entro %1$d secondi. La rimozione di un Mi piace resta immediata.
+Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.	Tocca due volte il cuore di un commento entro %1$d secondi. Anche un doppio tocco sul commento ne richiede un secondo. La rimozione di un Mi piace resta immediata.
 Disabled	Disattivato
 Discard edits	Scarta le modifiche
 Dismissed %1$s suggested accounts	%1$s account suggeriti ignorati

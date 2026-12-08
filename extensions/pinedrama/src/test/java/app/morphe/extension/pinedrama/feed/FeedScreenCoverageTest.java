@@ -163,6 +163,11 @@ public class FeedScreenCoverageTest {
         put("enable_long_press_speed_lock", YES, YES, NONE);
         put("disable_long_press_quick_share", YES, YES, NONE);
         put("disable_long_press_repost", YES, YES, NONE);
+        // The Follow listener and heart assems both windows' cells build.
+        put("confirm_follow", YES, YES, NONE);
+        put("confirm_like", YES, YES, NONE);
+        // The comments sheet, opened from either window.
+        put("confirm_comment_like", YES, YES, NONE);
     }
 
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();

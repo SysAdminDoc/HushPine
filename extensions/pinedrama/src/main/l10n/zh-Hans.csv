@@ -703,6 +703,12 @@ Keep a streak going,保持连胜
 Keep going,继续前进
 Keep long press from quick sharing,长按可快速分享
 Keep long press from reposting,长按禁止转发
+"Confirm before following","关注前确认"
+"Confirm before liking","点赞前先确认"
+"Confirm before liking a comment","点赞评论前先确认"
+"Tap the feed Follow button twice within %1$d seconds.","在 %1$d 秒内点击信息流 Follow 按钮两次."
+"Tap the like heart twice within %1$d seconds. Removing a like stays immediate.","在 %1$d 秒内点击相似的心两次。立即删除点赞."
+"Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.","在 %1$d 秒内点击评论的心两次。双击评论还需要第二次。立即删除点赞."
 Keep offline videos out of the feed,将离线视频排除在信息流之外
 Keep offline videos until you delete them,保留离线视频，直到你将其删除
 Keep playing in the background,继续在后台播放
