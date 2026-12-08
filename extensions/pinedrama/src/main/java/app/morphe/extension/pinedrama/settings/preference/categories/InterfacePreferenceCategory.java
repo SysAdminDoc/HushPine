@@ -43,6 +43,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.promotionalBannersEnabled
+                || SettingsStatus.captchaPopupSuppressionEnabled
                 || SettingsStatus.sensitiveWarningsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
                 || SettingsStatus.doubleTapEnabled
@@ -211,6 +212,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addPopups(Context context) {
         boolean any = SettingsStatus.promotionalBannersEnabled
+                || SettingsStatus.captchaPopupSuppressionEnabled
                 || SettingsStatus.sensitiveWarningsEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Popups"));
@@ -220,6 +222,16 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide floating promotions",
                     "Hide floating promotion badges, coins, and timer banners on the feed.",
                     Settings.HIDE_HOMEPAGE_COIN
+            ));
+        }
+        if (SettingsStatus.captchaPopupSuppressionEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide CAPTCHA popups",
+                    "Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after "
+                            + "you like, follow or comment still shows, and so do sign-in, SMS and "
+                            + "two-step checks. If something stops working, turn this off.",
+                    Settings.HIDE_CAPTCHA_POPUPS
             ));
         }
         if (SettingsStatus.sensitiveWarningsEnabled) {

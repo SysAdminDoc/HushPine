@@ -1904,3 +1904,7 @@ On,开启
 "%1$s, new","%1$s，新"
 Stop analytics and tracking,停止分析和跟踪
 Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.,阻止 PineDrama 向 TikTok 及其使用的广告跟踪服务发送使用报告和崩溃报告。它自己的诊断工具也会安静下来。它为检查自身请求而下载的设置仍会照常送达.
+Hide CAPTCHA popups,隐藏验证码弹出窗口
+"Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. If something stops working, turn this off.",在浏览时跳过 PineDrama 显示的谜题。在你点赞、关注或评论后，谜题仍然会显示，登录、SMS 和两步检查也是如此。如果某些东西停止工作，请将其关闭.
+Hide CAPTCHA popups in HushPine skips these,HushPine 的“隐藏验证码弹出窗口”可跳过此类验证
+Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.,已隐藏 CAPTCHA，卡住请关闭“隐藏验证码弹出窗口”.

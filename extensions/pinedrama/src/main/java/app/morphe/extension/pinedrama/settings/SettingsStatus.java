@@ -579,6 +579,15 @@ public class SettingsStatus {
         disableTelemetryEnabled = true;
     }
 
+    /** Hide CAPTCHA popups put its switch in front of the browsing puzzle's entry points. */
+    public static boolean captchaPopupSuppressionEnabled = false;
+
+    public static void enableCaptchaPopupSuppression() {
+        captchaPopupSuppressionEnabled = true;
+        // Injected where the settings load, so this is where the gate says it is in the build.
+        app.morphe.extension.pinedrama.featurecontrols.CaptchaGate.installed();
+    }
+
     /** Enable voice comments put its switch in front of PineDrama's voice comment gate. */
     public static boolean voiceCommentsEnabled = false;
 

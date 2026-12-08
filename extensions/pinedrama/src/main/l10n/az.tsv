@@ -1936,3 +1936,10 @@ Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes P
 # context: Privacy, the switch that stops PineDrama's analytics and crash reports
 Stop analytics and tracking	Analitikanı və izləməni dayandırın
 Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.	PineDrama-nın istifadə və çökmə hesabatlarını TikTok-a və istifadə etdiyi reklam izləyicilərinə göndərməsinin qarşısını alır. Onun öz diaqnostika alətləri də susur. Öz sorğularını yoxlamaq üçün endirdiyi ayarlar isə yenə gəlir.
+# context: Feed screen, the switch that skips the CAPTCHA puzzle PineDrama shows while browsing
+Hide CAPTCHA popups	CAPTCHA pəncərələrini gizlədin
+Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. If something stops working, turn this off.	PineDrama-nın sən sadəcə gəzərkən göstərdiyi tapmacanı keçir. Bəyənmə, izləmə və ya şərhdən dərhal sonra gələn tapmaca yenə göstərilir, giriş, SMS və iki addımlı yoxlamalar da. Nəsə işləməyi dayandırsa, bunu söndür.
+# context: a one-time toast over a PineDrama puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
+Hide CAPTCHA popups in HushPine skips these	Bunu keçmək üçün: CAPTCHA pəncərələrini gizlədin
+# context: a toast when Hide CAPTCHA popups skipped a puzzle, naming that switch for anyone stuck
+Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	İlişsə, söndürün: CAPTCHA pəncərələrini gizlədin.

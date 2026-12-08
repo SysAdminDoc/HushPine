@@ -16,6 +16,7 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/download/Anima
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/download/AnimatedWebpGifConverter.java|LIZIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/download/AnimatedWebpMp4Converter.java|LIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/download/AnimatedWebpMp4Converter.java|LIZIZ
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/featurecontrols/CaptchaGate.java|LJIIJ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|huh
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|m07
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|p03
@@ -60,6 +61,7 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRen
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLFF
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentBatchTranslator.java|LIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentBatchTranslator.java|LIZIZ
+patches/src/main/kotlin/app/morphe/patches/pinedrama/captchapopup/HideCaptchaPopupsPatch.kt|LIZJ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/sharesheet/ShareModelHooks.kt|LJFF
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/featuregatelab/FeatureGateLabPatch.kt|LIZ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/featuregatelab/FeatureGateLabPatch.kt|LIZIZ

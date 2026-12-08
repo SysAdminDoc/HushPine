@@ -1939,3 +1939,10 @@ Open the ban notice in PineDrama and tap Appeal if it offers one. TikTok makes P
 # context: Privacy, the switch that stops PineDrama's analytics and crash reports
 Stop analytics and tracking	Analyse und Tracking stoppen
 Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.	Verhindert, dass PineDrama Nutzungs- und Absturzberichte an TikTok und die Werbe-Tracker sendet, die es nutzt. Seine eigenen Diagnosewerkzeuge werden dadurch ebenfalls still. Die Einstellungen, mit denen es seine eigenen Anfragen prüft, werden weiterhin geladen.
+# context: Feed screen, the switch that skips the CAPTCHA puzzle PineDrama shows while browsing
+Hide CAPTCHA popups	CAPTCHA-Popups ausblenden
+Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. If something stops working, turn this off.	Überspringt das Rätsel, das PineDrama zeigt, während du nur stöberst. Ein Rätsel direkt nach einem Like, Folgen oder Kommentar erscheint weiter, ebenso Anmelde-, SMS- und Zwei-Schritt-Prüfungen. Wenn etwas nicht mehr funktioniert, schalte das aus.
+# context: a one-time toast over a PineDrama puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
+Hide CAPTCHA popups in HushPine skips these	„CAPTCHA-Popups ausblenden“ überspringt so etwas
+# context: a toast when Hide CAPTCHA popups skipped a puzzle, naming that switch for anyone stuck
+Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	CAPTCHA weg. Probleme? Aus: „CAPTCHA-Popups ausblenden“.

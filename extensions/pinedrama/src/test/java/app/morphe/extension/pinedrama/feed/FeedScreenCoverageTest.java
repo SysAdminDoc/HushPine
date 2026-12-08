@@ -140,6 +140,9 @@ public class FeedScreenCoverageTest {
         put("hide_unverified_notices", YES, YES, NONE);
         // A feed cell slot both pagers build, and a prompt every video share package goes through.
         put("hide_check_your_sources", YES, YES, NONE);
+        // SecApiImpl's puzzle entry points serve every window. PineDrama has no LiveHostUser, the
+        // LIVE copy Hushfeed also hooks.
+        put("hide_browsing_captcha_popups", YES, YES, NONE);
 
         // Clear display follows TikTok's own mode in either window (#84).
         put("automatic_clear_display", YES, YES, NONE);

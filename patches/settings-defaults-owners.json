@@ -209,6 +209,9 @@
       "GHOST_MODE",
       "GHOST_HIDE_ONLINE_STATUS"
     ],
+    "Hide CAPTCHA popups": [
+      "HIDE_CAPTCHA_POPUPS"
+    ],
     "Hide comment popup ads": [
       "HIDE_COMMENT_EGGS"
     ],

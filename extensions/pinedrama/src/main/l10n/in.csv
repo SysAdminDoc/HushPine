@@ -1904,3 +1904,7 @@ On,Hidup
 "%1$s, new","%1$s, baru"
 Stop analytics and tracking,Hentikan analitik dan pelacakan
 Stops PineDrama from sending usage and crash reports to TikTok and the ad trackers it uses. Its own diagnostic tools go quiet too. The settings it downloads to check its own requests still come through.,Menghentikan PineDrama mengirim laporan penggunaan dan laporan error ke TikTok dan pelacak iklan yang dipakainya. Alat diagnostiknya sendiri juga ikut diam. Pengaturan yang diunduhnya untuk memeriksa permintaannya sendiri tetap masuk.
+Hide CAPTCHA popups,Sembunyikan popup CAPTCHA
+"Skip the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. If something stops working, turn this off.","Lewati teka-teki yang ditampilkan PineDrama saat kamu hanya menjelajah. Teka-teki tepat setelah kamu menyukai, mengikuti, atau berkomentar tetap muncul, begitu juga pemeriksaan masuk, SMS, dan dua langkah. Jika ada yang berhenti berfungsi, matikan ini."
+Hide CAPTCHA popups in HushPine skips these,Sembunyikan popup CAPTCHA di HushPine melewati ini
+Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.,Macet? Matikan Sembunyikan popup CAPTCHA.
