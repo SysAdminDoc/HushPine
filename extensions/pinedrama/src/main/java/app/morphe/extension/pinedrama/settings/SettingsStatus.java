@@ -40,6 +40,8 @@ public class SettingsStatus {
     public static void enableDoubleTap() { doubleTapEnabled = true; }
     public static boolean longPressEnabled;
     public static void enableLongPress() { longPressEnabled = true; }
+    public static boolean swipeLeftEnabled;
+    public static void enableSwipeLeft() { swipeLeftEnabled = true; }
     public static boolean feedFilterEnabled = false;
     /** The LIVE feed's page handler was found, so its rows have something to act on. */
     public static boolean liveFeedFilterEnabled = false;

@@ -243,6 +243,8 @@ public class Settings extends BaseSettings {
                     return GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue());
                 }
             });
+    /** What a left swipe on a feed video does: PineDrama's creator profile, nothing, or the comments. */
+    public static final StringSetting SWIPE_LEFT_ACTION = new StringSetting("swipe_left_action", "default");
     public static final BooleanSetting EDGE_SEEK = new BooleanSetting("edge_seek", FALSE);
     /**
      * What a drag along each edge strip changes: "brightness", "volume" or "speed" (the playing

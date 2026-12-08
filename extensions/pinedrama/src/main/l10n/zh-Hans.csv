@@ -1558,6 +1558,8 @@ PineDrama closed during these saves,PineDrama 在这些保存期间关闭
 PineDrama closed. What was recorded is saved to %1$s,PineDrama 已关闭。录制的内容保存到 %1$s
 PineDrama closes at %1$s,PineDrama 收盘于 %1$s
 PineDrama default,PineDrama 默认值
+"Swipe left","向左滑动"
+"PineDrama default (open the creator's profile)","PineDrama 默认（打开创建者的个人资料）"
 PineDrama didn't accept the feedback. Try again later.,PineDrama 未接受反馈。稍后再试.
 Didn't block %1$s. Try again in a moment.,PineDrama 没有阻止 %1$s。稍后再试一次.
 Didn't unblock %1$s. Try again in a moment.,PineDrama 未解锁 %1$s。稍后再试一次.

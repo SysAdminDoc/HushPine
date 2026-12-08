@@ -483,6 +483,9 @@
       "ORIGINAL_SOUND_TRACK",
       "HIDE_NO_PREFERRED_SUBTITLE",
       "HIDE_NO_PREFERRED_DUB"
+    ],
+    "Swipe-left controls": [
+      "SWIPE_LEFT_ACTION"
     ]
   },
   "excluded": {

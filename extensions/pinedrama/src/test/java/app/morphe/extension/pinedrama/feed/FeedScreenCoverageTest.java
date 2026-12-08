@@ -153,6 +153,8 @@ public class FeedScreenCoverageTest {
                 "double_tap_top_right_action", "double_tap_bottom_left_action", "double_tap_bottom_right_action"}) {
             put(corner, YES, UNCHECKED, NONE);
         }
+        // The pager's base, which the home pager and an opened video's bare pager both are.
+        put("swipe_left_action", YES, YES, NONE);
         put("long_press_action", YES, YES, NONE);
         // The same press hook as the choice it narrows, so it reaches the same windows (#136).
         put("long_press_sides_only", YES, YES, NONE);
