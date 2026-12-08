@@ -1336,6 +1336,8 @@ Start typing,开始打字
 Starts after %1$s other saves,在 %1$s 其他保存后开始
 Starts after one other save,在另一次保存后开始
 Stay on the video in full screen,保持全屏观看视频
+"Stop video looping","停止视频循环"
+"Stop videos at the end instead of replaying them.","最后停止视频而不是重播它们."
 Staying on a video,停留在视频上
 Sticker,贴纸
 Sticker destination,贴纸目的地

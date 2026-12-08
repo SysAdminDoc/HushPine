@@ -446,6 +446,9 @@
     "Stop search autoplay": [
       "STOP_SEARCH_AUTOPLAY"
     ],
+    "Stop video looping": [
+      "STOP_VIDEO_LOOPING"
+    ],
     "Translate comments": [
       "COMMENT_BATCH_TRANSLATION",
       "DONT_AUTO_TRANSLATE_LANGUAGES",

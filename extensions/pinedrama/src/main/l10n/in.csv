@@ -141,6 +141,8 @@ Refreshing PineDrama's current values…,Memperbarui nilai PineDrama saat ini…
 Restart PineDrama to apply this,Mulai ulang PineDrama agar berlaku
 Save report,Simpan laporan
 Stay on the video in full screen,Tetap di video saat layar penuh
+"Stop video looping","Hentikan pengulangan video"
+"Stop videos at the end instead of replaying them.","Hentikan video di akhir, bukan memutarnya ulang."
 "Stickers can't be saved to the folder in that file, so your sticker folder was kept","Stiker tidak bisa disimpan ke folder di file itu, jadi folder stikermu tetap dipakai"
 Stop PineDrama's speed tests,Hentikan tes kecepatan PineDrama
 Skipped a creator pattern that could stall: %1$s,Pola kreator yang bisa macet dilewati: %1$s

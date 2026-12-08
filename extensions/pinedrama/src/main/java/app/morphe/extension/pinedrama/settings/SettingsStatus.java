@@ -44,6 +44,8 @@ public class SettingsStatus {
     public static void enableSwipeLeft() { swipeLeftEnabled = true; }
     public static boolean confirmInteractionsEnabled;
     public static void enableConfirmInteractions() { confirmInteractionsEnabled = true; }
+    public static boolean stopVideoLoopingEnabled;
+    public static void enableStopVideoLooping() { stopVideoLoopingEnabled = true; }
     public static boolean feedFilterEnabled = false;
     /** The LIVE feed's page handler was found, so its rows have something to act on. */
     public static boolean liveFeedFilterEnabled = false;

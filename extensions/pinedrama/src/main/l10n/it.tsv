@@ -147,6 +147,8 @@ Refreshing PineDrama's current values…	Aggiornamento dei valori attuali di Pin
 Restart PineDrama to apply this	Riavvia PineDrama per applicare la modifica
 Save report	Salva rapporto
 Stay on the video in full screen	Resta sul video a schermo intero
+Stop video looping	Interrompi la riproduzione in loop dei video
+Stop videos at the end instead of replaying them.	Ferma i video alla fine invece di farli ripartire.
 Stickers can't be saved to the folder in that file, so your sticker folder was kept	Gli sticker non possono essere salvati nella cartella indicata in quel file, quindi è stata mantenuta la tua cartella sticker
 Stop PineDrama's speed tests	Blocca i test di velocità di PineDrama
 Skipped a creator pattern that could stall: %1$s	Pattern di creator saltato, può bloccarsi: %1$s
