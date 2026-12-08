@@ -316,7 +316,7 @@ patches {
     }
 }
 
-// Morphe patcher 1.12.0 asks for Bouncy Castle 1.77 and the Android build tools it brings ask
+// Morphe patcher (1.12.0 through 2.8.2) asks for Bouncy Castle 1.77 and the Android build tools it brings ask
 // for 1.79, so this module's graph resolved at 1.79: 1.77 is inside all seven advisories
 // (CVE-2025-8916 1.44 to 1.78, CVE-2026-5588 1.67 to 1.83 apart from 1.80.2 and 1.81.1,
 // CVE-2025-14813, CVE-2026-0636 fixed in 1.84, CVE-2026-8763, CVE-2026-13506 fixed in 1.85,
