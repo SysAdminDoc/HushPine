@@ -4,7 +4,7 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-4E9F7C" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
-  <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/"><img alt="PineDrama 48.0.4" src="https://img.shields.io/badge/PineDrama-48.0.4-2F6B4F"></a>
+  <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/"><img alt="PineDrama 48.1.5" src="https://img.shields.io/badge/PineDrama-48.1.5-2F6B4F"></a>
   <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.10.2%2B-8A2BE2" alt="For Morphe Manager 2.10.2 or newer">
 </p>
 
@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.5.0 contains 103 patches for PineDrama 48.0.4. New in this one: Support for PineDrama 48.0.4. Dubbed dramas play smoothly again, and the settings have the new Hush look. It needs Morphe Manager 2.10.2 or newer.
 
-The main branch contains 103 patches, the same set as v0.5.0.
+The main branch contains 111 patches, eight more than v0.5.0, retargeted to PineDrama 48.1.5.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -31,7 +31,7 @@ The main branch contains 103 patches, the same set as v0.5.0.
 
 ## Install
 
-1. Get PineDrama 48.0.4 from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-0-4-release/), the file marked **BUNDLE** (an `.apkm`). Google Play only offers the newest build, which may not be the one HushPine supports. Manager merges the bundle into a single APK for you.
+1. Get PineDrama 48.1.5 from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-1-5-release/), the file marked **BUNDLE** (an `.apkm`). v0.5.0 itself patches [48.0.4](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-0-4-release/). Google Play only offers the newest build, which may not be the one HushPine supports. Manager merges the bundle into a single APK for you.
 2. Use Morphe Manager 2.10.2 or newer. Since v0.5.0, HushPine is built against patcher 2.8.2, which Manager 2.10.2 was the first to ship, so older Managers won't load it. morphe-desktop 2.6.3 or newer works from a computer if you give it 2 GB of memory (`java -Xmx2g -jar morphe-desktop-2.6.3-all.jar patch ...`).
 3. Add HushPine as a source. On the phone, open [Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine). If **Open in Morphe** leaves you in the browser, open Manager, tap **Sources**, tap **+** and paste `https://github.com/SysAdminDoc/HushPine`. You can also download the `.mpp` file from the [latest release](https://github.com/SysAdminDoc/HushPine/releases/latest) and load it as a local bundle.
 4. Pick the patches. Simple mode selects 93 of the 103. The other 10 need Expert mode in Manager's settings, and they're marked in [Patches](#patches). Manager shows all 103 HushPine patches in categories you can expand or collapse. Leave **Use embedded VM** on under **Settings > Patcher**, since it lets the patcher use whatever memory the phone can spare.
@@ -49,7 +49,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 112 patches.
+There are 111 patches.
 
 | Patch | What it does |
 |---|---|
@@ -116,7 +116,6 @@ There are 112 patches.
 | `Keep the app language` | Lets you keep the language you picked in PineDrama's own settings. When PineDrama starts and decides the phone's language changed, it drops that pick and follows the phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on in HushPine settings > App. |
 | `Keep the Favorites tab` | Keeps the Favorites tab and your saved videos on your profile when PineDrama tries out a version of the app that hides them, and makes the collections popup you get by holding the Favorites button dark when PineDrama is. Both are on by default. Turn them off in HushPine settings > App. |
 | `Keep the screen's refresh rate` | Stops PineDrama slowing your screen down to the video's frame rate, so scrolling stays smooth on 90 or 120 Hz phones. Starts off. Turn it on in HushPine settings > App. |
-| `Keep unsent messages` | Keeps a message in your chat when the other person unsends it, instead of removing it, and can mark it as unsent. A button removes the kept messages. Messages you unsend yourself are still removed. Starts off. Turn it on in HushPine settings > Inbox. TikTok can see this, and it might get your PineDrama account banned. |
 | `Limit background traffic` | Lets you stop PineDrama loading upcoming videos ahead of time, which uses less data in the background, but videos may take a moment longer to start. Starts off. Turn it on in HushPine settings > App. |
 | `List search and tap to top` | Adds a search bar above the History and Favorites lists, on your profile and in My list, that finds a title anywhere in them, and tapping the tab you're already on takes its list back to the top. On by default. Turn either off in HushPine settings > Profile. |
 | `Load all saved stickers` | Loads every sticker you saved when you open the sticker panel. PineDrama otherwise shows only the first 100 and never loads the rest. Works as soon as you patch it in, with no switch. |
@@ -220,10 +219,10 @@ If PineDrama closes while saves are still going, the next time you open it the d
 ## Supported target
 
 - App: PineDrama, the package `com.ss.android.ttmd.video`
-- Version: [48.0.4](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-0-4-release/), on APKMirror since 2026-11-29.
-- Build: version code 2024800040, arm64-v8a and armeabi-v7a, minSdk 23
-- SHA-256 of the APK every patch was verified against: `efa0e8ce808514b084403eb890a1777f5d5f2b98571fecb5df92781e1a685025` (48.0.4)
-- SHA-256 of the `.apkm` you download: `362eb5382c09504e65995d93c36150e61aadb8e74ff0bdf23471eac7f5c2b1aa`
+- Version: [48.1.5](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-1-5-release/), on APKMirror since 2026-12-09.
+- Build: version code 2024801050, arm64-v8a and armeabi-v7a, minSdk 23
+- SHA-256 of the APK every patch was verified against: `63a440e80daeacd53264c152fd19ce4d2918fb6e16555af00e954ce1c8569ece` (48.1.5)
+- SHA-256 of the `.apkm` you download: `7807931cc1074b07ac5c9aab6613e8953eb8fcc07e51cede71f0cacb0ad35ed3`
 
 The first hash is the bundle after merging, so yours can differ if your tool merges it another way. Check the `.apkm` with `Get-FileHash -Algorithm SHA256 .\pinedrama.apkm` on Windows or `sha256sum pinedrama.apkm` on Linux and macOS.
 
@@ -293,7 +292,7 @@ Files that came from another project keep their original notices, and files writ
 
 - HushPine is not affiliated with TikTok, PineDrama, ByteDance or Morphe. "For Morphe" describes compatibility, nothing more.
 - Patching a client PineDrama didn't ship is your call. Some accounts may see CAPTCHA checks or find that follows don't land on patched builds.
-- TikTok can see `Disable telemetry`, `Hide CAPTCHA popups`, `Hide the risk control CAPTCHA` and `Keep unsent messages`, and using them might get your account banned. Morphe leaves them out of the default selection. If you patch them in anyway, their switches start off and carry a red warning in HushPine settings.
+- TikTok can see `Disable telemetry`, `Hide CAPTCHA popups` and `Hide the risk control CAPTCHA`, and using them might get your account banned. Morphe leaves them out of the default selection. If you patch them in anyway, their switches start off and carry a red warning in HushPine settings.
 - Everything HushPine adds runs inside PineDrama, as PineDrama, with its permissions. Installing a patched build is the same trust decision as installing any app, and the source is here so you can read it first.
 - This repository and its [GitHub releases](https://github.com/SysAdminDoc/HushPine/releases) are the only official source. Anything else offering a HushPine build wasn't made here.
 - Bugs and concrete feature requests go in the [issue tracker](https://github.com/SysAdminDoc/HushPine/issues), with the PineDrama version and the patch involved. Questions and general chat go in [Discussions](https://github.com/SysAdminDoc/HushPine/discussions).

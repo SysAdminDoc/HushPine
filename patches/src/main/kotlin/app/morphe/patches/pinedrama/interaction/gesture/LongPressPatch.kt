@@ -41,7 +41,7 @@ internal fun ClassDef.holdsFeedPageParams() = fields.any { it.type == FEED_PAGE_
 
 /**
  * The feed's two coordinate long-press listeners, found by what they are (`LX/0HNU` and
- * `LX/0HNV` on PineDrama 48.0.4). Both carry a `BaseFeedPageParams`, which kept its name, both
+ * `LX/0HNV` on PineDrama 48.1.5). Both carry a `BaseFeedPageParams`, which kept its name, both
  * implement the same one-method interface, and that method takes the two floats. One of them
  * holds a Context and the other an int, which is the ordinary cell against the adapter's; the
  * patch hooks both the same way so it does not need to tell them apart.
@@ -94,7 +94,7 @@ internal fun MutableMethod.hookCoordinateLongPress() {
 }
 
 /**
- * EdgeSpeedupAssem keeps its name and its eligibility check does not (`fk0` on PineDrama 48.0.4).
+ * EdgeSpeedupAssem keeps its name and its eligibility check does not (`fk0` on PineDrama 48.1.5).
  * It is the class's only public final method taking two floats and answering a boolean, and the
  * custom clause holds it to being the only one, so a second arriving is a failure to read rather
  * than a coin toss.
@@ -131,7 +131,7 @@ internal fun MutableMethod.preserveConfiguredLongPressFromEdgeSpeedup() {
 }
 
 /**
- * The feed's gesture listener (`LX/0HT2` on PineDrama 48.0.4), which VideoViewCell and the
+ * The feed's gesture listener (`LX/0GqZ` on PineDrama 48.1.5), which VideoViewCell and the
  * cell's gradual component install. Its class name is obfuscated, so it is found by shape: the
  * OnGestureListener whose `onDoubleTap` hands the event to the real-named
  * `handleDoubleClick(MotionEvent)`. The landscape cell's listener reaches handleDoubleClick too,

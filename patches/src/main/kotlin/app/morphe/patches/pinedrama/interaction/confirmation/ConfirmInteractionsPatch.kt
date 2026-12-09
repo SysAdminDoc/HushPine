@@ -32,7 +32,7 @@ internal const val TAP_CONFIRMATION = "Lapp/morphe/extension/pinedrama/interacti
 
 /**
  * The feed's Follow button. Its click names the report and DM guide events it may raise, which
- * no other click does (`LX/0Pnl` on 48.0.4, the listener FeedAvatarDefaultAssem sets).
+ * no other click does (`LX/0DyS` on 48.1.5, the listener FeedAvatarDefaultAssem sets).
  */
 internal object FollowClickFingerprint : Fingerprint(
     strings = listOf("VIDEO_CANCEL_REPORT_SKIP_BEHAVIOR", "click_add", "guide_dm"),
@@ -41,7 +41,7 @@ internal object FollowClickFingerprint : Fingerprint(
     custom = { method, _ -> method.name == "onClick" },
 )
 
-/** The heart's click, which logs a tap and a long press like apart (`pE` on 48.0.4). */
+/** The heart's click, which logs a tap and a long press like apart (`pE` on 48.1.5). */
 internal object LikeClickFingerprint : Fingerprint(
     definingClass = VIDEO_DIGG_ASSEM,
     strings = listOf("click_like", "long_press_like"),
@@ -54,7 +54,7 @@ internal const val COMMENT_LIKE_LOG = "onLikeClicked: comment id "
 internal const val COMMENT_MODEL = "Lcom/ss/android/ugc/aweme/comment/model/Comment;"
 
 /**
- * The comment list's like and dislike view, a FrameLayout of its own (`LX/0X6q` on 48.0.4). Its
+ * The comment list's like and dislike view, a FrameLayout of its own (`LX/0UU7` on 48.1.5). Its
  * like handler takes where the like came from: a tap on the heart or a double tap on the comment.
  */
 internal object CommentLikeClickFingerprint : Fingerprint(
@@ -66,7 +66,7 @@ internal object CommentLikeClickFingerprint : Fingerprint(
 
 /**
  * A photo post's comment like, which PineDrama keeps in two versions with the same handler (`TC`
- * on 48.0.4). Neither keeps the comment where the list's view does: each reads it off what it is
+ * on 48.1.5). Neither keeps the comment where the list's view does: each reads it off what it is
  * bound to, before anything else happens.
  */
 internal object PhotoCommentLikeClickFingerprint : Fingerprint(

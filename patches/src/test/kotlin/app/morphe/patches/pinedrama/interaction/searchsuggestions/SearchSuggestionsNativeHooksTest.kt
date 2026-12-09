@@ -50,11 +50,11 @@ class SearchSuggestionsNativeHooksTest {
 
     @Test
     fun `initial parameter hook receives the original key and object without losing native work`() {
-        val method = method("LX/08NQ;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
-            invoke-static {}, LX/08Mu;->LJ()LX/08Mu;
+        val method = method("LX/0hdg;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
+            invoke-static {}, LX/0hiV;->LJ()LX/0hiV;
             move-result-object v1
             const/4 v0, 0x0
-            invoke-virtual {v1, p0, v0}, LX/08Mu;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
+            invoke-virtual {v1, p0, v0}, LX/0hiV;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
             move-result-object v0
             return-object v0
         """)
@@ -169,9 +169,9 @@ class SearchSuggestionsNativeHooksTest {
                     val args = indices.map { registers[it] }
                     pending = when (target.definingClass) {
                         "Lapp/morphe/extension/pinedrama/search/SearchSuggestions;" -> filter(target.name, args)
-                        "LX/08Mu;", "LX/0816;" -> if (target.name == "LJIIJJI") {
+                        "LX/0hiV;", "LX/0816;" -> if (target.name == "LJIIJJI") {
                             assertEquals(1, ++nativeReads)
-                            assertEquals(if (target.definingClass == "LX/08Mu;") initial[2]
+                            assertEquals(if (target.definingClass == "LX/0hiV;") initial[2]
                                 else "show_suggest_search_words", args[args.size - 2])
                             nativeValue
                         } else Any()

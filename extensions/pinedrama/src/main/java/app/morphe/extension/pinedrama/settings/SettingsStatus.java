@@ -595,13 +595,6 @@ public class SettingsStatus {
         riskControlCaptchaEnabled = true;
     }
 
-    /** Keep unsent messages put its switch in front of the recall handling in PineDrama's DM code. */
-    public static boolean keepUnsentEnabled = false;
-
-    public static void enableKeepUnsent() {
-        keepUnsentEnabled = true;
-    }
-
     /** Enable voice comments put its switch in front of PineDrama's voice comment gate. */
     public static boolean voiceCommentsEnabled = false;
 

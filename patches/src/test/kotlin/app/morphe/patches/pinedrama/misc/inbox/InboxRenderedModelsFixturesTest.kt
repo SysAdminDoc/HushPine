@@ -18,7 +18,7 @@ import java.io.File
 
 /**
  * Original-DEX proof for the field-only list selection shared by seed and diagnostics. R8 renames the
- * PowerList helper classes every build (PineDrama 48.0.4 LX/0ixP; differ), so they are read off
+ * PowerList helper classes every build (PineDrama 48.1.5 LX/0cdb; differ), so they are read off
  * the adapter's own getItemCount and aggregate reads; the member names it reads stay pinned.
  */
 class InboxRenderedModelsFixturesTest {
@@ -67,18 +67,18 @@ class InboxRenderedModelsFixturesTest {
         Fixtures.forEachDeclared { apk ->
             val schema = Schema.of(Fixtures.dexContainer(apk, Opcodes.getDefault()).let { dex ->
                 dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes } })
-            assertEquals(listOf("LLIIIZ", "LJ", "LLIIIJ", "LJIIJJI"), schema.count.fields().map { it.name })
+            assertEquals(listOf("LLI", "LJ", "LLFII", "LJII"), schema.count.fields().map { it.name })
             val stubs = schema.adapterMethod(schema.aggregate.calls().first { it.definingClass == ADAPTER })
             assertEquals("Ljava/util/List;", stubs.returnType)
             val primary = schema.adapterMethod(stubs.calls().first())
             assertEquals(STUB, primary.returnType)
-            assertEquals(listOf("LJLZ"), stubs.fields().map { it.name })
+            assertEquals(listOf("LJLL"), stubs.fields().map { it.name })
             assertTrue(stubs.calls().any { method -> method.parameterTypes.map(CharSequence::toString) ==
                 listOf("Ljava/lang/Iterable;", "Ljava/util/Collection;") && method.returnType == "Ljava/util/List;" })
-            assertEquals(listOf("LJLLLLLL"), primary.fields().map { it.name })
+            assertEquals(listOf("LJLJLLL"), primary.fields().map { it.name })
 
             val aggregate = schema.aggregate.implementation!!.instructions.toList()
-            assertEquals(listOf("LLFZ", "LLIIJLIL", "LLFF", "LJLL", "LIZIZ", "LIZIZ", "Refresh", "LLFF"),
+            assertEquals(listOf("LLFFF", "LLII", "LJLZ", "LJLL", "LIZIZ", "LIZIZ", "Refresh", "LJLZ"),
                 aggregate.mapNotNull { it.getReference<FieldReference>()?.name })
             val stateRead = aggregate.single { it.getReference<FieldReference>()?.let { field ->
                 field.definingClass == schema.model && field.name == "LIZIZ" } == true } as TwoRegisterInstruction
@@ -112,11 +112,11 @@ class InboxRenderedModelsFixturesTest {
 
         /** Owner, name and type of each instance field the extension reads, in its read order. */
         fun fields() = listOf(
-            Triple(ADAPTER, "LLIIIJ", diff), Triple(diff, "LJIIJJI", "Ljava/util/List;"),
-            Triple(ADAPTER, "LLIIIZ", config), Triple(config, "LJ", "Z"),
-            Triple(ADAPTER, "LJLLLLLL", STUB), Triple(ADAPTER, "LJLZ", "Ljava/util/List;"),
-            Triple(STUB, "LLFZ", "Ljava/util/List;"), Triple(ADAPTER, "LLIIJLIL", "Ljava/lang/Class;"),
-            Triple(ADAPTER, "LLFF", loading), Triple(loading, "LJLL", model),
+            Triple(ADAPTER, "LLFII", diff), Triple(diff, "LJII", "Ljava/util/List;"),
+            Triple(ADAPTER, "LLI", config), Triple(config, "LJ", "Z"),
+            Triple(ADAPTER, "LJLJLLL", STUB), Triple(ADAPTER, "LJLL", "Ljava/util/List;"),
+            Triple(STUB, "LLFFF", "Ljava/util/List;"), Triple(ADAPTER, "LLII", "Ljava/lang/Class;"),
+            Triple(ADAPTER, "LJLZ", loading), Triple(loading, "LJLL", model),
             Triple(model, "LIZIZ", state), Triple(state, "LIZIZ", phase)
         )
         fun classOf(type: String) = byType.getValue(type)

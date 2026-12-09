@@ -20,17 +20,17 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /** Captures the notification cell's actual list, state and independently observed VM owners. */
 final class InboxQueryOwners {
     static final String FAMILY = "loaded Inbox query";
-    // PineDrama 48.0.4 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture,
+    // PineDrama 48.1.5 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture,
     // and the verification probe's InboxQuerySnapshot reads the fields off the running extension.
-    static final String FRAGMENT_LIST = "DP";
-    static final String FRAGMENT_SPRING = "CP";
-    static final String FRAGMENT_CONTAINER = "LJLLJ";
-    static final String ADAPTER_PRIMARY_STUB = "LLIILII";
-    static final String ADAPTER_DIFF = "LLIIIJ";
-    static final String ADAPTER_PAGER = "LLD";
-    static final String DIFF_GENERATION = "LJIIJ";
+    static final String FRAGMENT_LIST = "PQ";
+    static final String FRAGMENT_SPRING = "NQ";
+    static final String FRAGMENT_CONTAINER = "LJLLI";
+    static final String ADAPTER_PRIMARY_STUB = "LLIL";
+    static final String ADAPTER_DIFF = "LLFII";
+    static final String ADAPTER_PAGER = "LJLLLL";
+    static final String DIFF_GENERATION = "LJI";
     static final String STUB_STATE = "LJIILLIIL";
-    static final String STUB_ADAPTER = "LJLL";
+    static final String STUB_ADAPTER = "LJLJLJ";
     static final String STATE_BACKING = "LJ";
     private static final List<Owner> OWNERS = new CopyOnWriteArrayList<>();
     private static final List<Vm> VMS = new CopyOnWriteArrayList<>();
