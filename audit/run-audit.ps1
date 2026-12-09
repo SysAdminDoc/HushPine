@@ -1179,7 +1179,7 @@ try {
         Restart-PineDrama
         # For the whole run: HushPine not paused, Log diagnostics on for the log steps, and no
         # error toasts over the screenshots. The phone's own values go back at the end.
-        foreach ($pair in ([ordered]@{ hushpine_paused = 'false'; morphe_debug = 'true'; morphe_debug_toast_on_error = 'false' }).GetEnumerator()) {
+        foreach ($pair in ([ordered]@{ hushfeed_paused = 'false'; morphe_debug = 'true'; morphe_debug_toast_on_error = 'false' }).GetEnumerator()) {
             $was = Invoke-AuditProbe 'get' ([pscustomobject]@{ key = $pair.Key }) 1200
             if ($was -notmatch "ok get $($pair.Key)=(.*)") { throw "could not read $($pair.Key): $was" }
             $runOriginals[$pair.Key] = $Matches[1].Trim()
