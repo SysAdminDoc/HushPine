@@ -1549,6 +1549,7 @@
      },
      {
       "logNot": "Comment sort style \\d+ to 2",
+      "fromStep": 2,
       "within": 6000
      },
      {
@@ -1584,6 +1585,7 @@
      },
      {
       "log": "Comment sort style \\d+ to 2",
+      "fromStep": 10,
       "within": 8000
      },
      {
@@ -1753,6 +1755,7 @@
      },
      {
       "logNot": "Open the comments at full height: sheet sized",
+      "fromStep": 2,
       "within": 6000
      },
      {
@@ -1788,6 +1791,7 @@
      },
      {
       "log": "Open the comments at full height: sheet sized",
+      "fromStep": 10,
       "within": 8000
      },
      {
@@ -5153,7 +5157,7 @@
   "checks": [
    {
     "id": "header-buttons",
-    "what": "The three Inbox header controls (search kpy, add people fh0, activity status l8a) are on screen with their switches off and gone from the layout with them on.",
+    "what": "The three Inbox header controls (search gq8, add people e6c, activity status gv3) are on screen with their switches off and gone from the layout with them on.",
     "steps": [
      {
       "set": {
@@ -5174,23 +5178,23 @@
      {
       "probe": "views",
       "extras": {
-       "find": "kpy"
+       "find": "gq8"
       },
-      "expect": "id=kpy\\b[^\\n]* shown=true"
+      "expect": "id=gq8\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "fh0"
+       "find": "e6c"
       },
-      "expect": "id=fh0\\b[^\\n]* shown=true"
+      "expect": "id=e6c\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "l8a"
+       "find": "gv3"
       },
-      "expect": "id=l8a\\b[^\\n]* shown=true"
+      "expect": "id=gv3\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -5211,23 +5215,23 @@
      {
       "probe": "views",
       "extras": {
-       "find": "kpy"
+       "find": "gq8"
       },
-      "expectNot": "id=kpy\\b[^\\n]* shown=true"
+      "expectNot": "id=gq8\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "fh0"
+       "find": "e6c"
       },
-      "expectNot": "id=fh0\\b[^\\n]* shown=true"
+      "expectNot": "id=e6c\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "l8a"
+       "find": "gv3"
       },
-      "expectNot": "id=l8a\\b[^\\n]* shown=true"
+      "expectNot": "id=gv3\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -5241,7 +5245,7 @@
    },
    {
     "id": "activity-row",
-    "what": "47.1.4 shows one 'Activity & new followers' row: listed with both switches off, gone with Hide Activity and Hide New followers on.",
+    "what": "48.0.4 lists 'New followers' and 'Activity' as two rows (47.1.4 had one 'Activity & new followers' row): both listed with the switches off, both gone with Hide Activity and Hide New followers on.",
     "steps": [
      {
       "set": {
@@ -5261,7 +5265,14 @@
      {
       "probe": "findtext",
       "extras": {
-       "text": "Activity & new followers"
+       "text": "Activity"
+      },
+      "expect": "ok findtext found"
+     },
+     {
+      "probe": "findtext",
+      "extras": {
+       "text": "New followers"
       },
       "expect": "ok findtext found"
      },
@@ -5283,7 +5294,14 @@
      {
       "probe": "findtext",
       "extras": {
-       "text": "Activity & new followers"
+       "text": "Activity"
+      },
+      "expect": "ok findtext none"
+     },
+     {
+      "probe": "findtext",
+      "extras": {
+       "text": "New followers"
       },
       "expect": "ok findtext none"
      },
@@ -5319,7 +5337,7 @@
       "extras": {
        "family": "inbox"
       },
-      "expect": "bound=\\[.*l89.*\\]",
+      "expect": "bound=\\[.*gv1.*\\]",
       "expectNot": "missed="
      },
      {
@@ -8964,7 +8982,7 @@
   "checks": [
    {
     "id": "home-page",
-    "what": "HushPine's settings open and the home page lists the section rows the installed patches ask for (Feed filter, Feed tabs, Downloads, Inbox, Diagnostics) and the Backup and restore and About rows.",
+    "what": "HushPine's settings open and the home page lists the section rows the installed patches ask for (Feed filter, Downloads, Inbox, Diagnostics) and the Backup and restore and About rows. There is no Feed tabs row on PineDrama: FeedNavigationPreferenceCategory reports itself unavailable there.",
     "steps": [
      {
       "open": "settings"
@@ -8983,7 +9001,7 @@
      {
       "probe": "findtext",
       "extras": {
-       "text": "Feed tabs"
+       "text": "Inbox"
       },
       "expect": "ok findtext found",
       "retrySwipe": 4
@@ -10284,6 +10302,7 @@
      },
      {
       "probe": "pitaya",
+      "preconditionExpect": "\\bPitayaBootLoader\\{",
       "expect": "^ok pitaya libs=\\[(libdex_[^,\\]]*(, )?)*\\] .*\\brealProvider=null\\b",
       "waitMs": 2500
      },
@@ -10323,7 +10342,7 @@
     "auto": true
    }
   ],
-  "notes": "The CHANGELOG says the switch keeps Pitaya's plugin from starting so \"Pitaya's native engine doesn't load\". The probe lists the files with pitaya in their name mapped in /proc/self/maps and DelegateCoreProvider's realProvider, which stays null while every core is PineDrama's \"host not ready\" stand-in. libdex_df_pitaya.so is one of the libdex_*.so code packages TikTok injects at every start (kept by the asset strip since #125), so it is mapped either way and both checks leave libdex_ files out. PitayaBootLoader delays its boot task by 8 s (delayBootTasks=[8000=BootTask] on 47.1.4), so both read after 14 s. With the switch off, no engine library and a null provider means Pitaya loads lazily on this build: inconclusive, and only the hook check remains. stop_ai_profiling is restart-gated. With the plugin stopped TikTok carries on as if it were not installed, so reaching the feed in both restarts is also the proof that nothing breaks (2026-10-16)."
+  "notes": "An install without the df_pitaya split (48.0.4's APKMirror bundle carries none) has no Pitaya classes at all; the probe then answers PitayaBootLoader=absent and engine-not-loaded is inconclusive rather than a pass it didn't measure. The CHANGELOG says the switch keeps Pitaya's plugin from starting so \"Pitaya's native engine doesn't load\". The probe lists the files with pitaya in their name mapped in /proc/self/maps and DelegateCoreProvider's realProvider, which stays null while every core is PineDrama's \"host not ready\" stand-in. libdex_df_pitaya.so is one of the libdex_*.so code packages TikTok injects at every start (kept by the asset strip since #125), so it is mapped either way and both checks leave libdex_ files out. PitayaBootLoader delays its boot task by 8 s (delayBootTasks=[8000=BootTask] on 47.1.4), so both read after 14 s. With the switch off, no engine library and a null provider means Pitaya loads lazily on this build: inconclusive, and only the hook check remains. stop_ai_profiling is restart-gated. With the plugin stopped TikTok carries on as if it were not installed, so reaching the feed in both restarts is also the proof that nothing breaks (2026-10-16)."
  },
  {
   "name": "Stop recording watch history",
@@ -11335,7 +11354,7 @@
    },
    {
     "id": "emoji",
-    "what": "With Use system emoji on, PineDrama's emoji layer is left to the device (HookStatus 'system emoji' records 'device').",
+    "what": "With Use system emoji on, PineDrama's emoji layer is left to the device (HookStatus 'system emoji' records 'device'). The hook only records once EmojiCompat checks a glyph, so the check opens a busy comment sheet first; a sheet that drew no emoji leaves the family unrecorded and the check inconclusive.",
     "steps": [
      {
       "set": {
@@ -11349,14 +11368,32 @@
       "open": "feed"
      },
      {
-      "wait": 2500
+      "probe": "videoinfo",
+      "expect": "likes=over1000",
+      "retrySwipe": 8,
+      "precondition": true
+     },
+     {
+      "probe": "click",
+      "extras": {
+       "desc": "omment",
+       "touch": "true"
+      },
+      "expect": "^ok click \\S+ at .* touched="
+     },
+     {
+      "wait": 3000
      },
      {
       "probe": "hookdetails",
       "extras": {
        "family": "system emoji"
       },
+      "preconditionExpect": "^hookdetail system emoji ",
       "expect": "bound=[^\\n]*\\bdevice\\b"
+     },
+     {
+      "back": true
      },
      {
       "set": {
