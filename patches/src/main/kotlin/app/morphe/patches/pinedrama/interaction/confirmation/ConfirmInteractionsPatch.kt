@@ -23,10 +23,12 @@ import app.morphe.util.addInstruction
 import app.morphe.util.addInstructionsWithLabels
 import app.morphe.util.findFreeRegister
 import app.morphe.util.getReference
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 internal const val TAP_CONFIRMATION = "Lapp/morphe/extension/pinedrama/interaction/TapConfirmation;"
 
@@ -64,24 +66,31 @@ internal object CommentLikeClickFingerprint : Fingerprint(
     custom = { _, classDef -> classDef.superclass == "Landroid/widget/FrameLayout;" },
 )
 
+internal const val PHOTO_COMMENT_DIGG_ASSEM = "Lcom/ss/android/ugc/aweme/comment/photocomment/CommentInnerDiggAssem;"
+
 /**
- * A photo post's comment like, which PineDrama keeps in two versions with the same handler (`TC`
- * on 48.1.5). Neither keeps the comment where the list's view does: each reads it off what it is
+ * A photo post's comment like. Up to 48.0.4 it was the assem's handler `TC`, kept in a second
+ * version of the assem too. 48.1.5 dropped the second version and moved the handler into a merged
+ * click listener the assem makes once in onViewCreated, which takes the assem out of the listener
+ * first. It doesn't keep the comment where the list's view does: it reads it off what the assem is
  * bound to, before anything else happens.
  */
 internal object PhotoCommentLikeClickFingerprint : Fingerprint(
-    definingClass = "Lcom/ss/android/ugc/aweme/comment/photocomment/CommentInnerDiggAssem;",
     returnType = "V",
-    parameters = listOf("Ljava/lang/String;"),
     strings = listOf(COMMENT_LIKE_LOG),
+    custom = { method, classDef ->
+        classDef.type == PHOTO_COMMENT_DIGG_ASSEM || method.implementation?.instructions?.any {
+            it.opcode == Opcode.CHECK_CAST && it.getReference<TypeReference>()?.type == PHOTO_COMMENT_DIGG_ASSEM
+        } == true
+    },
 )
 
-internal object PhotoCommentLikeClickV2Fingerprint : Fingerprint(
-    definingClass = "Lcom/ss/android/ugc/aweme/comment/photocomment/CommentInnerDiggAssemV2;",
-    returnType = "V",
-    parameters = listOf("Ljava/lang/String;"),
-    strings = listOf(COMMENT_LIKE_LOG),
-)
+/** p0's register: `this` in an instance method, the first argument in a static one. */
+internal fun Method.firstParameterRegister(): Int {
+    val words = parameterTypes.sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 }
+    val self = if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
+    return implementation!!.registerCount - words - self
+}
 
 /** The first read of a comment in this method, or -1. */
 internal fun Method.firstCommentRead(): Int = implementation?.instructions?.indexOfFirst {
@@ -93,7 +102,8 @@ internal fun MutableMethod.hookAfterCommentRead() {
     val read = firstCommentRead()
     if (read < 0) throw PatchException("Confirm interactions: $definingClass no longer reads the comment it likes")
     val comment = getInstruction<TwoRegisterInstruction>(read).registerA
-    val owner = implementation!!.registerCount - parameterTypes.size - 1
+    // p0 is the assem up to 48.0.4 and the listener after; either is made once per row.
+    val owner = firstParameterRegister()
     if (comment > 15 || owner > 15) {
         throw PatchException("Confirm interactions: $definingClass keeps its comment or itself past v15")
     }
@@ -141,7 +151,6 @@ val confirmInteractionsPatch = bytecodePatch(
             """, ExternalLabel("original", getInstruction(0)))
         }
         PhotoCommentLikeClickFingerprint.method.hookAfterCommentRead()
-        PhotoCommentLikeClickV2Fingerprint.method.hookAfterCommentRead()
         SettingsStatusLoadFingerprint.method.addInstruction(0,
             "invoke-static {}, Lapp/morphe/extension/pinedrama/settings/SettingsStatus;->enableConfirmInteractions()V")
     }
