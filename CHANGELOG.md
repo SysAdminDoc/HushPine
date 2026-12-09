@@ -3,7 +3,7 @@
 ## Unreleased
 
 * **Docs:** The README's install steps drop the notes about 0.4.0's older PineDrama and Manager versions now that 0.5.0 is out.
-* **Tooling:** Builds run on Gradle 9.9.3 with its checksum pinned, the Morphe settings plugin 2.2.0, Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin.
+* **Tooling:** Builds run on Gradle 9.9.3 with its checksum pinned, the Morphe settings plugin 2.2.0, Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
 * **Tooling:** The verification probe's inbox snapshot takes its member names from the extension, so a retarget moves both at once.
 
 ## 0.5.0 (2026-12-05)
