@@ -32,7 +32,9 @@ pluginManagement {
     }
 }
 
-// app.morphe:morphe-patches-gradle-plugin 2.2.0 brings kotlin-gradle-plugin 2.4.21, outside
+// software.morphe:morphe-patches-gradle-plugin 2.3.0 (the Gradle Plugin Portal's
+// software.morphe.patches, which 2.2.0 published as app.morphe.patches on GitHub Packages) brings
+// kotlin-gradle-plugin 2.4.21, outside
 // CVE-2026-53914 (GHSA-r937-wjx7-w2jp), and Gradle 9.9.3 embeds the same Kotlin, so this
 // classpath resolves kotlin-gradle-plugin, kotlin-stdlib and kotlin-reflect 2.4.21 without a
 // force (2.4.21 also fixes KT-88453, a scripting stream the compiler left open). The force this
@@ -56,7 +58,7 @@ pluginManagement {
 // gradle/libs.versions.toml because the version catalog does not exist yet at this point in the
 // build; the catalog pins the same value and says why it is that one. Move both together.
 //
-// Guava: plugin 2.2.0 asks for 33.8.0-jre itself, while the Android build tools ask for
+// Guava: plugin 2.3.0 asks for 33.8.0-jre itself, while the Android build tools ask for
 // 33.4.0-jre and the patcher for 33.5.0-jre, both inside CVE-2026-102554 (fixed in 33.7.2) and
 // CVE-2026-118042 (fixed in 33.8.0). The force keeps this classpath on the reviewed release
 // whichever plugin asks for less next. Same reason as Bouncy Castle for spelling the version out;
@@ -79,7 +81,7 @@ val allowMavenLocal = providers.gradleProperty("allowMavenLocal")
     .getOrElse(false)
 
 plugins {
-    id("app.morphe.patches") version "2.2.0"
+    id("software.morphe.patches") version "2.3.0"
 }
 
 settings {

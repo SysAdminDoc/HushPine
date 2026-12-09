@@ -431,7 +431,7 @@ tasks.withType<Test>().configureEach {
 // The patch list generator writes each option's KType, which reads "boolean (Kotlin reflection is
 // not available)" without kotlin-reflect. Patcher 2.7.0 stopped bringing it, so the generator
 // gets it on a classpath of its own and the bundle stays without it. 2.4.21 is the Kotlin the
-// app.morphe.patches settings plugin brings; move it with the plugin's kotlin-gradle-plugin.
+// software.morphe.patches settings plugin brings; move it with the plugin's kotlin-gradle-plugin.
 val patchListGeneratorRuntime: Configuration = configurations.create("patchListGeneratorRuntime") {
     isCanBeConsumed = false
     isCanBeResolved = true

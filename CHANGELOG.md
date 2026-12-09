@@ -18,7 +18,7 @@
 * The push delivery diagnostics count PineDrama's own push setup on 48.0.4 (registration, the FCM token and its upload, and messages received) instead of calling it unsupported.
 * **Tooling:** The verification probe's auto advance watch reads PineDrama 48.0.4's own names, so the audit gets a reading instead of a missing owner.
 * **Docs:** The README's install steps drop the notes about 0.4.0's older PineDrama and Manager versions now that 0.5.0 is out.
-* **Tooling:** Builds run on Gradle 9.9.3 with its checksum pinned, the Morphe settings plugin 2.2.0, Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
+* **Tooling:** Builds run on Gradle 9.9.3 with its checksum pinned, the Morphe settings plugin 2.3.0 (now `software.morphe.patches` from the Gradle Plugin Portal, with the patcher from Maven Central), Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
 * **Tooling:** The verification probe's inbox snapshot takes its member names from the extension, so a retarget moves both at once.
 * **Docs:** The README lists the nine new patches and names the four that might get an account banned. Its Privacy section adds localhost to the addresses in HushPine's code.
 
