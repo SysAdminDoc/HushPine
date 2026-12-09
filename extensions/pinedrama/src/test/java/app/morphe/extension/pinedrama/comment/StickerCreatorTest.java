@@ -236,8 +236,31 @@ public class StickerCreatorTest {
     @Test public void bridgesAnswerNothingUnpatched() {
         assertNull(StickerCreator.uploadConfig(null));
         assertNull(StickerCreator.uploadServerParameter());
-        assertNull(StickerCreator.saveSticker(StickerCreator.PHOTO_STICKER, "key", 1, 1, null, null, null, null));
+        assertNull(StickerCreator.saveApi());
+        assertNull(StickerCreator.saveSticker(StickerCreator.PHOTO_STICKER, "key", 1, 1, null, null, null, null, null));
         StickerCreator.addToSaved(new Object());
+    }
+
+    /** A save the server turns down logs its status, read from the response's base fields. */
+    @Test public void aRefusedSaveLogsTheServersStatus() {
+        assertEquals("Refused status 2190 Not allowed", StickerCreator.refusal(new Refused(2190, "Not allowed")));
+        assertEquals("Refused status 7", StickerCreator.refusal(new Refused(7, null)));
+    }
+
+    static class Status {
+        final int status_code;
+        final String status_msg;
+
+        Status(int code, String message) {
+            status_code = code;
+            status_msg = message;
+        }
+    }
+
+    static final class Refused extends Status {
+        Refused(int code, String message) {
+            super(code, message);
+        }
     }
 
     static final class Box {

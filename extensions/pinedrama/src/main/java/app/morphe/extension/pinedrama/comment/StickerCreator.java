@@ -65,9 +65,11 @@ import java.util.concurrent.atomic.AtomicReference;
  * APK, hands {@link #onStickerPanel} the slot it shows the panel in, and the Saved page is found
  * there as it's laid out. The comment sticker uploader asks {@code im/upload_config} for an ImageX
  * token (upload scene 2), and the comment photo-to-sticker adds its sticker to Saved; the patch
- * copies those calls into the bridges at the bottom of this class. This class adds the button, reads
- * the photo, shrinks it to sticker size and runs the upload, the save and the add on a worker
- * thread. The button shows only when {@link #canSave} says the build can save a sticker.
+ * copies those calls into the bridges at the bottom of this class. 48.0.4 dropped the call that saves
+ * a new sticker ({@code im/sticker/save}), so the patch writes it onto {@link SaveApi} and asks the
+ * app's own API factory for it. This class adds the button, reads the photo, shrinks it to sticker
+ * size and runs the upload, the save and the add on a worker thread. The button shows only when
+ * {@link #canSave} says the build can save a sticker.
  */
 @SuppressWarnings("unused")
 public final class StickerCreator {
@@ -426,12 +428,18 @@ public final class StickerCreator {
             String key = upload(photo.file);
             if (key == null) return L10n.t("Couldn't make the sticker. Try again.");
             Object saved = unbox(await(continuation -> saveSticker(PHOTO_STICKER, key, photo.width, photo.height,
-                    Collections.emptyList(), null, null, continuation)), value -> hasMethod(value, "getSticker"));
-            if (saved == null) return L10n.t("Couldn't make the sticker. Try again.");
-            if (Boolean.TRUE.equals(Reflect.invoke(saved, "isCreatorBanned"))) return L10n.t("This account can't make stickers");
+                    Collections.<String>emptyList(), null, null, null, continuation)), value -> hasMethod(value, "getSticker"));
+            if (saved == null) {
+                Logger.printInfo(() -> "Sticker save answered nothing");
+                return L10n.t("Couldn't make the sticker. Try again.");
+            }
+            if (Boolean.TRUE.equals(Reflect.invoke(saved, "isCreatorBanned"))) {
+                Logger.printInfo(() -> "Sticker save refused: the account can't make stickers");
+                return L10n.t("This account can't make stickers");
+            }
             Object sticker = Reflect.invoke(saved, "getSticker");
             if (sticker == null) {
-                Logger.printInfo(() -> "Sticker save answered without a sticker: " + saved.getClass().getName());
+                Logger.printInfo(() -> "Sticker save refused: " + refusal(saved));
                 return L10n.t("Couldn't make the sticker. Try again.");
             }
             Utils.runOnMainThread(() -> {
@@ -445,6 +453,13 @@ public final class StickerCreator {
         } finally {
             if (!photo.file.delete()) photo.file.deleteOnExit();
         }
+    }
+
+    /** The server's status on a save that came back without a sticker, for the log. */
+    static String refusal(Object saved) {
+        Object code = Reflect.readField(saved, "status_code");
+        Object message = Reflect.readField(saved, "status_msg");
+        return saved.getClass().getSimpleName() + " status " + code + (message == null ? "" : " " + message);
     }
 
     static final class Prepared {
@@ -723,9 +738,24 @@ public final class StickerCreator {
         return null;
     }
 
-    /** im/sticker/save. 48.0.4 dropped the call, so the patch leaves this one unbound. */
-    static Object saveSticker(int type, String uri, int width, int height, List<?> tags, String source,
-                              Integer createSource, Object continuation) {
+    /**
+     * im/sticker/save, the call 48.0.4 no longer makes. The patch swaps this declaration for one
+     * carrying the app's own request annotations, with the Continuation as its last parameter, so
+     * the app's API factory can build it. Only the {@link #saveSticker} bridge calls it.
+     */
+    public interface SaveApi {
+        Object save(int stickerType, String uri, int width, int height, List<String> texts, String source,
+                    Integer createSource, String dedupKey, Object continuation);
+    }
+
+    /** A {@link SaveApi} from the app's API factory, on the base path its sticker calls use. */
+    static Object saveApi() {
+        return null;
+    }
+
+    /** {@link SaveApi#save} through {@link #saveApi}. */
+    static Object saveSticker(int type, String uri, int width, int height, List<String> texts, String source,
+                              Integer createSource, String dedupKey, Object continuation) {
         return null;
     }
 
