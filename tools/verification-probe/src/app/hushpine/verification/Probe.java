@@ -972,7 +972,15 @@ public final class Probe extends Instrumentation {
                         for (String name : new String[] {
                                 "com.bytedance.pitaya.api.mutilinstance.DelegateCoreProvider",
                                 "com.bytedance.pitaya.api.PitayaBootLoader"}) {
-                            Class<?> type = loader.loadClass(name);
+                            // 48.0.4's APKMirror bundle leaves Pitaya in df_pitaya, a module it
+                            // doesn't carry, so an install from it has neither class.
+                            Class<?> type;
+                            try {
+                                type = loader.loadClass(name);
+                            } catch (ClassNotFoundException absent) {
+                                out.append(name.substring(name.lastIndexOf('.') + 1)).append("=absent ");
+                                continue;
+                            }
                             out.append(type.getSimpleName()).append('{');
                             for (Field field : type.getDeclaredFields()) {
                                 if (!java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
@@ -2405,12 +2413,25 @@ public final class Probe extends Instrumentation {
                             Method query = loader.loadClass("app.morphe.extension.pinedrama.privacy.ContactListBlocker")
                                     .getMethod("interceptQuery", android.content.ContentResolver.class, android.net.Uri.class,
                                             String[].class, String.class, String[].class, String.class);
-                            android.database.Cursor cursor = (android.database.Cursor) query.invoke(null,
-                                    app.getContentResolver(), android.provider.ContactsContract.Contacts.CONTENT_URI,
-                                    new String[] {android.provider.ContactsContract.Contacts._ID}, null, null, null);
-                            int rows = cursor == null ? -1 : cursor.getCount();
-                            String kind = cursor == null ? "null" : cursor.getClass().getSimpleName();
-                            if (cursor != null) cursor.close();
+                            // An install without the contacts permission gets the provider's
+                            // SecurityException once the blocker lets the query through, which
+                            // proves the pass just as a cursor does; the blocker itself answers
+                            // with a MatrixCursor and never throws.
+                            String kind;
+                            int rows = -1;
+                            try {
+                                android.database.Cursor cursor = (android.database.Cursor) query.invoke(null,
+                                        app.getContentResolver(), android.provider.ContactsContract.Contacts.CONTENT_URI,
+                                        new String[] {android.provider.ContactsContract.Contacts._ID}, null, null, null);
+                                kind = cursor == null ? "null" : cursor.getClass().getSimpleName();
+                                if (cursor != null) {
+                                    rows = cursor.getCount();
+                                    cursor.close();
+                                }
+                            } catch (java.lang.reflect.InvocationTargetException error) {
+                                if (!(error.getCause() instanceof SecurityException)) throw error;
+                                kind = "SecurityException";
+                            }
                             Log.i(TAG, "ok privacy-call contacts rows=" + rows + " cursor=" + kind);
                         } else if ("media".equals(which)) {
                             // The same entry point with a media store address, which the blocker
