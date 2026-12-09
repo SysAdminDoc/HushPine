@@ -192,6 +192,7 @@
       "hide_playlist_bar",
       "hide_event_badge",
       "hide_inserted_cards",
+      "hide_share_guide",
       "hide_playlist_videos",
       "hide_subscriber_only",
       "live_feed_filter",
@@ -1510,6 +1511,12 @@
     "hide_settings_row": {
       "field": "HIDE_SETTINGS_ROW",
       "key": "hide_settings_row",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_share_guide": {
+      "field": "HIDE_SHARE_GUIDE",
+      "key": "hide_share_guide",
       "type": "boolean",
       "default": false
     },
