@@ -991,7 +991,7 @@
    },
    {
     "id": "blocks-contacts-query",
-    "what": "The blocker PineDrama's rewired contact queries go through answers the contacts provider with an empty cursor and logs it while the switch is on, and passes the query to the provider when it's off. PineDrama reads contacts on its own schedule, so the check calls that entry point with the arguments those call sites pass.",
+    "what": "The blocker PineDrama's rewired contact queries go through answers the contacts provider with an empty cursor and logs it while the switch is on, and passes the query to the provider when it's off (the provider's own cursor, or its SecurityException on an install without the contacts permission, never the blocker's MatrixCursor). PineDrama reads contacts on its own schedule, so the check calls that entry point with the arguments those call sites pass.",
     "steps": [
      {
       "set": {
@@ -1024,7 +1024,7 @@
       "extras": {
        "which": "contacts"
       },
-      "expect": "^ok privacy-call contacts rows=\\d+ cursor=(?!MatrixCursor$)\\w+$",
+      "expect": "^ok privacy-call contacts rows=-?\\d+ cursor=(?!MatrixCursor$)\\w+$",
       "waitMs": 2000
      },
      {
@@ -2248,7 +2248,7 @@
      },
      {
       "probe": "report",
-      "expect": "target_version: 47\\.5\\.3"
+      "expect": "target_version: 48\\.0\\.4"
      }
     ],
     "auto": true
@@ -3327,7 +3327,7 @@
       "extras": {
        "op": "stop"
       },
-      "expect": "\\\"target\\\": \\\"PineDrama 47\\.5\\.3\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
+      "expect": "\\\"target\\\": \\\"PineDrama 48\\.0\\.4\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
      }
     ],
     "auto": true
@@ -6538,7 +6538,7 @@
     "auto": true
    }
   ],
-  "notes": "Issue #156. TikTok's full sticker panel is the on-demand df_im_bootfinish module, which a patched install can't download, so PineDrama shows its basic panel, whose Saved page has no Recently used row. The patch puts up to four of the store's newest stickers and a Recently used heading above Saved each time the page builds its rows (StickerRecents.addRow). PineDrama also keeps that list in memory only and empties it the first time its sticker store is used in each process and on every account result, so the row is blank after every restart. The patch hands each new list to StickerRecents.save as a sticker goes on it (one list per account in hushpine_sticker_recents, tied to the app version) and puts this account's list back right after the reset. The natural check is on a signed-in account: send a sticker in a comment, reopen the sticker panel and it's first under Recently used, then force-stop and reopen PineDrama and it's still there. A sticker whose image links have all expired is left out."
+  "notes": "Issue #156. TikTok's full sticker panel is the on-demand df_im_bootfinish module, which a patched install can't download, so PineDrama shows its basic panel, whose Saved page has no Recently used row. The patch puts up to four of the store's newest stickers and a Recently used heading above Saved each time the page builds its rows (StickerRecents.addRow). PineDrama also keeps that list in memory only and empties it the first time its sticker store is used in each process and on every account result, so the row is blank after every restart. The patch hands each new list to StickerRecents.save as a sticker goes on it (one list per account in hushfeed_sticker_recents, tied to the app version) and puts this account's list back right after the reset. The natural check is on a signed-in account: send a sticker in a comment, reopen the sticker panel and it's first under Recently used, then force-stop and reopen PineDrama and it's still there. A sticker whose image links have all expired is left out."
  },
  {
   "name": "Keep the Favorites tab",
