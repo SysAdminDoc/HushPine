@@ -103,8 +103,8 @@ private fun StripSummary.report(patchName: String) {
 }
 
 internal val p2pRelayProfiles = listOf(
-    // PineDrama 48.1.5 (APKMirror's bundle, read on 2026-12-05) ships no relay library in its base
-    // or any ABI split, as 47.5.3 to 48.0.3 didn't, so the strip has nothing to empty. Only on 48.0.4:
+    // PineDrama 48.1.5 (APKMirror's bundle, read on 2026-12-09) ships no relay library in its base
+    // or any ABI split, as 47.5.3 to 48.0.4 didn't, so the strip has nothing to empty. Only on 48.1.5:
     // another build without these files has renamed or moved them, and the strip must refuse it.
     ResourceProfile("PineDrama 48.1.5", emptyList(), onlyVersion = "48.1.5"),
 )
@@ -118,7 +118,8 @@ internal val languageInventories = listOf(
         ),
         pathManifestSha256 = "33aad0753feebf540e226b415eecfc59323d40f7b52dfc70a06bd278e7acc9a6",
         contentManifestSha256 = setOf(
-            "eae2aea6254a5cfb260baafffb62fe56185f6b90d387b7496bfa4cb96dcf60d0",
+            // 48.1.5: the same 25 directories and paths as 48.0.4, with new string content.
+            "5372321157f482ff33a73be15612005dfbb3c07ce0ec9c389cee96506ae5ddaa",
         ),
     ),
 )
