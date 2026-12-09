@@ -101,6 +101,9 @@
       "morphe_debug_stacktrace",
       "morphe_debug_toast_on_error"
     ],
+    "Disable telemetry": [
+      "disable_analytics"
+    ],
     "Disable the long press quick share": [
       "disable_long_press_quick_share"
     ],
@@ -209,6 +212,9 @@
       "ghost_mode",
       "ghost_hide_online_status"
     ],
+    "Hide CAPTCHA popups": [
+      "hide_browsing_captcha_popups"
+    ],
     "Hide comment popup ads": [
       "hide_comment_eggs"
     ],
@@ -297,6 +303,10 @@
     ],
     "Keep the screen's refresh rate": [
       "uncap_refresh_rate"
+    ],
+    "Keep unsent messages": [
+      "keep_unsent_messages",
+      "mark_kept_unsent_messages"
     ],
     "Limit background traffic": [
       "limit_background_traffic"
@@ -811,6 +821,12 @@
       "type": "boolean",
       "default": false
     },
+    "disable_analytics": {
+      "field": "DISABLE_ANALYTICS",
+      "key": "disable_analytics",
+      "type": "boolean",
+      "default": false
+    },
     "disable_long_press_quick_share": {
       "field": "DISABLE_LONG_PRESS_QUICK_SHARE",
       "key": "disable_long_press_quick_share",
@@ -1194,6 +1210,12 @@
     "hide_bottom_search_bar": {
       "field": "HIDE_BOTTOM_SEARCH_BAR",
       "key": "hide_bottom_search_bar",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_browsing_captcha_popups": {
+      "field": "HIDE_CAPTCHA_POPUPS",
+      "key": "hide_browsing_captcha_popups",
       "type": "boolean",
       "default": false
     },
@@ -1593,6 +1615,12 @@
       "type": "boolean",
       "default": false
     },
+    "keep_unsent_messages": {
+      "field": "KEEP_UNSENT_MESSAGES",
+      "key": "keep_unsent_messages",
+      "type": "boolean",
+      "default": false
+    },
     "landscape_episodes": {
       "field": "LANDSCAPE_EPISODES",
       "key": "landscape_episodes",
@@ -1694,6 +1722,12 @@
       "key": "long_press_sides_only",
       "type": "boolean",
       "default": false
+    },
+    "mark_kept_unsent_messages": {
+      "field": "MARK_KEPT_UNSENT_MESSAGES",
+      "key": "mark_kept_unsent_messages",
+      "type": "boolean",
+      "default": true
     },
     "mark_saved_videos": {
       "field": "MARK_SAVED_VIDEOS",
