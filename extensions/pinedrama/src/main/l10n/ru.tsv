@@ -2128,3 +2128,6 @@ Some are still there. Open your Inbox, then try again.	Некоторые ост
 PineDrama isn't ready. Open your Inbox first.	PineDrama не готов. Сначала откройте Входящие.
 # context: the red line under a switch with a red ! whose use might get the account banned, also in its help sheet
 TikTok can see this. Using it might get your account banned.	TikTok это видит. Из-за этого ваш аккаунт могут заблокировать.
+# context: Feed screen, Around the video: the switch that stops the share button's prompt after a like
+Hide the share prompt after a like	Скрывать предложение поделиться после лайка
+Stop the bubble that asks you to share a video with friends after you like it.	Останавливать всплывающую подсказку, которая предлагает поделиться видео с друзьями после того, как вы его лайкнули.

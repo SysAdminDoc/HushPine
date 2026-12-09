@@ -1966,3 +1966,6 @@ Some are still there. Open your Inbox, then try again.	Bazıları duruyor. Gelen
 PineDrama isn't ready. Open your Inbox first.	PineDrama hazır değil. Önce Gelen Kutusu'nu aç.
 # context: the red line under a switch with a red ! whose use might get the account banned, also in its help sheet
 TikTok can see this. Using it might get your account banned.	TikTok bunu görebilir. Bunu kullanmak hesabının yasaklanmasına yol açabilir.
+# context: Feed screen, Around the video: the switch that stops the share button's prompt after a like
+Hide the share prompt after a like	Beğeniden sonra çıkan paylaşım istemini gizle
+Stop the bubble that asks you to share a video with friends after you like it.	Bir videoyu beğendikten sonra onu arkadaşlarınla paylaşmanı isteyen balonu durdur.

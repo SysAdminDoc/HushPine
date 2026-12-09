@@ -1966,3 +1966,6 @@ Some are still there. Open your Inbox, then try again.	Algumas ficaram. Abra a c
 PineDrama isn't ready. Open your Inbox first.	O PineDrama não está pronto. Abra a caixa de entrada.
 # context: the red line under a switch with a red ! whose use might get the account banned, also in its help sheet
 TikTok can see this. Using it might get your account banned.	O TikTok pode ver isto. Usar isso pode fazer sua conta ser banida.
+# context: Feed screen, Around the video: the switch that stops the share button's prompt after a like
+Hide the share prompt after a like	Ocultar o pedido de compartilhar depois de curtir
+Stop the bubble that asks you to share a video with friends after you like it.	Para a bolha que pede para compartilhar um vídeo com amigos depois de curtir.

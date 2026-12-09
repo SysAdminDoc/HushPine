@@ -207,6 +207,12 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the friend recommendation card and the other cards PineDrama slots between videos.",
                     Settings.HIDE_INSERTED_CARDS
             ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the share prompt after a like",
+                    "Stop the bubble that asks you to share a video with friends after you like it.",
+                    Settings.HIDE_SHARE_GUIDE
+            ));
         }
     }
 
