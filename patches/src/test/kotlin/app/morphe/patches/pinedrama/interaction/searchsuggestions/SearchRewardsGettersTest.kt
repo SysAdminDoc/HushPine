@@ -144,11 +144,11 @@ class SearchRewardsGettersTest {
             """
         } else {
             """
-                sget-object v2, LX/0Tdh;->LIZIZ:LX/0Tdh;
+                sget-object v2, LX/0PJG;->LIZIZ:LX/0PJG;
                 const-string v1, "$feature"
                 const/4 v3, 0x0
                 const/4 v0, 0x0
-                invoke-virtual {v2, v0, v1, v3}, LX/0Tdh;->LJFF(Landroidx/fragment/app/Fragment;Ljava/lang/String;Z)Z
+                invoke-virtual {v2, v0, v1, v3}, LX/0PJG;->LJFF(Landroidx/fragment/app/Fragment;Ljava/lang/String;Z)Z
             """
         }
         mutable.addInstructionsWithLabels(

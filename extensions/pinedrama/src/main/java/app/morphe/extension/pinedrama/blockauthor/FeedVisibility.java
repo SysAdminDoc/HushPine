@@ -33,8 +33,8 @@ import java.util.WeakHashMap;
  * every screen.
  *
  * The bottom navigation tabs carry their selected state, so the Home tab being selected
- * is a reliable and cheap signal. On PineDrama 48.1.5 the bottom navigation ids are h2f Home,
- * h2g Inbox and h2h Profile.
+ * is a reliable and cheap signal. On PineDrama 48.2.3 the bottom navigation ids are h4a Home,
+ * h4b Inbox and h4c Profile.
  *
  * <p>Selected is not enough on its own. A creator's profile opened from the feed by the name
  * or the avatar is a page of the same horizontal pager as the feed, and the pager scrolls the
@@ -43,12 +43,12 @@ import java.util.WeakHashMap;
  * {@link View#isShown} does not check: it reads visibility flags up the tree and nothing else.
  */
 public final class FeedVisibility {
-    private static final String[] HOME_TAB_RESOURCE_NAMES = {"48.1.5:h2f"};
+    private static final String[] HOME_TAB_RESOURCE_NAMES = {"48.2.3:h4a"};
     /** Read off the live bottom bar (#156). */
-    private static final String[] INBOX_TAB_RESOURCE_NAMES = {"48.1.5:h2g"};
-    private static final String[] PROFILE_TAB_RESOURCE_NAMES = {"48.1.5:h2h"};
-    private static final String[] COMMENT_SHEET_RESOURCE_NAMES = {"48.1.5:hiz"};
-    private static final String[] COMMENT_TITLE_RESOURCE_NAMES = {"48.1.5:ke7"};
+    private static final String[] INBOX_TAB_RESOURCE_NAMES = {"48.2.3:h4b"};
+    private static final String[] PROFILE_TAB_RESOURCE_NAMES = {"48.2.3:h4c"};
+    private static final String[] COMMENT_SHEET_RESOURCE_NAMES = {"48.2.3:hl1"};
+    private static final String[] COMMENT_TITLE_RESOURCE_NAMES = {"48.2.3:kf4"};
     // Built once: the sheet check runs on every layout pass of the feed's window.
     private static final String COMMENT_SHEET_DIAGNOSTIC_NAME =
             "sheet (" + joinResourceNames(COMMENT_SHEET_RESOURCE_NAMES) + ")";

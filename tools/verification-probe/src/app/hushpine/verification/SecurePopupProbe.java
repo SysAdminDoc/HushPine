@@ -119,7 +119,7 @@ final class SecurePopupProbe {
         if ("com.ss.android.ttmd.video".equals(hostPackage)) {
             return new String[]{"X.GWO", "X.Fnj", "X.Ges", "X.GcV"};
         }
-        return new String[]{"X.011n", "X.0biZ", "X.09kw", "X.01tG"};
+        return new String[]{"X.011n", "X.0g2Z", "X.09U4", "X.01rh"};
     }
 
     private static int dp(Activity activity, int value) {
