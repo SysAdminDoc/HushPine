@@ -11329,7 +11329,7 @@
        "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
        "names": "keepListPositionEnabled"
       },
-      "expect": "\bkeepListPositionEnabled=true\b",
+      "expect": "\\bkeepListPositionEnabled=true\\b",
       "waitMs": 1500
      }
     ],
@@ -11377,7 +11377,7 @@
        "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
        "names": "listToolsEnabled"
       },
-      "expect": "\blistToolsEnabled=true\b",
+      "expect": "\\blistToolsEnabled=true\\b",
       "waitMs": 1500
      }
     ],
@@ -11415,7 +11415,7 @@
        "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
        "names": "landscapeEpisodesEnabled"
       },
-      "expect": "\blandscapeEpisodesEnabled=true\b",
+      "expect": "\\blandscapeEpisodesEnabled=true\\b",
       "waitMs": 1500
      }
     ],
@@ -11542,7 +11542,7 @@
        "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
        "names": "openOnHomeEnabled"
       },
-      "expect": "\bopenOnHomeEnabled=true\b",
+      "expect": "\\bopenOnHomeEnabled=true\\b",
       "waitMs": 1500
      }
     ],
