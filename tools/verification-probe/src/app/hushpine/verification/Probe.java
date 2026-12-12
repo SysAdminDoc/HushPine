@@ -2300,9 +2300,11 @@ public final class Probe extends Instrumentation {
                         Class<?> tools = loader.loadClass("app.morphe.extension.pinedrama.captions.CaptionTools");
                         Method clearNow = loader.loadClass("app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch")
                                 .getMethod("isClearDisplayNow");
-                        android.content.res.Resources resources = activity.getResources();
-                        int strip = resources.getIdentifier("dln", "id", activity.getPackageName());
-                        int drawn = resources.getIdentifier("dlu", "id", activity.getPackageName());
+                        // The extension's own names for the strip and its text, so a retarget moves both.
+                        Class<?> style = loader.loadClass("app.morphe.extension.pinedrama.captions.CaptionStyle");
+                        int strip = captionId(loader, activity, (String[]) staticField(style, "BACKGROUND_IDS"));
+                        int drawn = captionId(loader, activity, (String[]) staticField(style, "TEXT_IDS"));
+                        if (strip == 0 || drawn == 0) throw new IllegalStateException("caption ids not on this build");
                         int[] counts = new int[9];
                         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
                         long start = android.os.SystemClock.uptimeMillis();
@@ -4559,21 +4561,30 @@ public final class Probe extends Instrumentation {
             return String.valueOf(System.currentTimeMillis() / 1000 - ((Number) createTime).longValue());
         }
 
-        /** PineDrama's caption strip shown, with the view that draws its cue visible at a height. */
+        /** The first of the extension's caption names that this build defines, through BuildNames. */
+        private static int captionId(ClassLoader loader, android.app.Activity activity, String[] names) throws Exception {
+            Method entry = loader.loadClass("app.morphe.extension.shared.BuildNames").getMethod("entryName", String.class);
+            for (String name : names) {
+                Object own = entry.invoke(null, name);
+                int id = own == null ? 0 : activity.getResources().getIdentifier((String) own, "id", activity.getPackageName());
+                if (id != 0) return id;
+            }
+            return 0;
+        }
+
+        /** PineDrama's caption strip shown, with its caption text visible at a height inside it. */
         private static boolean captionDrawn(int strip, int drawn) throws Exception {
             if (strip == 0 || drawn == 0) return false;
             java.util.ArrayDeque<android.view.View> pending = new java.util.ArrayDeque<>(windowRoots());
             while (!pending.isEmpty()) {
                 android.view.View view = pending.removeFirst();
+                if (view.getId() == strip && view.isShown()) {
+                    android.view.View text = view.findViewById(drawn);
+                    if (text != null && text != view && text.isShown() && text.getHeight() > 0) return true;
+                }
                 if (!(view instanceof android.view.ViewGroup)) continue;
                 android.view.ViewGroup group = (android.view.ViewGroup) view;
-                boolean isStrip = view.getId() == strip && view.isShown();
-                for (int i = 0; i < group.getChildCount(); i++) {
-                    android.view.View child = group.getChildAt(i);
-                    if (isStrip && child.getId() == drawn && child.getVisibility() == android.view.View.VISIBLE
-                            && child.getHeight() > 0) return true;
-                    pending.add(child);
-                }
+                for (int i = 0; i < group.getChildCount(); i++) pending.add(group.getChildAt(i));
             }
             return false;
         }
