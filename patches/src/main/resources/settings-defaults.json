@@ -72,6 +72,9 @@
     "Camera and microphone indicator": [
       "camera_mic_indicator"
     ],
+    "Clean full screen": [
+      "clean_full_screen"
+    ],
     "Comment sort controls": [
       "comment_sort_controls"
     ],
@@ -705,6 +708,12 @@
     "check_saved_videos": {
       "field": "CHECK_SAVED_VIDEOS",
       "key": "check_saved_videos",
+      "type": "boolean",
+      "default": false
+    },
+    "clean_full_screen": {
+      "field": "CLEAN_FULL_SCREEN",
+      "key": "clean_full_screen",
       "type": "boolean",
       "default": false
     },

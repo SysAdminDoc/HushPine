@@ -1947,3 +1947,6 @@ TikTok can see this. Using it might get your account banned.	TikTok bunu görebi
 # context: Feed screen, Around the video: the switch that stops the share button's prompt after a like
 Hide the share prompt after a like	Beğeniden sonra çıkan paylaşım istemini gizle
 Stop the bubble that asks you to share a video with friends after you like it.	Bir videoyu beğendikten sonra onu arkadaşlarınla paylaşmanı isteyen balonu durdur.
+# context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
+Clean full screen	Temiz tam ekran
+In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	Tam ekranda sonraki videoya geri sayımı ve her yeni bölümün üstündeki başlığı gizler. Temiz ekranda alt çubuk yalnızca videoya dokununca görünür, Android'in durum ve gezinme çubukları da gizlenir.

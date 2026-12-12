@@ -1947,3 +1947,6 @@ TikTok can see this. Using it might get your account banned.	O TikTok pode ver i
 # context: Feed screen, Around the video: the switch that stops the share button's prompt after a like
 Hide the share prompt after a like	Ocultar o pedido de compartilhar depois de curtir
 Stop the bubble that asks you to share a video with friends after you like it.	Para a bolha que pede para compartilhar um vídeo com amigos depois de curtir.
+# context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
+Clean full screen	Tela cheia limpa
+In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	Em tela cheia, oculta a contagem regressiva do próximo vídeo e o título sobre cada novo episódio. Na Tela limpa, a barra inferior só aparece depois de um toque no vídeo, e as barras de status e de navegação do Android ficam ocultas.

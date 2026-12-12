@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.5.0 contains 103 patches for PineDrama 48.0.4. New in this one: Support for PineDrama 48.0.4. Dubbed dramas play smoothly again, and the settings have the new Hush look. It needs Morphe Manager 2.10.2 or newer.
 
-The main branch contains 111 patches, eight more than v0.5.0, retargeted to PineDrama 48.2.3.
+The main branch contains 112 patches, nine more than v0.5.0, retargeted to PineDrama 48.2.3.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -49,7 +49,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 111 patches.
+There are 112 patches.
 
 | Patch | What it does |
 |---|---|
@@ -65,6 +65,7 @@ There are 111 patches.
 | `Block suggested video notifications` | Stops PineDrama's "Videos you might like" notifications about popular videos it picked for you. Messages, comments, likes and posts from people you follow still come through. On by default. Turn it off in HushPine settings > Inbox. |
 | `Camera and microphone indicator` | Shows a small mark in the top corner while PineDrama is using the camera or microphone, so you always know when it is. Starts off. Turn it on in HushPine settings > Privacy. |
 | `Change app name` | Shows a name you choose under the app icon, so the patched PineDrama is easy to tell apart from another copy. Type the name in this patch's options. Inside the app it still says PineDrama. Expert mode only. |
+| `Clean full screen` | In PineDrama's full screen view, takes away the Up next countdown and the title that shows over each new episode. In clear display, the bottom bar stays hidden until you tap the video, and Android's status and navigation bars hide too. Starts off. Turn it on in HushPine settings > Playback. |
 | `Comment publish diagnostics` | Adds a note to HushPine's diagnostic report about how far a comment got when it fails to post, which helps track down comments that vanish without an error. Works as soon as you patch it in, with no switch. |
 | `Comment send fix` | Fixes comments that PineDrama sometimes drops without any message, so the comment you send actually posts. Works as soon as you patch it in, with no switch. |
 | `Comment sort controls` | Shows PineDrama's full comment sort menu on every video, with hot, newest, media and creator options, even when your account only got a cut-down version. Starts off. Turn it on in HushPine settings > Comments. |

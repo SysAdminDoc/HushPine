@@ -72,6 +72,9 @@
     "Camera and microphone indicator": [
       "CAMERA_MIC_INDICATOR"
     ],
+    "Clean full screen": [
+      "CLEAN_FULL_SCREEN"
+    ],
     "Comment sort controls": [
       "COMMENT_SORT_CONTROLS"
     ],

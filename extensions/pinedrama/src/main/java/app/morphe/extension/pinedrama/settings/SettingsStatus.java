@@ -70,6 +70,7 @@ public class SettingsStatus {
     public static boolean liveSearchEnabled = false;
     public static boolean seekbarThumbnailEnabled = false;
     public static boolean fullScreenHoldEnabled = false;
+    public static boolean cleanFullScreenEnabled = false;
     public static boolean landscapeEpisodesEnabled = false;
     public static boolean subtitleDubPreferenceEnabled = false;
     public static boolean keepListPositionEnabled = false;
@@ -345,6 +346,10 @@ public class SettingsStatus {
 
     public static void enableFullScreenHold() {
         fullScreenHoldEnabled = true;
+    }
+
+    public static void enableCleanFullScreen() {
+        cleanFullScreenEnabled = true;
     }
 
     public static void enableLandscapeEpisodes() {
