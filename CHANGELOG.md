@@ -15,11 +15,12 @@
 ### Changes
 
 * Retargeted to PineDrama 48.1.5 (version code 2024801050). All 111 patches apply to it. 48.0.4 isn't a target anymore, so update PineDrama before you repatch.
+* HushPine is built against Morphe patcher 2.9.0 now, so it needs Morphe Manager 2.11.0 or newer (morphe-desktop 2.7.0 from a computer). Older Managers won't load it.
 * The Feature Gate Lab's `AI Self` preset is gone, since PineDrama 48.1.5 took its features out of the app.
 * The push delivery diagnostics count PineDrama's own push setup on 48.1.5 (registration, the FCM token and its upload, and messages received) instead of calling it unsupported.
 * **Tooling:** The verification probe's auto advance watch reads PineDrama 48.0.4's own names, so the audit gets a reading instead of a missing owner.
 * **Docs:** The README's install steps drop the notes about 0.4.0's older PineDrama and Manager versions now that 0.5.0 is out.
-* **Tooling:** Builds run on Gradle 9.9.3 with its checksum pinned, the Morphe settings plugin 2.3.0 (now `software.morphe.patches` from the Gradle Plugin Portal, with the patcher from Maven Central), Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
+* **Tooling:** Builds run on Gradle 9.9.4 with its checksum pinned, the Morphe settings plugin 2.3.0 (now `software.morphe.patches` from the Gradle Plugin Portal, with patcher 2.9.0 from Maven Central), Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
 * **Tooling:** The verification probe's inbox snapshot takes its member names from the extension, so a retarget moves both at once.
 * **Docs:** The README lists the nine new patches and names the three that might get an account banned. Its Privacy section adds localhost to the addresses in HushPine's code.
 

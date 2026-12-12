@@ -35,7 +35,7 @@ pluginManagement {
 // software.morphe:morphe-patches-gradle-plugin 2.3.0 (the Gradle Plugin Portal's
 // software.morphe.patches, which 2.2.0 published as app.morphe.patches on GitHub Packages) brings
 // kotlin-gradle-plugin 2.4.21, outside
-// CVE-2026-53914 (GHSA-r937-wjx7-w2jp), and Gradle 9.9.3 embeds the same Kotlin, so this
+// CVE-2026-53914 (GHSA-r937-wjx7-w2jp), and Gradle 9.9.3 and 9.9.4 embed the same Kotlin, so this
 // classpath resolves kotlin-gradle-plugin, kotlin-stdlib and kotlin-reflect 2.4.21 without a
 // force (2.4.21 also fixes KT-88453, a scripting stream the compiler left open). The force this
 // block used to carry lifted the 2.4.10 that Gradle 9.8.2 embeds, which plugin 2.0.0 left in
