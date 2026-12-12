@@ -40,8 +40,8 @@
 # which is which, so two names swapped between such groups pass; read those pairs off the tree.
 #
 # The four inbox groups held by the DM code (chat row, message requests, say hi, a chat row's
-# name) keep 47.7.3's names: the 48.0.3, 48.0.4 and 48.1.5 bundles ship no DM code (47.7.3 carried
-# it in split_df_a_dex), so nothing on 48.1.5 can hold them, and a 47.7.3 name resolves on no other
+# name) keep 47.7.3's names: the 48.0.3 to 48.2.3 bundles ship no DM code (47.7.3 carried it in
+# split_df_a_dex), so nothing on 48.2.3 can hold them, and a 47.7.3 name resolves on no other
 # build. DM_CODE_GROUPS in the test lists them and fails once a bundle ships their owner again.
 inbox/InboxFilter.java|LIST_IDS|48.2.3:fux|app|com.ss.android.ugc.aweme.inbox.BaseInboxFragment|at:2
 inbox/InboxFilter.java|SYSTEM_ROW_IDS|48.2.3:jjw|app|layout:com.ss.android.ugc.aweme.inbox.lego.PreloadInboxTask|at:29

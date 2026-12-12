@@ -164,8 +164,8 @@ public class BuildDetailsTest {
             assertTrue(report.contains("target_version: " + target[1] + "\n"));
         }
         // A build the bundle no longer declares is no target of this one.
-        assertUnknown(record.replace("48.1.5", "48.0.4").replace("2024801050", "2024800040"));
-        assertUnknown(record.replace("48.1.5", "47.7.3").replace("2024801050", "2024707030"));
+        assertUnknown(record.replace("48.2.3", "48.1.5").replace("2024802030", "2024801050"));
+        assertUnknown(record.replace("48.2.3", "48.0.4").replace("2024802030", "2024800040"));
         // Another package with the same version and code is not declared either.
         assertUnknown(record.replace("com.ss.android.ttmd.video", "com.example.other"));
     }
