@@ -6,6 +6,7 @@ import app.morphe.patches.pinedrama.feedfilter.COMMENT_TOP_BAR_BRIDGE_BASE
 import app.morphe.patches.pinedrama.feedfilter.TAKO_COMMENT_TOP_BAR_BRIDGE
 import app.morphe.patches.pinedrama.feedfilter.COLD_START_STORES
 import app.morphe.patches.pinedrama.feedfilter.coldStartCall
+import app.morphe.patches.pinedrama.feedfilter.coldStartMerged
 import app.morphe.patches.pinedrama.feedfilter.coldStartOrchestrators
 import app.morphe.patches.pinedrama.feedfilter.countColdStartFeedItemListStores
 import app.morphe.patches.pinedrama.feedfilter.isCommentTopBarCanShow
@@ -775,14 +776,14 @@ class PineDramaPatchAnchorsMatchFixturesTest {
                         if (
                             method.parameterTypes.isEmpty() && method.returnType == "Z" &&
                             "processGoldenVideoHitCache hitCache , time cost " in strings &&
-                            storeCount in 1..4
+                            storeCount in 1..COLD_START_STORES
                         ) {
                             goldenCache += method
                         }
                         if (
                             method.parameterTypes.isEmpty() && method.returnType == "Z" &&
                             "processOfflineVideoHitCache error" in strings &&
-                            storeCount in 1..4
+                            storeCount in 1..COLD_START_STORES
                         ) {
                             offlineCache += method
                         }
@@ -805,7 +806,8 @@ class PineDramaPatchAnchorsMatchFixturesTest {
 
             // What calls both cache methods: the cold start's orchestrator, which the patch hooks
             // too. Up to 47.0.3 the golden method ran the cold start itself, a shape the patch no
-            // longer takes, so only a declared build is held to it.
+            // longer takes, so only a declared build is held to it. On 48.2.3 one method holds both
+            // steps and all five stores, and nothing else orchestrates them.
             if (Fixtures.versionOf(apk) !in Fixtures.declaredVersions()) continue
             val targets = setOf(goldenCache.single().coldStartCall(), offlineCache.single().coldStartCall())
             val calls = container.dexEntryNames.asSequence()
@@ -819,7 +821,8 @@ class PineDramaPatchAnchorsMatchFixturesTest {
                     if (called.isEmpty()) null else method to called
                 }.toMap()
             val orchestrators = coldStartOrchestrators(goldenCache.single(), offlineCache.single(), calls)
-            assertEquals("${apk.name}: cold-start orchestrators", 1, orchestrators.size)
+            val merged = coldStartMerged(goldenCache.single(), offlineCache.single())
+            assertEquals("${apk.name}: cold-start orchestrators", if (merged) 0 else 1, orchestrators.size)
             val coldMethods = (goldenCache + offlineCache + orchestrators).distinctBy { it.anchorSignature() }
             assertEquals(
                 "${apk.name}: cold-cache FeedItemList stores",

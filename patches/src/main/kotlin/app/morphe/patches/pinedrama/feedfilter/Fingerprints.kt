@@ -315,25 +315,32 @@ internal fun Method.countColdStartFeedItemListStores(): Int =
 
 /**
  * The golden hit-cache method: one of the cold start's five stores, the cold start itself being a
- * method of its own (47.0.3's golden method ran it, with three of four stores).
+ * method of its own (47.0.3's golden method ran it, with three of four stores). On 48.2.3 R8 merged
+ * the golden step, the offline step and the cold start into one method (`LX/08P1.LJI()Z`) that holds
+ * all five stores, so this and the offline fingerprint both take it.
  */
 internal object ColdStartGoldenCacheFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("processGoldenVideoHitCache hitCache , time cost "),
-    custom = { method, _ -> method.countColdStartFeedItemListStores() in 1..4 },
+    custom = { method, _ -> method.countColdStartFeedItemListStores() in 1..COLD_START_STORES },
 )
 
 /** The call descriptor of a cold-start cache method, as an invoke site names it. */
 internal fun Method.coldStartCall(): String =
     "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
 
+/** Whether one method holds both cache steps and runs the cold start itself, as on 48.2.3. */
+internal fun coldStartMerged(golden: Method, offline: Method): Boolean = golden.coldStartCall() == offline.coldStartCall()
+
 /**
  * The methods that call both the golden and the offline cache method, those two aside: the cold
  * start's orchestrator (X/04iE.LJI on 47.1.3). [calls] lists each candidate's static call targets.
+ * None where the two steps are one method that runs the cold start itself.
  */
 internal fun <M : Method> coldStartOrchestrators(golden: Method, offline: Method, calls: Map<M, Set<String>>): List<M> {
+    if (coldStartMerged(golden, offline)) return emptyList()
     val wanted = setOf(golden.coldStartCall(), offline.coldStartCall())
     return calls.filter { (method, targets) ->
         targets.containsAll(wanted) && method.coldStartCall() !in wanted
@@ -348,7 +355,7 @@ internal object ColdStartOfflineCacheFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("processOfflineVideoHitCache error"),
-    custom = { method, _ -> method.countColdStartFeedItemListStores() in 1..4 },
+    custom = { method, _ -> method.countColdStartFeedItemListStores() in 1..COLD_START_STORES },
 )
 
 /** Names PineDrama's cache-result data class without depending on its R8 descriptor. */

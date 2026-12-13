@@ -519,11 +519,13 @@ val feedFilterPatch = bytecodePatch(
         // The golden cache method, the offline cache method and the orchestrator that runs them
         // both. The golden hit-cache step is a method of its own with one store, and the two parse
         // stores sit in an orchestrator that calls the golden and the offline method in turn, five
-        // stores in all. (Up to 47.0.3 the golden method ran the cold start itself.)
+        // stores in all. (Up to 47.0.3 the golden method ran the cold start itself, and on 48.2.3
+        // one method holds both steps and all five stores, with nothing else orchestrating them.)
         val golden = ColdStartGoldenCacheFingerprint.method
         val offline = ColdStartOfflineCacheFingerprint.method
-        val orchestrators = findColdStartOrchestrators(golden, offline)
-        if (orchestrators.size != 1) {
+        val merged = coldStartMerged(golden, offline)
+        val orchestrators = if (merged) emptyList() else findColdStartOrchestrators(golden, offline)
+        if (orchestrators.size != (if (merged) 0 else 1)) {
             throw PatchException(
                 "${orchestrators.size} methods call the golden and the offline cold-start method " +
                     "where one orchestrator was expected",
