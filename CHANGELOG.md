@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changes
+
+* **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
+
 ## 0.6.0 (2026-12-12)
 
 ### Features
