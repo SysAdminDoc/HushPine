@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.6.0 (2026-12-12)
+
 ### Features
 
 * Feed gestures are back under Feed screen > Gestures. `Double tap` picks what a double tap does, or nothing at all instead of PineDrama's like, and `Double tap by corner` gives each quarter of the video its own choice. `Long press` runs an action you pick, and `Seek from the edges` jumps back or forward when you hold the left or right side. `Swipe left` can open comments or do nothing instead of opening the creator's profile.
