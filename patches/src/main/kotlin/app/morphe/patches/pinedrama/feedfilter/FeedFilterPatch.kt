@@ -651,14 +651,10 @@ val feedFilterPatch = bytecodePatch(
 
         // The feed-level Tako trigger lives in the tikbot package, separate from the detail-page
         // one above. A reporter's export showed no detail-page hook firing while the bar still
-        // appeared, because their account draws it through this component instead. The roof
-        // variant covers the same slot from the "roof" layout position. Same guard on all three.
+        // appeared, because their account draws it through this component instead. Up to 48.1.5
+        // a "roof" variant (TakoTriggerRoof, with its TakoAssemRoof slot) covered the same strip
+        // from another layout position; 48.2.3 dropped both classes, so this trigger is the last.
         TakoFeedTriggerBindFingerprint.method.guardAtEntry(
-            "Feed filter",
-            "invoke-static {}, $TAKO_AI_FILTER_CLASS_DESCRIPTOR->shouldHideAskBar()Z",
-            "return-void",
-        )
-        TakoFeedTriggerRoofBindFingerprint.method.guardAtEntry(
             "Feed filter",
             "invoke-static {}, $TAKO_AI_FILTER_CLASS_DESCRIPTOR->shouldHideAskBar()Z",
             "return-void",

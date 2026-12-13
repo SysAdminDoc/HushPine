@@ -834,19 +834,6 @@ internal object TakoFeedTriggerBindFingerprint : Fingerprint(
     },
 )
 
-/**
- * The roof variant of the feed-level Tako trigger, which sits above the normal trigger and
- * covers the same slot from the "roof" layout position. Same (VideoItemParams)V pattern.
- */
-internal object TakoFeedTriggerRoofBindFingerprint : Fingerprint(
-    definingClass = "Lcom/ss/android/ugc/aweme/feed/assem/tikbot/TakoTriggerRoof;",
-    returnType = "V",
-    parameters = listOf("Lcom/ss/android/ugc/aweme/feed/model/VideoItemParams;"),
-    custom = { method, _ ->
-        !com.android.tools.smali.dexlib2.AccessFlags.ABSTRACT.isSet(method.accessFlags)
-    },
-)
-
 private const val TAKO_RIGHT_BOTTOM_ENTRANCE = "Lcom/ss/android/ugc/aweme/tako/otherpage/feed/mainentrance/ui/"
 
 /**
