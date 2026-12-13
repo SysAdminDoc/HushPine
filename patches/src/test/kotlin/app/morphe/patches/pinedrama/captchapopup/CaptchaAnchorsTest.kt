@@ -187,6 +187,16 @@ class CaptchaAnchorsTest {
             val callback = execute.parameterTypes[1].toString()
             // Throws with the missing member's name when one is gone.
             requireRiskControlMembers(request, callback, ::resolve)
+            // The method the hook refuses with is the one execute itself refuses with when a
+            // dialog is already up, so a rename can't point the hook at onSuccess's neighbor.
+            val failName = checkNotNull(checkNotNull(resolve(callback)).riskControlFailName(::resolve))
+            val refusals = execute.implementation!!.instructions.mapNotNull {
+                (it as? ReferenceInstruction)?.reference as? MethodReference
+            }.filter { ref ->
+                ref.definingClass == callback && ref.name == failName &&
+                    ref.parameterTypes.map(CharSequence::toString) == listOf("I")
+            }
+            assertTrue("execute never calls $callback->$failName(I)V", refusals.isNotEmpty())
             val requestClass = checkNotNull(resolve(request))
             assertEquals(
                 "$request is called with invoke-virtual",
