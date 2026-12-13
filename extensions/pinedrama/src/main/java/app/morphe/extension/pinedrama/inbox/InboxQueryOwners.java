@@ -22,15 +22,15 @@ final class InboxQueryOwners {
     static final String FAMILY = "loaded Inbox query";
     // PineDrama 48.2.3 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture,
     // and the verification probe's InboxQuerySnapshot reads the fields off the running extension.
-    static final String FRAGMENT_LIST = "PQ";
-    static final String FRAGMENT_SPRING = "NQ";
-    static final String FRAGMENT_CONTAINER = "LJLLI";
-    static final String ADAPTER_PRIMARY_STUB = "LLIL";
-    static final String ADAPTER_DIFF = "LLFII";
-    static final String ADAPTER_PAGER = "LJLLLL";
+    static final String FRAGMENT_LIST = "IP";
+    static final String FRAGMENT_SPRING = "HP";
+    static final String FRAGMENT_CONTAINER = "LJLLILLLL";
+    static final String ADAPTER_PRIMARY_STUB = "LLIIJLIL";
+    static final String ADAPTER_DIFF = "LLFZ";
+    static final String ADAPTER_PAGER = "LJLLLLLL";
     static final String DIFF_GENERATION = "LJI";
     static final String STUB_STATE = "LJIILLIIL";
-    static final String STUB_ADAPTER = "LJLJLJ";
+    static final String STUB_ADAPTER = "LJLJLLL";
     static final String STATE_BACKING = "LJ";
     private static final List<Owner> OWNERS = new CopyOnWriteArrayList<>();
     private static final List<Vm> VMS = new CopyOnWriteArrayList<>();

@@ -34,14 +34,14 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxNat
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryNative.java|LIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryNative.java|LJFF
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJIILLIIL
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LLIL
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLLI
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LLFII
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LLIIJLIL
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLLILLLL
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LLFZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJI
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLJLJ
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLJLLL
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJ
-# 48.1.5 renamed the adapter's pager field from LLD, which the member pattern didn't catch, to LJLLLL.
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLLLL
+# 48.1.5 renamed the adapter's pager field from LLD, which the member pattern didn't catch, to LJLLLL, and 48.2.3 to LJLLLLLL.
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxQueryOwners.java|LJLLLLLL
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LIZIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJLL
@@ -55,11 +55,11 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRen
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|X.0Qh6
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLFII
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJII
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLI
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJLJLLL
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJLZ
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLFFF
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLII
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLIFFJFJJ
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJLLI
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LJZ
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLFZ
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxRenderedModels.java|LLIIII
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentBatchTranslator.java|LIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentBatchTranslator.java|LIZIZ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/captchapopup/HideCaptchaPopupsPatch.kt|LIZJ
