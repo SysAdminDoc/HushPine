@@ -45,16 +45,17 @@ class CommentSheetHeightAnchorsTest {
 
             val panels = methods.filter { (classDef, method) -> CommentPanelSizeFingerprint.takes(method, classDef) }
             assertEquals("${apk.name}: panel took ${panels.map { it.second.name }}", 1, panels.size)
-            val panel = panels.single().second
+            val (panelClass, panel) = panels.single()
             // The panel's own read up to 48.1.5, the mode check beside the height method on 48.2.3.
             val (liftAt, modeIndex) = sheetModeLift(panel, heightClass, mode)
             if (liftAt !== panel) {
+                // 48.2.3's configuration change (XP) asks the mode check, then sizes the panel.
                 assertTrue(
-                    "${apk.name}: the panel never asks ${liftAt.name}",
-                    panel.implementation!!.instructions.any { instruction ->
-                        ((instruction as? ReferenceInstruction)?.reference as? MethodReference)?.let {
-                            it.definingClass == liftAt.definingClass && it.name == liftAt.name
-                        } == true
+                    "${apk.name}: nothing in ${panelClass.type} asks ${liftAt.name} before sizing the panel",
+                    panelClass.methods.any { caller ->
+                        val asks = caller.callIndex(liftAt)
+                        val sizes = caller.callIndex(panel)
+                        asks >= 0 && sizes > asks
                     },
                 )
             }
@@ -167,6 +168,15 @@ class CommentSheetHeightAnchorsTest {
         )
         assertTrue("the row's flag is not set", source.contains("SettingsStatus;->enableCommentsFullHeight()V"))
     }
+
+    /** Where this method first calls [target] by class, name and parameters, or -1. */
+    private fun Method.callIndex(target: Method): Int =
+        implementation?.instructions?.indexOfFirst { instruction ->
+            ((instruction as? ReferenceInstruction)?.reference as? MethodReference)?.let {
+                it.definingClass == target.definingClass && it.name == target.name &&
+                    it.parameterTypes.map(CharSequence::toString) == target.parameterTypes.map(CharSequence::toString)
+            } == true
+        } ?: -1
 
     private fun methodsOf(apk: File): Sequence<Pair<ClassDef, Method>> {
         val byType = HashMap<String, ClassDef>()
