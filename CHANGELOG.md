@@ -25,6 +25,7 @@
 * **Tooling:** The retarget kit renames class names written without their semicolon, and its next steps name the gate catalog step.
 * **Tooling:** The checked smali helpers stop a patch when patcher 2.9.0 compiles a line to more instructions than the patch wrote, as they did when an older patcher dropped one.
 * **Docs:** `Look like the store app` says it can help when reward coins won't collect.
+* **Docs:** The README's install steps count 112 patches with 13 left to Expert mode, and `Disable telemetry` and both CAPTCHA patches are marked Expert mode only, since Manager doesn't pick them for you.
 * **Docs:** The README's install steps drop the notes about 0.4.0's older PineDrama and Manager versions now that 0.5.0 is out.
 * **Tooling:** Builds run on Gradle 9.9.4 with its checksum pinned, the Morphe settings plugin 2.3.0 (now `software.morphe.patches` from the Gradle Plugin Portal, with patcher 2.9.0 from Maven Central), Bouncy Castle 1.87, Guava 33.8.0 and annotation 1.11.0. The bundle's file times stay pinned under the new plugin, so building the same commit twice gives the same bytes.
 * **Tooling:** The verification probe's inbox snapshot takes its member names from the extension, so a retarget moves both at once.
