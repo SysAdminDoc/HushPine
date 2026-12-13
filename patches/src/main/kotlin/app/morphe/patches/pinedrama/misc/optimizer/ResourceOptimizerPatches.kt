@@ -118,8 +118,9 @@ internal val languageInventories = listOf(
         ),
         pathManifestSha256 = "33aad0753feebf540e226b415eecfc59323d40f7b52dfc70a06bd278e7acc9a6",
         contentManifestSha256 = setOf(
-            // 48.1.5: the same 25 directories and paths as 48.0.4, with new string content.
-            "5372321157f482ff33a73be15612005dfbb3c07ce0ec9c389cee96506ae5ddaa",
+            // 48.2.3 (read 2026-12-12): the same 25 directories and 102 paths as 48.0.4 and 48.1.5,
+            // with new string content.
+            "172292cb8169302b2a2aa51917c8c6c6d773105d81cca1b8c2177dee0e53f666",
         ),
     ),
 )
