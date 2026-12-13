@@ -45,10 +45,10 @@ class RootSignalAnchorsTest {
             val found = find(apk)
             val expected = mapOf(
                 RootSignal.STATUS to "classes13.dex:LX/0S3r;->LJJ()Z",
-                RootSignal.PACKAGES to "classes19.dex:LX/0SFE;->LJ(Landroid/content/Context;)$MAP",
-                RootSignal.PATHS to "classes19.dex:LX/0SFE;->LJFF()$MAP",
-                RootSignal.WHICH_SU to "classes19.dex:LX/0SFE;->LJIILIIL()$MAP",
-                RootSignal.SU_COMMAND to "classes19.dex:LX/0SFE;->LJI()$MAP",
+                RootSignal.PACKAGES to "classes13.dex:LX/0SFE;->LJ(Landroid/content/Context;)$MAP",
+                RootSignal.PATHS to "classes13.dex:LX/0SFE;->LJFF()$MAP",
+                RootSignal.WHICH_SU to "classes13.dex:LX/0SFE;->LJIILIIL()$MAP",
+                RootSignal.SU_COMMAND to "classes13.dex:LX/0SFE;->LJI()$MAP",
             )
             assertEquals("48.2.3", Fixtures.versionOf(apk))
             assertEquals(expected, found.targets.mapValues { (_, target) -> "${target.dex}:${signature(target.method)}" })
