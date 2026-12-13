@@ -107,7 +107,7 @@ internal fun Method.buildsClearBar(): Boolean =
 
 @Suppress("unused")
 val cleanFullScreenPatch = bytecodePatch(
-    name = PATCH,
+    name = "Clean full screen",
     description = "In PineDrama's full screen view, takes away the Up next countdown and the " +
         "title that shows over each new episode. In clear display, the bottom bar stays hidden " +
         "until you tap the video, and Android's status and navigation bars hide too. Starts " +
