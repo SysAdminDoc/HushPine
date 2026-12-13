@@ -37,7 +37,7 @@ class ConfirmInteractionAnchorsTest {
         FollowClickFingerprint to { _, method -> method.name == "onClick" && method.parameters() == listOf(VIEW) },
         LikeClickFingerprint to { classDef, _ -> classDef.type == VIDEO_DIGG_ASSEM },
         CommentLikeClickFingerprint to { classDef, method ->
-            classDef.superclass == "Landroid/widget/FrameLayout;" && method.parameters() == listOf(STRING)
+            classDef.superclass == "Landroid/widget/FrameLayout;" && method.parameters() in COMMENT_LIKE_PARAMETERS
         },
         // The assem's handler up to 48.0.4, a merged listener's static onClick$N(listener, View) on 48.1.5.
         PhotoCommentLikeClickFingerprint to { classDef, method ->
@@ -160,6 +160,5 @@ class ConfirmInteractionAnchorsTest {
 
     private companion object {
         const val VIEW = "Landroid/view/View;"
-        const val STRING = "Ljava/lang/String;"
     }
 }

@@ -55,15 +55,22 @@ internal object LikeClickFingerprint : Fingerprint(
 internal const val COMMENT_LIKE_LOG = "onLikeClicked: comment id "
 internal const val COMMENT_MODEL = "Lcom/ss/android/ugc/aweme/comment/model/Comment;"
 
+/** What the comment list's like handler takes: where the like came from up to 48.1.5, nothing on 48.2.3. */
+internal val COMMENT_LIKE_PARAMETERS = listOf(listOf("Ljava/lang/String;"), emptyList())
+
 /**
- * The comment list's like and dislike view, a FrameLayout of its own (`LX/0K7M` on 48.2.3). Its
- * like handler takes where the like came from: a tap on the heart or a double tap on the comment.
+ * The comment list's like and dislike view, a FrameLayout of its own (`LX/0K7M` on 48.2.3). Up to
+ * 48.1.5 its like handler took where the like came from, a tap on the heart or a double tap on the
+ * comment. 48.2.3 dropped that argument (`LJFF()V`), and the tap and both double tap animations
+ * still call it.
  */
 internal object CommentLikeClickFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("Ljava/lang/String;"),
     strings = listOf(COMMENT_LIKE_LOG),
-    custom = { _, classDef -> classDef.superclass == "Landroid/widget/FrameLayout;" },
+    custom = { method, classDef ->
+        classDef.superclass == "Landroid/widget/FrameLayout;" &&
+            method.parameterTypes.map(CharSequence::toString) in COMMENT_LIKE_PARAMETERS
+    },
 )
 
 internal const val PHOTO_COMMENT_DIGG_ASSEM = "Lcom/ss/android/ugc/aweme/comment/photocomment/CommentInnerDiggAssem;"
