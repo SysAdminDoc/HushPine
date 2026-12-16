@@ -134,6 +134,11 @@ public class FeatureGatePresetsTest {
             activity.getFragmentManager().beginTransaction().replace(android.R.id.content, lab).commit();
             activity.getFragmentManager().executePendingTransactions();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
+            // The Lab's own load posts a values-only snapshot, then the whole one. Landing between
+            // the two previews below, it replaced this snapshot and the second preview only
+            // toasted "Still reading" (a busy machine, 2026-12-16). Let it finish first.
+            FeatureGateCatalog.awaitForTests();
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
             var field = FeatureGateLabFragment.class.getDeclaredField("snapshot");
             field.setAccessible(true);
             field.set(lab, new FeatureGateCatalog.Snapshot(List.copyOf(everything.values()), everything, 0, 0, true));
