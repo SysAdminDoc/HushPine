@@ -72,7 +72,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     private static final String NO_MATCHES_SUMMARY = "Try a different word or clear the search. "
             + "Switches from patches you didn't tick in Morphe Manager aren't listed.";
     private static final int REQUEST_DOWNLOAD_PATH_FOLDER = 8841;
-    private static final int HIGHLIGHT_OWNER = 0x7f7f4005;
     private static final String ARG_SECTION = "morphe_settings_section";
     private static final String ARG_HUB = "morphe_settings_hub";
     private static final String ARG_SEARCH = "morphe_settings_search";
@@ -1692,115 +1691,27 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     }
 
     private static void scrollToPreference(ListView list, String key) {
-        scrollToPreference(list, key, true);
+        SettingsRowHighlighter.scrollToPreference(list, key);
     }
 
-    /** A search result's row is flashed; a restart's return row comes back as it was left. */
     private static void scrollToPreference(ListView list, String key, boolean highlight) {
-        if (list == null) return;
-        scrollToPreference(list, key, highlight ? SettingsUi.dp(list.getContext(), 24) : 0, highlight);
+        SettingsRowHighlighter.scrollToPreference(list, key, highlight);
     }
 
-    /** Puts [key]'s row [top] pixels under the list's top edge. */
     private static void scrollToPreference(ListView list, String key, int top, boolean highlight) {
-        if (list == null || list.getAdapter() == null) {
-            return;
-        }
-        for (int position = 0; position < list.getAdapter().getCount(); position++) {
-            Object item = list.getAdapter().getItem(position);
-            if (item instanceof Preference && key.equals(((Preference) item).getKey())) {
-                // Selection skips nonselectable rows outside touch mode, including search
-                // and headings. Scrolling still reveals those rows for accessibility callers.
-                list.setSelectionFromTop(position, top);
-                if (!list.isInTouchMode() && !list.getAdapter().isEnabled(position)) {
-                    int target = position;
-                    list.post(() -> list.smoothScrollToPositionFromTop(target, top, 0));
-                }
-                if (highlight) highlightRow(list, position);
-                return;
-            }
-        }
+        SettingsRowHighlighter.scrollToPreference(list, key, top, highlight);
     }
 
     static void highlightRow(ListView list, int position) {
-        if (list.getAdapter() == null || position < 0 || position >= list.getCount()) return;
-        Object expected = list.getItemAtPosition(position), token = new Object();
-        list.setTag(HIGHLIGHT_OWNER, token);
-        long deadline = android.os.SystemClock.uptimeMillis() + 1000;
-        android.view.ViewTreeObserver observer = list.getViewTreeObserver();
-        observer.addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
-            @Override public boolean onPreDraw() {
-                android.view.ViewTreeObserver current = list.getViewTreeObserver();
-                boolean ownsTarget = list.getTag(HIGHLIGHT_OWNER) == token
-                        && list.isAttachedToWindow() && list.getAdapter() != null
-                        && position < list.getCount() && list.getItemAtPosition(position) == expected;
-                int index = position - list.getFirstVisiblePosition();
-                // A nonselectable destination can still be scrolling into view on this frame.
-                if (ownsTarget && (index < 0 || index >= list.getChildCount())
-                        && android.os.SystemClock.uptimeMillis() < deadline) return true;
-                if (current.isAlive()) current.removeOnPreDrawListener(this);
-                if (list.getTag(HIGHLIGHT_OWNER) != token) return true;
-                list.setTag(HIGHLIGHT_OWNER, null);
-                if (!ownsTarget) return true;
-                if (index < 0 || index >= list.getChildCount()) return true;
-                View row = list.getChildAt(index);
-                if (row == null) return true;
-                clearRowHighlight(row);
-                float scale = android.provider.Settings.Global.getFloat(
-                        list.getContext().getContentResolver(),
-                        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
-                if (scale > 0f) {
-                    RowHighlight owned = new RowHighlight(row, expected);
-                    row.setTag(HIGHLIGHT_OWNER, owned);
-                    owned.flash.setBounds(0, 0, row.getWidth(), row.getHeight());
-                    row.getOverlay().add(owned.flash);
-                    row.postDelayed(() -> {
-                        if (row.getTag(HIGHLIGHT_OWNER) != owned) return;
-                        android.animation.ObjectAnimator fade = android.animation.ObjectAnimator
-                                .ofInt(owned.flash, "alpha", 0x26, 0);
-                        fade.setDuration(600);
-                        fade.addListener(new android.animation.AnimatorListenerAdapter() {
-                            @Override public void onAnimationEnd(android.animation.Animator a) {
-                                owned.clear();
-                            }
-                        });
-                        fade.start();
-                    }, 100);
-                }
-                row.performAccessibilityAction(
-                        android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
-                return true;
-            }
-        });
-        list.invalidate();
+        SettingsRowHighlighter.highlightRow(list, position);
     }
 
     static void clearRowHighlight(View row) {
-        if (row != null && row.getTag(HIGHLIGHT_OWNER) instanceof RowHighlight)
-            ((RowHighlight) row.getTag(HIGHLIGHT_OWNER)).clear();
+        SettingsRowHighlighter.clearRowHighlight(row);
     }
 
     static void clearRecycledHighlight(View row, Object preference) {
-        if (row != null && row.getTag(HIGHLIGHT_OWNER) instanceof RowHighlight
-                && ((RowHighlight) row.getTag(HIGHLIGHT_OWNER)).preference != preference)
-            clearRowHighlight(row);
-    }
-
-    private static final class RowHighlight {
-        final View row;
-        final Object preference;
-        final android.graphics.drawable.ColorDrawable flash =
-                new android.graphics.drawable.ColorDrawable(SettingsUi.accent());
-        RowHighlight(View row, Object preference) {
-            this.row = row;
-            this.preference = preference;
-            flash.setAlpha(0x26);
-        }
-        void clear() {
-            if (row.getTag(HIGHLIGHT_OWNER) != this) return;
-            row.setTag(HIGHLIGHT_OWNER, null);
-            row.getOverlay().remove(flash);
-        }
+        SettingsRowHighlighter.clearRecycledHighlight(row, preference);
     }
 
     /**
@@ -2180,78 +2091,12 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         openInBrowser(activity, ProblemReport.url(facts));
     }
 
-    /** A web page in the reader's browser, in a task of its own so it never opens inside PineDrama's. */
-    static Intent webPageIntent(String url) {
-        return new Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                .addCategory(Intent.CATEGORY_BROWSABLE)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    }
-
-    static void openWebPage(Context context, String url) {
-        if (context == null) return;
-        try {
-            context.startActivity(webPageIntent(url));
-        } catch (ActivityNotFoundException | SecurityException missing) {
-            // No browser, or none switched on. Uncaught, Android's exception would close PineDrama.
-            SettingsActionBanner.showNotice(context, L10n.t(context, "No app on this phone opens web links"));
-        }
-    }
-
-    /**
-     * What Android itself asks to find a browser: a web link with no address on it, which only
-     * an app that opens every link answers. An app that claims one site's links doesn't.
-     */
-    static Intent anyWebPageIntent() {
-        return new Intent(Intent.ACTION_VIEW, Uri.fromParts("https", "", null))
-                .addCategory(Intent.CATEGORY_BROWSABLE);
-    }
-
-    /**
-     * A web page in a browser even when an app claims its address. GitHub's app takes a new-issue
-     * link into its own composer, which keeps the title and drops every field the bug form is
-     * filled through (S25, 2026-10-13), so the report names the browser it goes to: the default
-     * one, or the first that answers when none is the default. With no browser found the link is
-     * left to open the way any other does.
-     */
-    static Intent browserPageIntent(Context context, String url) {
-        Intent page = webPageIntent(url);
-        String browser = browserPackage(context);
-        if (browser != null) page.setPackage(browser);
-        return page;
-    }
-
-    static String browserPackage(Context context) {
-        try {
-            PackageManager packages = context.getPackageManager();
-            Intent anyPage = anyWebPageIntent();
-            String chosen = browserNamed(packages.resolveActivity(anyPage, PackageManager.MATCH_DEFAULT_ONLY));
-            if (chosen != null) return chosen;
-            for (ResolveInfo candidate : packages.queryIntentActivities(anyPage, PackageManager.MATCH_DEFAULT_ONLY)) {
-                String name = browserNamed(candidate);
-                if (name != null) return name;
-            }
-        } catch (RuntimeException unreadable) {
-            // The plain link still opens somewhere.
-        }
-        return null;
-    }
-
-    /** The package that answered, unless it's Android's own chooser standing in for several. */
-    private static String browserNamed(ResolveInfo answer) {
-        if (answer == null || answer.activityInfo == null) return null;
-        String name = answer.activityInfo.packageName;
-        return name == null || "android".equals(name) ? null : name;
-    }
-
-    static void openInBrowser(Context context, String url) {
-        if (context == null) return;
-        try {
-            context.startActivity(browserPageIntent(context, url));
-        } catch (ActivityNotFoundException | SecurityException refused) {
-            // The browser that answered a moment ago is gone or switched off.
-            openWebPage(context, url);
-        }
-    }
+    static Intent webPageIntent(String url) { return SettingsWebLinks.webPageIntent(url); }
+    static void openWebPage(Context context, String url) { SettingsWebLinks.openWebPage(context, url); }
+    static Intent anyWebPageIntent() { return SettingsWebLinks.anyWebPageIntent(); }
+    static Intent browserPageIntent(Context context, String url) { return SettingsWebLinks.browserPageIntent(context, url); }
+    static String browserPackage(Context context) { return SettingsWebLinks.browserPackage(context); }
+    static void openInBrowser(Context context, String url) { SettingsWebLinks.openInBrowser(context, url); }
 
     /**
      * The title of every switch that's on, page by page, for a problem report. Read in English,
@@ -2662,33 +2507,7 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
      * again after each layout until the row has been laid out on screen; later changes keep it.
      */
     private static void scrollUntilLaidOut(ListView list, String key) {
-        long deadline = android.os.SystemClock.uptimeMillis() + 1000;
-        android.view.ViewTreeObserver.OnGlobalLayoutListener listener =
-                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
-            @Override public void onGlobalLayout() {
-                int position = -1;
-                if (list.isAttachedToWindow() && list.getAdapter() != null)
-                    for (int i = 0; i < list.getCount(); i++) {
-                        Object item = list.getItemAtPosition(i);
-                        if (item instanceof Preference && key.equals(((Preference) item).getKey())) {
-                            position = i;
-                            break;
-                        }
-                    }
-                boolean shown = position >= list.getFirstVisiblePosition()
-                        && position <= list.getLastVisiblePosition();
-                if (shown || !list.isAttachedToWindow()
-                        || android.os.SystemClock.uptimeMillis() > deadline) {
-                    android.view.ViewTreeObserver observer = list.getViewTreeObserver();
-                    if (observer.isAlive()) observer.removeOnGlobalLayoutListener(this);
-                    return;
-                }
-                // Before the page's rows reach the adapter there is nothing to scroll to yet. The
-                // row keeps the room above it the first scroll gave it, without a second flash.
-                if (position >= 0) scrollToPreference(list, key, SettingsUi.dp(list.getContext(), 24), false);
-            }
-        };
-        list.getViewTreeObserver().addOnGlobalLayoutListener(listener);
+        SettingsRowHighlighter.scrollUntilLaidOut(list, key);
     }
 
     /** Search consumes Back; expanded categories never create a navigation history. */
