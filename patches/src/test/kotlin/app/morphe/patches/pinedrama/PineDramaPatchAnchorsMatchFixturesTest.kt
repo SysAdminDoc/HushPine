@@ -127,7 +127,7 @@ class PineDramaPatchAnchorsMatchFixturesTest {
             assertTrue("${apk.name}: ${narrowest.single()} is not what the row binds its actions with",
                 row.methods.any { method ->
                     !AccessFlags.STATIC.isSet(method.accessFlags) &&
-                        method.parameterTypes.firstOrNull()?.toString() == narrowest.single()
+                        method.parameterTypes.firstOrNull() == narrowest.single()
                 })
         }
     }

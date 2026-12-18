@@ -16,6 +16,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import org.gradle.api.internal.tasks.testing.filter.DefaultTestFilter
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 /**
  * The moment the bundle says it was built.
@@ -419,6 +420,13 @@ val verifyBouncyCastleBuildGraph = tasks.register("verifyBouncyCastleBuildGraph"
                     "reviewedBouncyCastleRequests or move the pin."
             )
         }
+    }
+}
+
+// Keep Kotlin main and test sources free of deprecation and compiler warning debt.
+tasks.withType<KotlinCompile>().configureEach {
+    compilerOptions {
+        allWarningsAsErrors.set(true)
     }
 }
 
