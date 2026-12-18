@@ -901,27 +901,16 @@ public final class FeedItemsFilter {
     }
 
     /**
-     * The Friends tab, which is its own feed and does not arrive as a FeedItemList. Its
-     * response holds a list of FriendsFeed wrappers, each carrying the video in a real named
-     * {@code aweme} field, and a LIVE card carries a {@code roomStruct} instead. Every
-     * consumer reads that list straight off the field, so it is filtered where the response
-     * is built rather than at any one delivery point.
-     */
-    public static void filterFriendsFeed(Object response) {
-        filterFriendsList(response, "friendFeedData", "FriendsFeedResponse", false);
-    }
-
-    /**
-     * The Friends tab's Reposts list (RepostFeedResponse on 47.4.3), read through its getter
-     * once gson has filled the field. Each RepostFeed entry carries the reposted video in a
-     * real named {@code aweme} field, the same as a Friends card.
+     * The Reposts list (RepostFeedResponse), read through its getter once gson has filled the
+     * field. Each RepostFeed entry carries the reposted video in a real named {@code aweme} field,
+     * and a LIVE card carries a {@code roomStruct} instead.
      */
     public static void filterRepostFeed(Object response) {
-        filterFriendsList(response, "repostFeedData", "RepostFeedResponse", true);
+        filterRepostList(response, "repostFeedData", "RepostFeedResponse");
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    private static void filterFriendsList(Object response, String listField, String source, boolean repostList) {
+    private static void filterRepostList(Object response, String listField, String source) {
         try {
             if (response == null) return;
 
@@ -929,8 +918,7 @@ public final class FeedItemsFilter {
 
             List<IFilter> activeFilters = getActiveFilters(CONTENT_FILTERS);
             boolean hideLive = Settings.HIDE_LIVE.get();
-            boolean mutualsOnly = Settings.FRIENDS_MUTUALS_ONLY.get();
-            if (activeFilters.isEmpty() && !hideLive && !mutualsOnly) {
+            if (activeFilters.isEmpty() && !hideLive) {
                 FeedCapture.noRules(source);
                 return;
             }
@@ -943,15 +931,11 @@ public final class FeedItemsFilter {
             if (capture != null) {
                 capture.rules(activeFilters, null);
                 if (hideLive) capture.addRule("HideLiveCards");
-                if (mutualsOnly) capture.addRule(FriendsMutuals.REASON);
             }
-            String ownId = mutualsOnly ? SignedInUser.id() : null;
             ArrayList kept = new ArrayList(items.size());
             Map<String, Integer> reasonCounts = BaseSettings.DEBUG.get() ? new HashMap<>() : null;
             for (Object entry : items) {
-                String reason = mutualsOnly && !FriendsMutuals.fromMutual(entry, ownId, repostList)
-                        ? FriendsMutuals.REASON
-                        : friendsFeedReason(entry, activeFilters, hideLive);
+                String reason = repostFeedReason(entry, activeFilters, hideLive);
                 if (capture != null) {
                     Aweme video = friendsEntryAweme(entry);
                     String kind = video != null ? "video"
@@ -993,24 +977,22 @@ public final class FeedItemsFilter {
             Logger.printInfo(() -> "[Morphe PineDrama FeedFilter] filter(" + source + "): size "
                 + before + " -> " + after + " (removed=" + (before - after) + ")" + reasons);
         } catch (Throwable throwable) {
-            Logger.printException(() -> "Could not filter the Friends feed", throwable);
+            Logger.printException(() -> "Could not filter the Reposts feed", throwable);
         }
     }
 
-    /** The video a Friends tab or Reposts entry shows, a repost's included. */
+    /** The video a Reposts entry shows. */
     static Aweme friendsEntryAweme(Object entry) {
         if (entry == null) return null;
         Object aweme = Reflect.readField(entry, "aweme");
         return aweme instanceof Aweme ? (Aweme) aweme : null;
     }
 
-    /** Why a Friends tab entry is dropped, or null to keep it. */
-    private static String friendsFeedReason(Object entry, List<IFilter> activeFilters, boolean hideLive) {
+    /** Why a Reposts entry is dropped, or null to keep it. */
+    private static String repostFeedReason(Object entry, List<IFilter> activeFilters, boolean hideLive) {
         if (entry == null) return null;
         Object room = Reflect.readField(entry, "roomStruct");
         if (hideLive && room != null) return "LiveFilter";
-        // A Friends card for a LIVE carries its room and no video, so the Shop switch looks at
-        // the room itself for a LIVE that is selling (#46).
         if (room != null && Settings.HIDE_SHOP.get() && ShopFilter.roomSells(room)) return "ShopFilter";
 
         Aweme aweme = friendsEntryAweme(entry);

@@ -3,10 +3,8 @@ Adds Save cover next to Download when you share a video, so you save the cover o
 Applies to Save the sound as well. Opus makes a smaller file. Opus and MP3 are encoded again from PineDrama's copy, unless it's an MP3 already.	Vale per Salva anche l'audio. Opus crea un file più piccolo. Opus e MP3 vengono ricodificati dalla copia di PineDrama, a meno che non sia già un MP3.
 As PineDrama sent it (M4A or MP3)	Come lo invia PineDrama (M4A o MP3)
 Couldn't add the caption. Saving without it.	Descrizione non aggiunta. Viene salvato senza.
-Importing new history ended Undo for the earlier clear. You can clear the imported history.	L'importazione di una nuova cronologia impedisce di annullare la cancellazione precedente. Puoi cancellare la cronologia importata.
 %1$d setting in that file can't be restored here and was skipped	%1$d impostazione del file non può essere ripristinata qui ed è stata saltata
 %1$d settings in that file can't be restored here and were skipped	%1$d impostazioni del file non possono essere ripristinate qui e sono state saltate
-Import watch history	Importa cronologia di visualizzazione
 Keep the language picked in PineDrama	Mantieni la lingua scelta in PineDrama
 Nothing is playing to speed up	Nessun video in riproduzione da accelerare
 One language code, like en or es. Comments and captions PineDrama translates come out in this language instead of the app's. Leave it empty to keep PineDrama's choice.	Un codice lingua, come en o es. I commenti e le didascalie che PineDrama traduce escono in questa lingua invece che in quella dell'app. Lascialo vuoto per tenere la scelta di PineDrama.
@@ -25,30 +23,13 @@ Translate button in comments	Pulsante Traduci nei commenti
 Adds PineDrama's translate button next to the comment count. One tap translates every comment, and another shows the originals again.	Aggiunge il pulsante Traduci di PineDrama accanto al numero di commenti. Un tocco traduce tutti i commenti, un altro mostra di nuovo gli originali.
 Translate into	Traduci in
 Type one language code here, like en.	Scrivi qui un codice lingua, come en.
-Use this account's PineDrama JSON export, up to %1$s MB and %2$s entries. Dates without a time zone use this phone's time zone.	Usa l'esportazione JSON di PineDrama di questo account, fino a %1$s MB e %2$s voci. Le date senza fuso orario usano quello di questo telefono.
-Sign in to PineDrama before importing watch history.	Accedi a PineDrama prima di importare la cronologia di visualizzazione.
 When PineDrama starts and decides the phone's language changed, it forgets the language you picked in its settings and follows the phone. With this on, your pick stays. Counts from PineDrama's next start.	Quando PineDrama si avvia e decide che la lingua del telefono è cambiata, scarta la lingua che hai scelto nelle sue impostazioni e segue il telefono. Con questa opzione attiva, la tua scelta resta. Vale dal prossimo avvio di PineDrama.
 Write the username and caption on the video	Scrivi nome utente e descrizione sul video
 Writing the caption on the video	Scrittura della descrizione sul video
 Writing the caption on the video: %1$s	Scrittura della descrizione sul video: %1$s
-Your PineDrama account changed. Choose the file again for this account.	Il tuo account PineDrama è cambiato. Scegli di nuovo il file per questo account.
-Reading watch history	Lettura della cronologia
-Importing watch history	Importazione della cronologia
 Reopen HushPine settings, then choose the file	Riapri le impostazioni di HushPine, poi scegli il file
 Couldn't start the import. Try again in a moment.	Impossibile avviare l'importazione. Riprova tra poco.
-Your seen history changed before the import finished. Choose the file again.	La cronologia è cambiata prima del termine dell'importazione. Scegli di nuovo il file.
-Couldn't import watch history. Your saved history is unchanged.	Impossibile importare la cronologia. Quella salvata non è stata modificata.
-%1$s watched video added.	Aggiunto %1$s video visto.
-%1$s watched videos added.	Aggiunti %1$s video visti.
-%1$s entry skipped.	Saltata %1$s voce.
-%1$s entries skipped.	Saltate %1$s voci.
-Skipped entries are invalid, expired, already recorded, or older than the newest %1$s videos.	Le voci saltate non sono valide, sono scadute, sono già salvate o precedono i %1$s video più recenti.
-Watch history was imported for the account that chose the file. Switch back to see it.	La cronologia è stata importata per l'account che ha scelto il file. Torna a quell'account per vederla.
 Couldn't read that file. Choose it again.	Impossibile leggere il file. Sceglilo di nuovo.
-That file is larger than %1$s MB. Choose a smaller watch-history export.	Il file supera i %1$s MB. Scegli un'esportazione della cronologia più piccola.
-That file has more than %1$s watch-history entries.	Il file contiene più di %1$s voci di cronologia.
-That JSON file doesn't contain the supported PineDrama watch history.	Questo file JSON non contiene la cronologia di PineDrama supportata.
-That watch-history file is damaged. Nothing was imported.	Il file della cronologia è danneggiato. Non è stato importato nulla.
 # Settings text, English on the left, Italian on the right, one entry per line, tab separated.
 # Keep %s and %d placeholders, {tokens} and product names as they are.
 # scripts/gen-l10n.py turns this into L10nTranslationsIt.java.
@@ -1600,40 +1581,6 @@ Sleep timer off	Timer spento
 Keep offline videos out of the feed	Tieni i video offline fuori dal feed
 PineDrama slips the videos it saved for offline viewing back into the feed when it can't load enough new ones. This takes them all out. Your offline list stays as it is.	PineDrama rimette nel feed i video che ha salvato per la visione offline quando non riesce a caricarne abbastanza di nuovi. Questo li toglie tutti. La tua lista offline resta com'è.
 About %1$s of storage at this limit	Circa %1$s di spazio con questo limite
-Save seen history to a file	Salva i video visti in un file
-Restore seen history from a file	Ripristina i video visti da un file
-Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	Salva in un file JSON i video visti da @%1$s e quando sono stati guardati. Chi apre il file può vedere questa cronologia di visualizzazione.
-Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Salva in un file JSON i video visti di questo account e quando sono stati guardati. Chi apre il file può vedere questa cronologia di visualizzazione.
-Add a seen-history file saved by HushPine to the videos @%1$s has seen. A video in both keeps the newer date.	Aggiungi un file di cronologia salvato da HushPine ai video visti da @%1$s. Se un video è in entrambi, resta la data più recente.
-Add a seen-history file saved by HushPine to this account's seen videos. A video in both keeps the newer date.	Aggiungi un file di cronologia salvato da HushPine ai video visti di questo account. Se un video è in entrambi, resta la data più recente.
-Sign in to PineDrama before saving or restoring seen history.	Accedi a PineDrama prima di salvare o ripristinare i video visti.
-Saving seen history	Salvataggio dei video visti
-Reading the seen-history file	Lettura del file di cronologia
-Restoring seen history	Ripristino dei video visti
-Saved 1 seen video to the file	1 video visto salvato nel file
-Saved %1$s seen videos to the file	%1$s video visti salvati nel file
-Couldn't save the seen-history file. Try again.	Impossibile salvare il file di cronologia. Riprova.
-Couldn't start the export. Try again in a moment.	Impossibile avviare l'esportazione. Riprova tra un momento.
-Added 1 seen video	Aggiunto 1 video visto
-Added %1$s seen videos	Aggiunti %1$s video visti
-Added 1 seen video.	Aggiunto 1 video visto.
-Added %1$s seen videos.	Aggiunti %1$s video visti.
-%1$s video was already recorded.	%1$s video era già registrato.
-%1$s videos were already recorded.	%1$s video erano già registrati.
-%1$s video was older than Forget seen videos after allows.	%1$s video era più vecchio di quanto consente Dimentica i video visti dopo.
-%1$s videos were older than Forget seen videos after allows.	%1$s video erano più vecchi di quanto consente Dimentica i video visti dopo.
-%1$s video had a date later than this phone's clock.	%1$s video aveva una data successiva all'ora di questo telefono.
-%1$s videos had dates later than this phone's clock.	%1$s video avevano date successive all'ora di questo telefono.
-%1$s video didn't fit in the newest %2$s.	%1$s video non rientrava nei %2$s più recenti.
-%1$s videos didn't fit in the newest %2$s.	%1$s video non rientravano nei %2$s più recenti.
-%1$s older seen video was dropped to keep the newest %2$s.	%1$s video visto più vecchio è stato rimosso per tenere i %2$s più recenti.
-%1$s older seen videos were dropped to keep the newest %2$s.	%1$s video visti più vecchi sono stati rimossi per tenere i %2$s più recenti.
-Couldn't restore seen history. Your saved history is unchanged.	Impossibile ripristinare i video visti. La cronologia salvata non è cambiata.
-That file is larger than %1$s MB. Choose a seen-history file saved by HushPine.	Il file supera %1$s MB. Scegli un file di cronologia salvato da HushPine.
-That file lists more than %1$s videos. Nothing was restored.	Il file contiene più di %1$s video. Non è stato ripristinato nulla.
-That isn't a seen-history file saved by HushPine. For PineDrama's own data export, use Import watch history.	Questo non è un file di cronologia salvato da HushPine. Per l'esportazione dei dati di PineDrama usa Importa cronologia di visualizzazione.
-That file was saved by a newer HushPine. Update HushPine, then try again.	Il file è stato salvato da una versione più recente di HushPine. Aggiorna HushPine e riprova.
-That seen-history file is damaged or was edited. Nothing was restored.	Il file di cronologia è danneggiato o è stato modificato. Non è stato ripristinato nulla.
 Turn off haptics	Disattiva il feedback aptico
 Stop the short vibrations PineDrama plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	Ferma le brevi vibrazioni che PineDrama riproduce sui propri tocchi e gesti. La tastiera e il feedback aptico del telefono restano come sono.
 Turn off screen transitions	Disattiva le transizioni tra schermate

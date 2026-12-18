@@ -1553,40 +1553,6 @@ public class SeenVideoHistoryTest {
         assertThrows(SeenVideoHistory.AccountChanged.class, () -> SeenVideoHistory.snapshot(null));
     }
 
-    /**
-     * Save on one account, restore on another: every video comes back at its own time, the new
-     * account still hides them after a restart, the first account's record is untouched, and a
-     * settings backup carries none of it.
-     */
-    @Test public void aSavedFileRestoresIntoAnotherAccountAndOutlivesARestart() throws Exception {
-        long now = System.currentTimeMillis();
-        insert("7555000000000000011", now - 120_000);
-        insert("7555000000000000012", now - 60_000);
-        SeenVideoHistory.Snapshot snapshot = SeenVideoHistory.snapshot(SeenVideoHistory.captureImportTarget());
-        SeenHistoryFile.Encoded file = SeenHistoryFile.encode(snapshot.videos, snapshot.takenAt);
-        assertEquals(2, file.rows);
-        SeenHistoryFile.Contents contents = SeenHistoryFile.read(new ByteArrayInputStream(file.bytes));
-
-        SignedInUser.idForTests = "restorer";
-        SeenVideoHistory.ImportResult result = importAndWait(SeenVideoHistory.captureImportTarget(),
-                contents.records());
-        assertEquals(SeenVideoHistory.ImportStatus.IMPORTED, result.status);
-        assertEquals(2, result.imported);
-        assertEquals(0, result.skipped);
-        assertEquals(now - 120_000, lastSeen("restorer", "7555000000000000011"));
-        assertEquals(now - 60_000, lastSeen("restorer", "7555000000000000012"));
-
-        resetLoadedMemory();
-        SeenVideoHistory.size();
-        drain();
-        assertTrue(SeenVideoHistory.shouldHide("7555000000000000011"));
-        assertTrue(SeenVideoHistory.shouldHide("7555000000000000012"));
-        assertEquals(now - 120_000, lastSeen(ME, "7555000000000000011"));
-        assertEquals(now - 60_000, lastSeen(ME, "7555000000000000012"));
-        String backup = app.morphe.extension.pinedrama.settings.SettingsBackup.create(false);
-        assertFalse("a settings backup carried a seen video", backup.contains("7555000000000000011"));
-    }
-
     @Test public void aRestoreSaysWhyEachVideoItLeftOutWasLeftOut() throws Exception {
         long now = System.currentTimeMillis();
         insert("21", now - 60_000);

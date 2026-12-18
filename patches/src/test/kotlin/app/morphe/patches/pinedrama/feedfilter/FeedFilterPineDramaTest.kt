@@ -27,7 +27,7 @@ class FeedFilterPineDramaTest {
         val root = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
         val source = File(root, "app/morphe/patches/pinedrama/feedfilter/FeedFilterPatch.kt").readText()
         val missingOnPineDrama = listOf(
-            "FriendsFeedAwemeList", "FriendsFeedSuccess", "FriendsFeedResponse", "InsertCacheWhenPlayLag",
+            "InsertCacheWhenPlayLag",
             "TakoAskBarBind", "TakoAskBarTriggerBind", "Lemon8CardRequest",
         )
         for (name in missingOnPineDrama) {

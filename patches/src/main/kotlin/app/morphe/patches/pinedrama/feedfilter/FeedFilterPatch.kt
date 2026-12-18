@@ -364,40 +364,6 @@ val feedFilterPatch = bytecodePatch(
             )
         }
 
-        // The Friends tab is a separate feed with its own response type, so none of the
-        // hooks above ever see it, and every consumer reads its list straight off the field.
-        // The getter and the success callback carry a response whose fields are filled in;
-        // the constructor only catches the ones the app builds itself, because gson writes
-        // the fields after calling it.
-        optionalOnPineDrama(FriendsFeedAwemeListFingerprint)?.addInstruction(
-            0,
-            "invoke-static/range {p0 .. p0}, " +
-                "$EXTENSION_CLASS_DESCRIPTOR->filterFriendsFeed(Ljava/lang/Object;)V",
-        )
-
-        optionalOnPineDrama(FriendsFeedSuccessFingerprint)?.addInstruction(
-            0,
-            "invoke-static/range {p1 .. p1}, " +
-                "$EXTENSION_CLASS_DESCRIPTOR->filterFriendsFeed(Ljava/lang/Object;)V",
-        )
-
-        optionalOnPineDrama(FriendsFeedResponseFingerprint)?.apply {
-            val returns = implementation!!.instructions.withIndex()
-                .filter { it.value.opcode == Opcode.RETURN_VOID }
-                .map { it.index }
-                .toList()
-            check(returns.isNotEmpty()) {
-                "Feed filter: the Friends feed response constructor does not return."
-            }
-            returns.asReversed().forEach { index ->
-                addInstructionsAtControlFlowLabel(
-                    index,
-                    "invoke-static/range {p0 .. p0}, " +
-                        "$EXTENSION_CLASS_DESCRIPTOR->filterFriendsFeed(Ljava/lang/Object;)V",
-                )
-            }
-        }
-
         val repostFeedData = if (declaredBuild) RepostFeedDataFingerprint.method else RepostFeedDataFingerprint.methodOrNull
         repostFeedData?.addInstruction(
             0,

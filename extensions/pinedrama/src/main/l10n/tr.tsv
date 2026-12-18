@@ -3,10 +3,8 @@ Adds Save cover next to Download when you share a video, so you save the cover o
 Applies to Save the sound as well. Opus makes a smaller file. Opus and MP3 are encoded again from PineDrama's copy, unless it's an MP3 already.	Sesi de kaydet için geçerlidir. Opus daha küçük bir dosya oluşturur. Opus ve MP3, PineDrama'nın kopyasından yeniden kodlanır, ama kopya zaten MP3 ise olduğu gibi kaydedilir.
 As PineDrama sent it (M4A or MP3)	PineDrama'nın gönderdiği gibi (M4A veya MP3)
 Couldn't add the caption. Saving without it.	Açıklama eklenemedi. Açıklamasız kaydediliyor.
-Importing new history ended Undo for the earlier clear. You can clear the imported history.	Yeni geçmişi içe aktarmak önceki temizlemeyi geri alma seçeneğini sonlandırdı. İçe aktarılan geçmişi temizleyebilirsiniz.
 %1$d setting in that file can't be restored here and was skipped	Dosyadaki %1$d ayar burada geri yüklenemedi ve atlandı
 %1$d settings in that file can't be restored here and were skipped	Dosyadaki %1$d ayar burada geri yüklenemedi ve atlandı
-Import watch history	İzleme geçmişini içe aktar
 Keep the language picked in PineDrama	PineDrama'da seçilen dili koru
 Nothing is playing to speed up	Hızlandırılacak bir şey oynatılmıyor
 One language code, like en or es. Comments and captions PineDrama translates come out in this language instead of the app's. Leave it empty to keep PineDrama's choice.	Tek bir dil kodu, örneğin en veya es. PineDrama'nın çevirdiği yorumlar ve açıklamalar uygulamanın dili yerine bu dilde çıkar. PineDrama'nın seçimini korumak için boş bırak.
@@ -25,30 +23,13 @@ Translate button in comments	Yorumlarda çeviri düğmesi
 Adds PineDrama's translate button next to the comment count. One tap translates every comment, and another shows the originals again.	PineDrama'nın çeviri düğmesini yorum sayısının yanına ekler. Bir dokunuş tüm yorumları çevirir, bir dokunuş daha orijinalleri yeniden gösterir.
 Translate into	Şu dile çevir
 Type one language code here, like en.	Buraya tek bir dil kodu yaz, örneğin en.
-Use this account's PineDrama JSON export, up to %1$s MB and %2$s entries. Dates without a time zone use this phone's time zone.	Bu hesabın en fazla %1$s MB ve %2$s kayıt içeren PineDrama JSON dışa aktarımını kullanın. Saat dilimi olmayan tarihler için bu telefonun saat dilimi kullanılır.
-Sign in to PineDrama before importing watch history.	İzleme geçmişini içe aktarmadan önce PineDrama'ya giriş yapın.
 When PineDrama starts and decides the phone's language changed, it forgets the language you picked in its settings and follows the phone. With this on, your pick stays. Counts from PineDrama's next start.	PineDrama açılırken telefonun dilinin değiştiğine karar verirse, ayarlarında seçtiğin dili bırakır ve telefona uyar. Bu açıkken seçimin kalır. PineDrama'nın bir sonraki açılışından itibaren geçerlidir.
 Write the username and caption on the video	Kullanıcı adını ve açıklamayı videonun üzerine yaz
 Writing the caption on the video	Açıklama videonun üzerine yazılıyor
 Writing the caption on the video: %1$s	Açıklama videonun üzerine yazılıyor: %1$s
-Your PineDrama account changed. Choose the file again for this account.	PineDrama hesabınız değişti. Bu hesap için dosyayı yeniden seçin.
-Reading watch history	İzleme geçmişi okunuyor
-Importing watch history	İzleme geçmişi içe aktarılıyor
 Reopen HushPine settings, then choose the file	HushPine ayarlarını yeniden açıp dosyayı seçin
 Couldn't start the import. Try again in a moment.	İçe aktarma başlatılamadı. Biraz sonra yeniden deneyin.
-Your seen history changed before the import finished. Choose the file again.	İçe aktarma bitmeden izleme geçmişiniz değişti. Dosyayı yeniden seçin.
-Couldn't import watch history. Your saved history is unchanged.	İzleme geçmişi içe aktarılamadı. Kayıtlı geçmişiniz değişmedi.
-%1$s watched video added.	%1$s izlenen video eklendi.
-%1$s watched videos added.	%1$s izlenen video eklendi.
-%1$s entry skipped.	%1$s kayıt atlandı.
-%1$s entries skipped.	%1$s kayıt atlandı.
-Skipped entries are invalid, expired, already recorded, or older than the newest %1$s videos.	Atlanan kayıtlar geçersizdir, süresi dolmuştur, zaten kayıtlıdır veya en yeni %1$s videodan eskidir.
-Watch history was imported for the account that chose the file. Switch back to see it.	İzleme geçmişi dosyayı seçen hesap için içe aktarıldı. Görmek için o hesaba geri dönün.
 Couldn't read that file. Choose it again.	Dosya okunamadı. Yeniden seçin.
-That file is larger than %1$s MB. Choose a smaller watch-history export.	Dosya %1$s MB'tan büyük. Daha küçük bir izleme geçmişi dışa aktarımı seçin.
-That file has more than %1$s watch-history entries.	Dosyada %1$s'den fazla izleme geçmişi kaydı var.
-That JSON file doesn't contain the supported PineDrama watch history.	Bu JSON dosyası desteklenen PineDrama izleme geçmişini içermiyor.
-That watch-history file is damaged. Nothing was imported.	İzleme geçmişi dosyası bozuk. Hiçbir şey içe aktarılmadı.
 %1$d already matched	%1$d tanesi zaten eşleşiyor
 %1$d areas were checked and everything they need is here.	%1$d alan kontrol edildi ve ihtiyaç duydukları her şey burada.
 %1$d fields overridden	%1$d alan geçersiz kılındı
@@ -1600,40 +1581,6 @@ Sleep timer off	Uyku zamanlayıcısı kapalı
 Keep offline videos out of the feed	Çevrimdışı videoları akışın dışında tut
 PineDrama slips the videos it saved for offline viewing back into the feed when it can't load enough new ones. This takes them all out. Your offline list stays as it is.	PineDrama yeterince yeni video yükleyemediğinde çevrimdışı izlemek için kaydettiği videoları akışa geri katar. Bu, hepsini çıkarır. Çevrimdışı listen olduğu gibi kalır.
 About %1$s of storage at this limit	Bu sınırda yaklaşık %1$s depolama alanı
-Save seen history to a file	Görülen videoları bir dosyaya kaydet
-Restore seen history from a file	Görülen videoları bir dosyadan geri yükle
-Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	@%1$s hesabının gördüğü videoları ve ne zaman görüldüklerini bir JSON dosyasına kaydet. Dosyayı açan herkes bu izleme geçmişini görebilir.
-Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Bu hesabın gördüğü videoları ve ne zaman görüldüklerini bir JSON dosyasına kaydet. Dosyayı açan herkes bu izleme geçmişini görebilir.
-Add a seen-history file saved by HushPine to the videos @%1$s has seen. A video in both keeps the newer date.	HushPine'in kaydettiği bir geçmiş dosyasını @%1$s hesabının gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
-Add a seen-history file saved by HushPine to this account's seen videos. A video in both keeps the newer date.	HushPine'in kaydettiği bir geçmiş dosyasını bu hesabın gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
-Sign in to PineDrama before saving or restoring seen history.	Görülen videoları kaydetmeden veya geri yüklemeden önce PineDrama'ya giriş yapın.
-Saving seen history	Görülen videolar kaydediliyor
-Reading the seen-history file	Geçmiş dosyası okunuyor
-Restoring seen history	Görülen videolar geri yükleniyor
-Saved 1 seen video to the file	Dosyaya 1 görülen video kaydedildi
-Saved %1$s seen videos to the file	Dosyaya %1$s görülen video kaydedildi
-Couldn't save the seen-history file. Try again.	Geçmiş dosyası kaydedilemedi. Tekrar deneyin.
-Couldn't start the export. Try again in a moment.	Dışa aktarma başlatılamadı. Biraz sonra tekrar deneyin.
-Added 1 seen video	1 görülen video eklendi
-Added %1$s seen videos	%1$s görülen video eklendi
-Added 1 seen video.	1 görülen video eklendi.
-Added %1$s seen videos.	%1$s görülen video eklendi.
-%1$s video was already recorded.	%1$s video zaten kayıtlıydı.
-%1$s videos were already recorded.	%1$s video zaten kayıtlıydı.
-%1$s video was older than Forget seen videos after allows.	%1$s video, Görülen videoları şu süreden sonra unut ayarının izin verdiğinden eskiydi.
-%1$s videos were older than Forget seen videos after allows.	%1$s video, Görülen videoları şu süreden sonra unut ayarının izin verdiğinden eskiydi.
-%1$s video had a date later than this phone's clock.	%1$s videonun tarihi bu telefonun saatinden ileriydi.
-%1$s videos had dates later than this phone's clock.	%1$s videonun tarihi bu telefonun saatinden ileriydi.
-%1$s video didn't fit in the newest %2$s.	%1$s video en yeni %2$s video içine sığmadı.
-%1$s videos didn't fit in the newest %2$s.	%1$s video en yeni %2$s video içine sığmadı.
-%1$s older seen video was dropped to keep the newest %2$s.	En yeni %2$s video korunsun diye %1$s eski görülen video silindi.
-%1$s older seen videos were dropped to keep the newest %2$s.	En yeni %2$s video korunsun diye %1$s eski görülen video silindi.
-Couldn't restore seen history. Your saved history is unchanged.	Görülen videolar geri yüklenemedi. Kayıtlı geçmişiniz değişmedi.
-That file is larger than %1$s MB. Choose a seen-history file saved by HushPine.	Bu dosya %1$s MB'tan büyük. HushPine'in kaydettiği bir geçmiş dosyası seçin.
-That file lists more than %1$s videos. Nothing was restored.	Bu dosyada %1$s videodan fazlası var. Hiçbir şey geri yüklenmedi.
-That isn't a seen-history file saved by HushPine. For PineDrama's own data export, use Import watch history.	Bu, HushPine'in kaydettiği bir geçmiş dosyası değil. PineDrama'nın kendi veri dışa aktarımı için İzleme geçmişini içe aktar'ı kullanın.
-That file was saved by a newer HushPine. Update HushPine, then try again.	Bu dosya HushPine'in daha yeni bir sürümüyle kaydedilmiş. HushPine'i güncelleyip tekrar deneyin.
-That seen-history file is damaged or was edited. Nothing was restored.	Bu geçmiş dosyası bozuk ya da düzenlenmiş. Hiçbir şey geri yüklenmedi.
 Turn off haptics	Dokunsal titreşimi kapat
 Stop the short vibrations PineDrama plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	PineDrama'nın kendi dokunuşlarında ve hareketlerinde çaldığı kısa titreşimleri durdurur. Klavyen ve telefonunun kendi dokunsal titreşimleri olduğu gibi kalır.
 Turn off screen transitions	Ekran geçişlerini kapat

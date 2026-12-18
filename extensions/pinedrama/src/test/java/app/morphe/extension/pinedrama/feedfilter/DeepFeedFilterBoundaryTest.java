@@ -147,9 +147,9 @@ public class DeepFeedFilterBoundaryTest {
     }
 
     public static final class FriendsResponse {
-        public List<FriendEntry> friendFeedData;
+        public List<FriendEntry> repostFeedData;
         FriendsResponse(FriendEntry... items) {
-            friendFeedData = new ArrayList<>(List.of(items));
+            repostFeedData = new ArrayList<>(List.of(items));
         }
     }
 
@@ -342,8 +342,8 @@ public class DeepFeedFilterBoundaryTest {
         assertEquals(List.of(ordinaryFollow), following.mItems);
         FriendEntry ordinaryFriend = new FriendEntry(plain);
         FriendsResponse friends = new FriendsResponse(new FriendEntry(tagged), ordinaryFriend);
-        FeedItemsFilter.filterFriendsFeed(friends);
-        assertEquals(List.of(ordinaryFriend), friends.friendFeedData);
+        FeedItemsFilter.filterRepostFeed(friends);
+        assertEquals(List.of(ordinaryFriend), friends.repostFeedData);
     }
 
     @Test
@@ -560,8 +560,8 @@ public class DeepFeedFilterBoundaryTest {
         FriendsResponse friends = new FriendsResponse(
                 new FriendEntry(new Video("friend-ad", false, 500, "").withRawAd()),
                 ordinaryFriend);
-        FeedItemsFilter.filterFriendsFeed(friends);
-        assertEquals(List.of(ordinaryFriend), friends.friendFeedData);
+        FeedItemsFilter.filterRepostFeed(friends);
+        assertEquals(List.of(ordinaryFriend), friends.repostFeedData);
 
         List<Aweme> nativeInsertion = Arrays.asList(
                 new Video("native-ad", false, 500, "").withRawAd(),

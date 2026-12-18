@@ -349,15 +349,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         }
     }
 
-    public static void openSeenVideoHistoryPicker() {
-        if (activeFragment != null && activeFragment.isAdded()) {
-            ImportSeenVideoHistoryPreference.pickFile(activeFragment);
-        } else {
-            SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen HushPine settings, then choose the file"));
-        }
-    }
-
     /** Import a font file, whose picker answers the page that asked. */
     public static void openImportedFontPicker() {
         if (activeFragment != null && activeFragment.isAdded()) {
@@ -383,16 +374,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         AbstractPreferenceFragment.restartPending.remove(key);
         PineDramaPreferenceFragment open = active();
         if (open != null) open.refreshRestartPending();
-    }
-
-    /** Save or Restore seen history, whose picker answers the page that asked. */
-    public static void openSeenHistoryFilePicker(int request) {
-        if (activeFragment != null && activeFragment.isAdded()) {
-            SeenHistoryFilePreference.pickFile(activeFragment, request);
-        } else {
-            SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen HushPine settings, then choose the file"));
-        }
     }
 
     public static void openDownloadPathFolderPicker(DownloadPathPreference preference) {
@@ -1012,8 +993,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         outState.putInt(SEARCH_POSITION_STATE, searchPosition);
         outState.putInt(SEARCH_OFFSET_STATE, searchOffset);
         outState.putString(SEARCH_POSITION_QUERY_STATE, searchPositionQuery);
-        ImportSeenVideoHistoryPreference.savePickerState(outState);
-        SeenHistoryFilePreference.savePickerState(outState);
         outState.putString(PENDING_DOWNLOAD_PATH_STATE, pendingDownloadPathKey);
         if (searchInput != null) {
             String query = searchInput.getQuery();
@@ -1023,8 +1002,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
 
     @Override public void onActivityCreated(Bundle state) {
         super.onActivityCreated(state);
-        ImportSeenVideoHistoryPreference.restorePickerState(state);
-        SeenHistoryFilePreference.restorePickerState(state);
         if (pendingDownloadPathKey == null && state != null) {
             pendingDownloadPathKey = state.getString(PENDING_DOWNLOAD_PATH_STATE);
         }
@@ -2583,8 +2560,6 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (ImportSeenVideoHistoryPreference.onResult(this, requestCode, resultCode, data)) return;
-        if (SeenHistoryFilePreference.onResult(this, requestCode, resultCode, data)) return;
         if (SettingsBackupPreference.onResult(this, requestCode, resultCode, data)) return;
         if (ImportedFontPreference.onResult(this, requestCode, resultCode, data)) return;
         if (requestCode != REQUEST_DOWNLOAD_PATH_FOLDER) {

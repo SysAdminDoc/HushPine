@@ -28,8 +28,6 @@ source,target
 %1$s day,%1$s 天
 %1$s days,%1$s 天
 %1$s destinations must start with %2$s,%1$s 目的地必须以 %2$s 开头
-%1$s entries skipped.,跳过 %1$s 条目.
-%1$s entry skipped.,%1$s 条目已跳过.
 "%1$s has type %2$s, but the file says %3$s.",%1$s 的类型为 %2$s，但文件显示为 %3$s.
 "%1$s hid everything PineDrama sent, %2$d times in a row. Turn it off if that's not what you wanted.",%1$s 连续 %2$d 次隐藏了 PineDrama 发送的所有内容。如果这不是你想要的，请将其关闭.
 %1$s is a kind of value the Lab can't override.,%1$s 是实验室无法覆盖的一种值.
@@ -52,8 +50,6 @@ source,target
 %1$s more saves waiting,%1$s 更节省等待
 %1$s needs fixing. %2$s.,%1$s 需要修复。 %2$s.
 %1$s of %2$s,%1$s 的 %2$s
-%1$s older seen video was dropped to keep the newest %2$s.,%1$s 旧的观看视频已被删除，以保留最新的 %2$s.
-%1$s older seen videos were dropped to keep the newest %2$s.,%1$s 较旧的观看视频已被删除，以保留最新的 %2$s.
 %1$s picked,%1$s 已选中
 %1$s second,%1$s 第二
 %1$s seconds,%1$s 秒
@@ -61,22 +57,12 @@ source,target
 %1$s times,%1$s次
 %1$s to %2$s,%1$s 至 %2$s
 %1$s video,%1$s 视频
-%1$s video didn't fit in the newest %2$s.,%1$s 视频不适合最新的 %2$s.
-%1$s video had a date later than this phone's clock.,%1$s 视频的日期晚于此手机的时钟.
-%1$s video was already recorded.,%1$s 视频已录制.
-%1$s video was older than Forget seen videos after allows.,%1$s 视频早于允许后忘记看过的视频.
 %1$s videos,%1$s 视频
-%1$s videos didn't fit in the newest %2$s.,%1$s 视频不适合最新的 %2$s.
-%1$s videos had dates later than this phone's clock.,%1$s 视频的日期晚于此手机的时钟.
-%1$s videos were already recorded.,%1$s 视频已录制.
-%1$s videos were older than Forget seen videos after allows.,%1$s 视频早于允许后忘记看过的视频.
 %1$s view per comment,%1$s 每条评论的浏览量
 %1$s view per like,%1$s 每次点赞的观看次数
 %1$s views per comment,每条评论的 %1$s 浏览次数
 %1$s views per like,%1$s 每次点赞的观看次数
 %1$s was rejected. %2$s,%1$s 被拒绝。 %2$s
-%1$s watched video added.,%1$s 已添加观看视频.
-%1$s watched videos added.,%1$s 观看了已添加的视频.
 %1$s were already saved,%1$s 已保存
 %1$s · HushPine's list only,仅 %1$s · HushPine 的列表
 %1$s · current value only,%1$s · 仅当前值
@@ -135,15 +121,9 @@ Activity center (PIA),活动中心（PIA）
 "Add a line along the bottom of a sound's cover while its preview plays, with the time played and the preview's length. Tap or drag it to move through the preview.",在声音试听播放时，沿声音封面底部添加一条线，显示已播放时间和试听时长。点按或拖动它即可在试听中移动.
 Add,添加
 Add a creator,添加创作者
-Add a seen-history file saved by HushPine to the videos @%1$s has seen. A video in both keeps the newer date.,将 HushPine 保存的观看历史文件添加到 @%1$s 看过的视频中。两者中的视频都保留了最新的日期.
-Add a seen-history file saved by HushPine to this account's seen videos. A video in both keeps the newer date.,将 HushPine 保存的观看历史记录文件添加到此账号的观看视频中。两者中的视频都保留了最新的日期.
 "Add a thin line along the bottom of a video story that you can drag to go back or skip ahead. The time shows while you drag, and a tap on it still moves between stories.",沿着视频故事的底部添加一条细线，你可以拖动该细线来返回或向前跳过。拖动时会显示时间，并且点击它仍然会在故事之间移动.
 Add hidden creator,添加隐藏的创建者
 Added %1$s,添加了 %1$s
-Added %1$s seen videos,添加了 %1$s 看过的视频
-Added %1$s seen videos.,添加了 %1$s 看过的视频.
-Added 1 seen video,添加了 1 个看过的视频
-Added 1 seen video.,添加了 1 个看过的视频.
 "Adds Save cover next to Download when you share a video, so you save the cover only when you want it. While this is on, Download saves just the video, even with Save the cover as well on.",分享视频时，在“下载”旁边添加“保存封面”，让你只在需要时保存封面。启用后，“下载”只保存视频，即使“封面也保存下来”已开启.
 "Adds PineDrama's translate button next to the comment count. One tap translates every comment, and another shows the originals again.",在评论计数旁边添加 PineDrama 的翻译按钮。只需轻按一下即可翻译每条评论，再轻按一下即可再次显示原文.
 Ads,广告
@@ -361,7 +341,6 @@ Couldn't confirm unblocking %1$s. Check their profile.,无法确认是否已取�
 Couldn't copy. Use Save build details instead.,无法复制，请改用“保存构建详细信息”.
 Couldn't copy the report. Use Save report instead.,无法复制报告。请改用“保存报告”.
 Couldn't forget the saved videos. Try again.,无法忘记保存的视频。再试一次.
-Couldn't import watch history. Your saved history is unchanged.,无法导入观看历史记录。你保存的历史记录没有改变.
 Couldn't open the file picker to export. Try again.,无法打开要导出的文件选择器。再试一次.
 Couldn't open the file picker to import. Try again.,无法打开要导入的文件选择器。再试一次.
 Couldn't put back the diagnostic data. Try again.,无法恢复诊断数据。再试一次.
@@ -375,18 +354,15 @@ Couldn't remove the imported font. Try again.,无法删除导入的字体。再�
 Couldn't reset the settings. Try again.,无法重置设置。再试一次.
 Couldn't reset this override. Try again.,无法重置此覆盖。再试一次.
 Couldn't restart PineDrama. Close it and open it again.,无法重新启动 PineDrama。关闭它并再次打开它.
-Couldn't restore seen history. Your saved history is unchanged.,无法恢复可见的历史记录。你保存的历史记录没有改变.
 Couldn't restore the settings. Try again.,无法恢复设置。再试一次.
 Couldn't save the change. Try again.,无法保存更改。再试一次.
 Couldn't save the font in PineDrama's storage. Free up some space and try again.,无法将字体保存到 PineDrama 的存储中。释放一些空间并重试.
-Couldn't save the seen-history file. Try again.,无法保存查看的历史记录文件。再试一次.
 Couldn't save the settings backup. Try again.,无法保存设置备份。再试一次.
 Couldn't save these choices. Try again.,无法保存这些选择。再试一次.
 Couldn't save this override. Try again.,无法保存此覆盖。再试一次.
 Couldn't send the feedback. Try again in a moment.,无法发送反馈。稍后再试一次.
 Couldn't save the feed capture. Try again.,无法保存信息流捕获，请重试.
 Couldn't start the Lab change. Try again.,无法开始实验室更改，请重试.
-Couldn't start the export. Try again in a moment.,无法开始导出。稍后再试一次.
 Couldn't start the import. Try again in a moment.,无法开始导入。稍后再试一次.
 Couldn't start the report export. Try again.,无法开始导出报告，请重试.
 Couldn't start the settings change. Try again in a moment.,无法开始设置更改。稍后再试一次.
@@ -722,12 +698,9 @@ HushPine's downloader: %1$s,HushPine 的下载器：%1$s
 Import a font file,导入字体文件
 Import finished,导入完成
 Import loaded values,导入加载的值
-Import watch history,导入观看记录
 Imported %1$d values,导入的 %1$d 值
 Imported %1$d values. The menu can undo it.,已导入 %1$d 个值，可在菜单中撤销.
 Imported: %1$s. Pick another file to replace it.,进口：%1$s。选择另一个文件来替换它.
-Importing new history ended Undo for the earlier clear. You can clear the imported history.,导入新历史记录结束 撤消之前的清除。你可以清除导入的历史记录.
-Importing watch history,导入观看历史记录
 In a chat,在聊天中
 Inbox,收件箱
 Include diagnostic events,包括诊断事件
@@ -1078,8 +1051,6 @@ Quality,品质
 "Quality, speed and auto-advance",质量、速度和自动推进
 Reading,阅读
 Reading the font file,读取字体文件
-Reading the seen-history file,读取查看的历史文件
-Reading watch history,读取腕表历史
 Record,记录
 Record LIVEs you watch,录制你观看的 LIVE
 Record a screen's layout,记录屏幕布局
@@ -1130,9 +1101,7 @@ Restart now,立即重新启动
 Restart pending,重启待定
 Restore failed. Some settings may still be changed.,恢复失败。某些设置可能仍会更改.
 Restore failed. Some settings may still be changed. Use Undo to put them back.,恢复失败。某些设置可能仍会更改。使用撤消将它们放回去.
-Restore seen history from a file,从文件中恢复查看的历史记录
 Restore settings,恢复设置
-Restoring seen history,恢复看到的历史
 Restoring your settings,恢复你的设置
 Resume videos after scrolling,滚动后恢复视频
 Retry,重试
@@ -1171,13 +1140,10 @@ Save photo posts as a video,将照片帖子保存为视频
 Save photos,保存照片
 Save photos or a video?,保存照片或视频?
 Save report,保存报告
-Save seen history to a file,将查看的历史记录保存到文件中
 Save the cover as well,封面也保存下来
 Save the feed capture,保存信息流捕获
 Save the sound as well,也保存声音
 "Save the video's cover picture at the largest size PineDrama has, each time you tap Download. It goes to your photo folder, named after the video.",每次点击“下载”时，以 PineDrama 具有的最大尺寸保存视频的封面图片。它会转到你的照片文件夹，以视频命名.
-"Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.",将 @%1$s 看过的视频以及时间保存到 JSON 文件中。任何打开该文件的人都可以看到该查看历史记录.
-"Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.",将此账号观看的视频以及观看时间保存到 JSON 文件中。任何打开该文件的人都可以看到该查看历史记录.
 Save videos without sound,保存没有声音的视频
 "Save, restore, reset and undo your settings",保存、恢复、重置和撤消你的设置
 Saved,已保存
@@ -1190,9 +1156,7 @@ Saved %1$s of %2$s photos before the story failed,在故事失败之前已保存
 "Saved %1$s of %2$s, the rest ran out of time",已保存 %2$s 的 %1$s，其余时间已用完
 Saved %1$s of %2$s. Try the rest later.,已保存 %1$s/%2$s，其余请稍后再试.
 Saved %1$s original photos,已保存%1$s原始照片
-Saved %1$s seen videos to the file,已将 %1$s 看过的视频保存到文件中
 Saved %1$s videos,已保存 %1$s 视频
-Saved 1 seen video to the file,已将 1 个看过的视频保存到文件中
 Saved one original photo,保存了一张原始照片
 Saved one video,已保存一个视频
 Saved the photos as a video in %1$s,将照片另存为 %1$s 中的视频
@@ -1213,7 +1177,6 @@ Saving %1$s of %2$s: %3$s,保存 %2$s 的 %1$s： %3$s
 Saving %1$s original photos,保存%1$s原始照片
 Saving frames needs Android 7 or newer,保存帧需要 Android 7 或更高版本
 Saving one original photo,保存一张原始照片
-Saving seen history,保存查看的历史记录
 Saving settings backup,保存设置备份
 Saving the cover,保存封面
 Saving the frame,保存框架
@@ -1354,8 +1317,6 @@ Shows PineDrama's text in your phone's font instead of TikTok Sans. Icons and gi
 Shows every emoji in your phone's own emoji font. The newest emoji your phone doesn't have yet may show as a box or in pieces.,以手机自带的表情符号字体显示每个表情符号。你的手机尚未安装的最新表情符号可能会显示为盒子或碎片.
 Shows the Duet and Stitch options even when the creator turned them off. PineDrama may still refuse to accept the result.,即使创建者关闭了 Duet 和 Stitch 选项，也会显示它们。 PineDrama 仍可能拒绝接受结果.
 Shows Add to Story in the share sheet even when the creator turned off content reuse. PineDrama may still refuse to post it.,即使创建者关闭了内容再利用，也会在分享面板上显示“添加到故事”。 PineDrama 仍可能拒绝发布.
-Sign in to PineDrama before importing watch history.,导入观看历史记录之前，请登录 PineDrama.
-Sign in to PineDrama before saving or restoring seen history.,在保存或恢复查看的历史记录之前，请登录 PineDrama.
 Sign in without a passkey,无需密码即可登录
 Skip PineDrama's setup screens,跳过 PineDrama 的设置屏幕
 Skip content warnings,跳过内容警告
@@ -1367,7 +1328,6 @@ Skip content warnings,跳过内容警告
 "Stops the bedtime wind-down, the breathing exercise and the daily limit screen PineDrama puts over the feed. Works only on accounts PineDrama knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when PineDrama says time is up on, the daily limit screen still shows so that switch can work.","停止就寝时间放松、呼吸练习和每日限制屏幕 PineDrama 关闭信息流。仅适用于 PineDrama 知道属于成人的账号。青少年账号以及家长与 Family Pairing 关联的账号请保留。当 PineDrama 说时间到时离开时，每日限制屏幕仍然显示，以便开关可以工作."
 Skip the splash ad,跳过醒目广告
 Skip update checks,跳过更新检查
-"Skipped entries are invalid, expired, already recorded, or older than the newest %1$s videos.",跳过的条目无效、已过期、已录制或早于最新的 %1$s 视频.
 Skipping videos with %1$s,使用 %1$s 跳过视频
 Sleep timer off,睡眠定时器关闭
 Some of these notes are in English.,其中一些注释是英文的.
@@ -1459,30 +1419,23 @@ Tap again to repost,再次点击即可重新发布
 Technical details,技术细节
 "Technical details, %1$s",技术细节，%1$s
 Text sticker words,文字贴纸字
-That JSON file doesn't contain the supported PineDrama watch history.,该 JSON 文件不包含受支持的 PineDrama 观看历史记录.
 That backup was written by a newer HushPine than this one. Nothing was altered.,该备份是由比这个更新的 HushPine 编写的。一切都没有改变.
 That creator is already in the list,该创建者已在列表中
 Skipped a creator pattern that could stall: %1$s,已跳过可能卡住的创作者模式：%1$s
 "That creator pattern could stall the feed, so it wasn't added: %1$s",该创建者模式可能会导致信息流停止，因此未添加它：%1$s
 Skipped a creator pattern that's too long: %1$s,已跳过过长的创作者模式：%1$s
 "That creator pattern is too long, so it wasn't added: %1$s",该创建者模式太长，因此未添加：%1$s
-That file has more than %1$s watch-history entries.,该文件具有超过 %1$s 观看历史记录条目.
-That file is larger than %1$s MB. Choose a seen-history file saved by HushPine.,该文件大于 %1$s MB。选择 HushPine 保存的查看历史记录文件.
 That file is larger than %1$s MB. Choose a smaller font file.,该文件大于 %1$s MB。选择较小的字体文件.
-That file is larger than %1$s MB. Choose a smaller watch-history export.,该文件大于 %1$s MB。选择较小的观看历史记录导出.
 That file is too large to be a settings backup. Nothing was altered.,该文件太大，无法作为设置备份。一切都没有改变.
 That file isn't a font Android can use. Choose a .ttf or .otf file.,该文件不是 Android 可以使用的字体。选择 .ttf 或 .otf 文件.
 "That file isn't a loaded-values export, or it's larger than the Lab accepts",该文件不是加载值导出，或者它大于实验室接受的大小
 "That file isn't readable text, so it may have been damaged in transit. Nothing was altered.",该文件不是可读文本，因此可能在传输过程中已损坏。一切都没有改变.
-That file lists more than %1$s videos. Nothing was restored.,该文件列出了超过 %1$s 个视频。什么都没有恢复.
-"That file was saved by a newer HushPine. Update HushPine, then try again.",该文件由较新的 HushPine 保存。更新 HushPine，然后重试.
 "That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.",该文件夹名称包含 Android 不允许的字符。使用字母、数字、空格或破折号.
 That is %1$d minutes today,今天是 %1$d 分钟
 That is %1$d videos today,这是今天的 %1$d 视频
 That is one minute today,这是今天的一分钟
 That is one video today,这是今天的一个视频
 That isn't a HushPine settings backup. Nothing was altered.,这不是 HushPine 设置备份。一切都没有改变.
-"That isn't a seen-history file saved by HushPine. For PineDrama's own data export, use Import watch history.",这不是 HushPine 保存的可见历史文件。对于 PineDrama 自己的数据导出，请使用导入观察历史记录.
 "That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in PineDrama.",这不是应用程序名称。尝试类似 com.example.downloader 的内容，或者将框留空以继续保存在 PineDrama 中.
 Check the brackets and quotes in this JSON,检查此 JSON 的括号和引号
 That list has too many entries. Keep it to %1$s or fewer.,该列表的条目太多。将其保持在 %1$s 或更少.
@@ -1490,7 +1443,6 @@ That list is too large. Keep it to %1$s KB or less.,该列表太大了。将其�
 That loosens the budget. It waits until %1$s.,这会放松预算。它会等到 %1$s.
 That loosens the lock. It waits until %1$s.,这样锁就松开了。它会等到 %1$s.
 That preset isn't recognized. Choose another.,该预设无法识别。选择另一个.
-That seen-history file is damaged or was edited. Nothing was restored.,该查看历史文件已损坏或已被编辑。什么都没有恢复.
 That settings backup contains a feed rule list larger than HushPine accepts. Nothing was altered.,该设置备份包含的信息流规则列表大于 HushPine 接受的大小。一切都没有改变.
 That settings backup holds a value HushPine can't read. Nothing was altered.,该设置备份保存的值 HushPine 无法读取。一切都没有改变.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.,该设置备份保存的功能门实验室规则多于实验室所占用的规则。一切都没有改变.
@@ -1498,7 +1450,6 @@ That settings backup is damaged or only partly downloaded. Nothing was altered.,
 "That settings backup is incomplete, so it may have been cut short. Nothing was altered.",该设置备份不完整，因此可能已被缩短。一切都没有改变.
 That settings change didn't go through. Nothing was altered.,该设置更改没有完成。一切都没有改变.
 That sticker is in a format HushPine can't read,该贴纸的格式为 HushPine 无法读取
-That watch-history file is damaged. Nothing was imported.,该观看历史文件已损坏。没有进口任何东西.
 The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.,对你帖子的点赞和评论的活动行会离开收件箱。关于他们的通知仍然会到达.
 The Archive row leaves the Inbox. Archived chats are kept.,存档行离开收件箱。存档的聊天记录将被保留.
 The Bulletin board rows PineDrama adds to the Inbox leave the list. Chats and the other rows stay where they are.,公告板行 PineDrama 添加到收件箱离开列表。聊天和其他行保留在原处.
@@ -1733,7 +1684,6 @@ Use system font,使用系统字体
 "%1$s%%","%1$s%%"
 "PineDrama's width","PineDrama 的宽度"
 Use the preset for the region PineDrama reports for your account and its shop too. May affect search.,也对 PineDrama 为你的账号及其商店报告的地区使用预设。可能会影响搜索.
-"Use this account's PineDrama JSON export, up to %1$s MB and %2$s entries. Dates without a time zone use this phone's time zone.",使用此账号的 PineDrama JSON 导出，最多 %1$s MB 和 %2$s 条目。没有时区的日期使用此手机的时区.
 Use value,使用价值
 Use your own offline videos limit,使用你自己的离线视频限制
 "Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.",使用 {creator}、{date} 和 {video_id} 构建名称。以 {creator}/ 开头，将每个创建者放入一个文件夹中。文件结尾已为你添加.
@@ -1774,7 +1724,6 @@ Waiting to record. Go to the screen you want recorded.,等待录制。转到你�
 Waiting to save %1$s files,等待保存 %1$s 文件
 Waiting to save one file,等待保存一个文件
 Waiting to save video,等待保存视频
-Watch history was imported for the account that chose the file. Switch back to see it.,已为选择该文件的账号导入观看历史记录。切换回来看看.
 "WebP, exactly as PineDrama sent it",WebP，与 PineDrama 发送的完全相同
 What PineDrama gets,PineDrama 得到什么
 What gets sent each day.,每天发送什么.
@@ -1807,13 +1756,11 @@ Yes,是的
 You can pick up to %1$s at a time,你一次最多可以领取 %1$s
 YouTube Music didn't open. Open it yourself to search.,YouTube Music 未打开。请自行打开后搜索.
 YouTube Music isn't installed,未安装 YouTube 音乐
-Your PineDrama account changed. Choose the file again for this account.,你的 PineDrama 账号已更改。再次为此账号选择文件.
 Your filters hid everything PineDrama just sent. Most were %1$s.,你的过滤器隐藏了刚刚发送的所有内容 PineDrama。大多数是%1$s.
 "Your filters hid everything PineDrama sent, %1$d times in a row. Most were %2$s.",你的过滤器连续 %1$d 次隐藏了 PineDrama 发送的所有内容。大多数是%2$s.
 "Your network proxy was kept, since a backup can't change it",你的网络代理已保留，因为备份无法更改它
 "Your operator's name, like T-Mobile.",你的运营商名称，例如 T-Mobile.
 "Your operator's numeric code, like 310260.",你的运营商的数字代码，例如 310260.
-Your seen history changed before the import finished. Choose the file again.,在导入完成之前，你看到的历史记录发生了变化。再次选择该文件.
 Your settings,你的设置
 "Zero means no limit. Counts the videos HushPine advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",零意味着没有限制。计算 HushPine 为你提前过去的视频，而不是你自己刷过的视频，并在重建信息流或你更改此数字时重新开始.
 "Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.",零意味着脱离困境的出路始终存在。任何其他数字都是每天工作的次数。一旦用完，保留就会一直保留到新的一天开始。在预算被锁定时被忽略，从而消除了出路.
