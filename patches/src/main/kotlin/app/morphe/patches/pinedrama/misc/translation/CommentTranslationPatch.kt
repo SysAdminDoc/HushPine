@@ -5,9 +5,9 @@
 package app.morphe.patches.pinedrama.misc.translation
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -45,7 +45,7 @@ private object CommentTranslationCompletionFingerprint : Fingerprint(
  * does not take exactly one object would be hooked wrongly rather than not at all. A host that
  * changes any of that stops the build instead of shipping a hook that reads the wrong register.
  */
-private fun BytecodePatchContext.completionCarriers(): List<MutableMethod> {
+private fun completionCarriers(): List<MutableMethod> {
     val carriers = mutableListOf<MutableMethod>()
     val wrongShape = mutableListOf<String>()
     for (match in CommentTranslationCompletionFingerprint.matchAll()) {

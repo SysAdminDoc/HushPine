@@ -7,7 +7,7 @@
 package app.morphe.patches.pinedrama.captchapopup
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.util.addInstruction
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -96,9 +96,8 @@ internal const val SEC_DISMISS = "LIZJ"
  * These types can change kind between builds, and invoke-interface against a class is the same
  * class-load failure the name check exists to prevent.
  */
-context(patchContext: BytecodePatchContext)
 private fun dismissCall(type: String, name: String): String =
-    captchaDismissCall(type, name) { patchContext.classDefByOrNull(it) }
+    captchaDismissCall(type, name) { classDefByOrNull(it) }
 
 @Suppress("unused")
 val hideCaptchaPopupsPatch = bytecodePatch(

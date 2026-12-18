@@ -9,6 +9,7 @@ package app.morphe.patches.pinedrama.interaction.searchsuggestions
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction

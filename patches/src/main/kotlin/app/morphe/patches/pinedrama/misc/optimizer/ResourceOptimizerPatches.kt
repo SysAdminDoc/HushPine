@@ -5,7 +5,10 @@
  */
 package app.morphe.patches.pinedrama.misc.optimizer
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.decode
+import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.pinedrama.misc.diagnostics.BUILD_DETAILS_ASSET
@@ -15,7 +18,7 @@ import app.morphe.patches.pinedrama.misc.diagnostics.buildChoicePatch
 import java.util.Locale
 
 @Suppress("unused")
-val p2pRelayBlockerPatch = rawResourcePatch(
+val p2pRelayBlockerPatch = patch(
     name = "Block P2P video relay",
     description = "Removes the files PineDrama uses to pass videos on to other viewers through " +
         "your phone's internet connection. The app gets about 3.5 MB smaller. It's built in while " +
@@ -34,21 +37,21 @@ val p2pRelayBlockerPatch = rawResourcePatch(
             "lib/armeabi-v7a/libp2plivevdp.so",
         )
         val result = stripVerifiedResources(
-            get("."),
+            resourceFile("."),
             "P2P Relay Blocker",
             emptyList(),
             nativeFiles,
             p2pRelayProfiles,
-            resolveStandaloneFile = { path -> get(path) },
+            resolveStandaloneFile = { path -> resourceFile(path) },
             versionName = packageMetadata.versionName,
         )
-        BuildDetails.stripped(get(BUILD_DETAILS_ASSET), BuildChoice.P2P, result)
+        BuildDetails.stripped(resourceFile(BUILD_DETAILS_ASSET), BuildChoice.P2P, result)
         result.report("P2P Relay Blocker")
     }
 }
 
 @Suppress("unused")
-val languagePackPurgerPatch = rawResourcePatch(
+val languagePackPurgerPatch = patch(
     name = "Remove unused language packs",
     description = "Removes the app languages you don't list in this patch's options, saving " +
         "up to about 26 MB of storage. English is always kept. With no list it keeps them all. " +
@@ -70,12 +73,12 @@ val languagePackPurgerPatch = rawResourcePatch(
 
     execute {
         decode("assets/strings#lang_*")
-        val result = stripVerifiedLanguagePacks(get("."), targetLocales, languageInventories)
+        val result = stripVerifiedLanguagePacks(resourceFile("."), targetLocales, languageInventories)
         if (result.retainedLocales == null) {
             // Build details keep "unverified": nothing here was checked against a reviewed APK.
             println("[Language Pack Purger] Kept every language pack. This APK's set isn't a reviewed one, so none could be removed.")
         } else {
-            BuildDetails.languages(get(BUILD_DETAILS_ASSET), result)
+            BuildDetails.languages(resourceFile(BUILD_DETAILS_ASSET), result)
             if (result.missingLocales.isNotEmpty()) {
                 println(
                     "[Language Pack Purger] This PineDrama has no pack for " +

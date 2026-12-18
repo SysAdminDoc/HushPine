@@ -9,8 +9,8 @@ package app.morphe.patches.pinedrama.interaction.gesture
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
@@ -52,7 +52,7 @@ internal object CoordinateLongPressCallbackFingerprint : Fingerprint(
     parameters = listOf("F", "F"),
 )
 
-internal fun BytecodePatchContext.coordinateLongPressCallbacks(): List<MutableMethod> {
+internal fun coordinateLongPressCallbacks(): List<MutableMethod> {
     val matches = CoordinateLongPressCallbackFingerprint.matchAllOrNull().orEmpty().filter { match ->
         match.originalClassDef.holdsFeedPageParams()
     }

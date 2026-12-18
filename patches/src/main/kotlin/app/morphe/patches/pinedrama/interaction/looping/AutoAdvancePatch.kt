@@ -8,10 +8,10 @@ package app.morphe.patches.pinedrama.interaction.looping
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -83,7 +83,7 @@ private class Registration(
  * read, so every copy is taken. They are required to agree on the strategy type, because two
  * different ones would mean these are not copies of one registration after all.
  */
-private fun BytecodePatchContext.resolveLazyRegistrations(): List<Registration> {
+private fun resolveLazyRegistrations(): List<Registration> {
     val found = mutableListOf<Registration>()
     for (match in LazyRegistrationFingerprint.matchAll()) {
         val method = match.originalMethod

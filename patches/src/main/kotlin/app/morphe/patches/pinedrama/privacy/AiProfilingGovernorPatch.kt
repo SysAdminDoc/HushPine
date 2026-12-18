@@ -4,7 +4,6 @@
  */
 package app.morphe.patches.pinedrama.privacy
 
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -42,7 +41,6 @@ val aiProfilingGovernorPatch = bytecodePatch(
  * The patch's hooks, without its settings row, so a test can put them on a build that carries no
  * extension. With the switch off all three run as PineDrama wrote them.
  */
-context(patchContext: BytecodePatchContext)
 internal fun installAiProfilingSwitch() {
     // No plugin: PineDrama takes its own "not installed" path, so the plugin's start-up (its
     // native libraries, boot executor and real core) never runs and no event is copied to it.

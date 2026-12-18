@@ -5,8 +5,8 @@
 package app.morphe.patches.pinedrama.misc.translation
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.addInstructions
 import app.morphe.util.getReference
@@ -82,7 +82,7 @@ internal fun Method.doNotTranslateReads(listRead: MethodReference): List<Int> {
  * [DO_NOT_TRANSLATE_READS] reads of it, each result in a register a plain invoke can name.
  * Anything else stops the hook before an instruction is added.
  */
-internal fun BytecodePatchContext.hookDoNotAutoTranslate() {
+internal fun hookDoNotAutoTranslate() {
     val listRead = DoNotTranslateListFingerprint.method
     val service = mutableClassDefBy(TRANSLATION_SERVICE)
     val sites = service.methods.map { it to it.doNotTranslateReads(listRead) }.filter { it.second.isNotEmpty() }

@@ -7,8 +7,11 @@
 package app.morphe.patches.pinedrama.interaction.quickactions
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefByStrings
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -80,7 +83,7 @@ internal fun ClassDef.staticIntGetter(): Method? = methods.singleOrNull {
         it.returnType == "I" && it.parameterTypes.isEmpty()
 }
 
-internal fun BytecodePatchContext.resolveLongPressQuickShareGate(): MutableMethod {
+internal fun resolveLongPressQuickShareGate(): MutableMethod {
     val lambdas = classDefByStrings(QUICK_SHARE_KEY)
         .filter { classDef -> classDef.methods.any { it.isQuickShareKeyLambda() } }
         .map { it.type }
@@ -120,7 +123,7 @@ internal fun BytecodePatchContext.resolveLongPressQuickShareGate(): MutableMetho
     return method.alsoReadsLazyInt()
 }
 
-private fun BytecodePatchContext.gateBuilding(lambda: String): MutableMethod {
+private fun gateBuilding(lambda: String): MutableMethod {
     val holders = mutableListOf<String>()
     classDefForEach { classDef -> if (classDef.buildsInClassInit(lambda)) holders += classDef.type }
     val holder = holders.singleOrNull() ?: throw PatchException(

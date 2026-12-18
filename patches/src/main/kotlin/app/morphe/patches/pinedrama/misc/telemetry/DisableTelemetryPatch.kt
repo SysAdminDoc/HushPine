@@ -13,8 +13,8 @@ package app.morphe.patches.pinedrama.misc.telemetry
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
@@ -40,7 +40,6 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/pinedrama/telemetry/DisableTelemetryPatch;"
 
-context(patchContext: BytecodePatchContext)
 private fun Method.returnEarlyIfTelemetryDisabled(disabledInstructions: (register: Int) -> String) {
     val scratchRegister = implementation?.registerCount
         ?: throw PatchException("Cannot guard a method without an implementation: $this")
@@ -48,7 +47,7 @@ private fun Method.returnEarlyIfTelemetryDisabled(disabledInstructions: (registe
 
     val guardedMethod = if (numberOfParameterRegisters == 0) {
         cloneMutable(additionalRegisters = 1).also { clonedMethod ->
-            patchContext.mutableClassDefBy(definingClass).methods.apply {
+            mutableClassDefBy(definingClass).methods.apply {
                 remove(this@returnEarlyIfTelemetryDisabled)
                 add(clonedMethod)
             }

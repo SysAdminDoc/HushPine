@@ -32,9 +32,9 @@ class FeedFilterPineDramaTest {
         )
         for (name in missingOnPineDrama) {
             assertFalse("$name is still required on PineDrama", source.contains("${name}Fingerprint.method"))
-            assertTrue("$name isn't asked for through requiredWhenDeclared", source.contains("requiredWhenDeclared(${name}Fingerprint)?."))
+            assertTrue("$name isn't asked for through optionalOnPineDrama", source.contains("optionalOnPineDrama(${name}Fingerprint)?."))
         }
-        val rightBottom = Regex("""TakoRightBottomInCellEntranceBindFingerprint,[\s\S]*?TakoRightBottomInCellEntranceCreatedFingerprint,[\s\S]*?\.method""")
+        val rightBottom = Regex("""TakoRightBottomInCellEntranceBindFingerprint,[\s\S]*?TakoRightBottomInCellEntranceCreatedFingerprint,[\s\S]*?optionalOnPineDrama\(fingerprint\)""")
             .find(source)?.value.orEmpty()
         assertTrue("the Tako right-bottom entrance block moved", rightBottom.isNotEmpty())
         assertFalse("the Tako right-bottom entrances are still required", Regex("""\b(it|fingerprint)\.method\b""").containsMatchIn(rightBottom))

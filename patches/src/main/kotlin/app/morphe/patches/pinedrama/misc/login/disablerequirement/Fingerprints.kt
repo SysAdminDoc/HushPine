@@ -132,7 +132,7 @@ internal fun noLoginCheck(pick: Method, mode: String): MethodReference {
         (test as OneRegisterInstruction).registerA == (answer as OneRegisterInstruction).registerA &&
         code.branchTarget(pick - 1)?.let { code[it].loadsMode("FORCED_LOGIN", mode) } == true
     if (!shaped) throw PatchException("$PATCH: the mode is no longer picked by one yes or no.")
-    return check!!
+    return check
 }
 
 /** The new user step that opens the sign-in page, unless the page has been shown once before. */

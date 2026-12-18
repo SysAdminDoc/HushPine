@@ -5,8 +5,8 @@
 package app.morphe.patches.pinedrama.misc.translation
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.addInstructions
 import app.morphe.util.getReference
@@ -178,7 +178,7 @@ internal fun MutableMethod.keepTranslationOnVideos() {
  * the lazy and a synchronized getter that stood in for it, 48.2.4 only the lazy), and fails closed
  * when there's none.
  */
-internal fun BytecodePatchContext.hookFeedTranslations() {
+internal fun hookFeedTranslations() {
     val readers = FeedTranslationReverseFingerprint.matchAll().map { it.method }
     if (readers.isEmpty()) {
         throw PatchException("Translate comments: PineDrama's $FEED_TRANSLATION_REVERSE read is not where it was.")
@@ -190,7 +190,7 @@ internal fun BytecodePatchContext.hookFeedTranslations() {
  * Lets the reader bring back the translation rows PineDrama hides on its Language page for some
  * accounts (#143). Fails closed: the page must have its onViewCreated with both gate reads.
  */
-internal fun BytecodePatchContext.hookLanguagePageTranslations() {
+internal fun hookLanguagePageTranslations() {
     val page = mutableClassDefBy(LANGUAGE_PAGE)
     val created = page.methods.filter {
         it.name == "onViewCreated" && it.returnType == "V" &&

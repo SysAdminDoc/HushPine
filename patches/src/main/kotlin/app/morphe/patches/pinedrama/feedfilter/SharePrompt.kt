@@ -7,8 +7,9 @@
 package app.morphe.patches.pinedrama.feedfilter
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.pinedrama.shared.guardAtEntry
 import app.morphe.util.findMutableMethodOf
 import app.morphe.util.getReference
@@ -103,7 +104,7 @@ internal fun detailSharePrompt(detailPanel: ClassDef, shape: Pair<MethodReferenc
  * a profile, a sound or search. Both are required. The trigger's name is `p1` at the first
  * instruction, where nothing jumps, and the range form reads it from any register.
  */
-internal fun BytecodePatchContext.hideSharePrompts() {
+internal fun hideSharePrompts() {
     val sharePrompt = mutableClassDefBy(FULL_FEED_PANEL_DESCRIPTOR)
         .findMutableMethodOf(sharePromptCall(ShareGuideFingerprint.method))
     val promptShape = sharePromptShape(sharePrompt) ?: throw PatchException(

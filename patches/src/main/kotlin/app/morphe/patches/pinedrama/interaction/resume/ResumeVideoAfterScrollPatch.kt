@@ -4,6 +4,8 @@
  */
 package app.morphe.patches.pinedrama.interaction.resume
 
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.util.addInstructionsWithLabels

@@ -238,7 +238,7 @@ internal fun Method.holderCountSites(): HolderCountSites {
                 }
             }
         }
-        val boxedRegister = (boxing as FiveRegisterInstruction).registerC
+        val boxedRegister = boxing.registerC
         if (!carriesViewCount(instructions, predecessors, boxingAt, boxedRegister, mutableSetOf())) {
             throw PatchException("$WHAT: a grid holder count isn't the view count on every path.")
         }

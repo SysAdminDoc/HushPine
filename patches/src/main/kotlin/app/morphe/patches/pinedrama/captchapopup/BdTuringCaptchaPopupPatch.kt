@@ -10,6 +10,7 @@
 package app.morphe.patches.pinedrama.captchapopup
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.patcher.patch.PatchException

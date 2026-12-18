@@ -7,7 +7,9 @@ package app.morphe.patches.pinedrama.misc.navigation
 import app.morphe.Fixtures
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -42,7 +44,7 @@ class OpenOnHomeWrapFixturesTest {
         Fixtures.forEachDeclared { apk ->
             val version = Fixtures.versionOf(apk)
             var checked = false
-            val probe = bytecodePatch(name = "open on home wrap probe") {
+            val probe = patch(name = "open on home wrap probe") {
                 execute {
                     val readerClass = LandingTabOldUserFingerprint.classDef
                     val tabType = readerClass.staticReturnTypes()

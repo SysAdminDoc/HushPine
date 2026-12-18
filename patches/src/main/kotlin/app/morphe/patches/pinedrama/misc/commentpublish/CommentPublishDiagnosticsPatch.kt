@@ -6,6 +6,7 @@ package app.morphe.patches.pinedrama.misc.commentpublish
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
 import app.morphe.patches.pinedrama.misc.settings.registerForBuildDetails
