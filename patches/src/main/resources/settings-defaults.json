@@ -86,10 +86,27 @@
     "Comment sort controls": [
       "comment_sort_controls"
     ],
+    "Comment tools": [
+      "comment_search",
+      "comment_search_folded",
+      "comment_export",
+      "comment_links",
+      "comment_keyword_filter",
+      "comment_blocked_keywords",
+      "comment_blocked_users",
+      "hide_comment_media",
+      "hide_spam_comments",
+      "hide_comment_polls",
+      "hide_comment_reply_previews",
+      "block_from_comment"
+    ],
     "Confirm feed interactions": [
       "confirm_follow",
       "confirm_like",
       "confirm_comment_like"
+    ],
+    "Copy bio and IDs": [
+      "copy_ids"
     ],
     "Copy comments without username": [
       "copy_comments_without_username"
@@ -435,6 +452,13 @@
       "hide_settings_row",
       "settings_as_list"
     ],
+    "Share sheet tools": [
+      "hide_share_channels",
+      "keep_share_repost",
+      "hide_share_actions",
+      "hide_share_not_interested",
+      "hide_share_contacts"
+    ],
     "Show LIVE search": [
       "enable_live_search"
     ],
@@ -443,6 +467,9 @@
       "show_commenter_handle",
       "show_commenter_region",
       "color_commenter_names"
+    ],
+    "Show exact counts": [
+      "show_exact_counts"
     ],
     "Show the progress bar": [
       "show_seekbar",
@@ -501,6 +528,13 @@
       "original_sound_track",
       "hide_no_preferred_subtitle",
       "hide_no_preferred_dub"
+    ],
+    "Subtitle tools": [
+      "caption_text_size",
+      "caption_bottom_offset",
+      "caption_landscape_offset",
+      "caption_font_weight",
+      "caption_background"
     ],
     "Swipe-left controls": [
       "swipe_left_action"
@@ -661,6 +695,12 @@
       "type": "boolean",
       "default": false
     },
+    "block_from_comment": {
+      "field": "BLOCK_FROM_COMMENT",
+      "key": "block_from_comment",
+      "type": "boolean",
+      "default": false
+    },
     "block_installed_apps": {
       "field": "BLOCK_INSTALLED_APPS",
       "key": "block_installed_apps",
@@ -733,11 +773,47 @@
       "type": "boolean",
       "default": false
     },
+    "caption_background": {
+      "field": "CAPTION_BACKGROUND",
+      "key": "caption_background",
+      "type": "string",
+      "default": "default"
+    },
+    "caption_bottom_offset": {
+      "field": "CAPTION_BOTTOM_OFFSET",
+      "key": "caption_bottom_offset",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 300
+    },
+    "caption_font_weight": {
+      "field": "CAPTION_FONT_WEIGHT",
+      "key": "caption_font_weight",
+      "type": "string",
+      "default": "default"
+    },
+    "caption_landscape_offset": {
+      "field": "CAPTION_LANDSCAPE_OFFSET",
+      "key": "caption_landscape_offset",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 300
+    },
     "caption_languages": {
       "field": "CAPTION_LANGUAGES",
       "key": "caption_languages",
       "type": "string",
       "default": ""
+    },
+    "caption_text_size": {
+      "field": "CAPTION_TEXT_SIZE",
+      "key": "caption_text_size",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 48
     },
     "check_saved_videos": {
       "field": "CHECK_SAVED_VIDEOS",
@@ -766,6 +842,48 @@
     "comment_batch_translation": {
       "field": "COMMENT_BATCH_TRANSLATION",
       "key": "comment_batch_translation",
+      "type": "boolean",
+      "default": false
+    },
+    "comment_blocked_keywords": {
+      "field": "COMMENT_BLOCKED_KEYWORDS",
+      "key": "comment_blocked_keywords",
+      "type": "string",
+      "default": ""
+    },
+    "comment_blocked_users": {
+      "field": "COMMENT_BLOCKED_USERS",
+      "key": "comment_blocked_users",
+      "type": "string",
+      "default": ""
+    },
+    "comment_export": {
+      "field": "COMMENT_EXPORT",
+      "key": "comment_export",
+      "type": "boolean",
+      "default": false
+    },
+    "comment_keyword_filter": {
+      "field": "COMMENT_KEYWORD_FILTER",
+      "key": "comment_keyword_filter",
+      "type": "boolean",
+      "default": false
+    },
+    "comment_links": {
+      "field": "COMMENT_LINKS",
+      "key": "comment_links",
+      "type": "boolean",
+      "default": false
+    },
+    "comment_search": {
+      "field": "COMMENT_SEARCH",
+      "key": "comment_search",
+      "type": "boolean",
+      "default": false
+    },
+    "comment_search_folded": {
+      "field": "COMMENT_SEARCH_FOLDED",
+      "key": "comment_search_folded",
       "type": "boolean",
       "default": false
     },
@@ -810,6 +928,12 @@
       "key": "copy_comments_without_username",
       "type": "boolean",
       "default": true
+    },
+    "copy_ids": {
+      "field": "COPY_IDS",
+      "key": "copy_ids",
+      "type": "boolean",
+      "default": false
     },
     "creator_filter_exceptions": {
       "field": "CREATOR_FILTER_EXCEPTIONS",
@@ -1317,9 +1441,27 @@
       "type": "boolean",
       "default": false
     },
+    "hide_comment_media": {
+      "field": "HIDE_COMMENT_MEDIA",
+      "key": "hide_comment_media",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_comment_polls": {
+      "field": "HIDE_COMMENT_POLLS",
+      "key": "hide_comment_polls",
+      "type": "boolean",
+      "default": false
+    },
     "hide_comment_quick_reactions": {
       "field": "HIDE_COMMENT_QUICK_REACTIONS",
       "key": "hide_comment_quick_reactions",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_comment_reply_previews": {
+      "field": "HIDE_COMMENT_REPLY_PREVIEWS",
+      "key": "hide_comment_reply_previews",
       "type": "boolean",
       "default": false
     },
@@ -1587,15 +1729,45 @@
       "type": "boolean",
       "default": false
     },
+    "hide_share_actions": {
+      "field": "HIDE_SHARE_ACTIONS",
+      "key": "hide_share_actions",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_share_channels": {
+      "field": "HIDE_SHARE_CHANNELS",
+      "key": "hide_share_channels",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_share_contacts": {
+      "field": "HIDE_SHARE_CONTACTS",
+      "key": "hide_share_contacts",
+      "type": "boolean",
+      "default": false
+    },
     "hide_share_guide": {
       "field": "HIDE_SHARE_GUIDE",
       "key": "hide_share_guide",
       "type": "boolean",
       "default": false
     },
+    "hide_share_not_interested": {
+      "field": "HIDE_SHARE_NOT_INTERESTED",
+      "key": "hide_share_not_interested",
+      "type": "boolean",
+      "default": false
+    },
     "hide_shop": {
       "field": "HIDE_SHOP",
       "key": "hide_shop",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_spam_comments": {
+      "field": "HIDE_SPAM_COMMENTS",
+      "key": "hide_spam_comments",
       "type": "boolean",
       "default": false
     },
@@ -1704,6 +1876,12 @@
     "keep_pulled_sounds": {
       "field": "KEEP_PULLED_SOUNDS",
       "key": "keep_pulled_sounds",
+      "type": "boolean",
+      "default": false
+    },
+    "keep_share_repost": {
+      "field": "KEEP_SHARE_REPOST",
+      "key": "keep_share_repost",
       "type": "boolean",
       "default": false
     },
@@ -2304,6 +2482,12 @@
     "show_commenter_region": {
       "field": "SHOW_COMMENTER_REGION",
       "key": "show_commenter_region",
+      "type": "boolean",
+      "default": false
+    },
+    "show_exact_counts": {
+      "field": "SHOW_EXACT_COUNTS",
+      "key": "show_exact_counts",
       "type": "boolean",
       "default": false
     },

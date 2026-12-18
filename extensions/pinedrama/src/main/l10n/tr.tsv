@@ -165,6 +165,19 @@ All	Tümü
 All events	Tüm olaylar
 All loaded tabs	Yüklenen tüm sekmeler
 Allow Duet and Stitch anyway	Yine de Düet ve Stitch'e izin ver
+Hide sharing apps	Paylaşım uygulamalarını gizle
+Hide the Share via row.	Şununla paylaş satırını gizle.
+# context: Share sheet page: a switch under Hide sharing apps that keeps PineDrama's Repost button in the hidden Share via row (#622)
+Keep Repost	Yeniden gönder kalsın
+With Hide sharing apps on, Repost stays in the Share via row and only the apps go.	Paylaşım uygulamalarını gizle açıkken Yeniden gönder, Şununla paylaş satırında kalır ve yalnızca uygulamalar gider.
+Hide video actions	Video eylemlerini gizle
+Hide the actions row of the share sheet.	Paylaşım menüsündeki eylemler satırını gizle.
+# context: Share sheet settings row; hides PineDrama's Not interested button from the share sheet's actions row (#580). Not interested is PineDrama's label on that button
+Hide Not interested	İlgilenmiyorum düğmesini gizle
+# context: Summary of Hide Not interested; For You is PineDrama's main feed tab
+Removes Not interested from the share sheet, so a stray press can't change what the feed shows you.	İlgilenmiyorum düğmesini paylaşım menüsünden kaldırır, böylece yanlışlıkla yapılan bir dokunuş akışın sana gösterdiklerini değiştirmez.
+Hide the Send to row	Şuraya gönder satırını gizle
+Hide the row of friends at the top of the share sheet.	Paylaşım menüsünün üstündeki arkadaşlar satırını gizle.
 Allow Add to Story anyway	Yine de Hikâyeye Ekle'ye izin ver
 Allow screenshots and Circle to Search	Ekran görüntüsüne ve Circle to Search'e izin ver
 Allow storage for PineDrama to save profile pictures	Profil fotoğrafları için depolama izni ver
@@ -1809,6 +1822,30 @@ Puts your time zone after the time to the second, like EDT.	Saniyesine kadar gö
 Short date	Kısa tarih
 Writes the date before the time to the second the short way your language does, like 10/7/25.	Saniyesine kadar gösterilen saatten önceki tarihi dilinin kısa biçimiyle yazar, örneğin 7.10.2025.
 Color commenter names	Yorum yapanların adlarını renklendir
+Search within comments	Yorumların içinde ara
+Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.	Bu videoda zaten yüklenmiş yorumları kelimeyle veya kullanıcı adıyla bulan bir arama kutusu ekler. Tüm PineDrama'da arama yapmaz.
+Fold the search into a button	Aramayı bir düğmeye katla
+Shows a search button at the top left of the comments instead of the box, so the comments get that room back. Tap it to search, and tap it again to put the box away. Search within comments must be on.	Kutu yerine yorumların sol üstünde bir arama düğmesi gösterir, böylece o alan yorumlara geri döner. Aramak için ona dokun, kutuyu kaldırmak için yeniden dokun. “Yorumların içinde ara” açık olmalı.
+Export comments	Yorumları dışa aktar
+Adds Export CSV and Export JSON buttons under the search box, so Search within comments must be on. They save the comments loaded so far to a file you pick, and load every reply under them first.	Arama kutusunun altına Export CSV ve Export JSON düğmelerini ekler, bu yüzden “Yorumların içinde ara” açık olmalı. Şimdiye kadar yüklenen yorumları seçtiğin bir dosyaya kaydederler ve önce altlarındaki tüm yanıtları yüklerler.
+Links in comments open	Yorumlardaki bağlantıların açılacağı yer
+A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.	Birinin yoruma bıraktığı web adresine, elle kopyalamak yerine dokunulabilir. Yorumun başka bir yerine dokunmak yine eskiden ne yapıyorsa onu yapar.
+Filter comments by keyword	Yorumları anahtar kelimeye göre filtrele
+Hide comments that contain any of the words below, or that come from the accounts below.	Aşağıdaki kelimelerden herhangi birini içeren veya aşağıdaki hesaplardan gelen yorumları gizle.
+Blocked comment words	Engellenen yorum kelimeleri
+Separate words with commas. A comment is hidden if it contains any of them. Capital letters don't matter. Write "a" & "b" to need both phrases, or "a" !& "b" to need the first without the second.	Kelimeleri virgülle ayır. İçinde bunlardan biri geçen yorum gizlenir. Büyük küçük harf fark etmez. İki ifadenin de olması için "a" & "b", birincinin olup ikincinin olmaması için "a" !& "b" yaz.
+Hidden commenters	Gizlenen yorumcular
+Separate usernames or display names with commas. Their comments are hidden.	Kullanıcı adlarını veya görünen adları virgülle ayır. Yorumları gizlenir.
+Hide picture comments	Görselli yorumları gizle
+Hide comments made of an image or a sticker instead of words.	Kelimeler yerine bir görselden veya çıkartmadan oluşan yorumları gizle.
+Hide spam comments	Spam yorumları gizle
+Hide comments that send you to a profile, a bio link, a website or a messenger, or offer free followers. Your own comments stay, and so do the creator's and the ones they pinned or liked.	Seni bir profile, biyografideki bir bağlantıya, bir siteye veya bir mesajlaşma uygulamasına yönlendiren ya da ücretsiz takipçi vaat eden yorumları gizle. Kendi yorumların kalır, içerik üreticisinin yorumları ve onun sabitlediği veya beğendiği yorumlar da kalır.
+Hide comment polls	Yorum anketlerini gizle
+Hide voting cards and poll results above the comments, including polls that have ended.	Yorumların üzerindeki oylama kartlarını ve anket sonuçlarını, sona ermiş anketler dahil gizle.
+Hide reply previews	Yanıt önizlemelerini gizle
+Don't open a reply under each comment. View replies still shows all of them.	Her yorumun altında bir yanıt açık gelmesin. Yanıtları görüntüle yine hepsini gösterir.
+Thumbs down blocks the commenter	Aşağı başparmak yorumu yazanı engeller
+The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.	Her yorumdaki aşağı başparmak, beğenmemek yerine yorumu yazanı engeller. Yorumları hemen listeden kalkar ve ardından bir geri alma şeridi çıkar.
 Give each commenter's name a color of its own, the same one every time you see that account, so a long thread is easier to follow.	Yorum yapan herkesin adına kendine ait bir renk ver. O hesabı her gördüğünde aynı renk olur, böylece uzun bir yorum dizisini takip etmek kolaylaşır.
 # context: a switch on the Comments page. Language, Settings and privacy and App language are PineDrama's own labels: its language page, the menu that page sits in, and the page's first row
 Bring back PineDrama's translation	PineDrama'nın çevirisini geri getir
@@ -1998,3 +2035,37 @@ Stop the bubble that asks you to share a video with friends after you like it.	B
 # context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
 Clean full screen	Temiz tam ekran
 In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	Tam ekranda sonraki videoya geri sayımı ve her yeni bölümün üstündeki başlığı gizler. Temiz ekranda alt çubuk yalnızca videoya dokununca görünür, Android'in durum ve gezinme çubukları da gizlenir.
+Captions	Altyazılar
+Caption text size	Altyazı metin boyutu
+Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	PineDrama'nın boyutu için 0, ya da %1$d ile %2$d arasında bir değer kullan. Bir sonraki altyazıya uygulanır.
+PineDrama's size	PineDrama'nın boyutu
+%1$s point	%1$s punto
+%1$s points	%1$s punto
+Caption height	Altyazı yüksekliği
+Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Telefon dikken konuşma altyazılarını PineDrama'nın konumunun üstüne kaldırır. PineDrama'nın konumu için 0, en fazla %1$d kullan.
+Caption height in landscape	Yatayda altyazı yüksekliği
+Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Telefon yatayken konuşma altyazılarını PineDrama'nın konumunun üstüne kaldırır. PineDrama'nın konumu için 0, en fazla %1$d kullan.
+Caption boldness	Altyazı kalınlığı
+Light	İnce
+Normal	Normal
+Medium	Orta
+Semi-bold	Yarı kalın
+Bold	Kalın
+Extra bold	Ekstra kalın
+Caption background	Altyazı arka planı
+Transparent	Saydam
+Dark	Koyu
+Black	Siyah
+Copy bio and IDs	Biyografiyi ve kimlikleri kopyala
+Bio copied	Biyografi kopyalandı
+Username copied	Kullanıcı adı kopyalandı
+User ID copied	Kullanıcı kimliği kopyalandı
+Video ID copied	Video kimliği kopyalandı
+Name copied	Ad kopyalandı
+Copy name	Adı kopyala
+Copy username	Kullanıcı adını kopyala
+Copy user ID	Kullanıcı kimliğini kopyala
+Copy video ID	Video kimliğini kopyala
+Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Bir biyografiyi kopyalamak için üzerine uzun bas. Bir profilin paylaşım menüsüne adını, kullanıcı adını ve kullanıcı kimliğini kopyalayan düğmeler, bir videonunkine de video kimliğini kopyalayan bir düğme eklenir.
+Show exact counts	Tam sayıları göster
+Show counts as full numbers, like 1,234,567 instead of 1.2M.	Sayıları tam olarak gösterir, örneğin 1.2M yerine 1.234.567.

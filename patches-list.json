@@ -1250,6 +1250,154 @@
       ]
     },
     {
+      "name": "Comment tools",
+      "description": "Hides comments with words you pick or from accounts you pick, and adds a search box for a video's comments. It can also make links tappable and block a commenter from the thumbs down. Starts off. Turn it on in HushPine settings > Comments.",
+      "category": "Comments",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "comment_search",
+          "title": "Default: comment search",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_search_folded",
+          "title": "Default: comment search folded",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_export",
+          "title": "Default: comment export",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_links",
+          "title": "Default: comment links",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_keyword_filter",
+          "title": "Default: comment keyword filter",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_blocked_keywords",
+          "title": "Default: comment blocked keywords",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "comment_blocked_users",
+          "title": "Default: comment blocked users",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "hide_comment_media",
+          "title": "Default: hide comment media",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_spam_comments",
+          "title": "Default: hide spam comments",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_comment_polls",
+          "title": "Default: hide comment polls",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_comment_reply_previews",
+          "title": "Default: hide comment reply previews",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "block_from_comment",
+          "title": "Default: block from comment",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Confirm feed interactions",
       "description": "Asks for a second tap before Follow or a like goes through, so a stray tap doesn't count. Starts off. Turn it on in HushPine settings > Feed screen.",
       "category": "Interaction",
@@ -1308,6 +1456,55 @@
         {
           "key": "confirm_comment_like",
           "title": "Default: confirm comment like",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Copy bio and IDs",
+      "description": "Lets you long-press a bio to copy it, and adds share sheet buttons that copy a display name, username, user ID or video ID. Starts off. Turn it on in HushPine settings > App.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "copy_ids",
+          "title": "Default: copy ids",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -6409,6 +6606,91 @@
       ]
     },
     {
+      "name": "Share sheet tools",
+      "description": "Lets you hide the sharing apps, PineDrama's actions row, Not interested and the Send to row from the share sheet. Starts off. Turn it on in HushPine settings > Share sheet.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hide_share_channels",
+          "title": "Default: hide share channels",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "keep_share_repost",
+          "title": "Default: keep share repost",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_share_actions",
+          "title": "Default: hide share actions",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_share_not_interested",
+          "title": "Default: hide share not interested",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_share_contacts",
+          "title": "Default: hide share contacts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Show LIVE search",
       "description": "Adds PineDrama's search button inside the LIVE section where PineDrama supports it, so you can look for LIVEs. Starts off. Turn it on in HushPine settings > App.",
       "category": "Search",
@@ -6524,6 +6806,55 @@
         {
           "key": "color_commenter_names",
           "title": "Default: color commenter names",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Show exact counts",
+      "description": "Shows likes, comments and other counts as full numbers, like 1,234,567 instead of 1.2M. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "show_exact_counts",
+          "title": "Default: show exact counts",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -7357,6 +7688,91 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subtitle tools",
+      "description": "Lets you make captions bigger or bolder, lift them higher, and change their background. Starts off. Set it up in HushPine settings > Feed screen.",
+      "category": "Playback",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "caption_text_size",
+          "title": "Default: caption text size",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
+          "values": null
+        },
+        {
+          "key": "caption_bottom_offset",
+          "title": "Default: caption bottom offset",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
+          "values": null
+        },
+        {
+          "key": "caption_landscape_offset",
+          "title": "Default: caption landscape offset",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
+          "values": null
+        },
+        {
+          "key": "caption_font_weight",
+          "title": "Default: caption font weight",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "default",
+          "values": null
+        },
+        {
+          "key": "caption_background",
+          "title": "Default: caption background",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "default",
           "values": null
         }
       ]

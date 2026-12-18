@@ -203,6 +203,19 @@ All	Все
 All events	Все события
 All loaded tabs	Все загруженные вкладки
 Allow Duet and Stitch anyway	Всё равно разрешить Дуэт и Stitch
+Hide sharing apps	Скрывать приложения для «Поделиться»
+Hide the Share via row.	Скрывать строку «Поделиться через».
+# context: Share sheet page: a switch under Hide sharing apps that keeps PineDrama's Repost button in the hidden Share via row (#622)
+Keep Repost	Оставлять «Репост»
+With Hide sharing apps on, Repost stays in the Share via row and only the apps go.	Когда включено «Скрывать приложения для «Поделиться»», «Репост» остаётся в строке «Поделиться через», а уходят только приложения.
+Hide video actions	Скрывать действия под видео
+Hide the actions row of the share sheet.	Скрывать строку действий в меню «Поделиться».
+# context: Share sheet settings row; hides PineDrama's Not interested button from the share sheet's actions row (#580). Not interested is PineDrama's label on that button
+Hide Not interested	Скрывать «Не интересно»
+# context: Summary of Hide Not interested; For You is PineDrama's main feed tab
+Removes Not interested from the share sheet, so a stray press can't change what the feed shows you.	Убирает «Не интересно» из меню «Поделиться», чтобы случайное нажатие не меняло то, что показывает вам лента.
+Hide the Send to row	Скрывать строку «Отправить»
+Hide the row of friends at the top of the share sheet.	Скрывать строку друзей вверху меню «Поделиться».
 Allow Add to Story anyway	Всё равно разрешить «Добавить в историю»
 Allow screenshots and Circle to Search	Разрешить скриншоты и Circle to Search
 Allow storage for PineDrama to save profile pictures	Дайте доступ к памяти для сохранения фото профиля
@@ -1971,6 +1984,30 @@ Puts your time zone after the time to the second, like EDT.	Добавляет �
 Short date	Короткая дата
 Writes the date before the time to the second the short way your language does, like 10/7/25.	Пишет дату перед временем до секунды так коротко, как принято в вашем языке, например 07.10.2025.
 Color commenter names	Цветные имена комментаторов
+Search within comments	Поиск по комментариям
+Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.	Добавляет поле поиска, которое находит уже загруженные комментарии к этому видео по словам или имени пользователя. По всему PineDrama оно не ищет.
+Fold the search into a button	Свернуть поиск в кнопку
+Shows a search button at the top left of the comments instead of the box, so the comments get that room back. Tap it to search, and tap it again to put the box away. Search within comments must be on.	Показывает кнопку поиска слева вверху комментариев вместо поля, и комментариям возвращается это место. Нажмите её, чтобы искать, и нажмите ещё раз, чтобы убрать поле. «Поиск по комментариям» должен быть включён.
+Export comments	Экспорт комментариев
+Adds Export CSV and Export JSON buttons under the search box, so Search within comments must be on. They save the comments loaded so far to a file you pick, and load every reply under them first.	Добавляет под полем поиска кнопки Export CSV и Export JSON, поэтому «Поиск по комментариям» должен быть включён. Они сохраняют в выбранный вами файл комментарии, загруженные на данный момент, и сначала подгружают все ответы к ним.
+Links in comments open	Ссылки в комментариях открываются
+A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.	По веб-адресу, оставленному кем-то в комментарии, можно нажать, вместо того чтобы копировать его вручную. Нажатие в любом другом месте комментария работает как раньше.
+Filter comments by keyword	Фильтровать комментарии по ключевому слову
+Hide comments that contain any of the words below, or that come from the accounts below.	Скрывать комментарии, содержащие любое из слов ниже, или оставленные указанными ниже аккаунтами.
+Blocked comment words	Заблокированные слова в комментариях
+Separate words with commas. A comment is hidden if it contains any of them. Capital letters don't matter. Write "a" & "b" to need both phrases, or "a" !& "b" to need the first without the second.	Разделяйте слова запятыми. Комментарий скрывается, если содержит любое из них. Регистр букв не важен. Напишите "a" & "b", чтобы требовались обе фразы, или "a" !& "b", чтобы требовалась первая без второй.
+Hidden commenters	Скрытые комментирующие
+Separate usernames or display names with commas. Their comments are hidden.	Разделяйте имена пользователей или отображаемые имена запятыми. Их комментарии скрываются.
+Hide picture comments	Скрывать комментарии-картинки
+Hide comments made of an image or a sticker instead of words.	Скрывать комментарии в виде картинки или стикера вместо слов.
+Hide spam comments	Скрывать спам в комментариях
+Hide comments that send you to a profile, a bio link, a website or a messenger, or offer free followers. Your own comments stay, and so do the creator's and the ones they pinned or liked.	Скрывать комментарии, которые зовут в профиль, по ссылке из био, на сайт или в мессенджер или обещают бесплатных подписчиков. Ваши комментарии остаются, как и комментарии автора и те, что он закрепил или лайкнул.
+Hide comment polls	Скрывать опросы в комментариях
+Hide voting cards and poll results above the comments, including polls that have ended.	Скрывать карточки голосования и результаты опросов над комментариями, включая уже завершённые опросы.
+Hide reply previews	Скрывать превью ответов
+Don't open a reply under each comment. View replies still shows all of them.	Не раскрывать ответ под каждым комментарием. Кнопка просмотра ответов по-прежнему показывает все.
+Thumbs down blocks the commenter	Палец вниз блокирует автора комментария
+The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.	Палец вниз на любом комментарии блокирует автора комментария вместо того, чтобы выразить «не нравится». Его комментарии сразу исчезают из списка, затем появляется баннер отмены.
 Give each commenter's name a color of its own, the same one every time you see that account, so a long thread is easier to follow.	Давать имени каждого автора комментария свой цвет, всегда один и тот же для этого аккаунта, чтобы за длинной веткой было легче следить.
 # context: a switch on the Comments page. Language, Settings and privacy and App language are PineDrama's own labels: its language page, the menu that page sits in, and the page's first row
 Bring back PineDrama's translation	Вернуть перевод PineDrama
@@ -2160,3 +2197,40 @@ Stop the bubble that asks you to share a video with friends after you like it.	�
 # context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
 Clean full screen	Чистый полноэкранный режим
 In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	В полноэкранном режиме скрывает обратный отсчёт до следующего видео и название поверх каждой новой серии. В режиме «Чистый вид» нижняя панель появляется только после касания видео, а строка состояния и панель навигации Android скрываются.
+Captions	Субтитры
+Caption text size	Размер текста субтитров
+Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	Используйте 0 для размера PineDrama или значение от %1$d до %2$d. Применяется к следующему субтитру.
+PineDrama's size	Размер PineDrama
+%1$s point	%1$s балл
+%1$s points	%1$s баллов
+%1$s points|one	%1$s балл
+%1$s points|few	%1$s балла
+%1$s points|many	%1$s баллов
+Caption height	Высота субтитров
+Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Поднимает субтитры над местом PineDrama, когда телефон стоит вертикально. Укажите 0 для места PineDrama или до %1$d.
+Caption height in landscape	Высота субтитров в горизонтальном положении
+Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Поднимает субтитры над местом PineDrama, когда телефон лежит горизонтально. Укажите 0 для места PineDrama или до %1$d.
+Caption boldness	Жирность субтитров
+Light	Тонкая
+Normal	Обычная
+Medium	Средняя
+Semi-bold	Полужирная
+Bold	Жирная
+Extra bold	Сверхжирная
+Caption background	Фон субтитров
+Transparent	Прозрачный
+Dark	Тёмный
+Black	Чёрный
+Copy bio and IDs	Копировать био и ID
+Bio copied	Био скопировано
+Username copied	Имя пользователя скопировано
+User ID copied	ID пользователя скопирован
+Video ID copied	ID видео скопирован
+Name copied	Имя скопировано
+Copy name	Копировать имя
+Copy username	Копировать имя пользователя
+Copy user ID	Копировать ID пользователя
+Copy video ID	Копировать ID видео
+Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Нажмите и удерживайте био, чтобы скопировать его. В меню «Поделиться» профиля появляются кнопки для копирования имени, имени пользователя и ID пользователя, а в меню видео кнопка для копирования ID видео.
+Show exact counts	Показывать точные числа
+Show counts as full numbers, like 1,234,567 instead of 1.2M.	Показывает числа полностью, например 1 234 567 вместо 1.2M.

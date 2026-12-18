@@ -84,6 +84,23 @@ public class CommentDislikeGestureTest {
                 View.IMPORTANT_FOR_ACCESSIBILITY_AUTO, cell.icon.getImportantForAccessibility());
     }
 
+    @Test public void theBindCanHandOverTheCommentItself() {
+        // Comment tools reads the comment straight off the bound item and hands that over, not
+        // the state holder the translation branch fills. A comment with no translation offered
+        // never reaches that branch, so the holder's scan alone left those rows untouched.
+        Cell cell = cell();
+        Comment comment = new Comment("uid-direct");
+        CommentTools.registerCommentCell(cell.itemView, comment);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Map<View, Object> cells = ReflectionHelpers.getStaticField(CommentTools.class, "CELL_COMMENTS");
+        synchronized (cells) {
+            assertTrue("the row was never tied to the comment it was handed", cells.get(cell.itemView) == comment);
+        }
+        assertTrue("the thumbs down was never taken over", pressLands(cell.button));
+        assertEquals("Block this commenter", String.valueOf(cell.button.getContentDescription()));
+    }
+
     @Test public void aFullWorkerQueueReportsFailureAndTheSameControlCanRetry() throws Exception {
         Utils.awaitBackgroundTasksForTests();
         Shadows.shadowOf(Looper.getMainLooper()).idle();

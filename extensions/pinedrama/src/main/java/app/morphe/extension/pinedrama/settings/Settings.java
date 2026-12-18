@@ -888,6 +888,15 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_INSERTED_CARDS = new BooleanSetting("hide_inserted_cards", FALSE, true);
     /** The share button's prompt to send a video to friends, raised by a like among others. Read at each prompt. */
     public static final BooleanSetting HIDE_SHARE_GUIDE = new BooleanSetting("hide_share_guide", FALSE);
+    // Share sheet tools, read each time the share model is built. Hushfeed's keys.
+    public static final BooleanSetting HIDE_SHARE_CHANNELS = new BooleanSetting("hide_share_channels", FALSE);
+    public static final BooleanSetting KEEP_SHARE_REPOST =
+            new BooleanSetting("keep_share_repost", FALSE, false, Setting.parent(HIDE_SHARE_CHANNELS));
+    public static final BooleanSetting HIDE_SHARE_ACTIONS = new BooleanSetting("hide_share_actions", FALSE);
+    public static final BooleanSetting HIDE_SHARE_NOT_INTERESTED = new BooleanSetting("hide_share_not_interested", FALSE);
+    public static final BooleanSetting HIDE_SHARE_CONTACTS = new BooleanSetting("hide_share_contacts", FALSE);
+    // Copy bio and IDs: a bio's long press and the share sheet's copy buttons, read at each bind.
+    public static final BooleanSetting COPY_IDS = new BooleanSetting("copy_ids", FALSE);
     public static final BooleanSetting HIDE_PLAYLIST_VIDEOS = new BooleanSetting("hide_playlist_videos", FALSE, true);
     // TikTok Subs posts only subscribers can watch (#219), on the feed and on profile grids.
     public static final BooleanSetting HIDE_SUBSCRIBER_ONLY = new BooleanSetting("hide_subscriber_only", FALSE, true);
@@ -979,6 +988,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_LIVE_RING = new BooleanSetting("hide_live_ring", FALSE);
     // A creator's profile picture opens their Story before their LIVE, the next tap the LIVE.
     public static final BooleanSetting OPEN_STORY_OVER_LIVE = new BooleanSetting("open_story_over_live", FALSE);
+    // Show exact counts, read each time PineDrama formats a count.
+    public static final BooleanSetting SHOW_EXACT_COUNTS = new BooleanSetting("show_exact_counts", FALSE);
     // Enable voice comments, in the default selection with this off. A restart, since PineDrama may
     // keep the answer for a comment box it has already built.
     public static final BooleanSetting ENABLE_VOICE_COMMENTS = new BooleanSetting("enable_voice_comments", FALSE, true);

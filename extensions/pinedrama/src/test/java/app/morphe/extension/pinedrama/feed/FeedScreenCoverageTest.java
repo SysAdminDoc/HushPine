@@ -95,6 +95,8 @@ public class FeedScreenCoverageTest {
     static final Set<String> WAITING_FOR_A_DEVICE = Set.of(
             "hide_feed_search_button", "hide_playlist_bar", "hide_event_badge",
             "hide_inserted_cards",
+            "caption_text_size", "caption_background", "caption_font_weight",
+            "caption_bottom_offset", "caption_landscape_offset",
             "double_tap_action", "double_tap_split_zones", "double_tap_top_left_action",
             "double_tap_top_right_action", "double_tap_bottom_left_action", "double_tap_bottom_right_action");
 
@@ -118,6 +120,8 @@ public class FeedScreenCoverageTest {
         put("hide_live_ring", YES, YES, NONE);
         // The picture at the top of a profile, which neither window draws.
         put("open_story_over_live", NONE, NONE, NONE);
+        // The count formatters are static and every window's counts go through them.
+        put("show_exact_counts", YES, YES, NONE);
 
         put("always_show_publish_date", YES, YES, NONE);
         put("publish_date_exact_time", YES, YES, NONE);
@@ -154,6 +158,14 @@ public class FeedScreenCoverageTest {
         put("popup_label_checklist", YES, YES, NONE);
         // The sleep-hour slot sits on the feed's cells, which both pagers build.
         put("hide_wind_down_screens", YES, YES, NONE);
+
+        // Captions: a hook on the caption renderer, if an opened video uses the same one.
+        put("caption_text_size", YES, UNCHECKED, NONE);
+        put("caption_background", YES, UNCHECKED, NONE);
+        // The same caption layout the size reaches, and its container.
+        put("caption_font_weight", YES, UNCHECKED, NONE);
+        put("caption_bottom_offset", YES, UNCHECKED, NONE);
+        put("caption_landscape_offset", YES, UNCHECKED, NONE);
 
         // Clear display follows TikTok's own mode in either window (#84).
         put("automatic_clear_display", YES, YES, NONE);

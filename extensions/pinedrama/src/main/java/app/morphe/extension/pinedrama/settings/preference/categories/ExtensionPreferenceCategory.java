@@ -59,6 +59,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.profileShortcutsEnabled
                 || SettingsStatus.profileBackgroundEnabled
+                || SettingsStatus.copyIdsEnabled
                 || SettingsStatus.aiCastEntranceEnabled
                 || SettingsStatus.refreshRateEnabled
                 || SettingsStatus.launcherShortcutsEnabled
@@ -211,7 +212,8 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         }
         if (SettingsStatus.keepFavoritesTabEnabled || SettingsStatus.keepListPositionEnabled
                 || SettingsStatus.listToolsEnabled || SettingsStatus.promotionalBannersEnabled
-                || SettingsStatus.profileShortcutsEnabled || SettingsStatus.profileBackgroundEnabled) {
+                || SettingsStatus.profileShortcutsEnabled || SettingsStatus.profileBackgroundEnabled
+                || SettingsStatus.copyIdsEnabled) {
             addPreference(new SectionHeadingPreference(context, "Profile"));
         }
         if (SettingsStatus.keepListPositionEnabled) {
@@ -300,6 +302,16 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                             + "backgrounds other profiles have set. PineDrama's servers may still refuse "
                             + "to save one for an account PineDrama hasn't offered it to yet.",
                     Settings.PROFILE_BACKGROUND
+            ));
+        }
+        if (SettingsStatus.copyIdsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Copy bio and IDs",
+                    "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its "
+                            + "name, username and user ID, and a video's share sheet one that copies "
+                            + "the video ID.",
+                    Settings.COPY_IDS
             ));
         }
         if (SettingsStatus.aiCastEntranceEnabled) {

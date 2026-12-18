@@ -154,6 +154,16 @@ All,全部
 All events,所有活动
 All loaded tabs,所有加载的选项卡
 Allow Duet and Stitch anyway,无论如何都允许 Duet 和 Stitch
+Hide sharing apps,隐藏共享应用程序
+Hide the Share via row.,隐藏共享通过行.
+Keep Repost,保留转发
+"With Hide sharing apps on, Repost stays in the Share via row and only the apps go.",开启隐藏共享应用程序时，转发仍留在共享通过行中，只隐藏应用.
+Hide video actions,隐藏视频动作
+Hide the actions row of the share sheet.,隐藏共享表的操作行.
+Hide Not interested,隐藏“不感兴趣”
+"Removes Not interested from the share sheet, so a stray press can't change what the feed shows you.",从分享面板中移除“不感兴趣”，避免误触改变信息流为你显示的内容.
+Hide the Send to row,隐藏发送至行
+Hide the row of friends at the top of the share sheet.,隐藏共享表顶部的好友行.
 Allow Add to Story anyway,无论如何都允许添加到故事
 Allow screenshots and Circle to Search,允许截图和圈选即搜
 Allow storage for PineDrama to save covers,允许 PineDrama 访问存储空间，以保存封面
@@ -294,6 +304,30 @@ Clearing suggested accounts,清除建议账号
 Close,关闭
 Close PineDrama after,之后关闭 PineDrama
 Color commenter names,颜色评论者姓名
+Search within comments,在评论中搜索
+"Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.",添加一个搜索框，可按单词或用户名查找已加载到该视频的评论。它不会搜索整个 PineDrama.
+Fold the search into a button,将搜索收起为按钮
+"Shows a search button at the top left of the comments instead of the box, so the comments get that room back. Tap it to search, and tap it again to put the box away. Search within comments must be on.",在评论左上角显示一个搜索按钮来代替搜索框，把这块空间还给评论。点按它即可搜索，再点按一次即可收起搜索框。必须打开“在评论中搜索”.
+Export comments,导出评论
+"Adds Export CSV and Export JSON buttons under the search box, so Search within comments must be on. They save the comments loaded so far to a file you pick, and load every reply under them first.",在搜索框下方添加“导出 CSV”和“导出 JSON”按钮，因此必须打开“在评论中搜索”。这些按钮会先加载已加载评论下的所有回复，再把它们保存到你选择的文件中.
+Links in comments open,评论里的链接打开
+A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.,可以点击某人在评论中留下的网址，而无需手动复制。点击评论中的其他任何地方仍然会执行它所做的操作.
+Filter comments by keyword,按关键字过滤评论
+"Hide comments that contain any of the words below, or that come from the accounts below.",隐藏包含以下任何单词或来自以下账号的评论.
+Blocked comment words,被屏蔽的评论词
+"Separate words with commas. A comment is hidden if it contains any of them. Capital letters don't matter. Write ""a"" & ""b"" to need both phrases, or ""a"" !& ""b"" to need the first without the second.",用逗号分隔单词。如果评论包含其中任何一个，则该评论将被隐藏。大写字母并不重要。写“a”和“b”表示需要两个短语，或者写“a”!&“b”表示需要第一个短语而不需要第二个短语.
+Hidden commenters,隐藏评论者
+Separate usernames or display names with commas. Their comments are hidden.,用逗号分隔用户名或显示名称。他们的评论是隐藏的.
+Hide picture comments,隐藏图片评论
+Hide comments made of an image or a sticker instead of words.,隐藏由图像或贴纸而不是文字组成的评论.
+Hide spam comments,隐藏垃圾评论
+"Hide comments that send you to a profile, a bio link, a website or a messenger, or offer free followers. Your own comments stay, and so do the creator's and the ones they pinned or liked.",隐藏把你引向个人资料、简介链接、网站或聊天软件，或者提供免费粉丝的评论。你自己的评论会保留，创作者的评论以及创作者置顶或点赞的评论也会保留.
+Hide comment polls,隐藏评论投票
+"Hide voting cards and poll results above the comments, including polls that have ended.",将投票卡和民意调查结果隐藏在评论上方，包括已结束的民意调查.
+Hide reply previews,隐藏回复预览
+Don't open a reply under each comment. View replies still shows all of them.,不在每条评论下展开一条回复。查看回复仍会显示全部回复.
+Thumbs down blocks the commenter,大拇指朝下屏蔽评论者
+The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.,每条评论上的大拇指朝下会屏蔽评论者，而不是点踩。他们的评论立即离开列表，随后出现撤消横幅.
 "Comma separated names, exactly as PineDrama shows them under a profile's bio. Restart PineDrama to apply this.",逗号分隔的名称，与 PineDrama 在个人资料简介下显示的完全相同。重新启动 PineDrama 以应用此操作.
 Comment export failed,评论导出失败
 Comment media filename,评论媒体文件名
@@ -1953,3 +1987,37 @@ Hide the share prompt after a like,点赞后隐藏分享提示
 Stop the bubble that asks you to share a video with friends after you like it.,停止要求你在喜欢视频后与朋友分享的气泡.
 Clean full screen,纯净全屏
 "In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.",全屏时隐藏下一个视频的倒计时和每集开头的标题。在显示清晰模式下，底部栏只在点按视频后出现，Android 的状态栏和导航栏也会隐藏.
+Captions,字幕
+Caption text size,标题文字大小
+"Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.",使用 0 作为 PineDrama 的大小，或使用 %1$d 到 %2$d。适用于下一个标题.
+PineDrama's size,PineDrama 的大小
+%1$s point,%1$s 点
+%1$s points,%1$s 点
+Caption height,字幕高度
+"Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.",手机竖直时，把语音字幕抬到 PineDrama 的位置之上。填 0 使用 PineDrama 的位置，最高 %1$d.
+Caption height in landscape,横屏字幕高度
+"Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.",手机横置时，把语音字幕抬到 PineDrama 的位置之上。填 0 使用 PineDrama 的位置，最高 %1$d.
+Caption boldness,字幕粗细
+Light,细
+Normal,正常
+Medium,中等
+Semi-bold,半粗
+Bold,粗
+Extra bold,特粗
+Caption background,标题背景
+Transparent,透明
+Dark,黑暗
+Black,黑色
+Copy bio and IDs,复制个人简介和 ID
+Bio copied,个人简介已复制
+Username copied,用户名已复制
+User ID copied,已复制用户 ID
+Video ID copied,视频 ID 已复制
+Name copied,名称已复制
+Copy name,复制昵称
+Copy username,复制用户名
+Copy user ID,复制用户 ID
+Copy video ID,复制视频 ID
+"Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.",长按个人简介即可复制。个人资料的分享表会多出复制昵称、用户名和用户 ID 的按钮，视频的分享表会多出复制视频 ID 的按钮.
+Show exact counts,显示准确计数
+"Show counts as full numbers, like 1,234,567 instead of 1.2M.","将计数显示为完整数字，例如 1,234,567 而不是 1.2M."

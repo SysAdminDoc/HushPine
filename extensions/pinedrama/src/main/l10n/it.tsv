@@ -173,6 +173,19 @@ All	Tutti
 All events	Tutti gli eventi
 All loaded tabs	Tutte le schede caricate
 Allow Duet and Stitch anyway	Consenti comunque Duetto e Stitch
+Hide sharing apps	Nascondi le app di condivisione
+Hide the Share via row.	Nascondi la riga "Condividi con".
+# context: Share sheet page: a switch under Hide sharing apps that keeps PineDrama's Repost button in the hidden Share via row (#622)
+Keep Repost	Mantieni Repost
+With Hide sharing apps on, Repost stays in the Share via row and only the apps go.	Con Nascondi le app di condivisione attivo, Repost resta nella riga "Condividi con" e spariscono solo le app.
+Hide video actions	Nascondi le azioni sul video
+Hide the actions row of the share sheet.	Nascondi la riga delle azioni nel menu di condivisione.
+# context: Share sheet settings row; hides PineDrama's Not interested button from the share sheet's actions row (#580). Not interested is PineDrama's label on that button
+Hide Not interested	Nascondi Non mi interessa
+# context: Summary of Hide Not interested; For You is PineDrama's main feed tab
+Removes Not interested from the share sheet, so a stray press can't change what the feed shows you.	Toglie Non mi interessa dal menu di condivisione, così un tocco per sbaglio non cambia quello che ti mostra il feed.
+Hide the Send to row	Nascondi la riga “Invia a”
+Hide the row of friends at the top of the share sheet.	Nascondi la riga degli amici in cima al menu di condivisione.
 Allow Add to Story anyway	Consenti comunque Aggiungi alla storia
 Allow screenshots and Circle to Search	Consenti screenshot e Circle to Search
 Allow storage for PineDrama to save profile pictures	Consenti l'archiviazione per le foto del profilo
@@ -1809,6 +1822,30 @@ Puts your time zone after the time to the second, like EDT.	Mette il tuo fuso or
 Short date	Data breve
 Writes the date before the time to the second the short way your language does, like 10/7/25.	Scrive la data prima dell'ora al secondo nella forma breve della tua lingua, come 07/10/25.
 Color commenter names	Colora i nomi di chi commenta
+Search within comments	Cerca nei commenti
+Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.	Aggiunge una casella di ricerca che trova i commenti già caricati su questo video, per parole o nome utente. Non cerca in tutto PineDrama.
+Fold the search into a button	Riduci la ricerca a un pulsante
+Shows a search button at the top left of the comments instead of the box, so the comments get that room back. Tap it to search, and tap it again to put the box away. Search within comments must be on.	Mostra un pulsante di ricerca in alto a sinistra nei commenti al posto della casella, così i commenti riprendono quello spazio. Toccalo per cercare e toccalo di nuovo per chiudere la casella. Cerca nei commenti deve essere attivo.
+Export comments	Esporta commenti
+Adds Export CSV and Export JSON buttons under the search box, so Search within comments must be on. They save the comments loaded so far to a file you pick, and load every reply under them first.	Aggiunge i pulsanti Export CSV ed Export JSON sotto la casella di ricerca, quindi Cerca nei commenti deve essere attivo. Salvano in un file a tua scelta i commenti caricati finora, dopo aver caricato tutte le loro risposte.
+Links in comments open	I link nei commenti si aprono
+A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.	Un indirizzo web lasciato in un commento si può toccare invece di doverlo copiare a mano. Toccare un'altra parte del commento continua a fare quello che faceva prima.
+Filter comments by keyword	Filtra i commenti per parola chiave
+Hide comments that contain any of the words below, or that come from the accounts below.	Nascondi i commenti che contengono una delle parole qui sotto, o che provengono dagli account qui sotto.
+Blocked comment words	Parole bloccate nei commenti
+Separate words with commas. A comment is hidden if it contains any of them. Capital letters don't matter. Write "a" & "b" to need both phrases, or "a" !& "b" to need the first without the second.	Separa le parole con virgole. Un commento viene nascosto se ne contiene una. Le maiuscole non contano. Scrivi "a" & "b" per richiedere entrambe le frasi, oppure "a" !& "b" per richiedere la prima senza la seconda.
+Hidden commenters	Commentatori nascosti
+Separate usernames or display names with commas. Their comments are hidden.	Separa con virgole nomi utente o nomi visualizzati. I loro commenti vengono nascosti.
+Hide picture comments	Nascondi i commenti con immagini
+Hide comments made of an image or a sticker instead of words.	Nascondi i commenti fatti di un'immagine o di uno sticker invece che di parole.
+Hide spam comments	Nascondi i commenti spam
+Hide comments that send you to a profile, a bio link, a website or a messenger, or offer free followers. Your own comments stay, and so do the creator's and the ones they pinned or liked.	Nascondi i commenti che ti mandano a un profilo, a un link nella bio, a un sito o a un'app di messaggi, o che offrono follower gratis. I tuoi commenti restano, come quelli del creator e quelli che ha fissato o a cui ha messo Mi piace.
+Hide comment polls	Nascondi i sondaggi nei commenti
+Hide voting cards and poll results above the comments, including polls that have ended.	Nasconde le schede di voto e i risultati dei sondaggi sopra i commenti, anche per i sondaggi già conclusi.
+Hide reply previews	Nascondi le anteprime delle risposte
+Don't open a reply under each comment. View replies still shows all of them.	Non aprire una risposta sotto ogni commento. Visualizza risposte le mostra ancora tutte.
+Thumbs down blocks the commenter	Il pollice verso blocca chi ha commentato
+The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.	Il pollice verso su ogni commento blocca chi ha commentato invece di esprimere un dislike. I suoi commenti spariscono subito dall'elenco e compare un banner per annullare.
 Give each commenter's name a color of its own, the same one every time you see that account, so a long thread is easier to follow.	Assegna al nome di ogni persona che commenta un colore tutto suo, sempre lo stesso per quell'account, così è più facile seguire una discussione lunga.
 # context: a switch on the Comments page. Language, Settings and privacy and App language are PineDrama's own labels: its language page, the menu that page sits in, and the page's first row
 Bring back PineDrama's translation	Riporta la traduzione di PineDrama
@@ -1998,3 +2035,37 @@ Stop the bubble that asks you to share a video with friends after you like it.	B
 # context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
 Clean full screen	Schermo intero pulito
 In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	A schermo intero nasconde il conto alla rovescia del video successivo e il titolo sopra ogni nuovo episodio. In Vista pulita la barra in basso compare solo dopo un tocco sul video, e le barre di stato e di navigazione di Android si nascondono.
+Captions	Sottotitoli
+Caption text size	Dimensione del testo dei sottotitoli
+Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	Usa 0 per la dimensione di PineDrama, oppure da %1$d a %2$d. Si applica dal prossimo sottotitolo.
+PineDrama's size	Dimensione di PineDrama
+%1$s point	%1$s punto
+%1$s points	%1$s punti
+Caption height	Altezza dei sottotitoli
+Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Alza i sottotitoli parlati sopra la posizione di PineDrama con il telefono in verticale. Usa 0 per la posizione di PineDrama, o fino a %1$d.
+Caption height in landscape	Altezza dei sottotitoli in orizzontale
+Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Alza i sottotitoli parlati sopra la posizione di PineDrama con il telefono in orizzontale. Usa 0 per la posizione di PineDrama, o fino a %1$d.
+Caption boldness	Spessore dei sottotitoli
+Light	Sottile
+Normal	Normale
+Medium	Medio
+Semi-bold	Semigrassetto
+Bold	Grassetto
+Extra bold	Extra grassetto
+Caption background	Sfondo dei sottotitoli
+Transparent	Trasparente
+Dark	Scuro
+Black	Nero
+Copy bio and IDs	Copia bio e ID
+Bio copied	Bio copiata
+Username copied	Nome utente copiato
+User ID copied	ID utente copiato
+Video ID copied	ID del video copiato
+Name copied	Nome copiato
+Copy name	Copia nome
+Copy username	Copia nome utente
+Copy user ID	Copia ID utente
+Copy video ID	Copia ID del video
+Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Tieni premuta una bio per copiarla. Il menu di condivisione di un profilo riceve pulsanti che copiano il nome, il nome utente e l'ID utente, quello di un video un pulsante che copia l'ID del video.
+Show exact counts	Mostra i numeri esatti
+Show counts as full numbers, like 1,234,567 instead of 1.2M.	Mostra i numeri per intero, ad esempio 1.234.567 invece di 1.2M.

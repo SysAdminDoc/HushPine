@@ -647,6 +647,41 @@ public class SettingsStatus {
         commenterDetailsEnabled = true;
     }
 
+    /** Comment tools hooked the comment cell bind and the loaded comment list. */
+    public static boolean commentToolsEnabled = false;
+
+    public static void enableCommentTools() {
+        commentToolsEnabled = true;
+    }
+
+    /** Share sheet tools hooked the share model's apps, actions and Send to rows. */
+    public static boolean shareSheetEnabled = false;
+
+    public static void enableShareSheet() {
+        shareSheetEnabled = true;
+    }
+
+    /** Subtitle tools hooked the caption render's layout and its returns. */
+    public static boolean subtitleToolsEnabled = false;
+
+    public static void enableSubtitleTools() {
+        subtitleToolsEnabled = true;
+    }
+
+    /** Copy bio and IDs hooked the bio binds, the share model and the share sheet's panels. */
+    public static boolean copyIdsEnabled = false;
+
+    public static void enableCopyIds() {
+        copyIdsEnabled = true;
+    }
+
+    /** Show exact counts hooked PineDrama's count formatters. */
+    public static boolean exactCountsEnabled = false;
+
+    public static void enableExactCounts() {
+        exactCountsEnabled = true;
+    }
+
     // Patches with no settings row register too, so Build details can list every patch that
     // changed PineDrama's code. Each one registers last in its execute, after everything it checks.
     public static boolean settingsEnabled = false;

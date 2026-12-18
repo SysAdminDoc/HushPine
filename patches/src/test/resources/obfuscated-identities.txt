@@ -64,6 +64,8 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/Co
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentBatchTranslator.java|LIZIZ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/captchapopup/HideCaptchaPopupsPatch.kt|LIZJ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/sharesheet/ShareModelHooks.kt|LJFF
+patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/sharesheet/ShareSheetToolsPatch.kt|LIZ
+patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/sharesheet/ShareSheetToolsPatch.kt|LJJIIJZLJL
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/featuregatelab/FeatureGateLabPatch.kt|LIZ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/featuregatelab/FeatureGateLabPatch.kt|LIZIZ
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/featuregatelab/FeatureGateLabPatch.kt|LIZJ

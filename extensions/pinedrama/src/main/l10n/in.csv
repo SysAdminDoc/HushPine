@@ -168,6 +168,16 @@ All,Semua
 All events,Semua peristiwa
 All loaded tabs,Semua tab yang dimuat
 Allow Duet and Stitch anyway,Tetap izinkan Duet dan Stitch
+Hide sharing apps,Sembunyikan aplikasi berbagi
+Hide the Share via row.,Sembunyikan baris Bagikan lewat.
+Keep Repost,Pertahankan Posting ulang
+"With Hide sharing apps on, Repost stays in the Share via row and only the apps go.","Saat Sembunyikan aplikasi berbagi aktif, Posting ulang tetap ada di baris Bagikan lewat dan hanya aplikasinya yang hilang."
+Hide video actions,Sembunyikan aksi video
+Hide the actions row of the share sheet.,Sembunyikan baris aksi di menu bagikan.
+Hide Not interested,Sembunyikan Tidak tertarik
+"Removes Not interested from the share sheet, so a stray press can't change what the feed shows you.","Menghapus Tidak tertarik dari menu bagikan, agar ketukan tidak sengaja tidak mengubah apa yang ditampilkan feed kepadamu."
+Hide the Send to row,Sembunyikan baris Kirim ke
+Hide the row of friends at the top of the share sheet.,Sembunyikan baris teman di bagian atas menu bagikan.
 Allow Add to Story anyway,Tetap izinkan Tambahkan ke Cerita
 Allow screenshots and Circle to Search,Izinkan tangkapan layar dan Circle to Search
 Allow storage for PineDrama to save profile pictures,Beri izin penyimpanan untuk menyimpan foto profil
@@ -1786,6 +1796,30 @@ Show the time zone,Tampilkan zona waktu
 Short date,Tanggal singkat
 "Writes the date before the time to the second the short way your language does, like 10/7/25.","Menulis tanggal sebelum waktu hingga detik dengan cara singkat bahasamu, seperti 07/10/25."
 Color commenter names,Warnai nama pengomentar
+Search within comments,Cari dalam komentar
+"Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.","Menambahkan kotak pencarian yang menemukan komentar yang sudah dimuat di video ini, berdasarkan kata atau nama pengguna. Tidak mencari di seluruh PineDrama."
+Fold the search into a button,Lipat pencarian jadi tombol
+"Shows a search button at the top left of the comments instead of the box, so the comments get that room back. Tap it to search, and tap it again to put the box away. Search within comments must be on.","Menampilkan tombol pencarian di kiri atas komentar sebagai ganti kotaknya, jadi komentar mendapat ruang itu kembali. Ketuk untuk mencari, lalu ketuk lagi untuk menyimpan kotaknya. “Cari dalam komentar” harus menyala."
+Export comments,Ekspor komentar
+"Adds Export CSV and Export JSON buttons under the search box, so Search within comments must be on. They save the comments loaded so far to a file you pick, and load every reply under them first.","Menambahkan tombol Export CSV dan Export JSON di bawah kotak pencarian, jadi “Cari dalam komentar” harus menyala. Tombol itu menyimpan komentar yang sudah dimuat ke file pilihanmu, dan lebih dulu memuat semua balasannya."
+Links in comments open,Tautan di komentar bisa dibuka
+A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.,"Alamat web yang ditulis seseorang di komentar bisa diketuk, bukan disalin manual. Mengetuk bagian lain dari komentar tetap seperti sebelumnya."
+Filter comments by keyword,Filter komentar berdasarkan kata kunci
+"Hide comments that contain any of the words below, or that come from the accounts below.","Sembunyikan komentar yang memuat salah satu kata di bawah, atau yang berasal dari akun di bawah."
+Blocked comment words,Kata komentar yang diblokir
+"Separate words with commas. A comment is hidden if it contains any of them. Capital letters don't matter. Write ""a"" & ""b"" to need both phrases, or ""a"" !& ""b"" to need the first without the second.","Pisahkan kata dengan koma. Komentar disembunyikan jika berisi salah satunya. Huruf besar atau kecil tidak berpengaruh. Tulis ""a"" & ""b"" agar kedua frasa harus ada, atau ""a"" !& ""b"" agar frasa pertama ada tanpa yang kedua."
+Hidden commenters,Pengomentar yang disembunyikan
+Separate usernames or display names with commas. Their comments are hidden.,Pisahkan nama pengguna atau nama tampilan dengan koma. Komentar mereka disembunyikan.
+Hide picture comments,Sembunyikan komentar bergambar
+Hide comments made of an image or a sticker instead of words.,"Sembunyikan komentar yang berupa gambar atau stiker, bukan kata-kata."
+Hide spam comments,Sembunyikan komentar spam
+"Hide comments that send you to a profile, a bio link, a website or a messenger, or offer free followers. Your own comments stay, and so do the creator's and the ones they pinned or liked.","Sembunyikan komentar yang mengarahkan Anda ke profil, link di bio, situs web, atau aplikasi pesan, atau yang menawarkan pengikut gratis. Komentar Anda sendiri tetap ada, begitu juga komentar kreator dan komentar yang disematkan atau disukai kreator."
+Hide comment polls,Sembunyikan jajak pendapat komentar
+"Hide voting cards and poll results above the comments, including polls that have ended.","Sembunyikan kartu jajak pendapat dan hasilnya di atas komentar, termasuk jajak pendapat yang sudah berakhir."
+Hide reply previews,Sembunyikan pratinjau balasan
+Don't open a reply under each comment. View replies still shows all of them.,Jangan buka satu balasan di bawah setiap komentar. Lihat balasan tetap menampilkan semuanya.
+Thumbs down blocks the commenter,Jempol ke bawah memblokir pengomentar
+The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.,Tombol tidak suka di setiap komentar memblokir pengomentar alih-alih tidak menyukai. Komentar mereka langsung hilang dari daftar dan banner batalkan muncul setelahnya.
 "Give each commenter's name a color of its own, the same one every time you see that account, so a long thread is easier to follow.","Beri nama setiap pengomentar warnanya sendiri, selalu sama setiap kali kamu melihat akun itu, supaya utas yang panjang lebih mudah diikuti."
 Bring back PineDrama's translation,Kembalikan terjemahan PineDrama
 "Brings back the translation rows on PineDrama's Language page, under Settings and privacy, for accounts that only see App language there.","Mengembalikan baris terjemahan di halaman Bahasa PineDrama, di Pengaturan dan privasi, untuk akun yang di sana hanya melihat Bahasa aplikasi."
@@ -1953,3 +1987,37 @@ Hide the share prompt after a like,Sembunyikan ajakan berbagi setelah suka
 Stop the bubble that asks you to share a video with friends after you like it.,Menghentikan gelembung yang meminta kamu berbagi video dengan teman setelah menyukainya.
 Clean full screen,Layar penuh bersih
 "In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.","Saat layar penuh, menyembunyikan hitung mundur ke video berikutnya dan judul di atas setiap episode baru. Dalam Tampilan bersih, bilah bawah hanya muncul setelah video diketuk, dan bilah status serta navigasi Android disembunyikan."
+Captions,Teks
+Caption text size,Ukuran teks keterangan
+"Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.","Gunakan 0 untuk ukuran PineDrama, atau %1$d sampai %2$d. Berlaku untuk teks berikutnya."
+PineDrama's size,Ukuran PineDrama
+%1$s point,%1$s poin
+%1$s points,%1$s poin
+Caption height,Tinggi keterangan
+"Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.","Menaikkan teks ucapan di atas posisi PineDrama saat ponsel tegak. Pakai 0 untuk posisi PineDrama, atau hingga %1$d."
+Caption height in landscape,Tinggi keterangan saat mendatar
+"Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.","Menaikkan teks ucapan di atas posisi PineDrama saat ponsel mendatar. Pakai 0 untuk posisi PineDrama, atau hingga %1$d."
+Caption boldness,Ketebalan keterangan
+Light,Tipis
+Normal,Normal
+Medium,Sedang
+Semi-bold,Agak tebal
+Bold,Tebal
+Extra bold,Sangat tebal
+Caption background,Latar keterangan
+Transparent,Transparan
+Dark,Gelap
+Black,Hitam
+Copy bio and IDs,Salin bio dan ID
+Bio copied,Bio disalin
+Username copied,Nama pengguna disalin
+User ID copied,ID pengguna disalin
+Video ID copied,ID video disalin
+Name copied,Nama disalin
+Copy name,Salin nama
+Copy username,Salin nama pengguna
+Copy user ID,Salin ID pengguna
+Copy video ID,Salin ID video
+"Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.","Tekan lama bio untuk menyalinnya. Menu bagikan profil mendapat tombol untuk menyalin nama, nama pengguna, dan ID penggunanya, dan menu bagikan video mendapat tombol untuk menyalin ID video."
+Show exact counts,Tampilkan angka persis
+"Show counts as full numbers, like 1,234,567 instead of 1.2M.","Tampilkan angka secara lengkap, misalnya 1.234.567, bukan 1.2M."

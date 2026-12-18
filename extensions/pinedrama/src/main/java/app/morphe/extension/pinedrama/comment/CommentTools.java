@@ -292,8 +292,8 @@ public final class CommentTools {
     }
 
     /**
-     * Called as a comment cell is bound. {@code manager} is the cell's state holder, whose
-     * fields include the bound {@code Comment}.
+     * Called as a comment cell is bound. {@code manager} is the bound {@code Comment}, or a state
+     * holder whose fields include it.
      */
     public static void registerCommentCell(View itemView, Object manager) {
         if (itemView == null || manager == null) {
@@ -1149,6 +1149,12 @@ public final class CommentTools {
 
     /** The bound comment is the manager field whose value answers to {@code getCid}. */
     private static Object findComment(Object manager) throws IllegalAccessException {
+        // The Comment tools patch hands the bound comment itself, read straight after the
+        // PowerCell's own bind: the state holder belongs to the translation branch, which a
+        // comment PineDrama offers no translation for never enters.
+        if (Reflect.string(manager, "getCid", "cid") != null && hasMethod(manager.getClass(), "getUser")) {
+            return manager;
+        }
         // The field and the class of the comment the scan found in it: a value of that class has
         // already answered both checks, and any other value goes through the scan again.
         Object[] known = COMMENT_FIELDS.get(manager.getClass());

@@ -8,6 +8,8 @@ import android.content.Context;
 import android.preference.PreferenceScreen;
 
 
+import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.pinedrama.captions.CaptionStyle;
 import app.morphe.extension.pinedrama.interaction.TapConfirmation;
 import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
@@ -42,6 +44,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.hideFeedSaveButtonEnabled
                 || SettingsStatus.avatarRingsEnabled
                 || SettingsStatus.storyOverLiveEnabled
+                || SettingsStatus.exactCountsEnabled
                 || SettingsStatus.alwaysShowPublishDateEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.feedFilterEnabled
@@ -49,6 +52,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.captchaPopupSuppressionEnabled
                 || SettingsStatus.sensitiveWarningsEnabled
                 || SettingsStatus.popupLabelsEnabled
+                || SettingsStatus.subtitleToolsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
                 || SettingsStatus.doubleTapEnabled
                 || SettingsStatus.swipeLeftEnabled
@@ -80,7 +84,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
         boolean any = SettingsStatus.hideFeedFollowButtonEnabled
                 || SettingsStatus.hideFeedSaveButtonEnabled
                 || SettingsStatus.avatarRingsEnabled
-                || SettingsStatus.storyOverLiveEnabled;
+                || SettingsStatus.storyOverLiveEnabled
+                || SettingsStatus.exactCountsEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Right column"));
         if (SettingsStatus.hideFeedFollowButtonEnabled) {
@@ -120,6 +125,14 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Open the Story when a creator is LIVE",
                     "When a creator who's LIVE also has a Story, tapping the picture at the top of their profile opens the Story. Tap the picture again to join the LIVE.",
                     Settings.OPEN_STORY_OVER_LIVE
+            ));
+        }
+        if (SettingsStatus.exactCountsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show exact counts",
+                    "Show counts as full numbers, like 1,234,567 instead of 1.2M.",
+                    Settings.SHOW_EXACT_COUNTS
             ));
         }
     }
@@ -319,6 +332,40 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     }
 
     private void addCaptions(Context context) {
+        // Subtitle tools' caption style. Keeping the line in Clear display isn't offered: it
+        // needs the playing video's id, and nothing reports that on PineDrama.
+        if (SettingsStatus.subtitleToolsEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Captions"));
+            NumberInputPreference captionSize = new NumberInputPreference(context, "Caption text size",
+                    L10n.f(context, "Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.",
+                            CaptionStyle.MIN_TEXT_SIZE, CaptionStyle.MAX_TEXT_SIZE),
+                    Settings.CAPTION_TEXT_SIZE, "%1$s point", "%1$s points") {
+                @Override protected int clamp(int value) { return CaptionStyle.clampSize(value); }
+            };
+            captionSize.zeroMeans("PineDrama's size");
+            addPreference(captionSize);
+            addPreference(captionHeight(context, "Caption height",
+                    "Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.",
+                    Settings.CAPTION_BOTTOM_OFFSET));
+            addPreference(captionHeight(context, "Caption height in landscape",
+                    "Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.",
+                    Settings.CAPTION_LANDSCAPE_OFFSET));
+            addPreference(new ChoicePreference(context, "Caption boldness", Settings.CAPTION_FONT_WEIGHT,
+                    new String[]{"PineDrama default", "Light", "Normal", "Medium", "Semi-bold", "Bold", "Extra bold"},
+                    new String[]{"default", "300", "400", "500", "600", "700", "800"}));
+            addPreference(new ChoicePreference(context, "Caption background", Settings.CAPTION_BACKGROUND,
+                    new String[]{"PineDrama default", "Transparent", "Dark", "Black"},
+                    new String[]{"default", "transparent", "dark", "black"}));
+        }
+    }
+
+    private static NumberInputPreference captionHeight(Context context, String title, String summary, IntegerSetting setting) {
+        NumberInputPreference height = new NumberInputPreference(context, title,
+                L10n.f(context, summary, CaptionStyle.MAX_HEIGHT_DP), setting, "%1$s dp", "%1$s dp") {
+            @Override protected int clamp(int value) { return CaptionStyle.clampHeight(value); }
+        };
+        height.zeroMeans("Default");
+        return height;
     }
 
     private void addClearDisplay(Context context) {
