@@ -547,6 +547,12 @@ Hide the plus button under the creator's picture in the right column.	Oculta el 
 Hide the rewards button on your profile, if PineDrama shows you one.	Oculta el botón de recompensas en tu perfil, si PineDrama te muestra uno.
 Hide the rewards shortcut	Ocultar el acceso a recompensas
 Hide the save button in the right column.	Ocultar el botón de guardar de la columna derecha.
+Remove story rings	Quitar los anillos de historias
+Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.	Quitar el anillo de historia de la foto del creador en la columna derecha del feed. Al tocar la foto se abre el perfil en vez de la historia.
+Remove the LIVE ring	Quitar el anillo de LIVE
+Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.	Quitar el anillo pulsante de LIVE de la foto del creador en la columna derecha del feed. Al tocar la foto de alguien que está en directo se abre su perfil en vez del LIVE.
+Open the Story when a creator is LIVE	Abrir la historia cuando alguien está en LIVE
+When a creator who's LIVE also has a Story, tapping the picture at the top of their profile opens the Story. Tap the picture again to join the LIVE.	Si alguien que está en LIVE también tiene una historia, al tocar la foto de la parte superior de su perfil se abre la historia. Toca la foto otra vez para unirte al LIVE.
 Hide the magnifying glass at the top right of the feed. Search in Inbox and suggestions above comments stay unchanged.	Oculta la lupa de la esquina superior derecha del feed. La búsqueda en la bandeja de entrada y las sugerencias sobre los comentarios no cambian.
 Hide the magnifying glass at the top of Inbox. Search on the feed and in comments is unchanged.	Ocultar la lupa de la parte superior de la bandeja de entrada. La búsqueda en el feed y en los comentarios no cambia.
 Hide recommended searches before you type on PineDrama's search page. Your search history stays. This doesn't hide suggestions above comments.	Oculta las búsquedas recomendadas antes de escribir en la página de búsqueda de PineDrama. Tu historial de búsqueda se conserva. No oculta las sugerencias sobre los comentarios.
@@ -922,6 +928,19 @@ Show the whole Activity and New followers lists instead of stopping at a View al
 Show the whole video instead of cropping it to the window. Nothing changes on a tall phone, where it already fits. On a folding phone opened up, a squarer screen or a split view the sides or the ends stop being cut off. Photo slideshows get the same treatment on a squarer screen.	Mostrar el vídeo entero en vez de recortarlo a la ventana. En un móvil alto no cambia nada, porque ya cabe. En un plegable abierto, en una pantalla más cuadrada o en vista dividida dejan de cortarse los lados o los extremos. Las presentaciones de fotos reciben el mismo trato en una pantalla más cuadrada.
 Show what is left of the budget	Mostrar lo que queda del límite
 Show when the camera or microphone is in use	Mostrar cuando la cámara o el micrófono estén en uso
+App lock	Bloqueo de la app
+Lock PineDrama	Bloquear PineDrama
+Ask for the unlock your phone uses, like a fingerprint or a PIN, when PineDrama starts and when you come back to it. A link you open from another app still goes to its video once you unlock. While this is on, PineDrama's preview in recent apps stays blank. Needs a screen lock on the phone.	Pide el desbloqueo que usa tu teléfono, como la huella o un PIN, cuando PineDrama se inicia y cuando vuelves a él. Un enlace que abras desde otra app sigue llevando a su video después de desbloquear. Mientras esto esté activado, la vista previa de PineDrama en las apps recientes queda en blanco. Necesita un bloqueo de pantalla en el teléfono.
+Lock again after	Volver a bloquear después de
+Right away	De inmediato
+After 1 minute	Después de 1 minuto
+After 5 minutes	Después de 5 minutos
+After 15 minutes	Después de 15 minutos
+Unlock PineDrama	Desbloquear PineDrama
+PineDrama is locked	PineDrama está bloqueado
+Unlock	Desbloquear
+Use screen lock	Usar bloqueo de pantalla
+PineDrama can't lock without a phone screen lock	Sin bloqueo de pantalla, PineDrama no se bloquea
 Show commenters' handles	Mostrar el nombre de usuario de quien comenta
 Show each commenter's @username instead of the display name they chose. A reply to a reply names the person it answers the same way once their own comment has loaded.	Mostrar el @usuario de cada persona que comenta en vez del nombre visible que eligió. Una respuesta a otra respuesta nombra igual a la persona a la que responde en cuanto se haya cargado su propio comentario.
 Show where commenters are from	Mostrar de dónde es quien comenta
@@ -929,6 +948,12 @@ Show the country a commenter's account is set to after the comment's time. Comme
 Showing %1$s again	Mostrando %1$s otra vez
 Hide videos with blocked sounds	Ocultar los vídeos con sonidos bloqueados
 Skip content warnings	Saltar los avisos de contenido
+Block popups	Bloquear ventanas emergentes
+Pick the popups to stop. The list holds the ones PineDrama has tried to show on this phone, so a popup appears here after its first showing. CAPTCHA, verification, sign-in, age, ban and legal consent screens are never listed or blocked.	Elige las ventanas emergentes que quieres detener. La lista incluye las que PineDrama ha intentado mostrar en este teléfono, así que una aparece aquí tras su primera aparición. Las pantallas de CAPTCHA, verificación, inicio de sesión, edad, bloqueo y consentimiento legal nunca se enumeran ni se bloquean.
+No popups have been seen yet	Aún no se ha visto ninguna ventana emergente
+Use PineDrama for a while. A popup shows up here after PineDrama first tries to show it.	Usa PineDrama un rato. Una ventana emergente aparece aquí cuando PineDrama intenta mostrarla por primera vez.
+Hide PineDrama's wind-down screens	Ocultar las pantallas de desconexión de PineDrama
+Stops the bedtime wind-down, the breathing exercise and the daily limit screen PineDrama puts over the feed. Works only on accounts PineDrama knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when PineDrama says time is up on, the daily limit screen still shows so that switch can work.	Detiene la pausa antes de dormir, el ejercicio de respiración y la pantalla de límite diario que PineDrama pone sobre el feed. Solo funciona en cuentas que PineDrama sabe que son de adultos. Las cuentas de adolescentes, y las que un padre o madre vincula con Family Pairing, las conservan. Con Salir cuando PineDrama diga que se acabó el tiempo activado, la pantalla de límite diario sigue apareciendo para que ese interruptor pueda actuar.
 Hide recorded LIVE broadcasts from the feed.	Ocultar del feed las emisiones LIVE grabadas.
 Hide videos marked as using promotional music.	Ocultar los vídeos marcados como que usan música promocional.
 Hide videos that use a sound named or listed below.	Ocultar los vídeos que usen un sonido nombrado o listado abajo.
@@ -1117,6 +1142,27 @@ Use PineDrama's own hold, pull down and release gesture to keep playing at the h
 Use a default playback speed	Usar una velocidad de reproducción predeterminada
 Use non-personalized search	Usar la búsqueda sin personalizar
 Use system font	Usar la fuente del sistema
+Layout	Diseño
+Comments beside the video	Comentarios junto al vídeo
+Use the split layout on wider screens. Restart PineDrama to apply this. If the old layout is still there, unfold again.	Usar el diseño dividido en pantallas más anchas. Reinicia PineDrama para que se aplique. Si sigue el diseño antiguo, vuelve a desplegar.
+Split comment minimum width	Anchura mínima para los comentarios al lado
+Window width needed to enable the layout. Restart PineDrama to apply this.	Anchura de ventana necesaria para activar el diseño. Reinicia PineDrama para que se aplique.
+%1$s dp	%1$s dp
+# context: Settings > App, a picker under Comments beside the video: which side of the window the comments panel sits on while it's beside the video
+Comment panel side	Lado del panel de comentarios
+# context: A choice of Comment panel side: the comments sit on the right of the window
+Right	Derecha
+# context: A choice of Comment panel side: the comments sit on the left of the window
+Left	Izquierda
+# context: Summary of the row above
+Where the comments sit while they're beside the video.	Dónde se colocan los comentarios mientras están junto al vídeo.
+# context: Settings > App, a number under Comments beside the video: the comments panel's share of the window's width, in percent
+Comment panel width	Anchura del panel de comentarios
+# context: Summary of the row above
+How much of the window's width the comments take while they're beside the video. Use 0 for PineDrama's width, or %1$d to %2$d percent. Restart PineDrama to apply this.	Cuánto de la anchura de la ventana ocupan los comentarios mientras están junto al vídeo. Usa 0 para la anchura de PineDrama, o de %1$d a %2$d por ciento. Reinicia PineDrama para que se aplique.
+%1$s%%	%1$s %%
+# context: What Comment panel width shows when it's 0: PineDrama picks the panel's width itself
+PineDrama's width	Anchura de PineDrama
 Use the preset for the region PineDrama reports for your account and its shop too. May affect search.	Usar el preajuste también para la región que PineDrama informa de tu cuenta y su tienda. Puede afectar a la búsqueda.
 Makes PineDrama see the country and carrier you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.	Hace que PineDrama vea el país y el operador que elijas como tu SIM. Tu dirección IP, el historial de tu cuenta y tu idioma no cambian, y cualquiera de ellos puede hacer que PineDrama mantenga tu región actual. Reinicia PineDrama para ver el cambio.
 Makes PineDrama see the country you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.	Hace que PineDrama vea el país que elijas como tu SIM. Tu dirección IP, el historial de tu cuenta y tu idioma no cambian, y cualquiera de ellos puede hacer que PineDrama mantenga tu región actual. Reinicia PineDrama para ver el cambio.
@@ -1809,6 +1855,8 @@ Recording this LIVE's screen	Grabando la pantalla de este LIVE
 Tap Stop or leave the room to save it.	Toca Detener o sal de la sala para guardarlo.
 Allow photo comments	Permitir comentarios con foto
 Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.	Muestra la pestaña de galería en el cuadro de comentarios para que puedas añadir una foto a un comentario. PineDrama la desactiva para todos, y su servidor sigue decidiendo si tu cuenta puede publicarla.
+Lift text length limits	Quitar los límites de longitud del texto
+Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.	Deja que los comentarios, las notas de reposts y tu biografía pasen del largo en el que se detiene la app de PineDrama. Los servidores de PineDrama aún pueden rechazar un texto largo.
 This screen recording has no sound	Esta grabación de pantalla no tiene sonido
 Export recording files	Exportar archivos de grabación
 Delete recording files	Eliminar archivos de grabación

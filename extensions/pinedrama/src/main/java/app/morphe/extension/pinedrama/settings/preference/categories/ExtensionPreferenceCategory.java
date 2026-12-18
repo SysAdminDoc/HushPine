@@ -9,12 +9,15 @@ package app.morphe.extension.pinedrama.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.pinedrama.foldable.FoldableSplitView;
 import app.morphe.extension.pinedrama.privacy.StoreIdentity;
+import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
 import app.morphe.extension.pinedrama.settings.preference.ChoicePreference;
 import app.morphe.extension.pinedrama.settings.preference.ImportedFontPreference;
 import app.morphe.extension.pinedrama.settings.preference.InputTextPreference;
+import app.morphe.extension.pinedrama.settings.preference.NumberInputPreference;
 import app.morphe.extension.pinedrama.settings.preference.ProfileShortcutChecklistPreference;
 import app.morphe.extension.pinedrama.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.pinedrama.settings.preference.TogglePreference;
@@ -42,7 +45,8 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
      * next to the rows it is a list of.
      */
     public static boolean isAvailable() {
-        return SettingsStatus.systemFontEnabled
+        return SettingsStatus.foldableSplitViewEnabled
+                || SettingsStatus.systemFontEnabled
                 || SettingsStatus.turnOffHapticsEnabled
                 || SettingsStatus.screenTransitionsEnabled
                 || SettingsStatus.nonPersonalizedSearchEnabled
@@ -82,6 +86,33 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
+        if (SettingsStatus.foldableSplitViewEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Layout"));
+            addPreference(new TogglePreference(context, "Comments beside the video",
+                    "Use the split layout on wider screens. Restart PineDrama to apply this. If the old layout is still there, unfold again.", Settings.FOLDABLE_SPLIT_VIEW));
+            addPreference(new NumberInputPreference(context,
+                    "Split comment minimum width", "Window width needed to enable the layout. Restart PineDrama to apply this.",
+                    Settings.FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP, "%1$s dp", "%1$s dp"));
+            // Each row only with the hook behind it.
+            if (SettingsStatus.splitPanelSideEnabled) {
+                addPreference(new ChoicePreference(context, "Comment panel side", Settings.FOLDABLE_SPLIT_VIEW_PANEL_SIDE,
+                        new String[]{"PineDrama default", "Right", "Left"},
+                        new String[]{FoldableSplitView.SIDE_PINEDRAMA, FoldableSplitView.SIDE_RIGHT, FoldableSplitView.SIDE_LEFT})
+                        .withNote("Where the comments sit while they're beside the video."));
+            }
+            if (SettingsStatus.splitPanelWidthEnabled) {
+                // 1 left an 18 px panel and 80 a video too narrow for the top tabs, so the row
+                // saves a share past 0 only inside the range its summary gives.
+                addPreference(new NumberInputPreference(context,
+                        "Comment panel width", L10n.f(context, "How much of the window's width the comments take "
+                                + "while they're beside the video. Use 0 for PineDrama's width, or %1$d to %2$d percent. "
+                                + "Restart PineDrama to apply this.",
+                                FoldableSplitView.LEAST_PANEL_PERCENT, FoldableSplitView.MOST_PANEL_PERCENT),
+                        Settings.FOLDABLE_SPLIT_VIEW_PANEL_WIDTH, "%1$s%%") {
+                    @Override protected int clamp(int value) { return FoldableSplitView.panelShare(value); }
+                }.zeroMeans("PineDrama's width"));
+            }
+        }
         if (SettingsStatus.systemFontEnabled || SettingsStatus.turnOffHapticsEnabled
                 || SettingsStatus.screenTransitionsEnabled) {
             addPreference(new SectionHeadingPreference(context, "Appearance"));

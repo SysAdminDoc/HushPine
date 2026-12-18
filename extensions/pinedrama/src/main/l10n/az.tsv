@@ -551,6 +551,12 @@ Hide the rewards button on your profile, if PineDrama shows you one.	PineDrama g
 Hide the rewards shortcut	Mükafat qısayolunu gizlədin
 Hide the save button on the feed	Lentdəki saxla düyməsini gizlədin
 Hide the save button in the right column.	Sağ sütundakı saxla düyməsini gizlədin.
+Remove story rings	Hekayə halqalarını sil
+Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.	Hekayə halqasını lentin sağ sütununda yaradıcının şəklindən götür. Şəklə toxunmaq hekayəni yox, profili açır.
+Remove the LIVE ring	LIVE halqasını sil
+Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.	Döyünən LIVE halqasını lentin sağ sütununda yaradıcının şəklindən götür. Canlı yayımda olan yaradıcının şəklinə toxunmaq LIVE-ı yox, profilini açır.
+Open the Story when a creator is LIVE	Yaradıcı LIVE-dadırsa Hekayəni aç
+When a creator who's LIVE also has a Story, tapping the picture at the top of their profile opens the Story. Tap the picture again to join the LIVE.	LIVE-da olan yaradıcının Hekayəsi də varsa, profilinin yuxarısındakı şəklə toxunmaq Hekayəni açır. LIVE-a qoşulmaq üçün şəklə yenidən toxun.
 Hide the search bar below videos	Videoların altındakı axtarış çubuğunu gizlədin
 Hide the search button on the feed	Lentdəki axtarış düyməsini gizlədin
 Hide the tab names above the feed	Lentin üstündəki nişan adlarını gizlədin
@@ -929,6 +935,19 @@ Show the whole Activity and New followers lists instead of stopping at a View al
 Show the whole video instead of cropping it to the window. Nothing changes on a tall phone, where it already fits. On a folding phone opened up, a squarer screen or a split view the sides or the ends stop being cut off. Photo slideshows get the same treatment on a squarer screen.	Videonu pəncərəyə uyğun kəsmək əvəzinə bütövlüyü ilə göstərin. Artıq sığdığı hündür telefonda heç nə dəyişmir. Açılmış qatlanan telefonda, daha kvadrat ekranda və ya bölünmüş görünüşdə yanlar və ya uclar artıq kəsilmir. Foto slayd şouları daha kvadrat ekranda eyni qaydada işlənir.
 Show what is left of the budget	Büdcədən nə qaldığını göstərin
 Show when the camera or microphone is in use	Kamera və ya mikrofon istifadə olunanda göstərin
+App lock	Tətbiq kilidi
+Lock PineDrama	PineDrama-nı kilidləyin
+Ask for the unlock your phone uses, like a fingerprint or a PIN, when PineDrama starts and when you come back to it. A link you open from another app still goes to its video once you unlock. While this is on, PineDrama's preview in recent apps stays blank. Needs a screen lock on the phone.	PineDrama açılanda və ona qayıdanda telefonunuzun istifadə etdiyi kilidi, məsələn barmaq izini və ya PIN-i soruşun. Başqa tətbiqdən açdığınız link kilidi açdıqdan sonra yenə öz videosuna aparır. Bu açıq olanda PineDrama-nın son tətbiqlərdəki önizləməsi boş qalır. Telefonda ekran kilidi lazımdır.
+Lock again after	Yenidən kilidləmə vaxtı
+Right away	Dərhal
+After 1 minute	1 dəqiqədən sonra
+After 5 minutes	5 dəqiqədən sonra
+After 15 minutes	15 dəqiqədən sonra
+Unlock PineDrama	PineDrama-nın kilidini açın
+PineDrama is locked	PineDrama kilidlidir
+Unlock	Kilidi açın
+Use screen lock	Ekran kilidindən istifadə edin
+PineDrama can't lock without a phone screen lock	Ekran kilidi yoxdur, PineDrama kilidlənə bilməz
 Show commenters' handles	Şərh yazanların istifadəçi adlarını göstərin
 Show each commenter's @username instead of the display name they chose. A reply to a reply names the person it answers the same way once their own comment has loaded.	Hər şərh yazanın seçdiyi görünən ad əvəzinə @istifadəçi adını göstərin. Cavaba yazılan cavab, cavab verdiyi şəxsin öz şərhi yükləndikdən sonra onu da eyni şəkildə göstərir.
 Show where commenters are from	Şərh yazanların haradan olduğunu göstərin
@@ -936,6 +955,12 @@ Show the country a commenter's account is set to after the comment's time. Comme
 Showing %1$s again	%1$s yenidən göstərilir
 Hide videos with blocked sounds	Bloklanmış səsləri olan videoları gizlədin
 Skip content warnings	Məzmun xəbərdarlıqlarını keçin
+Block popups	Pop-up pəncərələri blokla
+Pick the popups to stop. The list holds the ones PineDrama has tried to show on this phone, so a popup appears here after its first showing. CAPTCHA, verification, sign-in, age, ban and legal consent screens are never listed or blocked.	Dayandırmaq istədiyiniz pop-up pəncərələrini seçin. Siyahıda PineDrama-nın bu telefonda göstərməyə çalışdıqları var, ona görə pop-up ilk dəfə göründükdən sonra burada peyda olur. CAPTCHA, doğrulama, giriş, yaş, qadağa və hüquqi razılıq ekranları heç vaxt siyahıya düşmür və bloklanmır.
+No popups have been seen yet	Hələ heç bir pop-up görünməyib
+Use PineDrama for a while. A popup shows up here after PineDrama first tries to show it.	PineDrama-dan bir müddət istifadə edin. Pop-up, PineDrama onu ilk dəfə göstərməyə çalışdıqdan sonra burada görünür.
+Hide PineDrama's wind-down screens	PineDrama-nın sakitləşmə ekranlarını gizlət
+Stops the bedtime wind-down, the breathing exercise and the daily limit screen PineDrama puts over the feed. Works only on accounts PineDrama knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when PineDrama says time is up on, the daily limit screen still shows so that switch can work.	PineDrama-nın lentin üstünə qoyduğu yatmazdan əvvəl sakitləşmə, nəfəs məşqi və gündəlik limit ekranlarını dayandırır. Yalnız PineDrama-nın yetkinə aid olduğunu bildiyi hesablarda işləyir. Yeniyetmə hesabları və valideynin Family Pairing ilə bağladığı hesablar onları saxlayır. “PineDrama vaxtın bitdiyini dedikdə çıxın” açıq olduqda gündəlik limit ekranı yenə də görünür ki, həmin açar işləyə bilsin.
 Hide feed videos with place badges, even when they aren't paid ads.	Ödənişli reklam olmasalar belə, məkan nişanları olan lent videolarını gizlədin.
 Hide recorded LIVE broadcasts from the feed.	Qeydə alınmış LIVE yayımlarını lentdən gizlədin.
 Hide videos marked as using promotional music.	Tanıtım musiqisi istifadə etdiyi qeyd edilmiş videoları gizlədin.
@@ -1124,6 +1149,27 @@ Use PineDrama's own hold, pull down and release gesture to keep playing at the h
 Use a default playback speed	Defolt oxutma sürətindən istifadə edin
 Use non-personalized search	Fərdiləşdirilməmiş axtarışdan istifadə edin
 Use system font	Sistem şriftindən istifadə edin
+Layout	Düzülüş
+Comments beside the video	Videonun yanında şərhlər
+Use the split layout on wider screens. Restart PineDrama to apply this. If the old layout is still there, unfold again.	Daha geniş ekranlarda bölünmüş düzülüşdən istifadə edin. Tətbiq etmək üçün PineDrama-nı yenidən başladın. Köhnə düzülüş hələ də görünürsə, yenidən açın.
+Split comment minimum width	Bölünmüş şərhin minimum eni
+Window width needed to enable the layout. Restart PineDrama to apply this.	Düzülüşü aktiv etmək üçün lazım olan pəncərə eni. Tətbiq etmək üçün PineDrama-nı yenidən başladın.
+%1$s dp	%1$s dp
+# context: Settings > App, a picker under Comments beside the video: which side of the window the comments panel sits on while it's beside the video
+Comment panel side	Şərh panelinin tərəfi
+# context: A choice of Comment panel side: the comments sit on the right of the window
+Right	Sağ
+# context: A choice of Comment panel side: the comments sit on the left of the window
+Left	Sol
+# context: Summary of the row above
+Where the comments sit while they're beside the video.	Şərhlər videonun yanında olanda harada dayanır.
+# context: Settings > App, a number under Comments beside the video: the comments panel's share of the window's width, in percent
+Comment panel width	Şərh panelinin eni
+# context: Summary of the row above
+How much of the window's width the comments take while they're beside the video. Use 0 for PineDrama's width, or %1$d to %2$d percent. Restart PineDrama to apply this.	Şərhlər videonun yanında olanda pəncərə eninin nə qədərini tutur. PineDrama-nın eni üçün 0 və ya %1$d - %2$d faiz aralığında dəyər istifadə edin. Tətbiq etmək üçün PineDrama-nı yenidən başladın.
+%1$s%%	%1$s%%
+# context: What Comment panel width shows when it's 0: PineDrama picks the panel's width itself
+PineDrama's width	PineDrama-nın eni
 Use the preset for the region PineDrama reports for your account and its shop too. May affect search.	Hesabınız və onun mağazası üçün PineDrama-nın bildirdiyi region üçün də hazır ayardan istifadə edin. Axtarışa təsir edə bilər.
 Makes PineDrama see the country and carrier you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.	PineDrama-nın seçdiyiniz ölkə və operatoru SIM kartınız kimi görməsini təmin edir. IP ünvanınız, hesab tarixçəniz və dilinizlə dəyişmir və onlardan hər biri PineDrama-nın cari regionunuzu saxlamasına səbəb ola bilər. Dəyişikliyi görmək üçün PineDrama-nı yenidən başladın.
 Makes PineDrama see the country you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.	PineDrama-nın seçdiyiniz ölkəni SIM kartınız kimi görməsini təmin edir. IP ünvanınız, hesab tarixçəniz və dilinizlə dəyişmir və onlardan hər biri PineDrama-nın cari regionunuzu saxlamasına səbəb ola bilər. Dəyişikliyi görmək üçün PineDrama-nı yenidən başladın.
@@ -1809,6 +1855,8 @@ Recording this LIVE's screen	Bu LIVE-ın ekranı yazılır
 Tap Stop or leave the room to save it.	Saxlamaq üçün Dayandır düyməsinə toxunun və ya otaqdan çıxın.
 Allow photo comments	Foto şərhlərə icazə ver
 Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.	Şərh qutusunda qalereya bölməsini göstərir ki, şərhə foto əlavə edə biləsiniz. PineDrama onu hamı üçün söndürür və hesabınızın foto paylaşa bilib-bilməyəcəyinə yenə də onun serveri qərar verir.
+Lift text length limits	Mətn uzunluğu limitlərini qaldır
+Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.	Şərhlər, repost qeydləri və bionuz PineDrama tətbiqinin dayandığı uzunluqdan keçə bilsin. PineDrama serverləri uzun mətni yenə də rədd edə bilər.
 This screen recording has no sound	Bu ekran yazısında səs yoxdur
 Export recording files	Qeyd fayllarını ixrac et
 Delete recording files	Qeyd fayllarını sil

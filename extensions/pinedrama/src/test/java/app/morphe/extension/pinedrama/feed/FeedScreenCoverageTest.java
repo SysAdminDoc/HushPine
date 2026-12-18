@@ -113,6 +113,11 @@ public class FeedScreenCoverageTest {
     static {
         put("hide_feed_follow_button", YES, YES, NONE);
         put("hide_feed_save_button", YES, YES, NONE);
+        // The creator picture's assem binds the same way in the feed and in an opened video.
+        put("hide_story_rings", YES, YES, NONE);
+        put("hide_live_ring", YES, YES, NONE);
+        // The picture at the top of a profile, which neither window draws.
+        put("open_story_over_live", NONE, NONE, NONE);
 
         put("always_show_publish_date", YES, YES, NONE);
         put("publish_date_exact_time", YES, YES, NONE);
@@ -145,6 +150,10 @@ public class FeedScreenCoverageTest {
         // SecApiImpl's puzzle entry points serve every window. PineDrama has no LiveHostUser, the
         // LIVE copy Hushfeed also hooks.
         put("hide_browsing_captcha_popups", YES, YES, NONE);
+        // The popup layer's task start and Pop Suite serve the whole app, so every window.
+        put("popup_label_checklist", YES, YES, NONE);
+        // The sleep-hour slot sits on the feed's cells, which both pagers build.
+        put("hide_wind_down_screens", YES, YES, NONE);
 
         // Clear display follows TikTok's own mode in either window (#84).
         put("automatic_clear_display", YES, YES, NONE);

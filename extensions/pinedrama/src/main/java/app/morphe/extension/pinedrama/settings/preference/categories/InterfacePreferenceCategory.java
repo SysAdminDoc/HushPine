@@ -14,6 +14,7 @@ import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
 import app.morphe.extension.pinedrama.settings.preference.ChoicePreference;
 import app.morphe.extension.pinedrama.settings.preference.NumberInputPreference;
+import app.morphe.extension.pinedrama.settings.preference.PopupLabelChecklistPreference;
 import app.morphe.extension.pinedrama.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.pinedrama.settings.preference.TogglePreference;
 
@@ -39,12 +40,15 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     public static boolean isAvailable() {
         return SettingsStatus.hideFeedFollowButtonEnabled
                 || SettingsStatus.hideFeedSaveButtonEnabled
+                || SettingsStatus.avatarRingsEnabled
+                || SettingsStatus.storyOverLiveEnabled
                 || SettingsStatus.alwaysShowPublishDateEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.captchaPopupSuppressionEnabled
                 || SettingsStatus.sensitiveWarningsEnabled
+                || SettingsStatus.popupLabelsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
                 || SettingsStatus.doubleTapEnabled
                 || SettingsStatus.swipeLeftEnabled
@@ -74,7 +78,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addRightColumn(Context context) {
         boolean any = SettingsStatus.hideFeedFollowButtonEnabled
-                || SettingsStatus.hideFeedSaveButtonEnabled;
+                || SettingsStatus.hideFeedSaveButtonEnabled
+                || SettingsStatus.avatarRingsEnabled
+                || SettingsStatus.storyOverLiveEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Right column"));
         if (SettingsStatus.hideFeedFollowButtonEnabled) {
@@ -91,6 +97,29 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the save button on the feed",
                     "Hide the save button in the right column.",
                     Settings.HIDE_FEED_SAVE_BUTTON
+            ));
+        }
+        if (SettingsStatus.avatarRingsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Remove story rings",
+                    "Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.",
+                    Settings.HIDE_STORY_RINGS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Remove the LIVE ring",
+                    "Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.",
+                    Settings.HIDE_LIVE_RING
+            ));
+        }
+        // Only with the profile picture tap's hook behind it.
+        if (SettingsStatus.storyOverLiveEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Open the Story when a creator is LIVE",
+                    "When a creator who's LIVE also has a Story, tapping the picture at the top of their profile opens the Story. Tap the picture again to join the LIVE.",
+                    Settings.OPEN_STORY_OVER_LIVE
             ));
         }
     }
@@ -219,7 +248,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     private void addPopups(Context context) {
         boolean any = SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.captchaPopupSuppressionEnabled
-                || SettingsStatus.sensitiveWarningsEnabled;
+                || SettingsStatus.sensitiveWarningsEnabled
+                || SettingsStatus.popupLabelsEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Popups"));
         if (SettingsStatus.promotionalBannersEnabled) {
@@ -239,6 +269,23 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                             + "two-step checks. If something stops working, turn this off.",
                     Settings.HIDE_CAPTCHA_POPUPS
             ));
+        }
+        if (SettingsStatus.popupLabelsEnabled) {
+            addPreference(new PopupLabelChecklistPreference(context));
+            // Only with the wind-down triggers' hook behind it.
+            if (SettingsStatus.windDownScreensEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Hide PineDrama's wind-down screens",
+                        "Stops the bedtime wind-down, the breathing exercise and the daily "
+                                + "limit screen PineDrama puts over the feed. Works only on "
+                                + "accounts PineDrama knows belong to adults. Teen accounts, and "
+                                + "ones a parent links with Family Pairing, keep them. With "
+                                + "Leave when PineDrama says time is up on, the daily limit screen "
+                                + "still shows so that switch can work.",
+                        Settings.HIDE_WIND_DOWN_SCREENS
+                ));
+            }
         }
         if (SettingsStatus.sensitiveWarningsEnabled) {
             addPreference(new TogglePreference(

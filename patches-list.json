@@ -10,8 +10,7 @@
       "category": "Downloads",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -339,8 +338,7 @@
       "category": "Downloads",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -398,9 +396,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
-        "ResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -449,8 +445,7 @@
       "category": "Downloads",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -499,8 +494,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -607,13 +601,70 @@
       ]
     },
     {
+      "name": "App lock",
+      "description": "Asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in HushPine settings > Privacy.",
+      "category": "Privacy",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "app_lock",
+          "title": "Default: app lock",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "app_lock_timeout",
+          "title": "Default: app lock timeout",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "0",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Automatic video advance",
       "description": "Moves on to the next video by itself when one ends, so you can watch hands-free. It can also turn on PineDrama's auto scroll in search results. Starts off. Turn it on in HushPine settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -689,7 +740,7 @@
       "category": "Performance",
       "use": false,
       "dependencies": [
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -727,8 +778,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -777,8 +827,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -822,13 +871,70 @@
       ]
     },
     {
+      "name": "Block popups",
+      "description": "Lets you stop PineDrama's popups, like friend suggestions and offers. Each one joins a checklist after it first appears, and once ticked it won't come back. Sign-in, age and verification screens are never blocked. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "popup_label_picks",
+          "title": "Default: popup label picks",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "hide_wind_down_screens",
+          "title": "Default: hide wind down screens",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Block suggested video notifications",
       "description": "Stops PineDrama's \"Videos you might like\" notifications about popular videos it picked for you. Messages, comments, likes and posts from people you follow still come through. On by default. Turn it off in HushPine settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -877,8 +983,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -927,7 +1032,7 @@
       "category": "Interface",
       "use": false,
       "dependencies": [
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -975,8 +1080,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1025,7 +1129,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -1063,8 +1167,8 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "Comment publish diagnostics"
+        "Comment publish diagnostics",
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -1102,8 +1206,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1152,8 +1255,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1220,8 +1322,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1270,7 +1371,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -1308,8 +1409,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1376,8 +1476,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1453,8 +1552,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1539,7 +1637,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -1577,7 +1675,7 @@
       "category": "Downloads",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -1615,8 +1713,7 @@
       "category": "Privacy",
       "use": false,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1665,8 +1762,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1715,8 +1811,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1765,8 +1860,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -1860,8 +1954,7 @@
       "category": "Downloads",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2018,8 +2111,7 @@
       "category": "Performance",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2068,8 +2160,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2118,8 +2209,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2168,8 +2258,7 @@
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2295,8 +2384,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2858,8 +2946,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -2917,7 +3004,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -2955,7 +3042,7 @@
       "category": "Search",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -2988,13 +3075,88 @@
       "options": []
     },
     {
+      "name": "Foldable split comment view",
+      "description": "On a folding phone or tablet, shows comments beside the video instead of over it when the screen is wide enough. Starts off. Turn it on in HushPine settings > App.",
+      "category": "Comments",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "foldable_split_view",
+          "title": "Default: foldable split view",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "foldable_split_view_min_width_dp",
+          "title": "Default: foldable split view min width dp",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 600,
+          "values": null
+        },
+        {
+          "key": "foldable_split_view_panel_side",
+          "title": "Default: foldable split view panel side",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "pinedrama",
+          "values": null
+        },
+        {
+          "key": "foldable_split_view_panel_width",
+          "title": "Default: foldable split view panel width",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Ghost mode",
       "description": "Stops PineDrama telling people you viewed their story or profile, or that you're typing. What PineDrama already recorded stays. A separate switch hides your online status. Starts off. Turn it on in HushPine settings > Privacy. TikTok, which makes PineDrama, can see both switches.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3052,8 +3214,7 @@
       "category": "Feed",
       "use": false,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3102,7 +3263,7 @@
       "category": "Performance",
       "use": false,
       "dependencies": [
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -3140,8 +3301,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3190,8 +3350,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3240,8 +3399,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3290,8 +3448,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3340,8 +3497,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3390,8 +3546,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3449,8 +3604,7 @@
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3670,8 +3824,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3747,8 +3900,7 @@
       "category": "Search",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3806,8 +3958,7 @@
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3856,8 +4007,7 @@
       "category": "Interface",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3906,8 +4056,8 @@
       "category": "Feed",
       "use": false,
       "dependencies": [
-        "BytecodePatch",
         "Hide CAPTCHA popups",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3946,8 +4096,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -3996,8 +4145,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4046,9 +4194,7 @@
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
-        "ResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4124,8 +4270,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4174,8 +4319,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4233,8 +4377,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4283,7 +4426,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -4321,8 +4464,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4380,8 +4522,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4430,8 +4571,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4475,13 +4615,61 @@
       ]
     },
     {
+      "name": "Lift text length limits",
+      "description": "Lets you write longer comments, repost notes and bios than the app normally allows. PineDrama can still refuse a text that's too long. Starts off. Turn it on in HushPine settings > Comments.",
+      "category": "Comments",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "lift_length_limits",
+          "title": "Default: lift length limits",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Limit background traffic",
       "description": "Lets you stop PineDrama loading upcoming videos ahead of time, which uses less data in the background, but videos may take a moment longer to start. Starts off. Turn it on in HushPine settings > App.",
       "category": "Performance",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4539,8 +4727,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4598,7 +4785,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -4636,8 +4823,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4686,9 +4872,8 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
         "Double-tap controls",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4764,8 +4949,7 @@
       "category": "Privacy",
       "use": false,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4823,8 +5007,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -4918,7 +5101,7 @@
       "category": "Privacy",
       "use": false,
       "dependencies": [
-        "BytecodePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -4956,8 +5139,7 @@
       "category": "Inbox",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5024,8 +5206,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5074,8 +5255,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5124,8 +5304,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5174,8 +5353,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5224,8 +5402,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5283,8 +5460,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5387,8 +5563,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5437,8 +5612,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5487,7 +5661,7 @@
       "category": "Settings",
       "use": false,
       "dependencies": [
-        "RawResourcePatch",
+        "Patch",
         "SIM spoof",
         "Settings"
       ],
@@ -5600,8 +5774,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5672,12 +5845,79 @@
       ]
     },
     {
+      "name": "Remove avatar rings",
+      "description": "Takes the story and LIVE rings off the creator's picture on the feed, so tapping it opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story from the picture on their profile. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hide_story_rings",
+          "title": "Default: hide story rings",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_live_ring",
+          "title": "Default: hide live ring",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "open_story_over_live",
+          "title": "Default: open story over live",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Remove unused language packs",
       "description": "Removes the app languages you don't list in this patch's options, saving up to about 26 MB of storage. English is always kept. With no list it keeps them all. Only patching again brings removed ones back.",
       "category": "Performance",
       "use": false,
       "dependencies": [
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -5725,8 +5965,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5784,8 +6023,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5829,13 +6067,50 @@
       ]
     },
     {
+      "name": "Run beside the store app",
+      "description": "Lets a renamed copy of PineDrama, made with Morphe's Clone app patch, sign in while the regular PineDrama stays installed. It does nothing unless Clone app renamed the package. If Google sign-in fails in the copy, use email or phone.",
+      "category": "Settings",
+      "use": true,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "SIM spoof",
       "description": "Makes PineDrama see the SIM country and carrier you choose. It may not change your region, since PineDrama also goes by your internet connection and account. Starts off. Turn it on in HushPine settings > Region. TikTok, which makes PineDrama, can see this one.",
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5920,8 +6195,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -5988,8 +6262,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -6141,8 +6414,7 @@
       "category": "Search",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -6190,8 +6462,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6267,8 +6538,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6371,8 +6641,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -6420,8 +6689,7 @@
       "category": "Feed",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6488,8 +6756,7 @@
       "category": "Settings",
       "use": false,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6538,8 +6805,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6588,8 +6854,7 @@
       "category": "Performance",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6638,8 +6903,7 @@
       "category": "Performance",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6688,8 +6952,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6738,8 +7001,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6788,8 +7050,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6838,8 +7099,7 @@
       "category": "Privacy",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6888,8 +7148,7 @@
       "category": "Search",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6938,8 +7197,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -6988,8 +7246,7 @@
       "category": "Playback",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7110,9 +7367,8 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
         "Double-tap controls",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7161,8 +7417,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7256,7 +7511,7 @@
       "category": "Privacy",
       "use": false,
       "dependencies": [
-        "RawResourcePatch"
+        "Patch"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
@@ -7294,8 +7549,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7344,8 +7598,7 @@
       "category": "Interface",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7394,8 +7647,7 @@
       "category": "Search",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {
@@ -7444,8 +7696,7 @@
       "category": "Interface",
       "use": true,
       "dependencies": [
-        "BytecodePatch",
-        "RawResourcePatch",
+        "Patch",
         "Settings"
       ],
       "compatiblePackages": {

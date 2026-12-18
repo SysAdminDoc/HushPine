@@ -544,6 +544,12 @@ Hide the plus button under the creator's picture in the right column.,Sembunyika
 "Hide the rewards button on your profile, if PineDrama shows you one.","Sembunyikan tombol hadiah di profilmu, jika PineDrama menampilkannya."
 Hide the rewards shortcut,Sembunyikan pintasan hadiah
 Hide the save button in the right column.,Sembunyikan tombol simpan di kolom kanan.
+"Remove story rings","Hapus cincin cerita"
+"Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.","Hapus cincin cerita dari foto kreator di kolom kanan feed. Mengetuk foto akan membuka profil, bukan ceritanya."
+"Remove the LIVE ring","Hapus cincin LIVE"
+"Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.","Hapus cincin LIVE yang berdenyut dari foto kreator di kolom kanan feed. Mengetuk foto kreator yang sedang live akan membuka profilnya, bukan LIVE-nya."
+"Open the Story when a creator is LIVE","Buka cerita saat kreator sedang LIVE"
+"When a creator who's LIVE also has a Story, tapping the picture at the top of their profile opens the Story. Tap the picture again to join the LIVE.","Jika kreator yang sedang LIVE juga punya cerita, mengetuk foto di bagian atas profilnya akan membuka cerita. Ketuk foto itu lagi untuk bergabung ke LIVE."
 Hide the magnifying glass at the top right of the feed. Search in Inbox and suggestions above comments stay unchanged.,Sembunyikan ikon kaca pembesar di kanan atas feed. Pencarian di Kotak Masuk dan saran di atas komentar tetap sama.
 Hide the magnifying glass at the top of Inbox. Search on the feed and in comments is unchanged.,Sembunyikan ikon kaca pembesar di bagian atas Kotak Masuk. Pencarian di feed dan di komentar tidak berubah.
 Hide recommended searches before you type on PineDrama's search page. Your search history stays. This doesn't hide suggestions above comments.,Sembunyikan pencarian yang direkomendasikan sebelum mengetik di halaman pencarian PineDrama. Riwayat pencarian tetap ada. Ini tidak menyembunyikan saran di atas komentar.
@@ -920,6 +926,19 @@ Show the whole Activity and New followers lists instead of stopping at a View al
 "Show the whole video instead of cropping it to the window. Nothing changes on a tall phone, where it already fits. On a folding phone opened up, a squarer screen or a split view the sides or the ends stop being cut off. Photo slideshows get the same treatment on a squarer screen.","Tampilkan video secara utuh, bukan dipotong mengikuti jendela. Di ponsel yang tinggi tidak ada yang berubah karena videonya memang sudah pas. Di ponsel lipat yang dibuka, layar yang lebih persegi, atau mode layar terbagi, sisi atau ujung videonya tidak lagi terpotong. Tayangan slide foto diperlakukan sama di layar yang lebih persegi."
 Show what is left of the budget,Tampilkan sisa batas harian
 Show when the camera or microphone is in use,Tampilkan saat kamera atau mikrofon dipakai
+"App lock","Kunci aplikasi"
+"Lock PineDrama","Kunci PineDrama"
+"Ask for the unlock your phone uses, like a fingerprint or a PIN, when PineDrama starts and when you come back to it. A link you open from another app still goes to its video once you unlock. While this is on, PineDrama's preview in recent apps stays blank. Needs a screen lock on the phone.","Minta buka kunci yang dipakai ponsel Anda, seperti sidik jari atau PIN, saat PineDrama dibuka dan saat Anda kembali ke sana. Tautan yang Anda buka dari aplikasi lain tetap menuju videonya setelah kunci dibuka. Selama ini aktif, pratinjau PineDrama di aplikasi terbaru tetap kosong. Memerlukan kunci layar di ponsel."
+"Lock again after","Kunci lagi setelah"
+"Right away","Segera"
+"After 1 minute","Setelah 1 menit"
+"After 5 minutes","Setelah 5 menit"
+"After 15 minutes","Setelah 15 menit"
+"Unlock PineDrama","Buka kunci PineDrama"
+"PineDrama is locked","PineDrama terkunci"
+"Unlock","Buka kunci"
+"Use screen lock","Gunakan kunci layar"
+"PineDrama can't lock without a phone screen lock","PineDrama tak bisa mengunci tanpa kunci layar ponsel"
 Show commenters' handles,Tampilkan nama pengguna pengomentar
 Show each commenter's @username instead of the display name they chose. A reply to a reply names the person it answers the same way once their own comment has loaded.,"Tampilkan @namapengguna setiap pengomentar, bukan nama tampilan yang mereka pilih. Balasan untuk balasan juga menyebut orang yang dibalasnya dengan cara yang sama setelah komentar orang itu sendiri dimuat."
 Show where commenters are from,Tampilkan asal pengomentar
@@ -927,6 +946,12 @@ Show the country a commenter's account is set to after the comment's time. Comme
 Showing %1$s again,Tampilkan %1$s lagi
 Hide videos with blocked sounds,Sembunyikan video dengan suara yang diblokir
 Skip content warnings,Lewati peringatan konten
+"Block popups","Blokir popup"
+"Pick the popups to stop. The list holds the ones PineDrama has tried to show on this phone, so a popup appears here after its first showing. CAPTCHA, verification, sign-in, age, ban and legal consent screens are never listed or blocked.","Pilih popup yang ingin dihentikan. Daftar ini berisi popup yang pernah coba ditampilkan PineDrama di ponsel ini, jadi sebuah popup muncul di sini setelah tampil pertama kali. Layar CAPTCHA, verifikasi, masuk, usia, pemblokiran, dan persetujuan hukum tidak pernah ditampilkan di daftar atau diblokir."
+"No popups have been seen yet","Belum ada popup yang terlihat"
+"Use PineDrama for a while. A popup shows up here after PineDrama first tries to show it.","Pakai PineDrama sebentar. Sebuah popup muncul di sini setelah PineDrama pertama kali mencoba menampilkannya."
+"Hide PineDrama's wind-down screens","Sembunyikan layar penenang PineDrama"
+"Stops the bedtime wind-down, the breathing exercise and the daily limit screen PineDrama puts over the feed. Works only on accounts PineDrama knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when PineDrama says time is up on, the daily limit screen still shows so that switch can work.","Menghentikan jeda sebelum tidur, latihan napas, dan layar batas harian yang ditaruh PineDrama di atas feed. Hanya berfungsi di akun yang PineDrama tahu milik orang dewasa. Akun remaja, dan akun yang dihubungkan orang tua lewat Family Pairing, tetap memilikinya. Saat “Keluar saat PineDrama bilang waktunya habis” menyala, layar batas harian tetap muncul agar sakelar itu bisa bekerja."
 Hide recorded LIVE broadcasts from the feed.,Sembunyikan rekaman siaran LIVE dari feed.
 Hide videos marked as using promotional music.,Sembunyikan video yang ditandai memakai musik promosi.
 Hide videos that use a sound named or listed below.,Sembunyikan video yang memakai suara yang disebut atau tercantum di bawah.
@@ -1116,6 +1141,20 @@ Undoing the last change,Membatalkan perubahan terakhir
 Use a default playback speed,Pakai kecepatan pemutaran bawaan
 Use non-personalized search,Pakai pencarian nonpersonal
 Use system font,Gunakan font sistem
+"Layout","Tata letak"
+"Comments beside the video","Komentar di samping video"
+"Use the split layout on wider screens. Restart PineDrama to apply this. If the old layout is still there, unfold again.","Gunakan tata letak terbagi di layar yang lebih lebar. Mulai ulang PineDrama agar berlaku. Jika tata letak lama masih muncul, buka lipatan lagi."
+"Split comment minimum width","Lebar minimum tata letak terbagi"
+"Window width needed to enable the layout. Restart PineDrama to apply this.","Lebar jendela yang dibutuhkan agar tata letaknya aktif. Mulai ulang PineDrama agar berlaku."
+"%1$s dp","%1$s dp"
+"Comment panel side","Sisi panel komentar"
+"Right","Kanan"
+"Left","Kiri"
+"Where the comments sit while they're beside the video.","Letak komentar saat berada di samping video."
+"Comment panel width","Lebar panel komentar"
+"How much of the window's width the comments take while they're beside the video. Use 0 for PineDrama's width, or %1$d to %2$d percent. Restart PineDrama to apply this.","Seberapa banyak lebar jendela yang dipakai komentar saat berada di samping video. Gunakan 0 untuk lebar dari PineDrama, atau %1$d sampai %2$d persen. Mulai ulang PineDrama agar berlaku."
+"%1$s%%","%1$s%%"
+"PineDrama's width","Lebar dari PineDrama"
 Use the preset for the region PineDrama reports for your account and its shop too. May affect search.,Gunakan preset juga untuk wilayah yang dilaporkan PineDrama untuk akun kamu dan tokonya. Bisa memengaruhi pencarian.
 "Makes PineDrama see the country and carrier you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.","Membuat PineDrama melihat negara dan operator yang kamu pilih sebagai SIM-mu. Alamat IP, riwayat akun, dan bahasamu tidak berubah, dan salah satunya saja bisa membuat PineDrama mempertahankan wilayahmu saat ini. Mulai ulang PineDrama untuk melihat perubahannya."
 "Makes PineDrama see the country you pick as your SIM. Your IP address, account history and language don't change, and any one of them can make PineDrama keep your current region. Restart PineDrama to see the change.","Membuat PineDrama melihat negara yang kamu pilih sebagai SIM-mu. Alamat IP, riwayat akun, dan bahasamu tidak berubah, dan salah satunya saja bisa membuat PineDrama mempertahankan wilayahmu saat ini. Mulai ulang PineDrama untuk melihat perubahannya."
@@ -1792,6 +1831,8 @@ Recording this LIVE's screen,Merekam layar LIVE ini
 Tap Stop or leave the room to save it.,Ketuk Berhenti atau keluar dari ruangan untuk menyimpannya.
 Allow photo comments,Izinkan komentar foto
 "Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.","Tampilkan tab galeri di kotak komentar agar kamu bisa menambahkan foto ke komentar. PineDrama mematikannya untuk semua orang, dan servernya tetap menentukan apakah akunmu bisa mempostingnya."
+"Lift text length limits","Lepas batas panjang teks"
+"Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.","Biarkan komentar, catatan repost, dan bio kamu melewati panjang yang dibatasi aplikasi PineDrama. Server PineDrama tetap bisa menolak teks yang panjang."
 This screen recording has no sound,Rekaman layar ini tidak memiliki suara
 Export recording files,Ekspor berkas rekaman
 Delete recording files,Hapus berkas rekaman

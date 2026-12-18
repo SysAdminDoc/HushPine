@@ -136,6 +136,7 @@ public class SettingsStatus {
     public static boolean browserPrivacyGuardEnabled = false;
     public static boolean cameraMicIndicatorEnabled = false;
     public static boolean storeIdentityEnabled = false;
+    public static boolean appLockEnabled = false;
 
     public static void enableContactListBlocker() {
         contactListBlockerEnabled = true;
@@ -175,6 +176,10 @@ public class SettingsStatus {
 
     public static void enableStoreIdentity() {
         storeIdentityEnabled = true;
+    }
+
+    public static void enableAppLock() {
+        appLockEnabled = true;
     }
 
     public static void enableFeedFilter() {
@@ -668,6 +673,24 @@ public class SettingsStatus {
     public static void enableNetworkRequestReport() { networkRequestReportEnabled = true; }
     public static boolean featureGateLabEnabled = false;
     public static void enableFeatureGateLab() { featureGateLabEnabled = true; }
+    public static boolean runBesideStoreAppEnabled = false;
+    public static void enableRunBesideStoreApp() { runBesideStoreAppEnabled = true; }
+    public static boolean foldableSplitViewEnabled = false;
+    public static void enableFoldableSplitView() { foldableSplitViewEnabled = true; }
+    public static boolean splitPanelWidthEnabled = false;
+    public static void enableSplitPanelWidth() { splitPanelWidthEnabled = true; }
+    public static boolean splitPanelSideEnabled = false;
+    public static void enableSplitPanelSide() { splitPanelSideEnabled = true; }
+    public static boolean popupLabelsEnabled = false;
+    public static void enablePopupLabels() { popupLabelsEnabled = true; }
+    public static boolean windDownScreensEnabled = false;
+    public static void enableWindDownScreens() { windDownScreensEnabled = true; }
+    public static boolean avatarRingsEnabled = false;
+    public static void enableAvatarRings() { avatarRingsEnabled = true; }
+    public static boolean storyOverLiveEnabled = false;
+    public static void enableStoryOverLive() { storyOverLiveEnabled = true; }
+    public static boolean lengthLimitsEnabled = false;
+    public static void enableLengthLimits() { lengthLimitsEnabled = true; }
 
     private static final String SWITCH_SUFFIX = "Enabled";
 

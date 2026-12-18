@@ -54,6 +54,10 @@
       "PROFILE_GRID_SORT",
       "LIKED_GRID_SORT"
     ],
+    "App lock": [
+      "APP_LOCK",
+      "APP_LOCK_TIMEOUT"
+    ],
     "Automatic video advance": [
       "AUTO_ADVANCE",
       "AUTO_ADVANCE_LIMIT",
@@ -65,6 +69,10 @@
     ],
     "Block installed app scanning": [
       "BLOCK_INSTALLED_APPS"
+    ],
+    "Block popups": [
+      "POPUP_LABEL_PICKS",
+      "HIDE_WIND_DOWN_SCREENS"
     ],
     "Block suggested video notifications": [
       "BLOCK_SUGGESTED_VIDEO_NOTIFICATIONS"
@@ -209,6 +217,12 @@
       "FIT_VIDEO_TO_SCREEN",
       "FILL_VIDEO_TO_SCREEN"
     ],
+    "Foldable split comment view": [
+      "FOLDABLE_SPLIT_VIEW",
+      "FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP",
+      "FOLDABLE_SPLIT_VIEW_PANEL_SIDE",
+      "FOLDABLE_SPLIT_VIEW_PANEL_WIDTH"
+    ],
     "Ghost mode": [
       "GHOST_MODE",
       "GHOST_HIDE_ONLINE_STATUS"
@@ -302,6 +316,9 @@
     "Keep the screen's refresh rate": [
       "UNCAP_REFRESH_RATE"
     ],
+    "Lift text length limits": [
+      "LIFT_LENGTH_LIMITS"
+    ],
     "Limit background traffic": [
       "LIMIT_BACKGROUND_TRAFFIC"
     ],
@@ -377,6 +394,11 @@
       "AUTOMATIC_CLEAR_DISPLAY_DELAY",
       "REMEMBER_CLEAR_DISPLAY_ON_SCROLL",
       "CLEAR_DISPLAY"
+    ],
+    "Remove avatar rings": [
+      "HIDE_STORY_RINGS",
+      "HIDE_LIVE_RING",
+      "OPEN_STORY_OVER_LIVE"
     ],
     "Resource and battery governor": [
       "BLOCK_MOTION_SENSORS",
@@ -521,6 +543,7 @@
     "SESSION_BUDGET_PENDING": "Runtime state or legacy migration data; not a configurable feature default.",
     "SESSION_BUDGET_STATE": "Runtime state or legacy migration data; not a configurable feature default.",
     "PROFILE_SHORTCUT_CATALOG": "Runtime state or legacy migration data; not a configurable feature default.",
+    "POPUP_LABEL_CATALOG": "Runtime state or legacy migration data; not a configurable feature default.",
     "DIAGNOSTIC_REPORT_SALT": "Runtime state or legacy migration data; not a configurable feature default.",
     "DEBUG_CAPTURE": "Runtime state or legacy migration data; not a configurable feature default.",
     "CHECK_ENVIRONMENT_WARNINGS_ISSUED": "Runtime state or legacy migration data; not a configurable feature default.",

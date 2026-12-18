@@ -40,6 +40,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.commentsFullHeightEnabled
                 || SettingsStatus.voiceCommentsEnabled
                 || SettingsStatus.commentPhotosEnabled
+                || SettingsStatus.lengthLimitsEnabled
                 || SettingsStatus.commenterDetailsEnabled;
     }
 
@@ -195,8 +196,18 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
             ));
         }
         if (SettingsStatus.voiceCommentsEnabled
-                || SettingsStatus.commentPhotosEnabled) {
+                || SettingsStatus.commentPhotosEnabled
+                || SettingsStatus.lengthLimitsEnabled) {
             addPreference(new SectionHeadingPreference(context, "Writing"));
+        }
+        if (SettingsStatus.lengthLimitsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Lift text length limits",
+                    "Let comments, repost notes and your bio run past the length PineDrama's app stops at. "
+                            + "PineDrama's servers can still turn down a long text.",
+                    Settings.LIFT_LENGTH_LIMITS
+            ));
         }
         if (SettingsStatus.voiceCommentsEnabled) {
             addPreference(new TogglePreference(

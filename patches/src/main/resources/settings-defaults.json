@@ -54,6 +54,10 @@
       "profile_grid_sort",
       "liked_grid_sort"
     ],
+    "App lock": [
+      "app_lock",
+      "app_lock_timeout"
+    ],
     "Automatic video advance": [
       "auto_advance",
       "auto_advance_limit",
@@ -65,6 +69,10 @@
     ],
     "Block installed app scanning": [
       "block_installed_apps"
+    ],
+    "Block popups": [
+      "popup_label_picks",
+      "hide_wind_down_screens"
     ],
     "Block suggested video notifications": [
       "block_suggested_video_notifications"
@@ -212,6 +220,12 @@
       "fit_video_to_screen",
       "fill_video_to_screen"
     ],
+    "Foldable split comment view": [
+      "foldable_split_view",
+      "foldable_split_view_min_width_dp",
+      "foldable_split_view_panel_side",
+      "foldable_split_view_panel_width"
+    ],
     "Ghost mode": [
       "ghost_mode",
       "ghost_hide_online_status"
@@ -308,6 +322,9 @@
     "Keep the screen's refresh rate": [
       "uncap_refresh_rate"
     ],
+    "Lift text length limits": [
+      "lift_length_limits"
+    ],
     "Limit background traffic": [
       "limit_background_traffic"
     ],
@@ -387,6 +404,11 @@
       "automatic_clear_display_delay",
       "remember_clear_display_on_scroll",
       "clear_display"
+    ],
+    "Remove avatar rings": [
+      "hide_story_rings",
+      "hide_live_ring",
+      "open_story_over_live"
     ],
     "Resource and battery governor": [
       "block_motion_sensors",
@@ -530,6 +552,18 @@
       "key": "always_show_publish_date",
       "type": "boolean",
       "default": true
+    },
+    "app_lock": {
+      "field": "APP_LOCK",
+      "key": "app_lock",
+      "type": "boolean",
+      "default": false
+    },
+    "app_lock_timeout": {
+      "field": "APP_LOCK_TIMEOUT",
+      "key": "app_lock_timeout",
+      "type": "string",
+      "default": "0"
     },
     "auto_advance": {
       "field": "AUTO_ADVANCE",
@@ -1141,6 +1175,34 @@
       "type": "boolean",
       "default": false
     },
+    "foldable_split_view": {
+      "field": "FOLDABLE_SPLIT_VIEW",
+      "key": "foldable_split_view",
+      "type": "boolean",
+      "default": false
+    },
+    "foldable_split_view_min_width_dp": {
+      "field": "FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP",
+      "key": "foldable_split_view_min_width_dp",
+      "type": "integer",
+      "default": 600,
+      "minimum": 320,
+      "maximum": 1600
+    },
+    "foldable_split_view_panel_side": {
+      "field": "FOLDABLE_SPLIT_VIEW_PANEL_SIDE",
+      "key": "foldable_split_view_panel_side",
+      "type": "string",
+      "default": "pinedrama"
+    },
+    "foldable_split_view_panel_width": {
+      "field": "FOLDABLE_SPLIT_VIEW_PANEL_WIDTH",
+      "key": "foldable_split_view_panel_width",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 65
+    },
     "following_latest_first": {
       "field": "FOLLOWING_LATEST_FIRST",
       "key": "following_latest_first",
@@ -1411,6 +1473,12 @@
       "type": "boolean",
       "default": false
     },
+    "hide_live_ring": {
+      "field": "HIDE_LIVE_RING",
+      "key": "hide_live_ring",
+      "type": "boolean",
+      "default": false
+    },
     "hide_message_streaks": {
       "field": "HIDE_MESSAGE_STREAKS",
       "key": "hide_message_streaks",
@@ -1537,6 +1605,12 @@
       "type": "boolean",
       "default": false
     },
+    "hide_story_rings": {
+      "field": "HIDE_STORY_RINGS",
+      "key": "hide_story_rings",
+      "type": "boolean",
+      "default": false
+    },
     "hide_subscriber_only": {
       "field": "HIDE_SUBSCRIBER_ONLY",
       "key": "hide_subscriber_only",
@@ -1564,6 +1638,12 @@
     "hide_vpn": {
       "field": "HIDE_VPN",
       "key": "hide_vpn",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_wind_down_screens": {
+      "field": "HIDE_WIND_DOWN_SCREENS",
+      "key": "hide_wind_down_screens",
       "type": "boolean",
       "default": false
     },
@@ -1632,6 +1712,12 @@
       "key": "landscape_episodes",
       "type": "boolean",
       "default": true
+    },
+    "lift_length_limits": {
+      "field": "LIFT_LENGTH_LIMITS",
+      "key": "lift_length_limits",
+      "type": "boolean",
+      "default": false
     },
     "liked_grid_sort": {
       "field": "LIKED_GRID_SORT",
@@ -1985,6 +2071,12 @@
       "type": "boolean",
       "default": true
     },
+    "open_story_over_live": {
+      "field": "OPEN_STORY_OVER_LIVE",
+      "key": "open_story_over_live",
+      "type": "boolean",
+      "default": false
+    },
     "original_sound_track": {
       "field": "ORIGINAL_SOUND_TRACK",
       "key": "original_sound_track",
@@ -2028,6 +2120,12 @@
       "key": "playback_quality_metered",
       "type": "string",
       "default": "off"
+    },
+    "popup_label_picks": {
+      "field": "POPUP_LABEL_PICKS",
+      "key": "popup_label_picks",
+      "type": "string",
+      "default": ""
     },
     "prefer_h264": {
       "field": "PREFER_H264",
