@@ -2021,3 +2021,31 @@ Copy video ID,Salin ID video
 "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.","Tekan lama bio untuk menyalinnya. Menu bagikan profil mendapat tombol untuk menyalin nama, nama pengguna, dan ID penggunanya, dan menu bagikan video mendapat tombol untuk menyalin ID video."
 Show exact counts,Tampilkan angka persis
 "Show counts as full numbers, like 1,234,567 instead of 1.2M.","Tampilkan angka secara lengkap, misalnya 1.234.567, bukan 1.2M."
+Show where a video was posted,Tampilkan asal unggahan video
+Show the country a video was posted from next to the creator's name.,Tampilkan negara asal unggahan video di sebelah nama kreator.
+Show the country as a flag,Tampilkan negara sebagai bendera
+"Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.","Menampilkan bendera negara sebagai ganti dua hurufnya, di sebelah nama kreator dan di sebelah waktu komentar."
+Show the handle instead of the name,"Tampilkan nama pengguna, bukan nama tampilan"
+Show @username beside a video instead of the display name the creator chose.,"Tampilkan @namapengguna di samping video, bukan nama tampilan pilihan kreator."
+Show engagement rate,Tampilkan tingkat interaksi
+"Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.","Tampilkan suka, komentar, bagikan, dan simpanan sebagai persentase dari tayangan, di sebelah nama kreator dan setelah jumlah tayangan di kisi profil."
+Show follow status,Tampilkan status mengikuti
+"Under the @username on a profile, say whether it follows you or doesn't follow you back. Follower and following lists mark the accounts you follow that don't follow you back.","Di bawah @nama pengguna pada profil, tampilkan apakah akun itu mengikuti Anda atau tidak mengikuti balik. Daftar pengikut dan yang diikuti menandai akun yang Anda ikuti tetapi tidak mengikuti balik."
+Follows you,Mengikuti Anda
+Doesn't follow you back,Tidak mengikuti balik
+PineDrama refused the follow: %1$s,PineDrama menolak permintaan mengikuti: %1$s
+PineDrama refused the follow with code %1$s,PineDrama menolak permintaan mengikuti dengan kode %1$s
+"Follow refused, code %1$s. Maybe a hidden CAPTCHA.","Gagal mengikuti, kode %1$s. Mungkin CAPTCHA tersembunyi."
+Follow refused (%1$s). Maybe a hidden CAPTCHA.,Gagal mengikuti (%1$s). Mungkin CAPTCHA tersembunyi.
+PineDrama refused the like: %1$s,PineDrama menolak suka: %1$s
+PineDrama refused the like with code %1$s,PineDrama menolak suka dengan kode %1$s
+Buttons on videos,Tombol di video
+Show the block button on videos,Tampilkan tombol blokir di video
+"Block the creator in one tap. Once PineDrama confirms, skip to the next video. A small Unblock button appears at the top left for two seconds. You can also unblock them later from their profile.","Blokir kreator dengan satu ketukan. Setelah PineDrama mengonfirmasi, lanjut ke video berikutnya. Tombol Buka blokir kecil muncul di kiri atas selama dua detik. Kamu juga bisa membuka blokirnya nanti dari profilnya."
+Show the hide button on videos,Tampilkan tombol sembunyikan di video
+Add a button that hides the current creator on this phone without blocking them.,Tambahkan tombol yang menyembunyikan kreator saat ini di ponsel ini tanpa memblokirnya.
+Show the block sound button,Tampilkan tombol blokir suara
+Add a separate button that skips videos using the current sound.,Tambahkan tombol terpisah yang melewati video yang menggunakan suara saat ini.
+Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.,Putar video feed tanpa suara dan biarkan volume ponsel tetap. Musik dari aplikasi lain tetap diputar selama ini aktif.
+Show the mute button on videos,Tampilkan tombol senyap di video
+Add a button beside the block control that turns the feed's sound off and on.,Tambahkan tombol di samping kontrol blokir yang mematikan dan menyalakan suara feed.

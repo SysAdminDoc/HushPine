@@ -194,9 +194,10 @@ public class RuntimePatchListTest {
             }
         }
         assertEquals(new TreeSet<>(Arrays.asList("enableCommentPublishDiagnostics", "enableCommentSendFix",
-                "enableFeatureGateLab", "enableGoogleLoginFix",
+                "enableFeatureGateLab", "enableFollowDiagnostics", "enableGoogleLoginFix",
                 "enableNetworkRequestReport", "enableNoLoginRequirement", "enableNoScreenCaptureDetection",
-                "enableRunBesideStoreApp", "enableSavedStickers", "enableSearchTabNameFix", "enableSettings", "enableStickerCreator",
+                "enableRepostDiagnostics", "enableRunBesideStoreApp", "enableSavedStickers",
+                "enableSearchTabNameFix", "enableSettings", "enableStickerCreator",
                 "enableStickerRecents")), registered);
     }
 

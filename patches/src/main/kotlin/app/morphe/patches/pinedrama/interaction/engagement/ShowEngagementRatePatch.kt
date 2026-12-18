@@ -7,9 +7,14 @@ package app.morphe.patches.pinedrama.interaction.engagement
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patches.pinedrama.interaction.authorregion.authorRowPatch
+import app.morphe.patches.pinedrama.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
+import app.morphe.patches.pinedrama.misc.settings.settingsPatch
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.ControlFlow
+import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -321,5 +326,26 @@ internal val profileGridCountPatch = bytecodePatch {
                 )
             }
         }
+    }
+}
+
+@Suppress("unused")
+val showEngagementRatePatch = bytecodePatch(
+    name = "Show engagement rate",
+    description = "Shows how many people liked, commented on, shared or saved a video " +
+        "compared with how many watched it, next to the creator's name. Starts off. Turn it on in " +
+        "HushPine settings > Feed screen.",
+) {
+    category("Feed")
+    // The author row install and the player's current video come with the row patch, the grid
+    // cell's count with the grid patch.
+    dependsOn(settingsPatch, sharedExtensionPatch, authorRowPatch, profileGridCountPatch)
+    compatibleWith(*AppCompatibilities.pineDrama())
+
+    execute {
+        SettingsStatusLoadFingerprint.method.addInstruction(
+            0,
+            "invoke-static {}, Lapp/morphe/extension/pinedrama/settings/SettingsStatus;->enableEngagementRate()V",
+        )
     }
 }

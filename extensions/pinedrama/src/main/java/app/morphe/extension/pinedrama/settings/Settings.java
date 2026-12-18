@@ -807,6 +807,14 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_CHECK_YOUR_SOURCES = new BooleanSetting("hide_check_your_sources", FALSE);
     /** The country as its flag in place of its two letters, by the creator's name and a comment's time (#157). */
     public static final BooleanSetting REGION_AS_FLAG = new BooleanSetting("region_as_flag", FALSE);
+    /** The country a video was posted from, after the creator's name on the feed. */
+    public static final BooleanSetting SHOW_AUTHOR_REGION = new BooleanSetting("show_author_region", FALSE);
+    /** The creator's @username in place of the display name on the feed. */
+    public static final BooleanSetting SHOW_AUTHOR_HANDLE = new BooleanSetting("show_author_handle", FALSE);
+    /** Likes, comments, shares and saves as a share of views, by the creator's name and on profile grids. */
+    public static final BooleanSetting SHOW_ENGAGEMENT_RATE = new BooleanSetting("show_engagement_rate", FALSE);
+    /** Whether a profile follows you, under its @username, and who doesn't follow back in follow lists. */
+    public static final BooleanSetting SHOW_FOLLOW_STATUS = new BooleanSetting("show_follow_status", FALSE);
     public static final BooleanSetting BLOCK_AUTHOR_BUTTON =
             new BooleanSetting("block_author_button", FALSE, true);
     public static final BooleanSetting LOCAL_HIDE_BUTTON =

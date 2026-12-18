@@ -46,6 +46,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.storyOverLiveEnabled
                 || SettingsStatus.exactCountsEnabled
                 || SettingsStatus.alwaysShowPublishDateEnabled
+                || SettingsStatus.authorRegionEnabled
+                || SettingsStatus.engagementRateEnabled
+                || SettingsStatus.blockAuthorEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.promotionalBannersEnabled
@@ -142,13 +145,73 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
      * and Playback, so nobody could see in one place which of them would show up. Each starts off.
      */
     private void addButtonsOnVideos(Context context) {
-        return;
+        boolean any = SettingsStatus.blockAuthorEnabled;
+        if (!any) return;
+        addPreference(new SectionHeadingPreference(context, "Buttons on videos"));
+        addPreference(new TogglePreference(
+                context,
+                "Show the block button on videos",
+                "Block the creator in one tap. Once PineDrama confirms, skip to the next video. "
+                        + "A small Unblock button appears at the top left for two seconds. "
+                        + "You can also unblock them later from their profile.",
+                Settings.BLOCK_AUTHOR_BUTTON
+        ));
+        // These two act through the feed filter's lists, and without it they would draw nothing.
+        if (SettingsStatus.feedFilterEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show the hide button on videos",
+                    "Add a button that hides the current creator on this phone without blocking them.",
+                    Settings.LOCAL_HIDE_BUTTON
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show the block sound button",
+                    "Add a separate button that skips videos using the current sound.",
+                    Settings.BLOCK_SOUND_BUTTON
+            ));
+        }
+        if (SettingsStatus.feedMuteEnabled) {
+            addPreference(new TogglePreference(context, "Show the mute button on videos",
+                    "Add a button beside the block control that turns the feed's sound off and on.",
+                    Settings.FEED_MUTE_BUTTON));
+        }
     }
 
     private void addVideoInfo(Context context) {
-        boolean any = SettingsStatus.alwaysShowPublishDateEnabled;
+        boolean any = SettingsStatus.alwaysShowPublishDateEnabled
+                || SettingsStatus.authorRegionEnabled
+                || SettingsStatus.engagementRateEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Video info"));
+        if (SettingsStatus.authorRegionEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show where a video was posted",
+                    "Show the country a video was posted from next to the creator's name.",
+                    Settings.SHOW_AUTHOR_REGION
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show the country as a flag",
+                    "Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.",
+                    Settings.REGION_AS_FLAG
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show the handle instead of the name",
+                    "Show @username beside a video instead of the display name the creator chose.",
+                    Settings.SHOW_AUTHOR_HANDLE
+            ));
+        }
+        if (SettingsStatus.engagementRateEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show engagement rate",
+                    "Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.",
+                    Settings.SHOW_ENGAGEMENT_RATE
+            ));
+        }
         if (SettingsStatus.alwaysShowPublishDateEnabled) {
             addPreference(new TogglePreference(
                     context,

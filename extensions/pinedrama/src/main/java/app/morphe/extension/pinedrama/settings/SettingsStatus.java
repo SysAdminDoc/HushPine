@@ -46,6 +46,16 @@ public class SettingsStatus {
     public static void enableConfirmInteractions() { confirmInteractionsEnabled = true; }
     public static boolean stopVideoLoopingEnabled;
     public static void enableStopVideoLooping() { stopVideoLoopingEnabled = true; }
+    public static boolean authorRegionEnabled;
+    public static void enableAuthorRegion() { authorRegionEnabled = true; }
+    public static boolean engagementRateEnabled;
+    public static void enableEngagementRate() { engagementRateEnabled = true; }
+    public static boolean followStatusEnabled;
+    public static void enableFollowStatus() { followStatusEnabled = true; }
+    public static boolean blockAuthorEnabled;
+    public static void enableBlockAuthor() { blockAuthorEnabled = true; }
+    public static boolean feedMuteEnabled;
+    public static void enableFeedMute() { feedMuteEnabled = true; }
     public static boolean feedFilterEnabled = false;
     /** The LIVE feed's page handler was found, so its rows have something to act on. */
     public static boolean liveFeedFilterEnabled = false;
@@ -726,6 +736,10 @@ public class SettingsStatus {
     public static void enableStoryOverLive() { storyOverLiveEnabled = true; }
     public static boolean lengthLimitsEnabled = false;
     public static void enableLengthLimits() { lengthLimitsEnabled = true; }
+    public static boolean followDiagnosticsEnabled = false;
+    public static void enableFollowDiagnostics() { followDiagnosticsEnabled = true; }
+    public static boolean repostDiagnosticsEnabled = false;
+    public static void enableRepostDiagnostics() { repostDiagnosticsEnabled = true; }
 
     private static final String SWITCH_SUFFIX = "Enabled";
 

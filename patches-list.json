@@ -773,6 +773,100 @@
       "options": []
     },
     {
+      "name": "Block author button",
+      "description": "Adds a button on videos that blocks the creator in one tap, the same block PineDrama's profile menu sends. With Feed filter it can also add a button that hides the creator only on your phone and one that skips the video's sound. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "block_author_button",
+          "title": "Default: block author button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "block_author_button_position",
+          "title": "Default: block author button position",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "local_hide_button",
+          "title": "Default: local hide button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "local_hide_button_position",
+          "title": "Default: local hide button position",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "block_sound_button",
+          "title": "Default: block sound button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "block_sound_button_position",
+          "title": "Default: block sound button position",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Block contact list access",
       "description": "Gives PineDrama an empty contact list when it tries to read your phone's contacts, so it can't use them to suggest friends. Starts off. Turn it on in HushPine settings > Privacy.",
       "category": "Privacy",
@@ -3348,6 +3442,44 @@
       ]
     },
     {
+      "name": "Follow diagnostics",
+      "description": "Tells you when PineDrama quietly turned down a follow or a like, and why, since the app shows it as if it worked. With diagnostic logging on, the details go in the report too. Works as soon as you patch it in, with no switch.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ghost mode",
       "description": "Stops PineDrama telling people you viewed their story or profile, or that you're typing. What PineDrama already recorded stays. A separate switch hides your online status. Starts off. Turn it on in HushPine settings > Privacy. TikTok, which makes PineDrama, can see both switches.",
       "category": "Privacy",
@@ -5199,6 +5331,74 @@
       ]
     },
     {
+      "name": "Mute feed videos",
+      "description": "Mutes feed videos without changing your phone's volume, so music from another app keeps playing. You can also add a mute button on videos. Starts off. Turn it on in HushPine settings > Playback.",
+      "category": "Playback",
+      "use": true,
+      "dependencies": [
+        "Block author button",
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "feed_muted",
+          "title": "Default: feed muted",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "feed_mute_button",
+          "title": "Default: feed mute button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "feed_mute_button_position",
+          "title": "Default: feed mute button position",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Network proxy",
       "description": "Sends PineDrama's feed, search and comments through a proxy server you set up. Videos and LIVEs still load directly, and so do HushPine's own saves and short-link lookups. Other apps aren't affected. Starts off. Turn it on in HushPine settings > Region, then restart PineDrama.",
       "category": "Settings",
@@ -6157,6 +6357,45 @@
       ]
     },
     {
+      "name": "Repost diagnostics",
+      "description": "With diagnostic logging on, notes when you repost a video and what PineDrama answered, to help track down reposts that don't stick. Works as soon as you patch it in, with no switch.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Follow diagnostics",
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Resource and battery governor",
       "description": "Stops PineDrama reading your phone's motion sensors, which it can use to identify your phone, and stops a background speed test that can use a lot of memory. Starts off. Turn it on in HushPine settings > Privacy.",
       "category": "Privacy",
@@ -6739,6 +6978,73 @@
       ]
     },
     {
+      "name": "Show author region",
+      "description": "Shows the country a video was posted from next to the creator's name. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "show_author_region",
+          "title": "Default: show author region",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "region_as_flag",
+          "title": "Default: region as flag",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "show_author_handle",
+          "title": "Default: show author handle",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Show commenter handle and region",
       "description": "Shows a commenter's @username in place of their display name and the country their account is set to after the comment's time. It can also give each commenter's name a color of its own. Each starts off. Turn them on in HushPine settings > Comments.",
       "category": "Comments",
@@ -6815,6 +7121,55 @@
       ]
     },
     {
+      "name": "Show engagement rate",
+      "description": "Shows how many people liked, commented on, shared or saved a video compared with how many watched it, next to the creator's name. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "show_engagement_rate",
+          "title": "Default: show engagement rate",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Show exact counts",
       "description": "Shows likes, comments and other counts as full numbers, like 1,234,567 instead of 1.2M. Starts off. Turn it on in HushPine settings > Feed screen.",
       "category": "Feed",
@@ -6855,6 +7210,55 @@
         {
           "key": "show_exact_counts",
           "title": "Default: show exact counts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Show follow status",
+      "description": "Shows on a profile whether that person follows you back, and marks accounts in your follow lists that don't. Starts off. Turn it on in HushPine settings > App.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.2.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.2.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802040,
+                "ARMEABI_V7A": 2024802040,
+                "X86": 2024802040,
+                "X86_64": 2024802040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "show_follow_status",
+          "title": "Default: show follow status",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",

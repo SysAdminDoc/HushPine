@@ -64,6 +64,14 @@
       "auto_advance_hide_panel_action",
       "auto_advance_search"
     ],
+    "Block author button": [
+      "block_author_button",
+      "block_author_button_position",
+      "local_hide_button",
+      "local_hide_button_position",
+      "block_sound_button",
+      "block_sound_button_position"
+    ],
     "Block contact list access": [
       "block_contact_list"
     ],
@@ -362,6 +370,11 @@
       "store_identity",
       "store_identity_installer"
     ],
+    "Mute feed videos": [
+      "feed_muted",
+      "feed_mute_button",
+      "feed_mute_button_position"
+    ],
     "Network proxy": [
       "network_proxy",
       "network_proxy_type",
@@ -462,14 +475,25 @@
     "Show LIVE search": [
       "enable_live_search"
     ],
+    "Show author region": [
+      "show_author_region",
+      "region_as_flag",
+      "show_author_handle"
+    ],
     "Show commenter handle and region": [
       "region_as_flag",
       "show_commenter_handle",
       "show_commenter_region",
       "color_commenter_names"
     ],
+    "Show engagement rate": [
+      "show_engagement_rate"
+    ],
     "Show exact counts": [
       "show_exact_counts"
+    ],
+    "Show follow status": [
+      "show_follow_status"
     ],
     "Show the progress bar": [
       "show_seekbar",
@@ -683,6 +707,18 @@
       "type": "boolean",
       "default": false
     },
+    "block_author_button": {
+      "field": "BLOCK_AUTHOR_BUTTON",
+      "key": "block_author_button",
+      "type": "boolean",
+      "default": false
+    },
+    "block_author_button_position": {
+      "field": "BLOCK_AUTHOR_BUTTON_POSITION",
+      "key": "block_author_button_position",
+      "type": "string",
+      "default": ""
+    },
     "block_clipboard_reads": {
       "field": "BLOCK_CLIPBOARD_READS",
       "key": "block_clipboard_reads",
@@ -724,6 +760,12 @@
       "key": "block_sound_button",
       "type": "boolean",
       "default": false
+    },
+    "block_sound_button_position": {
+      "field": "BLOCK_SOUND_BUTTON_POSITION",
+      "key": "block_sound_button_position",
+      "type": "string",
+      "default": ""
     },
     "block_suggested_video_notifications": {
       "field": "BLOCK_SUGGESTED_VIDEO_NOTIFICATIONS",
@@ -1272,6 +1314,24 @@
     "feed_filter_count_pill": {
       "field": "FILTERED_COUNT_PILL",
       "key": "feed_filter_count_pill",
+      "type": "boolean",
+      "default": false
+    },
+    "feed_mute_button": {
+      "field": "FEED_MUTE_BUTTON",
+      "key": "feed_mute_button",
+      "type": "boolean",
+      "default": false
+    },
+    "feed_mute_button_position": {
+      "field": "FEED_MUTE_BUTTON_POSITION",
+      "key": "feed_mute_button_position",
+      "type": "string",
+      "default": ""
+    },
+    "feed_muted": {
+      "field": "FEED_MUTED",
+      "key": "feed_muted",
       "type": "boolean",
       "default": false
     },
@@ -1981,6 +2041,12 @@
       "type": "boolean",
       "default": false
     },
+    "local_hide_button_position": {
+      "field": "LOCAL_HIDE_BUTTON_POSITION",
+      "key": "local_hide_button_position",
+      "type": "string",
+      "default": ""
+    },
     "long_press_action": {
       "field": "LONG_PRESS_ACTION",
       "key": "long_press_action",
@@ -2473,6 +2539,18 @@
       "type": "boolean",
       "default": false
     },
+    "show_author_handle": {
+      "field": "SHOW_AUTHOR_HANDLE",
+      "key": "show_author_handle",
+      "type": "boolean",
+      "default": false
+    },
+    "show_author_region": {
+      "field": "SHOW_AUTHOR_REGION",
+      "key": "show_author_region",
+      "type": "boolean",
+      "default": false
+    },
     "show_commenter_handle": {
       "field": "SHOW_COMMENTER_HANDLE",
       "key": "show_commenter_handle",
@@ -2485,9 +2563,21 @@
       "type": "boolean",
       "default": false
     },
+    "show_engagement_rate": {
+      "field": "SHOW_ENGAGEMENT_RATE",
+      "key": "show_engagement_rate",
+      "type": "boolean",
+      "default": false
+    },
     "show_exact_counts": {
       "field": "SHOW_EXACT_COUNTS",
       "key": "show_exact_counts",
+      "type": "boolean",
+      "default": false
+    },
+    "show_follow_status": {
+      "field": "SHOW_FOLLOW_STATUS",
+      "key": "show_follow_status",
       "type": "boolean",
       "default": false
     },

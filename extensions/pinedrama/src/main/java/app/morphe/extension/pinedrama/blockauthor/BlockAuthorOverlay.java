@@ -116,12 +116,22 @@ public final class BlockAuthorOverlay {
         onAuthorChanged(CurrentVideoAuthor.get());
     }
 
+    /**
+     * Whether any control is switched on. They come with Block author button only: Show author
+     * region brings the current video hooks by itself, and a switch restored from a backup must not
+     * put a button on a build that has no row to turn it off. Mute feed videos brings Block author
+     * button along, so its button counts here too.
+     */
+    static boolean blockControlsWanted() {
+        return SettingsStatus.blockAuthorEnabled && (Settings.BLOCK_AUTHOR_BUTTON.get()
+                || (SettingsStatus.feedFilterEnabled
+                && (Settings.LOCAL_HIDE_BUTTON.get() || Settings.BLOCK_SOUND_BUTTON.get()))
+                || muteButtonEnabled());
+    }
+
     /** @param author the new current author, or null when the current item has none. */
     static void onAuthorChanged(VideoAuthor author) {
-        boolean anyBlockControl = Settings.BLOCK_AUTHOR_BUTTON.get()
-                || (SettingsStatus.feedFilterEnabled
-                && (Settings.LOCAL_HIDE_BUTTON.get() || Settings.BLOCK_SOUND_BUTTON.get()));
-        if (!anyBlockControl) {
+        if (!blockControlsWanted()) {
             Utils.runOnMainThread(BlockAuthorOverlay::detach);
             return;
         }
@@ -226,10 +236,7 @@ public final class BlockAuthorOverlay {
                 // can be collected by the time the reader is back, and a weak handle that came
                 // back empty left the feed without controls until the next swipe.
                 if (!FeedVisibility.isFeedWindow(resumed)) return;
-                boolean anyBlockControl = Settings.BLOCK_AUTHOR_BUTTON.get()
-                        || (SettingsStatus.feedFilterEnabled
-                        && (Settings.LOCAL_HIDE_BUTTON.get() || Settings.BLOCK_SOUND_BUTTON.get()));
-                if (!anyBlockControl) return;
+                if (!blockControlsWanted()) return;
                 VideoAuthor author = CurrentVideoAuthor.get();
                 if (author != null) attach(author, resumed);
             }
@@ -506,7 +513,7 @@ public final class BlockAuthorOverlay {
     }
 
     private static boolean muteButtonEnabled() {
-        return false;
+        return SettingsStatus.feedMuteEnabled && Settings.FEED_MUTE_BUTTON.get();
     }
 
     /**

@@ -34,7 +34,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.fullScreenHoldEnabled || SettingsStatus.stopVideoLoopingEnabled
                 || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.cleanFullScreenEnabled
                 || SettingsStatus.landscapeEpisodesEnabled || SettingsStatus.subtitleDubPreferenceEnabled
-                || SettingsStatus.backgroundPlayEnabled
+                || SettingsStatus.backgroundPlayEnabled || SettingsStatus.feedMuteEnabled
                 || SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled || SettingsStatus.resumeVideoAfterScrollEnabled;
     }
 
@@ -145,6 +145,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         // leave. The bar rows were on App and the frame rows under Quality, which they aren't.
         if (SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
                 || SettingsStatus.videoFitEnabled || SettingsStatus.cleanFullScreenEnabled
+                || SettingsStatus.feedMuteEnabled
                 || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.backgroundPlayEnabled) {
             addPreference(new SectionHeadingPreference(context, "Player"));
         }
@@ -250,6 +251,12 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "each new episode. In clear display, the bottom bar shows only after "
                             + "a tap on the video, and Android's status and navigation bars hide.",
                     Settings.CLEAN_FULL_SCREEN));
+        }
+        if (SettingsStatus.feedMuteEnabled) {
+            addPreference(new TogglePreference(context, "Mute feed videos",
+                    "Play feed videos without sound and leave the phone's volume alone. Music "
+                            + "from another app keeps playing while it's on.",
+                    Settings.FEED_MUTED));
         }
         if (SettingsStatus.keepPulledSoundsEnabled) {
             addPreference(new TogglePreference(context, "Play sounds PineDrama pulled",

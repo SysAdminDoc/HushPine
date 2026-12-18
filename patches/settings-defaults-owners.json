@@ -64,6 +64,14 @@
       "AUTO_ADVANCE_HIDE_PANEL_ACTION",
       "AUTO_ADVANCE_SEARCH"
     ],
+    "Block author button": [
+      "BLOCK_AUTHOR_BUTTON",
+      "BLOCK_AUTHOR_BUTTON_POSITION",
+      "LOCAL_HIDE_BUTTON",
+      "LOCAL_HIDE_BUTTON_POSITION",
+      "BLOCK_SOUND_BUTTON",
+      "BLOCK_SOUND_BUTTON_POSITION"
+    ],
     "Block contact list access": [
       "BLOCK_CONTACT_LIST"
     ],
@@ -352,6 +360,11 @@
       "STORE_IDENTITY",
       "STORE_IDENTITY_INSTALLER"
     ],
+    "Mute feed videos": [
+      "FEED_MUTED",
+      "FEED_MUTE_BUTTON",
+      "FEED_MUTE_BUTTON_POSITION"
+    ],
     "Network proxy": [
       "NETWORK_PROXY",
       "NETWORK_PROXY_TYPE",
@@ -442,14 +455,25 @@
       "HIDE_SHARE_NOT_INTERESTED",
       "HIDE_SHARE_CONTACTS"
     ],
+    "Show author region": [
+      "SHOW_AUTHOR_REGION",
+      "REGION_AS_FLAG",
+      "SHOW_AUTHOR_HANDLE"
+    ],
     "Show commenter handle and region": [
       "REGION_AS_FLAG",
       "SHOW_COMMENTER_HANDLE",
       "SHOW_COMMENTER_REGION",
       "COLOR_COMMENTER_NAMES"
     ],
+    "Show engagement rate": [
+      "SHOW_ENGAGEMENT_RATE"
+    ],
     "Show exact counts": [
       "SHOW_EXACT_COUNTS"
+    ],
+    "Show follow status": [
+      "SHOW_FOLLOW_STATUS"
     ],
     "Show LIVE search": [
       "ENABLE_LIVE_SEARCH"
@@ -585,9 +609,6 @@
     "EXPERIMENTAL_APP_CONFIRMED": "Runtime state or legacy migration data; not a configurable feature default.",
     "PAUSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "SAFE_MODE": "Runtime state or legacy migration data; not a configurable feature default.",
-    "BLOCK_AUTHOR_BUTTON": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "BLOCK_AUTHOR_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "BLOCK_SOUND_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "BOTTOM_NAVIGATION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "BOTTOM_NAVIGATION_BLOCK_NEW_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "BOTTOM_NAVIGATION_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
@@ -597,9 +618,6 @@
     "FEED_DESCRIPTION_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK_HOURS": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "FEED_MUTED": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "FEED_MUTE_BUTTON": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "FEED_MUTE_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_NAVIGATION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_NAVIGATION_BLOCK_NEW_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_NAVIGATION_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
@@ -616,7 +634,6 @@
     "KEEP_PAUSED_ON_RETURN": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LARGER_COMMENT_LIKE_TARGET": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LEAVE_ON_REST_REMINDER": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "LOCAL_HIDE_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NOT_INTERESTED_BUTTON": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NOT_INTERESTED_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NO_RESUME_ON_FOREGROUND": "No patch offers this on PineDrama. Only code that stays off reads it.",

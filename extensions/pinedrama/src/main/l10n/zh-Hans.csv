@@ -236,18 +236,18 @@ Block new feed tabs,阻止新的信息流标签页
 Block suggested video notifications,阻止建议的视频通知
 Block the advertising ID,屏蔽广告ID
 Block this commenter,屏蔽该评论者
-Block this creator,阻止该创作者
-Block this sound,阻止此声音
+Block this creator,屏蔽该创作者
+Block this sound,屏蔽此声音
 Blocked,被阻止
 Blocked %1$s,已屏蔽 %1$s
-Blocked %1$s. Unblock,已阻止 %1$s。解锁
+Blocked %1$s. Unblock,已屏蔽 %1$s。解除屏蔽
 Blocked and hidden creators,被屏蔽和隐藏的创作者
 Blocked caption words,屏蔽的标题文字
 Blocked creators,被屏蔽的创作者
 Blocked sound ids,被阻止的声音 ID
 Blocked sound names,被阻止的声音名称
 Blocked sounds,受阻的声音
-Blocking,阻塞
+Blocking,正在屏蔽
 Bottom tabs to keep,要保留的底部选项卡
 "Brings back the translation rows on PineDrama's Language page, under Settings and privacy, for accounts that only see App language there.",对于仅在那里看到应用程序语言的账号，在 PineDrama 的语言页面上的“设置和隐私”下返回翻译行.
 "Descriptions, captions and text on videos stay in the language they were made in, even with PineDrama's Always translate on. See translation still works when you tap it. Comments have their own switch above.",即使开启了 PineDrama 的“始终翻译”，视频的描述、字幕和文字也会保持原来的语言。点击“查看翻译”仍然有效。评论在上方有自己的开关.
@@ -1627,8 +1627,8 @@ PineDrama default,PineDrama 默认值
 "Swipe left","向左滑动"
 "PineDrama default (open the creator's profile)","PineDrama 默认（打开创建者的个人资料）"
 PineDrama didn't accept the feedback. Try again later.,PineDrama 未接受反馈。稍后再试.
-Didn't block %1$s. Try again in a moment.,PineDrama 没有阻止 %1$s。稍后再试一次.
-Didn't unblock %1$s. Try again in a moment.,PineDrama 未解锁 %1$s。稍后再试一次.
+Didn't block %1$s. Try again in a moment.,PineDrama 没有屏蔽 %1$s。请稍后再试.
+Didn't unblock %1$s. Try again in a moment.,PineDrama 没有解除屏蔽 %1$s。请稍后再试.
 "PineDrama gets a blank advertising ID, like the one Android gives after you delete yours. Apps can't use it to recognize your phone.",PineDrama 获得一个空白广告 ID，就像 Android 在删除广告 ID 后给出的那样。应用程序无法使用它来识别你的手机.
 PineDrama gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.,PineDrama 无法从你的手机获取位置信息。“地区”设置会更改你的国家/地区和时区。这个开关会阻止获取精确位置.
 "PineDrama hasn't loaded this setting yet. Open the part of the app that uses it, then come back.",PineDrama 尚未加载此设置。打开使用它的应用程序部分，然后返回.
@@ -1697,7 +1697,7 @@ Type,类型
 Type some sample text to see whether these rules match it.,输入一些示例文本以查看这些规则是否匹配.
 "Type the other app's ID, like com.dv.adm. The save button sends the video's link there instead of saving. Leave empty to save here.",输入其他应用程序的 ID，例如 com.dv.adm。保存按钮将视频的链接发送到那里而不是保存。留空以保存此处.
 Unavailable,不可用
-Unblock,解锁
+Unblock,解除屏蔽
 Unblock this commenter,解除对该评论者的屏蔽
 Unblocked %1$s,已解锁%1$s
 Undo,撤消
@@ -2021,3 +2021,31 @@ Copy video ID,复制视频 ID
 "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.",长按个人简介即可复制。个人资料的分享表会多出复制昵称、用户名和用户 ID 的按钮，视频的分享表会多出复制视频 ID 的按钮.
 Show exact counts,显示准确计数
 "Show counts as full numbers, like 1,234,567 instead of 1.2M.","将计数显示为完整数字，例如 1,234,567 而不是 1.2M."
+Show where a video was posted,显示视频的发布位置
+Show the country a video was posted from next to the creator's name.,在创作者名字旁显示视频发布所在的国家或地区.
+Show the country as a flag,将国家显示为国旗
+"Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.",用国旗代替国家的两个字母，显示在创作者名字旁和评论者的时间旁.
+Show the handle instead of the name,显示 @用户名而不是名字
+Show @username beside a video instead of the display name the creator chose.,在视频旁显示 @用户名，而不是创作者自己选的显示名称.
+Show engagement rate,显示参与率
+"Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.",在创作者名字旁和个人主页网格的播放量后，显示点赞、评论、分享和收藏占播放量的百分比.
+Show follow status,显示关注状态
+"Under the @username on a profile, say whether it follows you or doesn't follow you back. Follower and following lists mark the accounts you follow that don't follow you back.",在个人主页的 @用户名下方显示对方是否关注了你，或是否没有回关你。粉丝和关注列表会标出你关注了但没有回关你的账号.
+Follows you,关注了你
+Doesn't follow you back,没有回关你
+PineDrama refused the follow: %1$s,PineDrama 拒绝了关注：%1$s
+PineDrama refused the follow with code %1$s,PineDrama 拒绝了关注，代码 %1$s
+"Follow refused, code %1$s. Maybe a hidden CAPTCHA.",关注被拒绝，代码 %1$s。可能是隐藏的 CAPTCHA.
+Follow refused (%1$s). Maybe a hidden CAPTCHA.,关注被拒绝（%1$s）。可能是隐藏的 CAPTCHA.
+PineDrama refused the like: %1$s,PineDrama 拒绝了点赞：%1$s
+PineDrama refused the like with code %1$s,PineDrama 拒绝了点赞，代码 %1$s
+Buttons on videos,视频上的按钮
+Show the block button on videos,在视频上显示屏蔽按钮
+"Block the creator in one tap. Once PineDrama confirms, skip to the next video. A small Unblock button appears at the top left for two seconds. You can also unblock them later from their profile.",一键屏蔽创作者。PineDrama 确认后跳到下一个视频。左上角会出现一个小的“解除屏蔽”按钮，持续两秒。之后也可以在对方主页解除屏蔽.
+Show the hide button on videos,在视频上显示隐藏按钮
+Add a button that hides the current creator on this phone without blocking them.,添加一个按钮，只在这部手机上隐藏当前创作者，不屏蔽对方.
+Show the block sound button,显示屏蔽声音按钮
+Add a separate button that skips videos using the current sound.,添加一个单独的按钮，跳过使用当前声音的视频.
+Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.,静音播放信息流视频，不改变手机音量。开启后，其他应用的音乐会继续播放.
+Show the mute button on videos,在视频上显示静音按钮
+Add a button beside the block control that turns the feed's sound off and on.,在屏蔽按钮旁边添加一个按钮，用于关闭和打开信息流的声音.

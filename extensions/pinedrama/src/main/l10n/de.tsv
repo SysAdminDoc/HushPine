@@ -2072,3 +2072,37 @@ Copy video ID	Video-ID kopieren
 Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Halte eine Bio gedrückt, um sie zu kopieren. Das Teilen-Menü eines Profils bekommt Schaltflächen, die den Namen, den Nutzernamen und die Nutzer-ID kopieren, das eines Videos eine, die die Video-ID kopiert.
 Show exact counts	Genaue Zahlen anzeigen
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Zeigt Zahlen vollständig an, etwa 1.234.567 statt 1.2M.
+# context: Feed screen, Video info: the switches that add the creator's country and @username to the name beside a video
+Show where a video was posted	Herkunftsland anzeigen
+Show the country a video was posted from next to the creator's name.	Das Land, aus dem ein Video veröffentlicht wurde, neben dem Namen des Creators anzeigen.
+Show the country as a flag	Land als Flagge anzeigen
+Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.	Zeigt die Flagge des Landes statt seiner zwei Buchstaben, neben dem Namen des Creators und neben der Zeit eines Kommentars.
+Show the handle instead of the name	@Namen statt Anzeigenamen zeigen
+Show @username beside a video instead of the display name the creator chose.	Zeigt @Benutzername neben einem Video statt des Anzeigenamens, den die Person gewählt hat.
+# context: Feed screen, Video info: the switch that adds likes, comments, shares and saves as a percentage of views beside the creator's name and on profile grids
+Show engagement rate	Interaktionsrate anzeigen
+Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.	Likes, Kommentare, geteilte und gespeicherte Videos als Prozentsatz der Aufrufe anzeigen, neben dem Namen des Creators und hinter der Aufrufzahl im Profilraster.
+# context: App, Profile: the switch that labels whether a profile follows you back, and the two labels it shows under the @username and in follower and following lists
+Show follow status	Folgestatus anzeigen
+Under the @username on a profile, say whether it follows you or doesn't follow you back. Follower and following lists mark the accounts you follow that don't follow you back.	Unter dem @Nutzernamen eines Profils anzeigen, ob es dir folgt oder dir nicht zurückfolgt. Follower- und Gefolgt-Listen markieren Konten, denen du folgst, die dir aber nicht zurückfolgen.
+Follows you	Folgt dir
+Doesn't follow you back	Folgt dir nicht zurück
+# context: Follow diagnostics: toasts when PineDrama turns down a follow or a like, with its code or reason. A hidden CAPTCHA is a check popup that never showed
+PineDrama refused the follow: %1$s	PineDrama hat das Folgen abgelehnt: %1$s
+PineDrama refused the follow with code %1$s	PineDrama hat das Folgen mit Code %1$s abgelehnt
+Follow refused, code %1$s. Maybe a hidden CAPTCHA.	Folgen abgelehnt (%1$s). Evtl. CAPTCHA ausgeblendet.
+Follow refused (%1$s). Maybe a hidden CAPTCHA.	Folgen abgelehnt (%1$s). Evtl. CAPTCHA ausgeblendet.
+PineDrama refused the like: %1$s	PineDrama hat das Like abgelehnt: %1$s
+PineDrama refused the like with code %1$s	PineDrama hat das Like mit Code %1$s abgelehnt
+# context: Feed screen > Buttons on videos, Block author button's rows
+Buttons on videos	Schaltflächen auf Videos
+Show the block button on videos	Blockieren-Schaltfläche auf Videos anzeigen
+Block the creator in one tap. Once PineDrama confirms, skip to the next video. A small Unblock button appears at the top left for two seconds. You can also unblock them later from their profile.	Blockiere den Creator mit einem Tippen. Sobald PineDrama bestätigt, geht es zum nächsten Video. Oben links erscheint zwei Sekunden lang eine kleine Schaltfläche zum Entblocken. Die Blockierung kannst du später auch auf seinem Profil aufheben.
+Show the hide button on videos	Ausblenden-Schaltfläche auf Videos anzeigen
+Add a button that hides the current creator on this phone without blocking them.	Eine Schaltfläche hinzufügen, die den aktuellen Creator auf diesem Gerät ausblendet, ohne ihn zu blockieren.
+Show the block sound button	Die Schaltfläche zum Blockieren des Sounds anzeigen
+Add a separate button that skips videos using the current sound.	Eine separate Schaltfläche hinzufügen, die Videos mit dem aktuellen Sound überspringt.
+# context: Mute feed videos rows (Playback and Buttons on videos)
+Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.	Feed-Videos ohne Ton abspielen und die Lautstärke des Telefons unverändert lassen. Musik aus einer anderen App läuft weiter, solange das an ist.
+Show the mute button on videos	Stummschalt-Schaltfläche auf Videos anzeigen
+Add a button beside the block control that turns the feed's sound off and on.	Neben der Blockieren-Schaltfläche eine Schaltfläche hinzufügen, die den Ton des Feeds aus- und einschaltet.

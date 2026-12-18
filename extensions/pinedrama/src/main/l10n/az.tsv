@@ -2069,3 +2069,37 @@ Copy video ID	Video ID-sini kopyala
 Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Bionu kopyalamaq üçün ona uzun basın. Profilin paylaşma vərəqinə adını, istifadəçi adını və istifadəçi ID-sini kopyalayan düymələr, videonun paylaşma vərəqinə isə video ID-sini kopyalayan düymə əlavə olunur.
 Show exact counts	Dəqiq rəqəmləri göstər
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Sayları tam rəqəmlə göstərir, məsələn, 1.2M əvəzinə 1.234.567.
+# context: Feed screen, Video info: the switches that add the creator's country and @username to the name beside a video
+Show where a video was posted	Videonun harada paylaşıldığını göstərin
+Show the country a video was posted from next to the creator's name.	Videonun paylaşıldığı ölkəni yaradıcının adının yanında göstərin.
+Show the country as a flag	Ölkəni bayraqla göstərin
+Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.	Ölkənin iki hərfi yerinə onun bayrağını göstərir, yaradıcının adının və şərh yazanın vaxtının yanında.
+Show the handle instead of the name	Ad əvəzinə istifadəçi adını göstərin
+Show @username beside a video instead of the display name the creator chose.	Videonun yanında yaradıcının seçdiyi görünən ad əvəzinə @istifadəçi adını göstərin.
+# context: Feed screen, Video info: the switch that adds likes, comments, shares and saves as a percentage of views beside the creator's name and on profile grids
+Show engagement rate	İştirak dərəcəsini göstərin
+Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.	Bəyənmələri, şərhləri, paylaşımları və yadda saxlamaları baxışların faizi kimi yaradıcının adının yanında və profil şəbəkəsində baxış sayından sonra göstərin.
+# context: App, Profile: the switch that labels whether a profile follows you back, and the two labels it shows under the @username and in follower and following lists
+Show follow status	İzləmə vəziyyətini göstər
+Under the @username on a profile, say whether it follows you or doesn't follow you back. Follower and following lists mark the accounts you follow that don't follow you back.	Profildə @istifadəçi adının altında onun sizi izləyib-izləmədiyini göstərin. İzləyici və izlənilən siyahıları sizi geri izləməyən, sizin izlədiyiniz hesabları qeyd edir.
+Follows you	Sizi izləyir
+Doesn't follow you back	Sizi geri izləmir
+# context: Follow diagnostics: toasts when PineDrama turns down a follow or a like, with its code or reason. A hidden CAPTCHA is a check popup that never showed
+PineDrama refused the follow: %1$s	PineDrama izləməni rədd etdi: %1$s
+PineDrama refused the follow with code %1$s	PineDrama izləməni %1$s kodu ilə rədd etdi
+Follow refused, code %1$s. Maybe a hidden CAPTCHA.	İzləmə rədd edildi, kod %1$s. Bəlkə gizli CAPTCHA.
+Follow refused (%1$s). Maybe a hidden CAPTCHA.	İzləmə rədd edildi (%1$s). Gizli CAPTCHA ola bilər.
+PineDrama refused the like: %1$s	PineDrama bəyənməni rədd etdi: %1$s
+PineDrama refused the like with code %1$s	PineDrama bəyənməni %1$s kodu ilə rədd etdi
+# context: Feed screen > Buttons on videos, Block author button's rows
+Buttons on videos	Videolardakı düymələr
+Show the block button on videos	Videolarda bloklama düyməsini göstərin
+Block the creator in one tap. Once PineDrama confirms, skip to the next video. A small Unblock button appears at the top left for two seconds. You can also unblock them later from their profile.	Yaradıcını bir toxunuşla bloklayın. PineDrama təsdiqlədikdən sonra növbəti videoya keçin. Yuxarı sol küncdə iki saniyəlik kiçik Blokdan çıxarın düyməsi görünür. Sonra onun profilindən də blokdan çıxara bilərsiniz.
+Show the hide button on videos	Videolarda gizlətmə düyməsini göstərin
+Add a button that hides the current creator on this phone without blocking them.	Cari yaradıcını bloklamadan bu telefonda gizlədən düymə əlavə edin.
+Show the block sound button	Səsi bloklama düyməsini göstərin
+Add a separate button that skips videos using the current sound.	Cari səsdən istifadə edən videoları keçən ayrıca düymə əlavə edin.
+# context: Mute feed videos rows (Playback and Buttons on videos)
+Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.	Lent videolarını səssiz oxudun və telefonun səs səviyyəsinə toxunmayın. Bu açıq olduqda başqa tətbiqin musiqisi çalmağa davam edir.
+Show the mute button on videos	Videolarda səssiz düyməsini göstərin
+Add a button beside the block control that turns the feed's sound off and on.	Bloklama idarəetməsinin yanına lentin səsini söndürüb yandıran düymə əlavə edin.

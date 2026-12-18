@@ -2234,3 +2234,37 @@ Copy video ID	Копировать ID видео
 Long-press a bio to copy it. A profile's share sheet gets buttons that copy its name, username and user ID, and a video's share sheet one that copies the video ID.	Нажмите и удерживайте био, чтобы скопировать его. В меню «Поделиться» профиля появляются кнопки для копирования имени, имени пользователя и ID пользователя, а в меню видео кнопка для копирования ID видео.
 Show exact counts	Показывать точные числа
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Показывает числа полностью, например 1 234 567 вместо 1.2M.
+# context: Feed screen, Video info: the switches that add the creator's country and @username to the name beside a video
+Show where a video was posted	Показывать, откуда опубликовано видео
+Show the country a video was posted from next to the creator's name.	Показывать страну, откуда опубликовано видео, рядом с именем автора.
+Show the country as a flag	Показывать страну флагом
+Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.	Показывает флаг страны вместо двух букв рядом с именем автора и со временем комментария.
+Show the handle instead of the name	Показывать @имя вместо отображаемого имени
+Show @username beside a video instead of the display name the creator chose.	Показывать @имя_пользователя рядом с видео вместо отображаемого имени, которое выбрал автор.
+# context: Feed screen, Video info: the switch that adds likes, comments, shares and saves as a percentage of views beside the creator's name and on profile grids
+Show engagement rate	Показывать уровень вовлечённости
+Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.	Показывать лайки, комментарии, репосты и сохранения в процентах от просмотров рядом с именем автора и после числа просмотров в сетке профиля.
+# context: App, Profile: the switch that labels whether a profile follows you back, and the two labels it shows under the @username and in follower and following lists
+Show follow status	Показывать статус подписки
+Under the @username on a profile, say whether it follows you or doesn't follow you back. Follower and following lists mark the accounts you follow that don't follow you back.	Под @именем пользователя в профиле показывать, подписан ли он на вас или не подписан в ответ. В списках подписчиков и подписок отмечаются аккаунты, на которые вы подписаны, но которые не подписаны на вас.
+Follows you	Подписан на вас
+Doesn't follow you back	Не подписан в ответ
+# context: Follow diagnostics: toasts when PineDrama turns down a follow or a like, with its code or reason. A hidden CAPTCHA is a check popup that never showed
+PineDrama refused the follow: %1$s	PineDrama отклонил подписку: %1$s
+PineDrama refused the follow with code %1$s	PineDrama отклонил подписку с кодом %1$s
+Follow refused, code %1$s. Maybe a hidden CAPTCHA.	Отказ в подписке, код %1$s. Возможно, скрытая CAPTCHA.
+Follow refused (%1$s). Maybe a hidden CAPTCHA.	Подписка отклонена (%1$s). Возможно, скрытая CAPTCHA.
+PineDrama refused the like: %1$s	PineDrama отклонил лайк: %1$s
+PineDrama refused the like with code %1$s	PineDrama отклонил лайк с кодом %1$s
+# context: Feed screen > Buttons on videos, Block author button's rows
+Buttons on videos	Кнопки на видео
+Show the block button on videos	Показывать кнопку блокировки на видео
+Block the creator in one tap. Once PineDrama confirms, skip to the next video. A small Unblock button appears at the top left for two seconds. You can also unblock them later from their profile.	Заблокировать автора одним нажатием. После подтверждения PineDrama произойдёт переход к следующему видео. Слева вверху на две секунды появится небольшая кнопка «Разблокировать». Разблокировать можно и позже, в профиле автора.
+Show the hide button on videos	Показывать кнопку скрытия на видео
+Add a button that hides the current creator on this phone without blocking them.	Добавить кнопку, которая скрывает текущего автора на этом телефоне без блокировки.
+Show the block sound button	Показывать кнопку блокировки звука
+Add a separate button that skips videos using the current sound.	Добавить отдельную кнопку, которая пропускает видео с текущим звуком.
+# context: Mute feed videos rows (Playback and Buttons on videos)
+Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.	Воспроизводить видео в ленте без звука, не трогая громкость телефона. Музыка из другого приложения продолжает играть, пока это включено.
+Show the mute button on videos	Показывать кнопку отключения звука на видео
+Add a button beside the block control that turns the feed's sound off and on.	Добавлять рядом с кнопкой блокировки кнопку, включающую и выключающую звук ленты.

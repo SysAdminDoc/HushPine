@@ -123,6 +123,20 @@ public class FeedScreenCoverageTest {
         // The count formatters are static and every window's counts go through them.
         put("show_exact_counts", YES, YES, NONE);
 
+        // An overlay on whichever window shows the feed: MainActivity or the DetailActivity pager in
+        // front of it (BlockAuthorOverlay.controlsActivity). PineDrama has no LIVE cell.
+        put("block_author_button", YES, YES, NONE);
+        put("local_hide_button", YES, YES, NONE);
+        put("block_sound_button", YES, YES, NONE);
+        // The same overlay; FeedMute.isFeedHost counts the detail pager as the feed.
+        put("feed_mute_button", YES, YES, NONE);
+
+        // The creator row component both pagers' cells build, watched in MainActivity and DetailActivity.
+        put("show_author_region", YES, YES, NONE);
+        put("region_as_flag", YES, YES, NONE);
+        put("show_author_handle", YES, YES, NONE);
+        // The same row, and the profile grid's view count besides.
+        put("show_engagement_rate", YES, YES, NONE);
         put("always_show_publish_date", YES, YES, NONE);
         put("publish_date_exact_time", YES, YES, NONE);
         // Both only shape the exact time, so they reach where it does.

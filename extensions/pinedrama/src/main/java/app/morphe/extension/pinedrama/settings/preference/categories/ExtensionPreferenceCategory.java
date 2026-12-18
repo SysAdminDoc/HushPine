@@ -60,6 +60,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.profileShortcutsEnabled
                 || SettingsStatus.profileBackgroundEnabled
                 || SettingsStatus.copyIdsEnabled
+                || SettingsStatus.followStatusEnabled
                 || SettingsStatus.aiCastEntranceEnabled
                 || SettingsStatus.refreshRateEnabled
                 || SettingsStatus.launcherShortcutsEnabled
@@ -213,8 +214,19 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         if (SettingsStatus.keepFavoritesTabEnabled || SettingsStatus.keepListPositionEnabled
                 || SettingsStatus.listToolsEnabled || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.profileShortcutsEnabled || SettingsStatus.profileBackgroundEnabled
-                || SettingsStatus.copyIdsEnabled) {
+                || SettingsStatus.copyIdsEnabled
+                || SettingsStatus.followStatusEnabled) {
             addPreference(new SectionHeadingPreference(context, "Profile"));
+        }
+        if (SettingsStatus.followStatusEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show follow status",
+                    "Under the @username on a profile, say whether it follows you or doesn't follow "
+                            + "you back. Follower and following lists mark the accounts you follow "
+                            + "that don't follow you back.",
+                    Settings.SHOW_FOLLOW_STATUS
+            ));
         }
         if (SettingsStatus.keepListPositionEnabled) {
             addPreference(new TogglePreference(
