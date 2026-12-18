@@ -187,9 +187,11 @@ val showSeekbarPatch = bytecodePatch(
             )
         }
 
-        // The seek bar on sound previews (#185), a switch that starts off. The sound page's cover
-        // reports its view, and the extension reads and seeks the page's preview player through
-        // bridges written from PineDrama's own uses of it.
+        // The seek bar on sound previews (#185), a switch that starts off. PineDrama 48.2.3+
+        // dropped the com/ss/android/ugc/aweme/music/v2/ sound detail page and //music/detail
+        // route (IMusicDetailService resolves only to MusicDetailServiceDowngrade, while
+        // music/vm/MusicPlayViewModel belongs to OriginMusicListNewFragment's list player), so
+        // this extra stays optional on declared PineDrama builds.
         extra("the seek bar on sound previews", "enableSoundSeekbar", requiredOnDeclared = false) {
             val members = resolveSoundPreviewMembers(SoundPreviewTickFingerprint.originalMethod) { classDefByOrNull(it) }
             listOf(
