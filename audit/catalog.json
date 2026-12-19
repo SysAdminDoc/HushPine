@@ -5448,7 +5448,7 @@
    },
    {
     "id": "registered",
-    "what": "The patch registered its switches.",
+    "what": "The patch registered the Inbox's own switches (the chat screen's are checked on their own).",
     "steps": [
      {
       "probe": "report",
@@ -5456,11 +5456,25 @@
      },
      {
       "probe": "report",
-      "expect": "registered_switches:[^\\n]*\\bchatDeclutter\\b"
+      "expect": "registered_switches:[^\\n]*\\bgroupChatBanner\\b"
+     }
+    ],
+    "auto": true
+   },
+   {
+    "id": "chat-screen-registered",
+    "what": "The patch registered the chat screen's switches (chatDeclutter). Reads inconclusive on an APK without PineDrama's DM code (the APKMirror bundle), where the patch leaves this part out.",
+    "steps": [
+     {
+      "probe": "hasclass",
+      "extras": {
+       "names": "com.ss.android.ugc.aweme.im.sdk.chat.ui.singleactivity.ChatShellActivity"
+      },
+      "preconditionExpect": "\\bChatShellActivity=present\\b"
      },
      {
       "probe": "report",
-      "expect": "registered_switches:[^\\n]*\\bgroupChatBanner\\b"
+      "expect": "registered_switches:[^\\n]*\\bchatDeclutter\\b"
      }
     ],
     "auto": true
@@ -6301,8 +6315,15 @@
    },
    {
     "id": "alarm-armed",
-    "what": "With the switch on and no recipient entered, opening PineDrama arms the daily alarm (info line 'Auto streak: next alarm ...' and the report's AUTO STREAK section lists Next alarm) and sends nothing.",
+    "what": "With the switch on and no recipient entered, opening PineDrama arms the daily alarm (info line 'Auto streak: next alarm ...' and the report's AUTO STREAK section lists Next alarm) and sends nothing. Reads inconclusive on an APK without PineDrama's DM code (the APKMirror bundle), where the patch leaves this part out.",
     "steps": [
+     {
+      "probe": "hasclass",
+      "extras": {
+       "names": "com.ss.android.ugc.aweme.im.sdk.notification.PushQuickActionReceiver"
+      },
+      "preconditionExpect": "\\bPushQuickActionReceiver=present\\b"
+     },
      {
       "set": {
        "auto_streak": "true",
@@ -6345,8 +6366,15 @@
    },
    {
     "id": "registered",
-    "what": "The patch registered its switch. (The dex-string steps show the extension class or constant is shipped, the whole extension is kept in the dex; the registered-switch step is what shows the patch ran.)",
+    "what": "The patch registered its switch. (The dex-string steps show the extension class or constant is shipped, the whole extension is kept in the dex; the registered-switch step is what shows the patch ran.) Reads inconclusive on an APK without PineDrama's DM code (the APKMirror bundle), where the patch leaves this part out.",
     "steps": [
+     {
+      "probe": "hasclass",
+      "extras": {
+       "names": "com.ss.android.ugc.aweme.im.sdk.notification.PushQuickActionReceiver"
+      },
+      "preconditionExpect": "\\bPushQuickActionReceiver=present\\b"
+     },
      {
       "probe": "report",
       "expect": "registered_switches:[^\\n]*\\bautoStreak\\b"
@@ -6532,8 +6560,15 @@
   "checks": [
    {
     "id": "injected",
-    "what": "The patched dex carries the recent sticker store and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran and hooked the add, the reset and the Saved page's rows.)",
+    "what": "The patched dex carries the recent sticker store and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran and hooked the add, the reset and the Saved page's rows.) Reads inconclusive on an APK without PineDrama's DM code (the APKMirror bundle), where the patch leaves this part out.",
     "steps": [
+     {
+      "probe": "hasclass",
+      "extras": {
+       "names": "com.ss.android.ugc.aweme.im.sticker.basic.panel.BasicFavouriteStickerPageCell"
+      },
+      "preconditionExpect": "\\bBasicFavouriteStickerPageCell=present\\b"
+     },
      {
       "apk": "dex-string",
       "expect": "Lapp/morphe/extension/pinedrama/comment/StickerRecents;"
@@ -7036,8 +7071,15 @@
   "checks": [
    {
     "id": "injected",
-    "what": "The patched dex carries the saved stickers count seam and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran.)",
+    "what": "The patched dex carries the saved stickers count seam and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran.) Reads inconclusive on an APK without PineDrama's DM code (the APKMirror bundle), where the patch leaves this part out.",
     "steps": [
+     {
+      "probe": "hasclass",
+      "extras": {
+       "names": "com.ss.android.ugc.aweme.im.sticker.basic.panel.BasicFavouriteStickerPageCell"
+      },
+      "preconditionExpect": "\\bBasicFavouriteStickerPageCell=present\\b"
+     },
      {
       "apk": "dex-string",
       "expect": "Lapp/morphe/extension/pinedrama/comment/SavedStickers;"

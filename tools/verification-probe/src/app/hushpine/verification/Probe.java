@@ -950,6 +950,32 @@ public final class Probe extends Instrumentation {
                         Log.i(TAG, "ok feedmute " + out);
                         break;
                     }
+                    case "hasclass": {
+                        // Whether PineDrama's own code carries each class in -e names (comma
+                        // separated), looked up without running its initializer. The APKMirror
+                        // bundle leaves PineDrama's DM code in a Play module it doesn't carry, and
+                        // the patches leave their DM parts out of an APK without it, so a check of
+                        // a DM part reads this first: "<SimpleName>=present" or "=absent" each.
+                        // PineDrama's classes only.
+                        StringBuilder out = new StringBuilder();
+                        for (String name : required(intent, "names").split(",")) {
+                            String className = name.trim();
+                            if (!className.startsWith("com.ss.") && !className.startsWith("com.bytedance.")) {
+                                throw new IllegalArgumentException("hasclass reads PineDrama's classes only: " + className);
+                            }
+                            boolean present;
+                            try {
+                                Class.forName(className, false, loader);
+                                present = true;
+                            } catch (ClassNotFoundException absent) {
+                                present = false;
+                            }
+                            out.append(' ').append(className.substring(className.lastIndexOf('.') + 1))
+                                    .append(present ? "=present" : "=absent");
+                        }
+                        Log.i(TAG, "ok hasclass" + out);
+                        break;
+                    }
                     case "pitaya": {
                         // Whether Pitaya came up: the Pitaya libraries loaded into PineDrama, the
                         // real core provider its plugin hands over (null while every core is
@@ -972,8 +998,8 @@ public final class Probe extends Instrumentation {
                         for (String name : new String[] {
                                 "com.bytedance.pitaya.api.mutilinstance.DelegateCoreProvider",
                                 "com.bytedance.pitaya.api.PitayaBootLoader"}) {
-                            // 48.0.4's APKMirror bundle leaves Pitaya in df_pitaya, a module it
-                            // doesn't carry, so an install from it has neither class.
+                            // The APKMirror bundles (48.0.4, 48.3.3) leave Pitaya in df_pitaya, a
+                            // module they don't carry, so an install from one has neither class.
                             Class<?> type;
                             try {
                                 type = loader.loadClass(name);
