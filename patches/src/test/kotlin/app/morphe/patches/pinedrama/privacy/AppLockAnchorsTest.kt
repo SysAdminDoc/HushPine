@@ -102,7 +102,7 @@ class AppLockAnchorsTest {
     fun `the hold's player members resolve on each build, the renamed manager getter included`() {
         val expected = mapOf(
             // version to (current-video getter, manager getter, manager, pause, resume, implementation)
-            "48.2.4" to listOf("LLZZ", "LJIILJJIL", "LX/0WeZ;", "LIZLLL", "LIZIZ", "LX/0WYg;"),
+            "48.3.3" to listOf("LLZZ", "LJIILJJIL", "LX/0Upg;", "LIZLLL", "LIZIZ", "LX/0UjP;"),
         )
         assertEquals("a row for each declared build", Fixtures.declaredVersions().toSet(), expected.keys)
         Fixtures.forEachDeclared { apk ->

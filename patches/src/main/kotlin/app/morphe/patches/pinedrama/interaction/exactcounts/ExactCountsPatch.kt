@@ -29,7 +29,7 @@ private const val EXACT_COUNTS_DESCRIPTOR = "Lapp/morphe/extension/pinedrama/fee
 /**
  * PineDrama's count formatters: static, a long in and a string out, rounding at 10,000 to "K",
  * at a million to "M" and at a billion to "B". 48.2.3 has three (X.0JTq->LIZIZ, X.0JTp->LIZ and
- * X.0JgC->LIZ), and all of them carry the "1.0M" and "1.0B" they print at the edge of a unit, in
+ * X.0WWF->LIZ), and all of them carry the "1.0M" and "1.0B" they print at the edge of a unit, in
  * that order.
  */
 internal fun Method.isCountFormatter(): Boolean =
@@ -68,7 +68,7 @@ internal fun Method.compactNumberFormatterCalls(): Int =
  * The compact count formatters, which print the like, comment, share and save counts on the
  * feed rail. They don't carry "1.0M": each keeps a count under 10,000 whole and hands the rest
  * to the general number formatter, once per style. 48.2.3 has three (X.03Ak, X.0IEY and
- * X.0JmX, each ->LIZ, calling X.0ejg->LIZIZ), where Hushfeed's TikTok builds have four or five.
+ * X.0WUv, each ->LIZ, calling X.0ejg->LIZIZ), where Hushfeed's TikTok builds have four or five.
  */
 internal object CompactCountFormatterFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
