@@ -622,7 +622,7 @@
     "auto": true
    }
   ],
-  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.011c, X.01oI, X.011a, X.01tG on 47.5.3), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
+  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.0BpI, X.0Bf6, X.0BqA, X.0BqH on 48.3.3; X.011c, X.01oI, X.011a, X.01tG on 47.5.3), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
  },
  {
   "name": "Always show publish date",
@@ -688,7 +688,7 @@
   "checks": [
    {
     "id": "post-time-visible",
-    "what": "The post time view (tv_post_time) next to the creator name is shown on the main feed with the switch on and not shown with it off.",
+    "what": "The post time view (mqo on PineDrama 48.3.3, tv_post_time on 47.x) next to the creator name is shown on the main feed with the switch on and not shown with it off.",
     "steps": [
      {
       "set": {
@@ -707,9 +707,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "tv_post_time"
+       "find": "mqo"
       },
-      "expectNot": "id=tv_post_time\\b[^\\n]* shown=true"
+      "expectNot": "id=mqo\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -728,9 +728,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "tv_post_time"
+       "find": "mqo"
       },
-      "expect": "id=tv_post_time\\b[^\\n]* shown=true"
+      "expect": "id=mqo\\b[^\\n]* shown=true"
      }
     ],
     "auto": true
@@ -757,7 +757,7 @@
      },
      {
       "probe": "textviews",
-      "expect": "id=tv_post_time [^\\n]*textLength=\\d+"
+      "expect": "id=mqo [^\\n]*textLength=\\d+"
      },
      {
       "set": {
@@ -773,7 +773,7 @@
      },
      {
       "probe": "textviews",
-      "expect": "id=tv_post_time [^\\n]*textLength=(1[6-9]|[2-9]\\d)\\b"
+      "expect": "id=mqo [^\\n]*textLength=(1[6-9]|[2-9]\\d)\\b"
      },
      {
       "set": {
@@ -2252,7 +2252,7 @@
      },
      {
       "probe": "report",
-      "expect": "target_version: 48\\.0\\.4"
+      "expect": "target_version: 48\\.3\\.3"
      }
     ],
     "auto": true
@@ -3331,7 +3331,7 @@
       "extras": {
        "op": "stop"
       },
-      "expect": "\\\"target\\\": \\\"PineDrama 48\\.0\\.4\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
+      "expect": "\\\"target\\\": \\\"PineDrama 48\\.3\\.3\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
      }
     ],
     "auto": true
@@ -4701,7 +4701,7 @@
   "checks": [
    {
     "id": "save-button-gone",
-    "what": "The Favorites (bookmark) button in the right column (fnj on PineDrama 48.0.4) is shown with the switch off and gone with it on.",
+    "what": "The Favorites (bookmark) button in the right column (f9y on PineDrama 48.3.3) is shown with the switch off and gone with it on.",
     "steps": [
      {
       "set": {
@@ -4720,9 +4720,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "fnj"
+       "find": "f9y"
       },
-      "expect": "id=fnj\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
+      "expect": "id=f9y\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -4741,9 +4741,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "fnj"
+       "find": "f9y"
       },
-      "expectNot": "id=fnj\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
+      "expectNot": "id=f9y\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -4769,7 +4769,7 @@
     "auto": true
    }
   ],
-  "notes": "The patch targets VideoFavoriteAssem's root LinearLayout, which may be the parent of i_5: if i_5 stays shown=true with the switch on, read its 'under=' chain in the views output and check the parent's vis= is 8. Seen 2026-10-16 on 47.1.4: with the switch on, i93 stays vis=0 and shown=true but is 0 pixels high, since its child i94 (the assem's root) is GONE, and the bookmark is gone from the column. So the check reads 'drawn' as shown with a height above 0. On 48.0.4 the column is fni (FrameLayout) holding fnj (the LinearLayout described 'Add or remove this video from Favorites.'); S22 2026-12-08: off, fnj vis=0 180x169 shown=true; on, fnj vis=8 shown=false and fni 0 pixels high."
+  "notes": "The patch targets VideoFavoriteAssem's root LinearLayout, f9y on 48.3.3, which sits in the column's FrameLayout f9x (both built by common_feed_layout_video_favorite, both read by VideoFavoriteAssem.onViewCreated). If f9y stays shown=true with the switch on, read its 'under=' chain in the views output and check the parent's vis= is 8. Seen 2026-10-16 on 47.1.4: with the switch on, i93 stays vis=0 and shown=true but is 0 pixels high, since its child i94 (the assem's root) is GONE, and the bookmark is gone from the column. So the check reads 'drawn' as shown with a height above 0. On 48.0.4 the column was fni holding fnj; S22 2026-12-08: off, fnj vis=0 180x169 shown=true; on, fnj vis=8 shown=false and fni 0 pixels high."
  },
  {
   "name": "Hide feed search button",
@@ -5157,7 +5157,7 @@
   "checks": [
    {
     "id": "header-buttons",
-    "what": "The three Inbox header controls (search gq8, add people e6c, activity status gv3) are on screen with their switches off and gone from the layout with them on. PineDrama 48.0.4 can leave all three out on its own (S22 2026-12-08: vis=8 with every switch off), which makes the check inconclusive rather than a fail.",
+    "what": "The three Inbox header controls (search g57, add people e4t, activity status g9g on PineDrama 48.3.3) are on screen with their switches off and gone from the layout with them on. PineDrama can leave all three out on its own (48.0.4 on the S22, 2026-12-08: vis=8 with every switch off), which makes the check inconclusive rather than a fail.",
     "steps": [
      {
       "set": {
@@ -5178,26 +5178,26 @@
      {
       "probe": "views",
       "extras": {
-       "find": "gq8"
+       "find": "g57"
       },
-      "preconditionExpect": "id=gq8\\b[^\\n]* shown=true",
-      "expect": "id=gq8\\b[^\\n]* shown=true"
+      "preconditionExpect": "id=g57\\b[^\\n]* shown=true",
+      "expect": "id=g57\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "e6c"
+       "find": "e4t"
       },
-      "preconditionExpect": "id=e6c\\b[^\\n]* shown=true",
-      "expect": "id=e6c\\b[^\\n]* shown=true"
+      "preconditionExpect": "id=e4t\\b[^\\n]* shown=true",
+      "expect": "id=e4t\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "gv3"
+       "find": "g9g"
       },
-      "preconditionExpect": "id=gv3\\b[^\\n]* shown=true",
-      "expect": "id=gv3\\b[^\\n]* shown=true"
+      "preconditionExpect": "id=g9g\\b[^\\n]* shown=true",
+      "expect": "id=g9g\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -5218,23 +5218,23 @@
      {
       "probe": "views",
       "extras": {
-       "find": "gq8"
+       "find": "g57"
       },
-      "expectNot": "id=gq8\\b[^\\n]* shown=true"
+      "expectNot": "id=g57\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "e6c"
+       "find": "e4t"
       },
-      "expectNot": "id=e6c\\b[^\\n]* shown=true"
+      "expectNot": "id=e4t\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "gv3"
+       "find": "g9g"
       },
-      "expectNot": "id=gv3\\b[^\\n]* shown=true"
+      "expectNot": "id=g9g\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -5248,7 +5248,7 @@
    },
    {
     "id": "activity-row",
-    "what": "48.0.4 lists 'New followers' and 'Activity' as two rows (47.1.4 had one 'Activity & new followers' row): both listed with the switches off, both gone with Hide Activity and Hide New followers on.",
+    "what": "PineDrama lists 'New followers' and 'Activity' as two rows (since 48.0.4, and 48.3.3 still carries both titles; 47.1.4 had one 'Activity & new followers' row): both listed with the switches off, both gone with Hide Activity and Hide New followers on.",
     "steps": [
      {
       "set": {
@@ -5340,7 +5340,7 @@
       "extras": {
        "family": "inbox"
       },
-      "expect": "bound=\\[.*gv1.*\\]",
+      "expect": "bound=\\[.*g9e.*\\]",
       "expectNot": "missed="
      },
      {
@@ -5805,7 +5805,7 @@
   "checks": [
    {
     "id": "inbox-section",
-    "what": "In the Inbox, the Suggested accounts header (q5n/u4_) and account rows (remove button fyu) and 'Say hi to' rows (oo6) are not shown with the switch on.",
+    "what": "In the Inbox, the Suggested accounts header (i31, title jk_) and account rows (remove button ec1) are not shown with the switch on. 48.3.3's 'Say hi to' rows come with the DM code, which the APKMirror bundle doesn't carry, so the check no longer reads them.",
     "steps": [
      {
       "set": {
@@ -5824,19 +5824,13 @@
      {
       "probe": "views",
       "extras": {
-       "find": "q5n"
+       "find": "i31"
       }
      },
      {
       "probe": "views",
       "extras": {
-       "find": "fyu"
-      }
-     },
-     {
-      "probe": "views",
-      "extras": {
-       "find": "oo6"
+       "find": "ec1"
       }
      },
      {
@@ -5856,23 +5850,16 @@
      {
       "probe": "views",
       "extras": {
-       "find": "q5n"
+       "find": "i31"
       },
-      "expectNot": "id=q5n\\b[^\\n]* shown=true"
+      "expectNot": "id=i31\\b[^\\n]* shown=true"
      },
      {
       "probe": "views",
       "extras": {
-       "find": "fyu"
+       "find": "ec1"
       },
-      "expectNot": "id=fyu\\b[^\\n]* shown=true"
-     },
-     {
-      "probe": "views",
-      "extras": {
-       "find": "oo6"
-      },
-      "expectNot": "id=oo6\\b[^\\n]* shown=true"
+      "expectNot": "id=ec1\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -6073,8 +6060,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1200"
       },
       "expect": "speed=2\\.0 then 2\\.0.*rate=(1\\.[6-9]\\d|2\\.\\d\\d)",
@@ -6136,8 +6123,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1200"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -6445,8 +6432,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -6796,7 +6783,7 @@
     "auto": false
    }
   ],
-  "notes": "Whether a real account is in the server experiment that empties the tab is PineDrama's decision; the Feature Gate Lab forces the gate on the S22 exactly as the Roadmap's issue #4 notes did. The 'gate-left-alone' check relies on HookStatus being per process; if a future build persists hook records across restarts it can fail spuriously, so read the line order. Always finishes with labclear. The gate is read as the Favorites tab builds its pages, so the checks tap the profile's Favorites tab (content-desc 'Favorites') after a lab recording starts; opening the profile alone reads nothing on 47.1.4 (seen 2026-10-16). On 47.1.4 TikTok reads favorite_reverse as the share sheet opens (caller X.034M#LIZ), not on the profile or its Favorites tab, so both gate checks open the share sheet on the feed (the Share button, found by its \"Share video\" description on 48.0.4) and back out; nothing on the sheet is tapped (2026-10-16)."
+  "notes": "Whether a real account is in the server experiment that empties the tab is PineDrama's decision; the Feature Gate Lab forces the gate on the S22 exactly as the Roadmap's issue #4 notes did. The 'gate-left-alone' check relies on HookStatus being per process; if a future build persists hook records across restarts it can fail spuriously, so read the line order. Always finishes with labclear. The gate is read as the Favorites tab builds its pages, so the checks tap the profile's Favorites tab (content-desc 'Favorites') after a lab recording starts; opening the profile alone reads nothing on 47.1.4 (seen 2026-10-16). On 47.1.4 TikTok reads favorite_reverse as the share sheet opens (caller X.034M#LIZ), not on the profile or its Favorites tab, so both gate checks open the share sheet on the feed (the Share button, found by its \"Share video\" description on 48.0.4 and 48.3.3) and back out; nothing on the sheet is tapped (2026-10-16)."
  },
  {
   "name": "Keep the app language",
@@ -7022,8 +7009,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -7791,8 +7778,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1000"
       },
       "expect": "speed=1\\.5 then 1\\.5",
@@ -7820,8 +7807,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "1000"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -8697,8 +8684,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.0aYr",
-       "getter": "LJJJI",
+       "holder": "X.0UjP",
+       "getter": "LJLJLJ",
        "gap": "300"
       },
       "expect": "from=([3-9]\\d{3}|\\d{5,})ms",
@@ -8968,7 +8955,7 @@
     "auto": true
    }
   ],
-  "notes": "Copy link only writes the clipboard (no recipient is touched; the share sheet's contact row is never tapped). The Share button is clicked by its description (\"Share video. N shares\" on 48.0.4, view id em6, which Like shares, so the id alone can't pick it); the English \"Copy link\" label is unverified on a phone: if probe click answers \"no shown view matches\" read the rail with probe views, and note the copy happens at the sheet cell's click. On 47.1.4 Copy link gives a short vt.tiktok.com link with no query (seen 2026-10-16), so both checks turn on expand_short_share_links (Copy the full link for short links), which swaps in the full link through the same sanitizer. A full link proves the expander, its query the sanitize switch. video-link answers \"not-a-tiktok-video-url host=... query=... path=<shape>\" when the swap didn't happen (shape is video, photo, t-short, short, root or other-N-segments, never the link), and \"clip=empty\" when nothing was copied. The setting key is the shared morphe_sanitize_sharing_links (BaseSettings), not in Settings.java. The swap domain (custom_share_domain) must be empty for the plain-URL expectation, which is its default; the checks do not touch it because the runner cannot send an empty value (an empty -e value is dropped by the shell). 47.1.4 also hands out the tiktok.com/t/<code>/ short form, which the expander didn't take until 2026-10-16: the switch-off check then read host=www.tiktok.com query=false with no /video/. Why the switch-off check reads a short link: PineDrama's share sheet sends a link that still has its query to its server to be made short (AwemeChannelShareProtocol, getPreShareLinkShortenUrl, only when the first link has query parameters), after the tracker method this patch rewrites. With Clean up shared links on the query is gone and the link goes out full; with it off the server's short link reaches the clipboard without passing the rewrite, so the expander has to wait for it there (ShortLinkExpander.watchShortened, 2026-10-16). Each copy check picks a video first: on 2026-10-16 the feed served a photo post, whose cleaned link is /photo/<id> and which the probe reports as not-a-tiktok-video-url (path=photo, query=false), so the /video/ expectation failed with the cleanup working."
+  "notes": "Copy link only writes the clipboard (no recipient is touched; the share sheet's contact row is never tapped). The Share button is clicked by its description (\"Share video. N shares\" on 48.0.4 and 48.3.3; on 48.0.4 its view id em6 was Like's too, so the id alone can't pick it); the English \"Copy link\" label is unverified on a phone: if probe click answers \"no shown view matches\" read the rail with probe views, and note the copy happens at the sheet cell's click. On 47.1.4 Copy link gives a short vt.tiktok.com link with no query (seen 2026-10-16), so both checks turn on expand_short_share_links (Copy the full link for short links), which swaps in the full link through the same sanitizer. A full link proves the expander, its query the sanitize switch. video-link answers \"not-a-tiktok-video-url host=... query=... path=<shape>\" when the swap didn't happen (shape is video, photo, t-short, short, root or other-N-segments, never the link), and \"clip=empty\" when nothing was copied. The setting key is the shared morphe_sanitize_sharing_links (BaseSettings), not in Settings.java. The swap domain (custom_share_domain) must be empty for the plain-URL expectation, which is its default; the checks do not touch it because the runner cannot send an empty value (an empty -e value is dropped by the shell). 47.1.4 also hands out the tiktok.com/t/<code>/ short form, which the expander didn't take until 2026-10-16: the switch-off check then read host=www.tiktok.com query=false with no /video/. Why the switch-off check reads a short link: PineDrama's share sheet sends a link that still has its query to its server to be made short (AwemeChannelShareProtocol, getPreShareLinkShortenUrl, only when the first link has query parameters), after the tracker method this patch rewrites. With Clean up shared links on the query is gone and the link goes out full; with it off the server's short link reaches the clipboard without passing the rewrite, so the expander has to wait for it there (ShortLinkExpander.watchShortened, 2026-10-16). Each copy check picks a video first: on 2026-10-16 the feed served a photo post, whose cleaned link is /photo/<id> and which the probe reports as not-a-tiktok-video-url (path=photo, query=false), so the /video/ expectation failed with the cleanup working."
  },
  {
   "name": "Settings",
@@ -10345,7 +10332,7 @@
     "auto": true
    }
   ],
-  "notes": "An install without the df_pitaya split (48.0.4's APKMirror bundle carries none) has no Pitaya classes at all; the probe then answers PitayaBootLoader=absent and engine-not-loaded is inconclusive rather than a pass it didn't measure. The CHANGELOG says the switch keeps Pitaya's plugin from starting so \"Pitaya's native engine doesn't load\". The probe lists the files with pitaya in their name mapped in /proc/self/maps and DelegateCoreProvider's realProvider, which stays null while every core is PineDrama's \"host not ready\" stand-in. libdex_df_pitaya.so is one of the libdex_*.so code packages TikTok injects at every start (kept by the asset strip since #125), so it is mapped either way and both checks leave libdex_ files out. PitayaBootLoader delays its boot task by 8 s (delayBootTasks=[8000=BootTask] on 47.1.4), so both read after 14 s. With the switch off, no engine library and a null provider means Pitaya loads lazily on this build: inconclusive, and only the hook check remains. stop_ai_profiling is restart-gated. With the plugin stopped TikTok carries on as if it were not installed, so reaching the feed in both restarts is also the proof that nothing breaks (2026-10-16)."
+  "notes": "An install without the df_pitaya split (neither the 48.0.4 nor the 48.3.3 APKMirror bundle carries one; 48.3.3's dex has no PitayaBootLoader) has no Pitaya classes at all; the probe then answers PitayaBootLoader=absent and engine-not-loaded is inconclusive rather than a pass it didn't measure. The CHANGELOG says the switch keeps Pitaya's plugin from starting so \"Pitaya's native engine doesn't load\". The probe lists the files with pitaya in their name mapped in /proc/self/maps and DelegateCoreProvider's realProvider, which stays null while every core is PineDrama's \"host not ready\" stand-in. libdex_df_pitaya.so is one of the libdex_*.so code packages TikTok injects at every start (kept by the asset strip since #125), so it is mapped either way and both checks leave libdex_ files out. PitayaBootLoader delays its boot task by 8 s (delayBootTasks=[8000=BootTask] on 47.1.4), so both read after 14 s. With the switch off, no engine library and a null provider means Pitaya loads lazily on this build: inconclusive, and only the hook check remains. stop_ai_profiling is restart-gated. With the plugin stopped TikTok carries on as if it were not installed, so reaching the feed in both restarts is also the proof that nothing breaks (2026-10-16)."
  },
  {
   "name": "Stop recording watch history",
