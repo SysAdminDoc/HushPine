@@ -15,7 +15,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -29,13 +29,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -343,7 +343,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -357,13 +357,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -401,7 +401,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -415,13 +415,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -450,7 +450,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -464,13 +464,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -499,7 +499,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -513,13 +513,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -611,7 +611,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -625,13 +625,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -669,7 +669,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -683,13 +683,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -744,7 +744,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -758,13 +758,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -783,7 +783,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -797,13 +797,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -877,7 +877,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -891,13 +891,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -926,7 +926,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -940,13 +940,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -975,7 +975,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -989,13 +989,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1033,7 +1033,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1047,13 +1047,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1082,7 +1082,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1096,13 +1096,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1130,7 +1130,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1144,13 +1144,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1170,16 +1170,17 @@
     },
     {
       "name": "Clean full screen",
-      "description": "In PineDrama's full screen view, takes away the Up next countdown and the title that shows over each new episode. In clear display, the bottom bar stays hidden until you tap the video, and Android's status and navigation bars hide too. Starts off. Turn it on in HushPine settings > Playback.",
+      "description": "In PineDrama's full screen view, takes away the Up next countdown and the title that shows over each new episode. In clear display, the bottom bar and the progress bar stay hidden until you tap the video, Android's status and navigation bars hide too, and the whole video fits the screen instead of stretching. Starts off. Turn it on in HushPine settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
+        "Fit the video to the screen",
         "Patch",
         "Settings"
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1193,13 +1194,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1227,7 +1228,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1241,13 +1242,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1266,7 +1267,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1280,13 +1281,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1305,7 +1306,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1319,13 +1320,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1354,7 +1355,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1368,13 +1369,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1502,7 +1503,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1516,13 +1517,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1569,7 +1570,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1583,13 +1584,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1618,7 +1619,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1632,13 +1633,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1666,7 +1667,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1680,13 +1681,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1705,7 +1706,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1719,13 +1720,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1772,7 +1773,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1786,13 +1787,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1848,7 +1849,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1862,13 +1863,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1932,7 +1933,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1946,13 +1947,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -1970,7 +1971,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -1984,13 +1985,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2009,7 +2010,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2023,13 +2024,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2058,7 +2059,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2072,13 +2073,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2107,7 +2108,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2121,13 +2122,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2156,7 +2157,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2170,13 +2171,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2250,7 +2251,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2264,13 +2265,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2407,7 +2408,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2421,13 +2422,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2456,7 +2457,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2470,13 +2471,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2505,7 +2506,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2519,13 +2520,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2554,7 +2555,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2568,13 +2569,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2602,7 +2603,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2616,13 +2617,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2641,7 +2642,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2655,13 +2656,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -2680,7 +2681,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -2694,13 +2695,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3242,7 +3243,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3256,13 +3257,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3299,7 +3300,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3313,13 +3314,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3337,7 +3338,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3351,13 +3352,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3376,7 +3377,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3390,13 +3391,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3451,7 +3452,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3465,13 +3466,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3490,7 +3491,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3504,13 +3505,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3548,7 +3549,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3562,13 +3563,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3596,7 +3597,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3610,13 +3611,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3635,7 +3636,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3649,13 +3650,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3684,7 +3685,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3698,13 +3699,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3733,7 +3734,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3747,13 +3748,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3782,7 +3783,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3796,13 +3797,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3831,7 +3832,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3845,13 +3846,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3880,7 +3881,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3894,13 +3895,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -3938,7 +3939,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -3952,13 +3953,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4158,7 +4159,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4172,13 +4173,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4234,7 +4235,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4248,13 +4249,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4292,7 +4293,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4306,13 +4307,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4341,7 +4342,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4355,13 +4356,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4391,7 +4392,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4405,13 +4406,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4430,7 +4431,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4444,13 +4445,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4479,7 +4480,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4493,13 +4494,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4528,7 +4529,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4542,13 +4543,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4604,7 +4605,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4618,13 +4619,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4653,7 +4654,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4667,13 +4668,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4711,7 +4712,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4725,13 +4726,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4759,7 +4760,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4773,13 +4774,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4798,7 +4799,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4812,13 +4813,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4856,7 +4857,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4870,13 +4871,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4905,7 +4906,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4919,13 +4920,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -4954,7 +4955,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -4968,13 +4969,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5003,7 +5004,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5017,13 +5018,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5061,7 +5062,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5075,13 +5076,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5118,7 +5119,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5132,13 +5133,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5157,7 +5158,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5171,13 +5172,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5207,7 +5208,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5221,13 +5222,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5283,7 +5284,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5297,13 +5298,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5342,7 +5343,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5356,13 +5357,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5409,7 +5410,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5423,13 +5424,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5502,7 +5503,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5516,13 +5517,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5541,7 +5542,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5555,13 +5556,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5608,7 +5609,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5622,13 +5623,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5657,7 +5658,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5671,13 +5672,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5706,7 +5707,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5720,13 +5721,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5755,7 +5756,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5769,13 +5770,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5804,7 +5805,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5818,13 +5819,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5862,7 +5863,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5876,13 +5877,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -5965,7 +5966,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -5979,13 +5980,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6014,7 +6015,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6028,13 +6029,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6064,7 +6065,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6078,13 +6079,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6176,7 +6177,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6190,13 +6191,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6252,7 +6253,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6266,13 +6267,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6318,7 +6319,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6332,13 +6333,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6367,7 +6368,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6381,13 +6382,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6406,7 +6407,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6420,13 +6421,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6464,7 +6465,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6478,13 +6479,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6512,7 +6513,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6526,13 +6527,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6551,7 +6552,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6565,13 +6566,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6636,7 +6637,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6650,13 +6651,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6702,7 +6703,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6716,13 +6717,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6855,7 +6856,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6869,13 +6870,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6939,7 +6940,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -6953,13 +6954,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -6988,7 +6989,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7002,13 +7003,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7055,7 +7056,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7069,13 +7070,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7131,7 +7132,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7145,13 +7146,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7180,7 +7181,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7194,13 +7195,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7229,7 +7230,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7243,13 +7244,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7269,7 +7270,7 @@
     },
     {
       "name": "Show the progress bar",
-      "description": "Shows the progress bar on videos where PineDrama hides it, so you can see how long a video is and skip around. On by default. Turn it off in HushPine settings > Playback, where you can also show the time beside the bar or give it a bigger handle. Seek bars for video stories and sound previews are there too.",
+      "description": "Shows the progress bar on videos where PineDrama hides it, so you can see how long a video is and skip around. On by default. Turn it off in HushPine settings > Playback, where you can also show the time beside the bar or give it a bigger handle. A seek bar for video stories is there too.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -7278,7 +7279,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7292,13 +7293,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7380,7 +7381,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7394,13 +7395,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7429,7 +7430,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7443,13 +7444,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7496,7 +7497,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7510,13 +7511,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7545,7 +7546,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7559,13 +7560,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7594,7 +7595,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7608,13 +7609,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7643,7 +7644,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7657,13 +7658,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7692,7 +7693,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7706,13 +7707,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7741,7 +7742,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7755,13 +7756,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7790,7 +7791,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7804,13 +7805,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7839,7 +7840,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7853,13 +7854,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7888,7 +7889,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7902,13 +7903,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7937,7 +7938,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -7951,13 +7952,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -7986,7 +7987,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8000,13 +8001,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8107,7 +8108,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8121,13 +8122,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8193,7 +8194,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8207,13 +8208,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8242,7 +8243,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8256,13 +8257,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8335,7 +8336,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8349,13 +8350,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8374,7 +8375,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8388,13 +8389,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8423,7 +8424,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8437,13 +8438,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8472,7 +8473,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8486,13 +8487,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
@@ -8521,7 +8522,7 @@
       ],
       "compatiblePackages": {
         "com.ss.android.ttmd.video": [
-          "48.2.4"
+          "48.3.3"
         ]
       },
       "compatibility": [
@@ -8535,13 +8536,13 @@
           ],
           "targets": [
             {
-              "version": "48.2.4",
+              "version": "48.3.3",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 2024802040,
-                "ARMEABI_V7A": 2024802040,
-                "X86": 2024802040,
-                "X86_64": 2024802040
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
               }
             }
           ]
