@@ -642,8 +642,9 @@ public class Settings extends BaseSettings {
      * Takes TikTok's own Auto scroll action out of the video panel (upstream #116). The patch
      * surfaces that action for accounts outside its rollout; a reader who only wants advance on
      * end has no use for it, and it read as a second, unexplained switch. It also takes the Auto
-     * scroll switch tablets and unfolded foldables show beside the video, and it works with
-     * Auto-advance off (#234).
+     * scroll switch tablets and unfolded foldables show beside the video and the round "Manual
+     * scroll" button phones show over it while a scroll runs, and it works with Auto-advance off
+     * (#234).
      */
     public static final BooleanSetting AUTO_ADVANCE_HIDE_PANEL_ACTION = new BooleanSetting(
             "auto_advance_hide_panel_action", FALSE, true);
