@@ -56,7 +56,7 @@ private object JediFollowRequestFingerprint : Fingerprint(
 @Suppress("unused")
 val followDiagnosticsPatch = bytecodePatch(
     name = "Follow diagnostics",
-    description = "Tells you when PineDrama quietly turned down a follow or a like, and why, since " +
+    description = "Tells you when PineDrama turned down a follow or a like, and why, since " +
         "the app shows it as if it worked. With diagnostic logging on, the details go in the " +
         "report too. Works as soon as you patch it in, with no switch.",
     default = true,

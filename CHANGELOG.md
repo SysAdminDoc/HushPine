@@ -9,8 +9,32 @@
 * Portrait videos no longer stretch in clear display with Clean full screen on. Hiding Android's bars made the window taller than the video, so the whole video now fits it, unless you chose Fill the screen (#15).
 * With Clean full screen on, the title and uploader stay off a new episode in the full screen viewer whichever way the viewer gets there (#15).
 * Hide PineDrama's Auto scroll button now also hides the round Manual scroll button phones show over a video while auto scroll runs. It used to catch only the panel action and the tablet switch.
+* New `App lock` asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick.
+* New `Run beside the store app` lets a copy renamed with Morphe's Clone app patch sign in while the regular PineDrama stays installed.
+* New `Foldable split comment view` puts comments beside the video on folding phones and tablets when the screen is wide enough.
+* New `Block popups` keeps a checklist of PineDrama's popups as they show up. Tick one and it won't come back. Sign-in, age and verification screens are never on it.
+* New `Remove avatar rings` takes the story and LIVE rings off creators' pictures in the feed, so a tap opens their profile.
+* New `Lift text length limits` lets comments, repost notes and bios run longer than the app normally allows.
+* New `Comment tools` hides comments with words or from accounts you pick and adds a search box to a video's comments.
+* New `Subtitle tools` makes captions bigger or bolder and can lift them higher or change the box behind them.
+* New `Share sheet tools` can take the sharing apps, PineDrama's actions row, Not interested and the Send to row out of the share sheet.
+* New `Copy bio and IDs`. A long press copies a bio, and the share sheet gets buttons that copy a display name, username, user ID or video ID.
+* New `Show exact counts` shows full numbers like 1,234,567 instead of 1.2M.
+* New `Show author region` puts the country a video was posted from next to the creator's name.
+* New `Show engagement rate` shows how a video's likes, comments, shares and saves compare with its views.
+* New `Show follow status` says on a profile whether that person follows you back, and marks the ones in your follow lists who don't.
+* New `Follow diagnostics` tells you when PineDrama turned down a follow or a like while showing it as done.
+* New `Repost diagnostics` notes each repost and PineDrama's answer in the diagnostic log, for reposts that don't stick.
+* New `Block author button` blocks a video's creator in one tap. With Feed filter it can also add buttons that hide the creator on your phone only or skip the video's sound.
+* New `Mute feed videos` mutes the feed without touching your phone's volume, so music from another app keeps playing.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
+* **Docs:** The README's patch table adds the 18 new patches, and its install steps and supported target name PineDrama 48.3.3 and 130 patches.
+* **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
+* **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
+* **Tooling:** The settings screen, the feed filter, the feed filter patch and the Feature Gate Lab are split into smaller files. A settings backup writes its keys in sorted order.
+* **Tooling:** The patches use patcher 2.9.0's newer calls, each one declares the PineDrama builds it was checked on, and a warning in the patch tests fails the build.
+* **Tooling:** A GitHub workflow runs the unit tests and Android Lint on each push to main and checks that the generated translation tables and patch defaults are current. Gradle gets a metaspace limit so a plain `./gradlew` run doesn't run out of memory, and the release and retarget scripts find Python through one shared helper.
 * **Tooling:** Each unit test run empties its temporary folder first. The test JVMs left unpacked class files there on every run (4,674 had piled up here), and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
 * **Tooling:** Builds with the Morphe patches plugin 2.3.1, which makes its tasks work with Gradle's configuration cache. It brings the same Android Gradle plugin and Kotlin as 2.3.0.
 * **Tooling:** The release step says the Morphe Manager floor once in the README's release line. v0.6.0's summary already ended with it, and the tool added it again.

@@ -3443,7 +3443,7 @@
     },
     {
       "name": "Follow diagnostics",
-      "description": "Tells you when PineDrama quietly turned down a follow or a like, and why, since the app shows it as if it worked. With diagnostic logging on, the details go in the report too. Works as soon as you patch it in, with no switch.",
+      "description": "Tells you when PineDrama turned down a follow or a like, and why, since the app shows it as if it worked. With diagnostic logging on, the details go in the report too. Works as soon as you patch it in, with no switch.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
