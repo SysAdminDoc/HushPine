@@ -416,7 +416,13 @@ internal fun captionSwitchWriters(assem: Iterable<Method>, setting: MethodRefere
     val toggle = assem.firstOrNull { method ->
         method.returnType == "V" && method.takes("Z") && method.implementation?.instructions?.any {
             it.opcode == Opcode.INVOKE_STATIC && it.getReference<MethodReference>()?.let { reference ->
-                reference.definingClass == setting.definingClass && reference.name == setting.name
+                reference.definingClass == setting.definingClass &&
+                    (reference.name == setting.name || (reference.returnType == "Z" && reference.takes(AWEME_TYPE)))
+            } == true
+        } == true && method.implementation?.instructions?.any {
+            it.opcode == Opcode.INVOKE_INTERFACE && it.getReference<MethodReference>()?.let { reference ->
+                reference.definingClass == CAPTION_KEVA_INTERFACE &&
+                    reference.returnType == "V" && reference.takes("Z")
             } == true
         } == true
     } ?: throw PatchException("$PATCH: the caption overlay no longer has a switch.")

@@ -1,7 +1,7 @@
 # Names one PineDrama build made up, still written into the sources as identities.
 # One "path|name" per line. ObfuscatedIdentityTest fails on a name that is not listed here and on
 # a line here that no longer matches, so this list can only shrink. See that test for why.
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hl1
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hzm
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hhw
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hhx
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hhy
@@ -21,9 +21,9 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFil
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|m07
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|p03
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|pqx
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|byb
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|fux
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|fuz
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|cca
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|g9e
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|g9g
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|e4t
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|ec1
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/InboxFilter.java|g57

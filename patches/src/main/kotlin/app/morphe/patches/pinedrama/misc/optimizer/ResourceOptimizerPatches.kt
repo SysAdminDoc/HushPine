@@ -124,6 +124,8 @@ internal val languageInventories = listOf(
             // 48.2.3 (read 2026-12-12): the same 25 directories and 102 paths as 48.0.4 and 48.1.5,
             // with new string content.
             "172292cb8169302b2a2aa51917c8c6c6d773105d81cca1b8c2177dee0e53f666",
+            // 48.3.3 (read 2026-12-19): the same 25 directories and 102 paths, with 48.3.3 strings.
+            "7a6fe9d4bee44dc19b9cd052a7252ab6f8da181bd4217b3fc95d1aa47be0e652",
         ),
     ),
 )

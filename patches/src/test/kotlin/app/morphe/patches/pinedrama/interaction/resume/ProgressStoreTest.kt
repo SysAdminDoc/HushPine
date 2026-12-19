@@ -35,15 +35,38 @@ class ProgressStoreTest {
             for (entry in container.dexEntryNames) {
                 for (classDef in container.getEntry(entry)!!.dexFile.classes) classes.putIfAbsent(classDef.type, classDef)
             }
-            val progress = classes.getValue(PLAYER_CONTROLLER).methods.single {
+            val onPlayProgress = classes.getValue(PLAYER_CONTROLLER).methods.single {
                 it.name == "onPlayProgressChange" && it.returnType == "V" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;", "J", "J")
             }
-            val instructions = progress.implementation!!.instructions.toList()
-            val putIndex = instructions.indexOfLast {
-                it.getReference<MethodReference>()?.let { call ->
-                    call.definingClass == "Landroid/util/LruCache;" && call.name == "put" && call.parameterTypes.size == 2
-                } == true
+            fun lruPutIndex(method: com.android.tools.smali.dexlib2.iface.Method): Int =
+                method.implementation?.instructions?.toList().orEmpty().indexOfLast {
+                    it.getReference<MethodReference>()?.let { call ->
+                        call.definingClass == "Landroid/util/LruCache;" && call.name == "put" && call.parameterTypes.size == 2
+                    } == true
+                }
+            val inlinedIndex = lruPutIndex(onPlayProgress)
+            val (progress, putIndex) = if (inlinedIndex >= 0) {
+                onPlayProgress to inlinedIndex
+            } else {
+                // 48.3.3 delegates the progress LruCache.put to the static (J, String, Aweme)V
+                // helper on the store class that also holds FeedPlayProgressContinueConfig.event_type_list.
+                val storeClass = classes.values.single { cls ->
+                    cls.methods.any { m ->
+                        m.returnType == "J" && m.implementation?.instructions?.any { ins ->
+                            ins.getReference<com.android.tools.smali.dexlib2.iface.reference.FieldReference>()?.let { f ->
+                                f.definingClass == "Lcom/ss/android/ugc/aweme/feed/experiment/FeedPlayProgressContinueConfig;" &&
+                                    f.name == "event_type_list"
+                            } == true
+                        } == true
+                    }
+                }
+                val helper = storeClass.methods.single { m ->
+                    AccessFlags.STATIC.isSet(m.accessFlags) && m.returnType == "V" &&
+                        m.parameterTypes.map(CharSequence::toString) ==
+                        listOf("J", "Ljava/lang/String;", "Lcom/ss/android/ugc/aweme/feed/model/Aweme;")
+                }
+                helper to lruPutIndex(helper)
             }
             val store = progressStoreAt(progress, putIndex) { classes[it] }
             assertTrue("${apk.name}: the store reads no cache", store.readCache(0).isNotBlank())
