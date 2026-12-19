@@ -397,7 +397,8 @@ class PineDramaPatchAnchorsMatchFixturesTest {
      * Show engagement rate hooks the profile grid adapter's bind right after the cell's view count
      * is formatted, and hands the extension the text and the cell's Aweme. One bind per declared
      * build, the item in the register its statistics were asked of, and the text the one the
-     * cell's next setText writes (v11 and v10 on 47.7.3 and 48.0.4, v14 and v13 on 48.0.3).
+     * cell's next setText writes (v11 and v10 on 47.7.3, 48.0.4 and 48.2.4, v14 and v13 on 48.0.3,
+     * v5 and v10 on 48.3.3, where `LX/0XqN;->onBindBasicViewHolder` formats getPlayCount into v5).
      */
     @Test
     fun `profile grid view count site resolves on every declared build`() {
@@ -409,7 +410,7 @@ class PineDramaPatchAnchorsMatchFixturesTest {
             assertEquals("profile grid binds", 1, binds.size)
             val bind = binds.single()
             val site = runCatching { bind.gridCountSite() }.getOrElse { throw AssertionError(it.message, it) }
-            assertEquals("text and item registers", 11 to 10, site.textRegister to site.itemRegister)
+            assertEquals("text and item registers", 5 to 10, site.textRegister to site.itemRegister)
             val instructions = bind.implementation!!.instructions.toList()
             val result = instructions[site.insertAt - 1]
             assertEquals(Opcode.MOVE_RESULT_OBJECT, result.opcode)
