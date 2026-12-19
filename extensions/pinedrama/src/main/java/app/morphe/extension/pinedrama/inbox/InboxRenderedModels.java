@@ -100,16 +100,16 @@ public final class InboxRenderedModels {
                 throw invalid("loading type hierarchy changed");
             }
             this.adapter = adapter; this.stub = stub; refreshState = refresh; emptyState = empty;
-            this.diff = field(adapter, "LLFZ", diff, false);
+            this.diff = field(adapter, "LLJIJIL", diff, false);
             cached = field(diff, "LJII", List.class, false);
-            this.config = field(adapter, "LLIFFJFJJ", config, false);
+            this.config = field(adapter, "LLJILJILJ", config, false);
             useCache = field(config, "LJ", boolean.class, false);
-            primary = field(adapter, "LJLL", stub, false);
-            extras = field(adapter, "LJLLI", List.class, false);
-            stubModels = field(stub, "LLFII", List.class, false);
-            loadingClass = field(adapter, "LLIIII", Class.class, false);
-            this.loading = field(adapter, "LJZ", loading, false);
-            loadingModel = field(loading, "LJLLI", model, false);
+            primary = field(adapter, "LLIILII", stub, false);
+            extras = field(adapter, "LLIILZL", List.class, false);
+            stubModels = field(stub, "LLJI", List.class, false);
+            loadingClass = field(adapter, "LLJJ", Class.class, false);
+            this.loading = field(adapter, "LLILLJJLI", loading, false);
+            loadingModel = field(loading, "LLIILZL", model, false);
             loadingState = field(model, "LIZIZ", state, false);
             this.phase = field(state, "LIZIZ", phase, false);
             // Validate the enum schema without reading a static value or initializing a class.
