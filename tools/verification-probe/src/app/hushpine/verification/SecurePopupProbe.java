@@ -130,9 +130,10 @@ final class SecurePopupProbe {
         if (type == float.class) {
             float value = args != null && args.length > 0 && args[0] instanceof Number
                     ? ((Number) args[0]).floatValue() : 0f;
-            // 48.3.3: Dp.toPx is LJJJJJL (PopupLayout's constructor sets its elevation with it), Float.toDp LLIIII.
-            if ("LJJJJJL".equals(name)) return value * density;
-            if ("LLIIII".equals(name)) return value / density;
+            // 48.3.3: Density's two (F)F methods are Dp.toPx LJJJJJ (PopupLayout's constructor
+            // sets its elevation with it) and Float.toDp LLI.
+            if ("LJJJJJ".equals(name)) return value * density;
+            if ("LLI".equals(name)) return value / density;
             if ("getDensity".equals(name)) return density;
             return value;
         }
