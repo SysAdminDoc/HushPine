@@ -10,6 +10,7 @@
 * With Clean full screen on, the title and uploader stay off a new episode in the full screen viewer whichever way the viewer gets there (#15).
 * Hide PineDrama's Auto scroll button now also hides the round Manual scroll button phones show over a video while auto scroll runs. It used to catch only the panel action and the tablet switch.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
+* **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
 * **Tooling:** Each unit test run empties its temporary folder first. The test JVMs left unpacked class files there on every run (4,674 had piled up here), and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
 * **Tooling:** Builds with the Morphe patches plugin 2.3.1, which makes its tasks work with Gradle's configuration cache. It brings the same Android Gradle plugin and Kotlin as 2.3.0.
 * **Tooling:** The release step says the Morphe Manager floor once in the README's release line. v0.6.0's summary already ended with it, and the tool added it again.

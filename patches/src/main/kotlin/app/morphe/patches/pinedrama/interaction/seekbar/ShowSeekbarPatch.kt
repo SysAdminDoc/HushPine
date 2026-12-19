@@ -97,7 +97,7 @@ val showSeekbarPatch = bytecodePatch(
     description = "Shows the progress bar on videos where PineDrama hides it, so you can see how " +
         "long a video is and skip around. On by default. Turn it off in HushPine settings > " +
         "Playback, where you can also show the time beside the bar or give it a bigger handle. " +
-        "Seek bars for video stories and sound previews are there too.",
+        "A seek bar for video stories is there too.",
     default = true,
 ) {
     category("Playback")
