@@ -9,6 +9,7 @@
 * Portrait videos no longer stretch in clear display with Clean full screen on. Hiding Android's bars made the window taller than the video, so the whole video now fits it, unless you chose Fill the screen (#15).
 * With Clean full screen on, the title and uploader stay off a new episode in the full screen viewer whichever way the viewer gets there (#15).
 * Hide PineDrama's Auto scroll button now also hides the round Manual scroll button phones show over a video while auto scroll runs. It used to catch only the panel action and the tablet switch.
+* `Hide inbox items` no longer skips PineDrama's own update of which Inbox rows are on screen each time the list changes. It was calling that update by a name PineDrama never used, so the update never ran.
 * New `App lock` asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick.
 * New `Run beside the store app` lets a copy renamed with Morphe's Clone app patch sign in while the regular PineDrama stays installed.
 * New `Foldable split comment view` puts comments beside the video on folding phones and tablets when the screen is wide enough.
