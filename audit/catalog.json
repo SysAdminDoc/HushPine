@@ -3220,7 +3220,7 @@
      {
       "probe": "click",
       "extras": {
-       "find": "wbl"
+       "desc": "^Share video"
       },
       "expect": "^ok click",
       "waitMs": 2000
@@ -4701,7 +4701,7 @@
   "checks": [
    {
     "id": "save-button-gone",
-    "what": "The Save (bookmark) button in the right column (i_5) is shown with the switch off and gone with it on.",
+    "what": "The Favorites (bookmark) button in the right column (fnj on PineDrama 48.0.4) is shown with the switch off and gone with it on.",
     "steps": [
      {
       "set": {
@@ -4720,9 +4720,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "i_5"
+       "find": "fnj"
       },
-      "expect": "id=i_5\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
+      "expect": "id=fnj\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -4741,9 +4741,9 @@
      {
       "probe": "views",
       "extras": {
-       "find": "i_5"
+       "find": "fnj"
       },
-      "expectNot": "id=i_5\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
+      "expectNot": "id=fnj\\b[^\\n]* size=\\d+x[1-9]\\d*\\b[^\\n]* shown=true"
      },
      {
       "set": {
@@ -4769,7 +4769,7 @@
     "auto": true
    }
   ],
-  "notes": "The patch targets VideoFavoriteAssem's root LinearLayout, which may be the parent of i_5: if i_5 stays shown=true with the switch on, read its 'under=' chain in the views output and check the parent's vis= is 8. Seen 2026-10-16 on 47.1.4: with the switch on, i93 stays vis=0 and shown=true but is 0 pixels high, since its child i94 (the assem's root) is GONE, and the bookmark is gone from the column. So the check reads 'drawn' as shown with a height above 0."
+  "notes": "The patch targets VideoFavoriteAssem's root LinearLayout, which may be the parent of i_5: if i_5 stays shown=true with the switch on, read its 'under=' chain in the views output and check the parent's vis= is 8. Seen 2026-10-16 on 47.1.4: with the switch on, i93 stays vis=0 and shown=true but is 0 pixels high, since its child i94 (the assem's root) is GONE, and the bookmark is gone from the column. So the check reads 'drawn' as shown with a height above 0. On 48.0.4 the column is fni (FrameLayout) holding fnj (the LinearLayout described 'Add or remove this video from Favorites.'); S22 2026-12-08: off, fnj vis=0 180x169 shown=true; on, fnj vis=8 shown=false and fni 0 pixels high."
  },
  {
   "name": "Hide feed search button",
@@ -5157,7 +5157,7 @@
   "checks": [
    {
     "id": "header-buttons",
-    "what": "The three Inbox header controls (search gq8, add people e6c, activity status gv3) are on screen with their switches off and gone from the layout with them on.",
+    "what": "The three Inbox header controls (search gq8, add people e6c, activity status gv3) are on screen with their switches off and gone from the layout with them on. PineDrama 48.0.4 can leave all three out on its own (S22 2026-12-08: vis=8 with every switch off), which makes the check inconclusive rather than a fail.",
     "steps": [
      {
       "set": {
@@ -5180,6 +5180,7 @@
       "extras": {
        "find": "gq8"
       },
+      "preconditionExpect": "id=gq8\\b[^\\n]* shown=true",
       "expect": "id=gq8\\b[^\\n]* shown=true"
      },
      {
@@ -5187,6 +5188,7 @@
       "extras": {
        "find": "e6c"
       },
+      "preconditionExpect": "id=e6c\\b[^\\n]* shown=true",
       "expect": "id=e6c\\b[^\\n]* shown=true"
      },
      {
@@ -5194,6 +5196,7 @@
       "extras": {
        "find": "gv3"
       },
+      "preconditionExpect": "id=gv3\\b[^\\n]* shown=true",
       "expect": "id=gv3\\b[^\\n]* shown=true"
      },
      {
@@ -6070,8 +6073,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1200"
       },
       "expect": "speed=2\\.0 then 2\\.0.*rate=(1\\.[6-9]\\d|2\\.\\d\\d)",
@@ -6133,8 +6136,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1200"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -6442,8 +6445,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -6640,7 +6643,7 @@
      {
       "probe": "click",
       "extras": {
-       "find": "wbl"
+       "desc": "^Share video"
       },
       "expect": "^ok click",
       "waitMs": 2000
@@ -6725,7 +6728,7 @@
      {
       "probe": "click",
       "extras": {
-       "find": "wbl"
+       "desc": "^Share video"
       },
       "expect": "^ok click",
       "waitMs": 2000
@@ -6793,7 +6796,7 @@
     "auto": false
    }
   ],
-  "notes": "Whether a real account is in the server experiment that empties the tab is PineDrama's decision; the Feature Gate Lab forces the gate on the S22 exactly as the Roadmap's issue #4 notes did. The 'gate-left-alone' check relies on HookStatus being per process; if a future build persists hook records across restarts it can fail spuriously, so read the line order. Always finishes with labclear. The gate is read as the Favorites tab builds its pages, so the checks tap the profile's Favorites tab (content-desc 'Favorites') after a lab recording starts; opening the profile alone reads nothing on 47.1.4 (seen 2026-10-16). On 47.1.4 TikTok reads favorite_reverse as the share sheet opens (caller X.034M#LIZ), not on the profile or its Favorites tab, so both gate checks open the share sheet on the feed (wbl) and back out; nothing on the sheet is tapped (2026-10-16)."
+  "notes": "Whether a real account is in the server experiment that empties the tab is PineDrama's decision; the Feature Gate Lab forces the gate on the S22 exactly as the Roadmap's issue #4 notes did. The 'gate-left-alone' check relies on HookStatus being per process; if a future build persists hook records across restarts it can fail spuriously, so read the line order. Always finishes with labclear. The gate is read as the Favorites tab builds its pages, so the checks tap the profile's Favorites tab (content-desc 'Favorites') after a lab recording starts; opening the profile alone reads nothing on 47.1.4 (seen 2026-10-16). On 47.1.4 TikTok reads favorite_reverse as the share sheet opens (caller X.034M#LIZ), not on the profile or its Favorites tab, so both gate checks open the share sheet on the feed (the Share button, found by its \"Share video\" description on 48.0.4) and back out; nothing on the sheet is tapped (2026-10-16)."
  },
  {
   "name": "Keep the app language",
@@ -7019,8 +7022,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -7788,8 +7791,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1000"
       },
       "expect": "speed=1\\.5 then 1\\.5",
@@ -7817,8 +7820,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "1000"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -8694,8 +8697,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.bEd",
-       "getter": "LJJIIZ",
+       "holder": "X.0aYr",
+       "getter": "LJJJI",
        "gap": "300"
       },
       "expect": "from=([3-9]\\d{3}|\\d{5,})ms",
@@ -8872,7 +8875,7 @@
      {
       "probe": "click",
       "extras": {
-       "find": "wbl"
+       "desc": "^Share video"
       },
       "expect": "^ok click",
       "waitMs": 2000
@@ -8931,7 +8934,7 @@
      {
       "probe": "click",
       "extras": {
-       "find": "wbl"
+       "desc": "^Share video"
       },
       "expect": "^ok click",
       "waitMs": 2000
@@ -8965,7 +8968,7 @@
     "auto": true
    }
   ],
-  "notes": "Copy link only writes the clipboard (no recipient is touched; the share sheet's contact row is never tapped). The Share button is clicked by its 47.5.3 view id wbl (view-id-anchors.txt SHARE_BUTTON_IDS); the English \"Copy link\" label is unverified on a phone: if probe click answers \"no shown view matches\" read the rail with probe views, and note the copy happens at the sheet cell's click. On 47.1.4 Copy link gives a short vt.tiktok.com link with no query (seen 2026-10-16), so both checks turn on expand_short_share_links (Copy the full link for short links), which swaps in the full link through the same sanitizer. A full link proves the expander, its query the sanitize switch. video-link answers \"not-a-tiktok-video-url host=... query=... path=<shape>\" when the swap didn't happen (shape is video, photo, t-short, short, root or other-N-segments, never the link), and \"clip=empty\" when nothing was copied. The setting key is the shared morphe_sanitize_sharing_links (BaseSettings), not in Settings.java. The swap domain (custom_share_domain) must be empty for the plain-URL expectation, which is its default; the checks do not touch it because the runner cannot send an empty value (an empty -e value is dropped by the shell). 47.1.4 also hands out the tiktok.com/t/<code>/ short form, which the expander didn't take until 2026-10-16: the switch-off check then read host=www.tiktok.com query=false with no /video/. Why the switch-off check reads a short link: PineDrama's share sheet sends a link that still has its query to its server to be made short (AwemeChannelShareProtocol, getPreShareLinkShortenUrl, only when the first link has query parameters), after the tracker method this patch rewrites. With Clean up shared links on the query is gone and the link goes out full; with it off the server's short link reaches the clipboard without passing the rewrite, so the expander has to wait for it there (ShortLinkExpander.watchShortened, 2026-10-16). Each copy check picks a video first: on 2026-10-16 the feed served a photo post, whose cleaned link is /photo/<id> and which the probe reports as not-a-tiktok-video-url (path=photo, query=false), so the /video/ expectation failed with the cleanup working."
+  "notes": "Copy link only writes the clipboard (no recipient is touched; the share sheet's contact row is never tapped). The Share button is clicked by its description (\"Share video. N shares\" on 48.0.4, view id em6, which Like shares, so the id alone can't pick it); the English \"Copy link\" label is unverified on a phone: if probe click answers \"no shown view matches\" read the rail with probe views, and note the copy happens at the sheet cell's click. On 47.1.4 Copy link gives a short vt.tiktok.com link with no query (seen 2026-10-16), so both checks turn on expand_short_share_links (Copy the full link for short links), which swaps in the full link through the same sanitizer. A full link proves the expander, its query the sanitize switch. video-link answers \"not-a-tiktok-video-url host=... query=... path=<shape>\" when the swap didn't happen (shape is video, photo, t-short, short, root or other-N-segments, never the link), and \"clip=empty\" when nothing was copied. The setting key is the shared morphe_sanitize_sharing_links (BaseSettings), not in Settings.java. The swap domain (custom_share_domain) must be empty for the plain-URL expectation, which is its default; the checks do not touch it because the runner cannot send an empty value (an empty -e value is dropped by the shell). 47.1.4 also hands out the tiktok.com/t/<code>/ short form, which the expander didn't take until 2026-10-16: the switch-off check then read host=www.tiktok.com query=false with no /video/. Why the switch-off check reads a short link: PineDrama's share sheet sends a link that still has its query to its server to be made short (AwemeChannelShareProtocol, getPreShareLinkShortenUrl, only when the first link has query parameters), after the tracker method this patch rewrites. With Clean up shared links on the query is gone and the link goes out full; with it off the server's short link reaches the clipboard without passing the rewrite, so the expander has to wait for it there (ShortLinkExpander.watchShortened, 2026-10-16). Each copy check picks a video first: on 2026-10-16 the feed served a photo post, whose cleaned link is /photo/<id> and which the probe reports as not-a-tiktok-video-url (path=photo, query=false), so the /video/ expectation failed with the cleanup working."
  },
  {
   "name": "Settings",
