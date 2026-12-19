@@ -248,8 +248,9 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.cleanFullScreenEnabled) {
             addPreference(new TogglePreference(context, "Clean full screen",
                     "In full screen, hides the countdown to the next video and the title over "
-                            + "each new episode. In clear display, the bottom bar shows only after "
-                            + "a tap on the video, and Android's status and navigation bars hide.",
+                            + "each new episode. In clear display, the bottom bar and the progress "
+                            + "bar show only after a tap on the video, Android's status and "
+                            + "navigation bars hide, and the whole video fits the screen.",
                     Settings.CLEAN_FULL_SCREEN));
         }
         if (SettingsStatus.feedMuteEnabled) {
