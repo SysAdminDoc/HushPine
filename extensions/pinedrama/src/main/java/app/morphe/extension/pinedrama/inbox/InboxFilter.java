@@ -45,15 +45,15 @@ import java.util.WeakHashMap;
  * Resource ids are PineDrama 48.3.3's own. Its resource table isn't TikTok's, and a name that exists
  * in both is a different view in each.
  * <pre>
- *   h4b   bottom navigation, the Inbox tab (looked up by FeedVisibility)
- *   fux   the Inbox RecyclerView
- *   jjw   a system notice row, with its title in byb
- *   hof   the suggested accounts section header, holding j6f
- *   j6f   the suggested accounts section title
- *   dyl   remove an account from suggested accounts
- *   dqd   header, add people
- *   fqr   header, search
- *   fuz   header, activity status
+ *   hhx   bottom navigation, the Inbox tab (looked up by FeedVisibility)
+ *   g9e   the Inbox RecyclerView
+ *   jyp   a system notice row, with its title in cca
+ *   i31   the suggested accounts section header, holding jk_
+ *   jk_   the suggested accounts section title
+ *   ec1   remove an account from suggested accounts
+ *   e4t   header, add people
+ *   g57   header, search
+ *   g9g   header, activity status
  * </pre>
  *
  * The chat rows come from PineDrama's DM code: a chat row (47.7.3's m07), the message requests
