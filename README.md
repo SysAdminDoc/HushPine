@@ -43,6 +43,10 @@ There are Hush patch sources for other apps too: [Hushfacebook](https://github.c
 
 ## Settings
 
+<p align="center">
+  <img src="assets/settings-preview.png" width="320" alt="HushPine settings home page on PineDrama 48.3.3">
+</p>
+
 The HushPine page sits at the top of PineDrama's **Settings and privacy**. Pressing and holding any tab at the top of the feed opens it too. Categories sit on cards in five groups, and each one opens as its own page with chips along the top to hop between pages. Search finds a setting by its name. Switches apply without patching again. A few finish after PineDrama restarts, and a green **Tap to apply changes** button shows up when one needs it. Switches TikTok can see carry a red ! and a line saying so, and the few that might get your account banned say that too. Changes made while patching stay in the app. **Backup and restore** on the same page saves your settings to a file.
 
 The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portuguese, Russian, Turkish, Azerbaijani and Simplified Chinese, and it follows the language PineDrama runs in. Simplified Chinese is a first pass, so corrections are welcome.
