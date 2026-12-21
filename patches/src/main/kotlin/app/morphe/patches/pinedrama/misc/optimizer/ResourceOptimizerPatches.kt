@@ -15,6 +15,7 @@ import app.morphe.patches.pinedrama.misc.diagnostics.BUILD_DETAILS_ASSET
 import app.morphe.patches.pinedrama.misc.diagnostics.BuildChoice
 import app.morphe.patches.pinedrama.misc.diagnostics.BuildDetails
 import app.morphe.patches.pinedrama.misc.diagnostics.buildChoicePatch
+import app.morphe.patches.pinedrama.misc.diagnostics.buildDetailsPatch
 import java.util.Locale
 
 @Suppress("unused")
@@ -94,6 +95,43 @@ val languagePackPurgerPatch = patch(
     }
 }
 
+@Suppress("unused")
+val voiceToolsDebloatPatch = patch(
+    name = "Remove voice tools",
+    description = "Removes PineDrama's speech recognition files, saving about 1.5 MB of storage. " +
+        "The catch: any in-app page that turns your voice into text stops doing it. " +
+        "Only patching again without it brings them back.",
+    default = false,
+) {
+    category("Performance")
+    compatibleWith(*AppCompatibilities.pineDrama())
+    // The guard keeps PineDrama's speech engine from loading the emptied libraries the first time
+    // anything asks for it.
+    dependsOn(buildDetailsPatch, speechEngineGuardPatch)
+
+    execute {
+        // The two libraries need only each other, and nothing else in the APK names them in its
+        // DT_NEEDED list. PineDrama 48.3.3 ships neither of TikTok's other two (speechepg, speechspg).
+        val nativeFiles = listOf(
+            "lib/arm64-v8a/libspeechengine.so",
+            "lib/arm64-v8a/libspeechsdk.so",
+            "lib/armeabi-v7a/libspeechengine.so",
+            "lib/armeabi-v7a/libspeechsdk.so",
+        )
+        val result = stripVerifiedResources(
+            resourceFile("."),
+            "Voice Tools De-bloat",
+            emptyList(),
+            nativeFiles,
+            voiceToolsProfiles,
+            resolveStandaloneFile = { path -> resourceFile(path) },
+            versionName = packageMetadata.versionName,
+        )
+        result.report("Voice Tools De-bloat")
+        BuildDetails.applied(resourceFile(BUILD_DETAILS_ASSET), "voiceToolsDebloat")
+    }
+}
+
 private fun StripSummary.report(patchName: String) {
     if (files == 0) {
         println("[$patchName] This build ships none of the reviewed files, so there was nothing to empty.")
@@ -110,6 +148,21 @@ internal val p2pRelayProfiles = listOf(
     // or any ABI split, as 47.5.3 to 48.2.4 didn't, so the strip has nothing to empty. Only on 48.3.3:
     // another build without these files has renamed or moved them, and the strip must refuse it.
     ResourceProfile("PineDrama 48.3.3", emptyList(), onlyVersion = "48.3.3"),
+)
+
+internal val voiceToolsProfiles = listOf(
+    // PineDrama 48.3.3 (APKMirror's bundle, read on 2026-12-18): both libraries come from the ABI
+    // splits, byte for byte the ones TikTok 48.2.3 ships. No version pin, since the digests
+    // already hold the strip to these exact files.
+    ResourceProfile(
+        "PineDrama 48.3.3",
+        listOf(
+            ResourceFileContract("lib/arm64-v8a/libspeechengine.so", "66cdc8ec913a42e2e1c63531daff727a8bb09daf2a26f73dc6c1fd78c4c97a5e"),
+            ResourceFileContract("lib/arm64-v8a/libspeechsdk.so", "6077aa66c8ae0f05f7dd9cdd231c7b5b37173a8820033aa488483ab74c4a8839"),
+            ResourceFileContract("lib/armeabi-v7a/libspeechengine.so", "99c8941df82c357fd7560aa3ef26013b6186b1d708a56387dd59820d4404cc85"),
+            ResourceFileContract("lib/armeabi-v7a/libspeechsdk.so", "6bc593dd38bfc985202edefa1b161a071378ca6da754a3058f1e6056b2e2a248"),
+        ),
+    ),
 )
 
 internal val languageInventories = listOf(

@@ -130,7 +130,7 @@ public class RuntimePatchListTest {
                         call.group(1).equals("        ") && source.startsWith(END_OF_EXECUTE, call.end()));
             }
         }
-        assertEquals(new TreeSet<>(Arrays.asList("changeAppName", "trustUserCertificates")), applied);
+        assertEquals(new TreeSet<>(Arrays.asList("changeAppName", "trustUserCertificates", "voiceToolsDebloat")), applied);
     }
 
     @Test

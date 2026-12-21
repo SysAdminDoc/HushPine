@@ -30,6 +30,7 @@ class DefaultSelectionPolicyTest {
         "Network request report" to "a research tool that counts every API request, with no switch",
         "Region spoof" to "rewrites every locale and timezone read, sign-in included, and its store region switch is experimental",
         "Remove unused language packs" to "takes files out of the APK while patching",
+        "Remove voice tools" to "takes the speech recognition files out of the APK while patching",
         "Skip first-launch setup" to "only helps with its switch on, since setup runs before settings can be reached",
         "Trust user certificates" to "lets any user-installed certificate read PineDrama's traffic, with no switch",
     )

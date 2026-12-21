@@ -28,9 +28,10 @@
 * New `Repost diagnostics` notes each repost and PineDrama's answer in the diagnostic log, for reposts that don't stick.
 * New `Block author button` blocks a video's creator in one tap. With Feed filter it can also add buttons that hide the creator on your phone only or skip the video's sound.
 * New `Mute feed videos` mutes the feed without touching your phone's volume, so music from another app keeps playing.
+* New `Remove voice tools` strips PineDrama's speech recognition libraries while patching, saving about 1.5 MB, and guards the speech engine so pages asking for ASR fail cleanly.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
-* **Docs:** The README's patch table adds the 18 new patches, and its install steps and supported target name PineDrama 48.3.3 and 130 patches.
+* **Docs:** The README's patch table adds the 19 new patches, and its install steps and supported target name PineDrama 48.3.3 and 131 patches.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The settings screen, the feed filter, the feed filter patch and the Feature Gate Lab are split into smaller files. A settings backup writes its keys in sorted order.

@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.6.0 contains 112 patches for PineDrama 48.2.3. New in this one: Support for PineDrama 48.2.3, feed gestures, `Clean full screen` and a second tap before a like or follow. It needs Morphe Manager 2.11.0 or newer.
 
-The main branch contains 130 patches for PineDrama 48.3.3: v0.6.0's 112 and 18 new ones that aren't in a release yet.
+The main branch contains 131 patches for PineDrama 48.3.3: v0.6.0's 112 and 19 new ones that aren't in a release yet.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -53,7 +53,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 130 patches.
+There are 131 patches.
 
 | Patch | What it does |
 |---|---|
@@ -151,6 +151,7 @@ There are 130 patches.
 | `Remember clear display` | Keeps clear display, PineDrama's mode that hides the buttons over a video, on as you swipe to the next video (`Keep Clear display across videos` turns that part off). It can also turn on by itself after a delay you pick, which starts off in HushPine settings > Feed screen. When clear display ends, the Following stories bubble PineDrama hid comes back too. |
 | `Remove avatar rings` | Takes the story and LIVE rings off the creator's picture on the feed, so tapping it opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story from the picture on their profile. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Remove unused language packs` | Removes the app languages you don't list in this patch's options, saving up to about 26 MB of storage. English is always kept. With no list it keeps them all. Only patching again brings removed ones back. Expert mode only. |
+| `Remove voice tools` | Removes PineDrama's speech recognition files, saving about 1.5 MB of storage. The catch: any in-app page that turns your voice into text stops doing it. Only patching again without it brings them back. Expert mode only. |
 | `Repost diagnostics` | With diagnostic logging on, notes when you repost a video and what PineDrama answered, to help track down reposts that don't stick. Works as soon as you patch it in, with no switch. |
 | `Resource and battery governor` | Stops PineDrama reading your phone's motion sensors, which it can use to identify your phone, and stops a background speed test that can use a lot of memory. Starts off. Turn it on in HushPine settings > Privacy. |
 | `Resume videos after scrolling` | When you scroll back to a video, it picks up where you left off instead of starting over. On by default. Turn it off in HushPine settings > Playback. |
@@ -221,7 +222,7 @@ A few patches change PineDrama with no switch in front of them, and Pause can't 
 - Settings itself, which is how you get back to the switch.
 - Hide Play Store update offer and Change app name.
 - Disable screen capture detection, Disable login requirement, Fix Google login and Fix search tab names.
-- Block P2P video relay and Remove unused language packs, which take files out of the app.
+- Block P2P video relay, Remove unused language packs and Remove voice tools, which take files out of the app.
 - In Downloads, the folder and file name you picked still apply, as do the fallback to a clean video address and the save button on stickers.
 
 ### PineDrama closes right after it opens

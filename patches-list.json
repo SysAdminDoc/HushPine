@@ -6358,6 +6358,44 @@
       ]
     },
     {
+      "name": "Remove voice tools",
+      "description": "Removes PineDrama's speech recognition files, saving about 1.5 MB of storage. The catch: any in-app page that turns your voice into text stops doing it. Only patching again without it brings them back.",
+      "category": "Performance",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Repost diagnostics",
       "description": "With diagnostic logging on, notes when you repost a video and what PineDrama answered, to help track down reposts that don't stick. Works as soon as you patch it in, with no switch.",
       "category": "Interaction",
