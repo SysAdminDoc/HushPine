@@ -17,6 +17,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.AbsSeekBar;
+import android.widget.ProgressBar;
 
 import androidx.annotation.RequiresApi;
 
@@ -286,7 +287,10 @@ public final class CleanFullScreen {
 
         private void collectProgressBars(View view) {
             if (view == bar) return;
-            if (view instanceof AbsSeekBar) {
+            // PineDrama carries both an AbsSeekBar (0FiY) and a thin determinate VideoPlayerProgressbar
+            // (0FfP, extends ProgressBar directly). Hide both, but leave indeterminate loading spinners.
+            if (view instanceof AbsSeekBar
+                    || (view instanceof ProgressBar && !((ProgressBar) view).isIndeterminate())) {
                 if (!progressBars.containsKey(view)) progressBars.put(view, Boolean.FALSE);
                 return;
             }

@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
+import android.widget.ProgressBar;
 import android.widget.SeekBar;
 
 import app.morphe.extension.pinedrama.SettingsContextRule;
@@ -251,6 +252,31 @@ public class CleanFullScreenTest {
         CleanFullScreen.clearBar(bar);
         startClearDisplay();
         assertEquals(View.VISIBLE, progress.getVisibility());
+    }
+
+    @Test public void clearDisplayAlsoHidesDeterminateProgressBarButLeavesSpinner() {
+        Settings.CLEAN_FULL_SCREEN.save(true);
+        ViewGroup page = (ViewGroup) container.getParent();
+        ProgressBar line = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
+        line.setIndeterminate(false);
+        page.addView(line);
+        ProgressBar spinner = new ProgressBar(activity);
+        spinner.setIndeterminate(true);
+        page.addView(spinner);
+
+        CleanFullScreen.clearBar(bar);
+        startClearDisplay();
+        assertEquals("determinate video progress bar hides in clear display", View.INVISIBLE, line.getVisibility());
+        assertEquals("indeterminate loading spinner stays visible", View.VISIBLE, spinner.getVisibility());
+
+        tapVideo();
+        assertEquals("determinate video progress bar returns on tap", View.VISIBLE, line.getVisibility());
+        idleFor(CleanFullScreen.REVEAL_MILLIS + 100);
+        assertEquals("determinate video progress bar hides again after reveal timeout",
+                View.INVISIBLE, line.getVisibility());
+
+        endClearDisplay();
+        assertEquals("determinate video progress bar restored on exit", View.VISIBLE, line.getVisibility());
     }
 
     @Test public void clearDisplayFitsTheVideoUnlessFillWasChosen() {
