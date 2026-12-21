@@ -38,6 +38,7 @@
 * New `Hide video overlays` lets you hide the Full screen button, place badges and the regional Report button over videos.
 * New `Picture-in-picture` keeps the video playing in a small window when you leave PineDrama.
 * New `Feed text sizes` lets you resize video descriptions, creator names and post dates on the feed.
+* `Hide the Tako bubble` is now reachable under HushPine settings > Feed filter (its hooks were already in `Feed filter`, while the row sat on a hidden page).
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
 * **Docs:** The README's patch table adds the 27 new patches, and its install steps and supported target name PineDrama 48.3.3 and 139 patches.

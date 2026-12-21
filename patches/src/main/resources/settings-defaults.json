@@ -224,6 +224,7 @@
       "blocked_sound_names",
       "hide_paid_partnership",
       "filter_location_videos",
+      "hide_tako_ai",
       "hide_ai_generated",
       "hide_verified",
       "hide_series",
@@ -1916,6 +1917,12 @@
     "hide_subscriber_only": {
       "field": "HIDE_SUBSCRIBER_ONLY",
       "key": "hide_subscriber_only",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_tako_ai": {
+      "field": "HIDE_TAKO_AI",
+      "key": "hide_tako_ai",
       "type": "boolean",
       "default": false
     },

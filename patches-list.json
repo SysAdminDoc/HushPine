@@ -3296,6 +3296,15 @@
           "values": null
         },
         {
+          "key": "hide_tako_ai",
+          "title": "Default: hide tako ai",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "hide_ai_generated",
           "title": "Default: hide ai generated",
           "description": null,
