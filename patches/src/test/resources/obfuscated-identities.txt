@@ -7,7 +7,7 @@ extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/Fe
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|hhy
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/blockauthor/FeedVisibility.java|ku6
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/captions/CaptionStyle.java|d9j
-extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/captions/CaptionStyle.java|d9n
+extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/captions/CaptionStyle.java|d9m
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/cleardisplay/RememberClearDisplayPatch.java|LIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/cleardisplay/RememberClearDisplayPatch.java|LIZIZ
 extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/comment/CommentTools.java|fvr

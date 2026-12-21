@@ -203,7 +203,7 @@ class RuntimeViewIdAnchorsTest {
     fun `semantic owners reject an unrelated id for every group that needs one`() {
         val dislike = "comment/CommentTools.java|DISLIKE_BUTTON_IDS|48.3.3:fvr"
         val dislikeIcon = "comment/CommentTools.java|DISLIKE_ICON_IDS|48.3.3:gu4"
-        val captionText = "captions/CaptionStyle.java|TEXT_IDS|48.3.3:d9n"
+        val captionText = "captions/CaptionStyle.java|TEXT_IDS|48.3.3:d9m"
         val wrongNames = mapOf(
             "48.3.3" to mapOf(dislike to "d1j", dislikeIcon to "d1j", captionText to "ged"),
         )
