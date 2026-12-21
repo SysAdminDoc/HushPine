@@ -56,6 +56,16 @@ public class SettingsStatus {
     public static void enableBlockAuthor() { blockAuthorEnabled = true; }
     public static boolean feedMuteEnabled;
     public static void enableFeedMute() { feedMuteEnabled = true; }
+    public static boolean notInterestedEnabled;
+    public static void enableNotInterested() { notInterestedEnabled = true; }
+    public static boolean seenVideoFilterEnabled;
+    public static void enableSeenVideoFilter() { seenVideoFilterEnabled = true; }
+    public static boolean pictureInPictureEnabled;
+    public static void enablePictureInPicture() { pictureInPictureEnabled = true; }
+    public static boolean feedTextSizeEnabled;
+    public static void enableFeedTextSize() { feedTextSizeEnabled = true; }
+    public static boolean videoOverlaysEnabled;
+    public static void enableVideoOverlays() { videoOverlaysEnabled = true; }
     public static boolean feedFilterEnabled = false;
     /** The LIVE feed's page handler was found, so its rows have something to act on. */
     public static boolean liveFeedFilterEnabled = false;

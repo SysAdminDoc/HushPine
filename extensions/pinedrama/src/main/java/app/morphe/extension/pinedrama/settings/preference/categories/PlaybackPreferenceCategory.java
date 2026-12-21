@@ -35,6 +35,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.cleanFullScreenEnabled
                 || SettingsStatus.landscapeEpisodesEnabled || SettingsStatus.subtitleDubPreferenceEnabled
                 || SettingsStatus.backgroundPlayEnabled || SettingsStatus.feedMuteEnabled
+                || SettingsStatus.pictureInPictureEnabled
                 || SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled || SettingsStatus.resumeVideoAfterScrollEnabled;
     }
 
@@ -147,7 +148,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
                 || SettingsStatus.videoFitEnabled || SettingsStatus.cleanFullScreenEnabled
                 || SettingsStatus.feedMuteEnabled
-                || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.backgroundPlayEnabled) {
+                || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.backgroundPlayEnabled
+                || SettingsStatus.pictureInPictureEnabled) {
             addPreference(new SectionHeadingPreference(context, "Player"));
         }
         if (SettingsStatus.showSeekbarEnabled) {
@@ -279,6 +281,14 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "instead of waiting for you to press Play in the notification. A "
                             + "call or another app's sound still pauses it.",
                     Settings.BACKGROUND_REPLAY));
+        }
+        if (SettingsStatus.pictureInPictureEnabled) {
+            addPreference(new TogglePreference(context, "Keep watching in a small window",
+                    "When you leave PineDrama while a video plays, it keeps playing in a small "
+                            + "window over your other apps, with a button to pause it. Works in the "
+                            + "feed and on videos you open from a profile or search. Needs Android 8 "
+                            + "or later.",
+                    Settings.PICTURE_IN_PICTURE));
         }
 
         if (SettingsStatus.playbackSpeedEnabled) {

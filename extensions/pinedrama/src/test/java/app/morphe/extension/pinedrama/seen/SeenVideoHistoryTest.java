@@ -9,6 +9,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.pinedrama.SignedInUser;
 import app.morphe.extension.pinedrama.feedfilter.SeenVideoFilter;
 import app.morphe.extension.pinedrama.settings.Settings;
+import app.morphe.extension.pinedrama.settings.SettingsStatus;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -40,7 +41,12 @@ public class SeenVideoHistoryTest {
     /** The account most tests are signed in as. */
     private static final String ME = "me";
 
+    /** Hide already seen videos is what turns the seen filter on; these cases run with it. */
+    private boolean seenPatch;
+
     @Before public void setUp() throws Exception {
+        seenPatch = SettingsStatus.seenVideoFilterEnabled;
+        SettingsStatus.seenVideoFilterEnabled = true;
         Utils.setContext(RuntimeEnvironment.getApplication());
         SignedInUser.idForTests = ME;
         Settings.HIDE_SEEN_VIDEOS.save(true);
@@ -55,6 +61,7 @@ public class SeenVideoHistoryTest {
     }
 
     @After public void tearDown() {
+        SettingsStatus.seenVideoFilterEnabled = seenPatch;
         SeenVideoHistory.watchClock = SeenVideoHistory.SYSTEM_CLOCK;
         SignedInUser.idForTests = null;
         SignedInUser.handleForTests = null;
@@ -197,6 +204,19 @@ public class SeenVideoHistoryTest {
         drain();
         Settings.HIDE_SEEN_VIDEOS.save(false);
         assertFalse(SeenVideoHistory.shouldHide("42"));
+    }
+
+    /**
+     * A record and a switch left on from a bundle that had Hide already seen videos, on one that
+     * doesn't: there's no row to turn the switch off, so the filter must stay out of the feed.
+     */
+    @Test public void aSwitchLeftOnHidesNothingWithoutThePatch() throws Exception {
+        SeenVideoHistory.onPlayProgressChange("42", 5000, 10000);
+        drain();
+        SeenVideoFilter filter = new SeenVideoFilter();
+        assertTrue(filter.getEnabled());
+        SettingsStatus.seenVideoFilterEnabled = false;
+        assertFalse("the seen filter ran on a build without Hide already seen videos", filter.getEnabled());
     }
 
     @Test public void aWarmUpLoadsTheHistoryBeforeAnyFeedRead() throws Exception {

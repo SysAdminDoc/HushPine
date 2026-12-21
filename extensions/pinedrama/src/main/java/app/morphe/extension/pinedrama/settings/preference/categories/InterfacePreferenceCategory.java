@@ -10,6 +10,7 @@ import android.preference.PreferenceScreen;
 
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.pinedrama.captions.CaptionStyle;
+import app.morphe.extension.pinedrama.feed.FeedTextSize;
 import app.morphe.extension.pinedrama.interaction.TapConfirmation;
 import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
@@ -48,8 +49,10 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.alwaysShowPublishDateEnabled
                 || SettingsStatus.authorRegionEnabled
                 || SettingsStatus.engagementRateEnabled
+                || SettingsStatus.feedTextSizeEnabled
                 || SettingsStatus.blockAuthorEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
+                || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.captchaPopupSuppressionEnabled
@@ -171,6 +174,11 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     Settings.BLOCK_SOUND_BUTTON
             ));
         }
+        if (SettingsStatus.notInterestedEnabled) {
+            addPreference(new TogglePreference(context, "Show the Not interested button",
+                    "Add a button beside the block control to send feedback about the current video.",
+                    Settings.NOT_INTERESTED_BUTTON));
+        }
         if (SettingsStatus.feedMuteEnabled) {
             addPreference(new TogglePreference(context, "Show the mute button on videos",
                     "Add a button beside the block control that turns the feed's sound off and on.",
@@ -181,9 +189,28 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     private void addVideoInfo(Context context) {
         boolean any = SettingsStatus.alwaysShowPublishDateEnabled
                 || SettingsStatus.authorRegionEnabled
-                || SettingsStatus.engagementRateEnabled;
+                || SettingsStatus.engagementRateEnabled
+                || SettingsStatus.feedTextSizeEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Video info"));
+        if (SettingsStatus.feedTextSizeEnabled) {
+            NumberInputPreference descriptionSize = new NumberInputPreference(context, "Description text size",
+                    L10n.f(context, "Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.",
+                            FeedTextSize.MIN_TEXT_SIZE, FeedTextSize.MAX_TEXT_SIZE),
+                    Settings.FEED_DESCRIPTION_TEXT_SIZE, "%1$s point", "%1$s points") {
+                @Override protected int clamp(int value) { return FeedTextSize.clampSize(value); }
+            };
+            descriptionSize.zeroMeans("PineDrama's size");
+            addPreference(descriptionSize);
+            NumberInputPreference authorSize = new NumberInputPreference(context, "Author text size",
+                    L10n.f(context, "Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.",
+                            FeedTextSize.MIN_TEXT_SIZE, FeedTextSize.MAX_TEXT_SIZE),
+                    Settings.FEED_AUTHOR_TEXT_SIZE, "%1$s point", "%1$s points") {
+                @Override protected int clamp(int value) { return FeedTextSize.clampSize(value); }
+            };
+            authorSize.zeroMeans("PineDrama's size");
+            addPreference(authorSize);
+        }
         if (SettingsStatus.authorRegionEnabled) {
             addPreference(new TogglePreference(
                     context,
@@ -273,6 +300,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addAroundTheVideo(Context context) {
         boolean any = SettingsStatus.hideFeedSearchButtonEnabled
+                || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.feedFilterEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Around the video"));
@@ -282,6 +310,27 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the search button on the feed",
                     "Hide the magnifying glass at the top right of the feed. Search in Inbox and suggestions above comments stay unchanged.",
                     Settings.HIDE_FEED_SEARCH_BUTTON
+            ));
+        }
+        // Hide video overlays brings the controls PineDrama 48.3.3 has a native hook for.
+        if (SettingsStatus.videoOverlaysEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the Full screen button",
+                    "Hide the Full screen button over videos. Playback and automatic rotation keep working as before.",
+                    Settings.HIDE_FULLSCREEN_BUTTON
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the Report button on videos",
+                    "Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.",
+                    Settings.HIDE_FEED_REPORT_BUTTON
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide location labels",
+                    "Hide place badges on videos. Videos and your location permissions stay unchanged.",
+                    Settings.HIDE_LOCATION_LABELS
             ));
         }
         // Feed filter rows that hide things drawn around a video rather than videos.

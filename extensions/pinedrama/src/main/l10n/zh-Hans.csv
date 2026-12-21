@@ -1998,3 +1998,24 @@ Show the mute button on videos,在视频上显示静音按钮
 Add a button beside the block control that turns the feed's sound off and on.,在屏蔽按钮旁边添加一个按钮，用于关闭和打开信息流的声音.
 AMOLED dark mode,AMOLED 深色模式
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.",用打补丁时选择的颜色填充深色模式，除非选了别的颜色，否则为纯黑。关闭后使用 PineDrama 自己的深灰色。浅色模式不变。重新启动 PineDrama 以查看更改.
+Show the Not interested button,显示“不感兴趣”按钮
+Add a button beside the block control to send feedback about the current video.,在屏蔽按钮旁边添加一个按钮，用于对当前视频发送反馈.
+Hide videos you have already seen,隐藏你已经看过的视频
+Keep a local record of what you have watched and hide those videos when the feed sends them again.,保留你观看过的内容的本地记录，并在信息流再次发送这些视频时隐藏这些视频.
+Forget seen videos after,多久后忘记看过的视频
+Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.,记住一个视频的天数。0 表示不限时长。记录最多保留 %1$s 个视频.
+Count a video as seen after,看到多少后算作看过
+How much of a video you watch before it's hidden next time. Zero counts it after a few seconds.,视频要看多少，下次才会被隐藏。0 表示看几秒就算看过.
+A few seconds,几秒钟
+Keep watching in a small window,继续在小窗口观看
+"When you leave PineDrama while a video plays, it keeps playing in a small window over your other apps, with a button to pause it. Works in the feed and on videos you open from a profile or search. Needs Android 8 or later.",当你在视频播放时离开 PineDrama 时，视频会在其他应用上方的小窗口中继续播放，并有按钮可以暂停。适用于信息流以及通过个人资料或搜索打开的视频。需要 Android 8 或更高版本.
+Description text size,描述文字大小
+"Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.",使用 0 作为 PineDrama 的大小，或使用 %1$d 到 %2$d。调整作者姓名下方描述的大小并保持 Android 的字体缩放.
+Author text size,作者文字大小
+"Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.",使用 0 作为 PineDrama 的大小，或使用 %1$d 到 %2$d。调整作者姓名及其旁边的发布日期的大小，并保持 Android 的字体缩放.
+Hide the Full screen button,隐藏全屏按钮
+Hide the Full screen button over videos. Playback and automatic rotation keep working as before.,隐藏视频上的全屏按钮。播放和自动旋转继续像以前一样工作.
+Hide the Report button on videos,隐藏视频上的举报按钮
+Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.,隐藏 PineDrama 在某些地区放在创作者头像上方的旗帜按钮。你仍然可以从分享菜单举报视频.
+Hide location labels,隐藏位置标签
+Hide place badges on videos. Videos and your location permissions stay unchanged.,隐藏视频上的地点徽章。视频和你的位置权限保持不变.

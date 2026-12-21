@@ -2054,3 +2054,24 @@ Add a button beside the block control that turns the feed's sound off and on.	Ad
 AMOLED dark mode	Modo escuro AMOLED
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.	Preenche o modo escuro com a cor escolhida ao aplicar o patch, preto puro a menos que outra tenha sido escolhida. Desative para ter os cinzas escuros do próprio PineDrama. O modo claro não muda. Reinicie o PineDrama para ver a mudança.
+Show the Not interested button	Mostrar o botão de Não tenho interesse
+Add a button beside the block control to send feedback about the current video.	Adiciona um botão ao lado do controle de bloqueio para enviar feedback sobre o vídeo atual.
+Hide videos you have already seen	Esconder os vídeos que você já viu
+Keep a local record of what you have watched and hide those videos when the feed sends them again.	Guardar no aparelho um registro do que você viu e esconder esses vídeos quando o feed os enviar de novo.
+Forget seen videos after	Esquecer os vídeos vistos depois de
+Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.	Dias para lembrar de um vídeo. Zero tira o limite de idade. O histórico guarda no máximo %1$s vídeos.
+Count a video as seen after	Contar um vídeo como visto depois de
+How much of a video you watch before it's hidden next time. Zero counts it after a few seconds.	Quanto de um vídeo você assiste antes que ele seja ocultado na próxima vez. Com zero, conta depois de alguns segundos.
+A few seconds	Alguns segundos
+Keep watching in a small window	Continuar assistindo em uma janela pequena
+When you leave PineDrama while a video plays, it keeps playing in a small window over your other apps, with a button to pause it. Works in the feed and on videos you open from a profile or search. Needs Android 8 or later.	Quando você sai do PineDrama com um vídeo tocando, ele continua em uma janela pequena sobre seus outros apps, com um botão para pausar. Funciona no feed e em vídeos abertos de um perfil ou da busca. Requer Android 8 ou mais recente.
+Description text size	Tamanho do texto da descrição
+Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.	Use 0 para o tamanho do PineDrama, ou de %1$d a %2$d. Ajusta a descrição abaixo do nome do criador e mantém a escala de fontes do Android.
+Author text size	Tamanho do nome do criador
+Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.	Use 0 para o tamanho do PineDrama, ou de %1$d a %2$d. Ajusta o nome do criador e a data de publicação ao lado dele, e mantém a escala de fontes do Android.
+Hide the Full screen button	Ocultar o botão de tela cheia
+Hide the Full screen button over videos. Playback and automatic rotation keep working as before.	Oculte o botão de tela cheia sobre os vídeos. A reprodução e a rotação automática continuam funcionando como antes.
+Hide the Report button on videos	Esconder o botão Denunciar nos vídeos
+Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	Esconde o botão de bandeira que o PineDrama coloca acima da foto do criador em algumas regiões. Você ainda pode denunciar um vídeo pelo menu de compartilhar.
+Hide location labels	Ocultar etiquetas de localização
+Hide place badges on videos. Videos and your location permissions stay unchanged.	Oculte etiquetas de localização nos vídeos. Os vídeos e suas permissões de localização não mudam.

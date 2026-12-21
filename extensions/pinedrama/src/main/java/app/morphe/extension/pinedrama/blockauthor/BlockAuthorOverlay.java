@@ -119,14 +119,14 @@ public final class BlockAuthorOverlay {
     /**
      * Whether any control is switched on. They come with Block author button only: Show author
      * region brings the current video hooks by itself, and a switch restored from a backup must not
-     * put a button on a build that has no row to turn it off. Mute feed videos brings Block author
-     * button along, so its button counts here too.
+     * put a button on a build that has no row to turn it off. Mute feed videos and Not interested
+     * button bring Block author button along, so their buttons count here too.
      */
     static boolean blockControlsWanted() {
         return SettingsStatus.blockAuthorEnabled && (Settings.BLOCK_AUTHOR_BUTTON.get()
                 || (SettingsStatus.feedFilterEnabled
                 && (Settings.LOCAL_HIDE_BUTTON.get() || Settings.BLOCK_SOUND_BUTTON.get()))
-                || muteButtonEnabled());
+                || muteButtonEnabled() || notInterestedEnabled());
     }
 
     /** @param author the new current author, or null when the current item has none. */
@@ -493,7 +493,7 @@ public final class BlockAuthorOverlay {
     }
 
     private static boolean notInterestedEnabled() {
-        return false;
+        return SettingsStatus.notInterestedEnabled && Settings.NOT_INTERESTED_BUTTON.get();
     }
 
     private static View createNotInterestedButton(Activity activity) {

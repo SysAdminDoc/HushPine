@@ -1998,3 +1998,24 @@ Show the mute button on videos,Tampilkan tombol senyap di video
 Add a button beside the block control that turns the feed's sound off and on.,Tambahkan tombol di samping kontrol blokir yang mematikan dan menyalakan suara feed.
 AMOLED dark mode,Mode gelap AMOLED
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.","Mengisi mode gelap dengan warna yang dipilih saat patching, hitam pekat kecuali dipilih warna lain. Matikan untuk mendapatkan abu-abu gelap bawaan PineDrama. Mode terang tidak berubah. Mulai ulang PineDrama untuk melihat perubahannya."
+Show the Not interested button,Tampilkan tombol Tidak tertarik
+Add a button beside the block control to send feedback about the current video.,Tambahkan tombol di samping kontrol blokir untuk mengirim masukan tentang video ini.
+Hide videos you have already seen,Sembunyikan video yang sudah kamu tonton
+Keep a local record of what you have watched and hide those videos when the feed sends them again.,Simpan catatan tontonanmu di perangkat dan sembunyikan video itu saat feed mengirimnya lagi.
+Forget seen videos after,Lupakan video yang sudah ditonton setelah
+Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.,Jumlah hari sebuah video diingat. Nol menghapus batas usia. Riwayat menyimpan paling banyak %1$s video.
+Count a video as seen after,Anggap video sudah dilihat setelah
+How much of a video you watch before it's hidden next time. Zero counts it after a few seconds.,Berapa banyak video yang kamu tonton sebelum video itu disembunyikan lain kali. Nol menghitungnya setelah beberapa detik.
+A few seconds,Beberapa detik
+Keep watching in a small window,Tetap menonton di jendela kecil
+"When you leave PineDrama while a video plays, it keeps playing in a small window over your other apps, with a button to pause it. Works in the feed and on videos you open from a profile or search. Needs Android 8 or later.","Saat kamu meninggalkan PineDrama ketika video sedang diputar, video tetap diputar di jendela kecil di atas aplikasi lain, dengan tombol untuk menjedanya. Berfungsi di feed dan pada video yang kamu buka dari profil atau pencarian. Memerlukan Android 8 atau yang lebih baru."
+Description text size,Ukuran teks deskripsi
+"Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.","Gunakan 0 untuk ukuran PineDrama, atau %1$d hingga %2$d. Mengatur ukuran deskripsi di bawah nama kreator dan tetap mengikuti skala font Android."
+Author text size,Ukuran nama kreator
+"Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.","Gunakan 0 untuk ukuran PineDrama, atau %1$d hingga %2$d. Mengatur ukuran nama kreator dan tanggal unggah di sebelahnya, dan tetap mengikuti skala font Android."
+Hide the Full screen button,Sembunyikan tombol layar penuh
+Hide the Full screen button over videos. Playback and automatic rotation keep working as before.,Sembunyikan tombol layar penuh di atas video. Pemutaran dan rotasi otomatis tetap berfungsi seperti sebelumnya.
+Hide the Report button on videos,Sembunyikan tombol Laporkan di video
+Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.,Sembunyikan tombol bendera yang ditaruh PineDrama di atas foto kreator di beberapa wilayah. Kamu tetap bisa melaporkan video dari menu bagikan.
+Hide location labels,Sembunyikan label lokasi
+Hide place badges on videos. Videos and your location permissions stay unchanged.,Sembunyikan label lokasi pada video. Video dan izin lokasi kamu tidak berubah.

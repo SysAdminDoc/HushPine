@@ -241,6 +241,10 @@
       "LIVE_MIN_MAX_FOLLOWERS",
       "HIDE_AI_CAST"
     ],
+    "Feed text sizes": [
+      "FEED_DESCRIPTION_TEXT_SIZE",
+      "FEED_AUTHOR_TEXT_SIZE"
+    ],
     "Fit the video to the screen": [
       "FIT_VIDEO_TO_SCREEN",
       "FILL_VIDEO_TO_SCREEN"
@@ -254,6 +258,11 @@
     "Ghost mode": [
       "GHOST_MODE",
       "GHOST_HIDE_ONLINE_STATUS"
+    ],
+    "Hide already seen videos": [
+      "HIDE_SEEN_VIDEOS",
+      "SEEN_VIDEO_RETENTION_DAYS",
+      "SEEN_VIDEO_MARK_PERCENT"
     ],
     "Hide CAPTCHA popups": [
       "HIDE_CAPTCHA_POPUPS"
@@ -314,6 +323,11 @@
     ],
     "Hide the launcher shortcuts": [
       "HIDE_LAUNCHER_SHORTCUTS"
+    ],
+    "Hide video overlays": [
+      "HIDE_FULLSCREEN_BUTTON",
+      "HIDE_FEED_REPORT_BUTTON",
+      "HIDE_LOCATION_LABELS"
     ],
     "Hold-and-slide 2x lock": [
       "ENABLE_LONG_PRESS_SPEED_LOCK"
@@ -376,6 +390,10 @@
       "NETWORK_PROXY_USER",
       "NETWORK_PROXY_PASSWORD"
     ],
+    "Not interested button": [
+      "NOT_INTERESTED_BUTTON",
+      "NOT_INTERESTED_BUTTON_POSITION"
+    ],
     "Notification controls": [
       "HIDE_FOLLOWER_NOTIFICATIONS",
       "TURN_OFF_PUSH_NOTIFICATIONS",
@@ -389,6 +407,9 @@
     ],
     "Open the comments at full height": [
       "COMMENTS_FULL_HEIGHT"
+    ],
+    "Picture-in-picture": [
+      "PICTURE_IN_PICTURE"
     ],
     "Play SDR instead of HDR": [
       "PLAY_SDR"
@@ -617,8 +638,6 @@
     "BOTTOM_NAVIGATION_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "CAPTION_CLEAR_DISPLAY_OFFSET": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "COMPACT_COMMENT_HEADER": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "FEED_AUTHOR_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "FEED_DESCRIPTION_TEXT_SIZE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_LOCK_HOURS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FEED_NAVIGATION": "No patch offers this on PineDrama. Only code that stays off reads it.",
@@ -626,7 +645,6 @@
     "FEED_NAVIGATION_TABS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "FOCUS_WAITS_FOR_VIDEO": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "HIDE_FEED_TAB_STRIP": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "HIDE_SEEN_VIDEOS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "HIDE_TAB_BADGES": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "HIDE_TAKO_AI": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "IDLE_LEAVE_MINUTES": "No patch offers this on PineDrama. Only code that stays off reads it.",
@@ -636,13 +654,8 @@
     "KEEP_PAUSED_ON_RETURN": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LARGER_COMMENT_LIKE_TARGET": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "LEAVE_ON_REST_REMINDER": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "NOT_INTERESTED_BUTTON": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "NOT_INTERESTED_BUTTON_POSITION": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "NO_RESUME_ON_FOREGROUND": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "PAUSE_FIRST_VIDEO": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "PICTURE_IN_PICTURE": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "SEEN_VIDEO_MARK_PERCENT": "No patch offers this on PineDrama. Only code that stays off reads it.",
-    "SEEN_VIDEO_RETENTION_DAYS": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "SESSION_BUDGET_CUE": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "SESSION_BUDGET_FINISH_VIDEO": "No patch offers this on PineDrama. Only code that stays off reads it.",
     "SESSION_BUDGET_LOCK": "No patch offers this on PineDrama. Only code that stays off reads it.",

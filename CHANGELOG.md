@@ -33,9 +33,14 @@
 * New `AMOLED dark theme` makes dark mode backgrounds pure black (or a dark color you pick while patching), with an `AMOLED dark mode` switch under HushPine settings > App so PineDrama keeps its own dark grays until you turn it on.
 * New `Accent color` swaps PineDrama's red buttons, red text, unread badges and search suggestions for a preset, a custom color, or your Android 12+ wallpaper theme, with optional custom colors for the like heart and save bookmark.
 * New `Custom launcher icon` puts PineDrama's adaptive icon on pure black or a color you pick, or swaps the mascot for a square PNG of your own on Android 8 and up.
+* New `Not interested button` adds a one-tap Not interested button on videos.
+* New `Hide already seen videos` remembers watched videos on your phone and hides them when the feed serves them again.
+* New `Hide video overlays` lets you hide the Full screen button, place badges and the regional Report button over videos.
+* New `Picture-in-picture` keeps the video playing in a small window when you leave PineDrama.
+* New `Feed text sizes` lets you resize video descriptions, creator names and post dates on the feed.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
-* **Docs:** The README's patch table adds the 22 new patches, and its install steps and supported target name PineDrama 48.3.3 and 134 patches.
+* **Docs:** The README's patch table adds the 27 new patches, and its install steps and supported target name PineDrama 48.3.3 and 139 patches.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The settings screen, the feed filter, the feed filter patch and the Feature Gate Lab are split into smaller files. A settings backup writes its keys in sorted order.

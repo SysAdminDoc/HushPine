@@ -28,6 +28,7 @@ import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.pinedrama.seen.SeenVideoHistory;
 import app.morphe.extension.pinedrama.settings.Settings;
+import app.morphe.extension.pinedrama.settings.SettingsStatus;
 
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.AwemeRawAd;
@@ -169,8 +170,13 @@ public class DeepFeedFilterBoundaryTest {
         return entry;
     }
 
+    /** Hide already seen videos is what turns the seen filter on; these cases run with it. */
+    private boolean seenPatch;
+
     @Before
     public void setUp() {
+        seenPatch = SettingsStatus.seenVideoFilterEnabled;
+        SettingsStatus.seenVideoFilterEnabled = true;
         Utils.setContext(RuntimeEnvironment.getApplication());
         debug = BaseSettings.DEBUG.get();
         BaseSettings.DEBUG.save(false);
@@ -218,6 +224,7 @@ public class DeepFeedFilterBoundaryTest {
 
     @After
     public void tearDown() {
+        SettingsStatus.seenVideoFilterEnabled = seenPatch;
         for (Map.Entry<BooleanSetting, Boolean> entry : booleans.entrySet()) {
             entry.getKey().save(entry.getValue());
         }

@@ -130,8 +130,12 @@ public class FeedScreenCoverageTest {
         put("block_sound_button", YES, YES, NONE);
         // The same overlay; FeedMute.isFeedHost counts the detail pager as the feed.
         put("feed_mute_button", YES, YES, NONE);
+        // The same overlay again, and BlockAuthorOverlay hides it over a LIVE preview.
+        put("not_interested_button", YES, YES, NONE);
 
         // The creator row component both pagers' cells build, watched in MainActivity and DetailActivity.
+        put("feed_description_text_size", YES, YES, NONE);
+        put("feed_author_text_size", YES, YES, NONE);
         put("show_author_region", YES, YES, NONE);
         put("region_as_flag", YES, YES, NONE);
         put("show_author_handle", YES, YES, NONE);
@@ -151,6 +155,10 @@ public class FeedScreenCoverageTest {
 
         // Whether an opened video shows a search button of its own is the open part.
         put("hide_feed_search_button", YES, UNCHECKED, NONE);
+        // Hide video overlays: a slot, a gate and a badge list the cells of both pagers build.
+        put("hide_fullscreen_button", YES, YES, NONE);
+        put("hide_feed_report_button", YES, YES, NONE);
+        put("hide_location_labels", YES, YES, NONE);
         put("hide_bottom_search_bar", YES, YES, NONE);
         put("hide_playlist_bar", YES, UNCHECKED, NONE);
         put("hide_event_badge", YES, UNCHECKED, NONE);

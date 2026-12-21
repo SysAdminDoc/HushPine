@@ -2054,3 +2054,24 @@ Add a button beside the block control that turns the feed's sound off and on.	Bl
 AMOLED dark mode	AMOLED qaranlıq rejim
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.	Qaranlıq rejimi patç zamanı seçilmiş rənglə doldurur, başqa rəng seçilməyibsə tam qara. PineDrama-nın öz tünd boz rəngləri üçün söndürün. İşıqlı rejim dəyişmir. Dəyişikliyi görmək üçün PineDrama-nı yenidən başladın.
+Show the Not interested button	Maraqlı deyil düyməsini göstərin
+Add a button beside the block control to send feedback about the current video.	Cari video haqqında rəy göndərmək üçün bloklama düyməsinin yanına düymə əlavə edin.
+Hide videos you have already seen	Artıq izlədiyiniz videoları gizlədin
+Keep a local record of what you have watched and hide those videos when the feed sends them again.	Baxdıqlarınızın yerli qeydini saxlayın və lent həmin videoları yenidən göndərəndə onları gizlədin.
+Forget seen videos after	İzlənmiş videoları bu müddətdən sonra unudun
+Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.	Videonu neçə gün yadda saxlamaq. Sıfır yaş limitini silir. Tarixçə ən çox %1$s video saxlayır.
+Count a video as seen after	Videonu bu müddətdən sonra izlənmiş say
+How much of a video you watch before it's hidden next time. Zero counts it after a few seconds.	Videonu növbəti dəfə gizlədilməzdən əvvəl nə qədər izləyirsiniz. Sıfır onu bir neçə saniyədən sonra hesab edir.
+A few seconds	Bir neçə saniyə
+Keep watching in a small window	Kiçik pəncərədə izləməyə davam et
+When you leave PineDrama while a video plays, it keeps playing in a small window over your other apps, with a button to pause it. Works in the feed and on videos you open from a profile or search. Needs Android 8 or later.	Video oynayarkən PineDrama-dan çıxdığınız zaman o, digər tətbiqlərin üzərində kiçik pəncərədə oynamağa davam edir və onu dayandırmaq üçün düymə olur. Lentdə, həmçinin profildən və ya axtarışdan açdığınız videolarda işləyir. Android 8 və ya daha yeni versiya tələb olunur.
+Description text size	Təsvir mətninin ölçüsü
+Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.	PineDrama-nın ölçüsü üçün 0 və ya %1$d - %2$d aralığında dəyər istifadə edin. Müəllifin adının altındakı təsvirin ölçüsünü təyin edir və Android-in şrift miqyasını saxlayır.
+Author text size	Müəllif mətninin ölçüsü
+Use 0 for PineDrama's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.	PineDrama-nın ölçüsü üçün 0 və ya %1$d - %2$d aralığında dəyər istifadə edin. Müəllifin adının və yanındakı paylaşım tarixinin ölçüsünü təyin edir və Android-in şrift miqyasını saxlayır.
+Hide the Full screen button	Tam ekran düyməsini gizlədin
+Hide the Full screen button over videos. Playback and automatic rotation keep working as before.	Videoların üstündəki Tam ekran düyməsini gizlədin. Oxutma və avtomatik fırlanma əvvəlki kimi işləyir.
+Hide the Report button on videos	Videolardakı Şikayət düyməsini gizlədin
+Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	PineDrama-nın bəzi bölgələrdə yaradıcının şəklinin üstünə qoyduğu bayraq düyməsini gizlədin. Videonu yenə də paylaşma menyusundan şikayət edə bilərsiniz.
+Hide location labels	Məkan etiketlərini gizlədin
+Hide place badges on videos. Videos and your location permissions stay unchanged.	Videolardakı məkan nişanlarını gizlədin. Videolar və məkan icazələriniz dəyişmir.

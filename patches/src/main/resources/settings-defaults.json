@@ -244,6 +244,10 @@
       "live_min_max_followers",
       "hide_ai_cast"
     ],
+    "Feed text sizes": [
+      "feed_description_text_size",
+      "feed_author_text_size"
+    ],
     "Fit the video to the screen": [
       "fit_video_to_screen",
       "fill_video_to_screen"
@@ -260,6 +264,11 @@
     ],
     "Hide CAPTCHA popups": [
       "hide_browsing_captcha_popups"
+    ],
+    "Hide already seen videos": [
+      "hide_seen_videos",
+      "seen_video_retention_days",
+      "seen_video_mark_percent"
     ],
     "Hide comment popup ads": [
       "hide_comment_eggs"
@@ -317,6 +326,11 @@
     ],
     "Hide the launcher shortcuts": [
       "hide_launcher_shortcuts"
+    ],
+    "Hide video overlays": [
+      "hide_fullscreen_button",
+      "hide_feed_report_button",
+      "hide_location_labels"
     ],
     "Hold-and-slide 2x lock": [
       "enable_long_press_speed_lock"
@@ -386,6 +400,10 @@
       "network_proxy_user",
       "network_proxy_password"
     ],
+    "Not interested button": [
+      "not_interested_button",
+      "not_interested_button_position"
+    ],
     "Notification controls": [
       "hide_follower_notifications",
       "turn_off_push_notifications",
@@ -399,6 +417,9 @@
     ],
     "Open the comments at full height": [
       "comments_full_height"
+    ],
+    "Picture-in-picture": [
+      "picture_in_picture"
     ],
     "Play SDR instead of HDR": [
       "play_sdr"
@@ -1320,6 +1341,22 @@
       "type": "string",
       "default": ""
     },
+    "feed_author_text_size": {
+      "field": "FEED_AUTHOR_TEXT_SIZE",
+      "key": "feed_author_text_size",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 48
+    },
+    "feed_description_text_size": {
+      "field": "FEED_DESCRIPTION_TEXT_SIZE",
+      "key": "feed_description_text_size",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 48
+    },
     "feed_filter_count_pill": {
       "field": "FILTERED_COUNT_PILL",
       "key": "feed_filter_count_pill",
@@ -1546,6 +1583,12 @@
       "type": "boolean",
       "default": false
     },
+    "hide_feed_report_button": {
+      "field": "HIDE_FEED_REPORT_BUTTON",
+      "key": "hide_feed_report_button",
+      "type": "boolean",
+      "default": false
+    },
     "hide_feed_save_button": {
       "field": "HIDE_FEED_SAVE_BUTTON",
       "key": "hide_feed_save_button",
@@ -1561,6 +1604,12 @@
     "hide_follower_notifications": {
       "field": "HIDE_FOLLOWER_NOTIFICATIONS",
       "key": "hide_follower_notifications",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_fullscreen_button": {
+      "field": "HIDE_FULLSCREEN_BUTTON",
+      "key": "hide_fullscreen_button",
       "type": "boolean",
       "default": false
     },
@@ -1690,6 +1739,12 @@
       "type": "boolean",
       "default": false
     },
+    "hide_location_labels": {
+      "field": "HIDE_LOCATION_LABELS",
+      "key": "hide_location_labels",
+      "type": "boolean",
+      "default": false
+    },
     "hide_message_streaks": {
       "field": "HIDE_MESSAGE_STREAKS",
       "key": "hide_message_streaks",
@@ -1777,6 +1832,12 @@
     "hide_search_suggestions": {
       "field": "HIDE_SEARCH_SUGGESTIONS",
       "key": "hide_search_suggestions",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_seen_videos": {
+      "field": "HIDE_SEEN_VIDEOS",
+      "key": "hide_seen_videos",
       "type": "boolean",
       "default": false
     },
@@ -2312,6 +2373,18 @@
       "type": "boolean",
       "default": false
     },
+    "not_interested_button": {
+      "field": "NOT_INTERESTED_BUTTON",
+      "key": "not_interested_button",
+      "type": "boolean",
+      "default": false
+    },
+    "not_interested_button_position": {
+      "field": "NOT_INTERESTED_BUTTON_POSITION",
+      "key": "not_interested_button_position",
+      "type": "string",
+      "default": ""
+    },
     "open_external_links": {
       "field": "OPEN_EXTERNAL_LINKS",
       "key": "open_external_links",
@@ -2347,6 +2420,12 @@
     "pick_grid_videos": {
       "field": "PICK_GRID_VIDEOS",
       "key": "pick_grid_videos",
+      "type": "boolean",
+      "default": false
+    },
+    "picture_in_picture": {
+      "field": "PICTURE_IN_PICTURE",
+      "key": "picture_in_picture",
       "type": "boolean",
       "default": false
     },
@@ -2541,6 +2620,22 @@
       "key": "seekbar_time_placement",
       "type": "string",
       "default": "beside"
+    },
+    "seen_video_mark_percent": {
+      "field": "SEEN_VIDEO_MARK_PERCENT",
+      "key": "seen_video_mark_percent",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 90
+    },
+    "seen_video_retention_days": {
+      "field": "SEEN_VIDEO_RETENTION_DAYS",
+      "key": "seen_video_retention_days",
+      "type": "integer",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 3650
     },
     "settings_as_list": {
       "field": "SETTINGS_AS_LIST",

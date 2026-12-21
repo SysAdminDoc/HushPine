@@ -77,6 +77,24 @@ public class BlockControlsGateTest {
         assertTrue(BlockAuthorOverlay.blockControlsWanted());
     }
 
+    /** The Not interested button is one of the block controls, and only its patch brings it. */
+    @Test public void theNotInterestedButtonBringsTheControlsOnlyWithItsPatch() {
+        boolean notInterested = SettingsStatus.notInterestedEnabled;
+        try {
+            SettingsStatus.blockAuthorEnabled = true;
+            SettingsStatus.feedFilterEnabled = false;
+            SettingsStatus.notInterestedEnabled = false;
+            Settings.NOT_INTERESTED_BUTTON.save(true);
+            assertFalse("a Not interested switch left on drew controls with no Not interested button patch",
+                    BlockAuthorOverlay.blockControlsWanted());
+            SettingsStatus.notInterestedEnabled = true;
+            assertTrue("the Not interested button alone brought no controls", BlockAuthorOverlay.blockControlsWanted());
+        } finally {
+            SettingsStatus.notInterestedEnabled = notInterested;
+            Settings.NOT_INTERESTED_BUTTON.resetToDefault();
+        }
+    }
+
     /** Mute feed videos' button is one of the block controls, and only that patch brings it. */
     @Test public void theMuteButtonBringsTheControlsOnlyWithMuteFeedVideos() {
         SettingsStatus.blockAuthorEnabled = true;
