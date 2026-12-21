@@ -436,7 +436,7 @@ public final class GestureActions {
      * with the keyboard up. It goes through PineDrama's router like any of its links, so it still
      * works with Hide feed search button on, where there is no button left to press (#251).
      */
-    static final String SEARCH_PAGE_URI = "snssdk1233://search?enter_from=home_screen_icon&enter_method=enter"
+    static final String SEARCH_PAGE_URI = "snssdk845221://search?enter_from=home_screen_icon&enter_method=enter"
             + "&enter_blank_page=1&enter_from_sub=app_outside&set_hint_by_sug_word=1";
 
     static boolean openSearchPage(Context context) {
