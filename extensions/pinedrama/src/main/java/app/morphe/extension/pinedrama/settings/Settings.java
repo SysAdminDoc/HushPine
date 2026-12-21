@@ -132,6 +132,9 @@ public class Settings extends BaseSettings {
     // Use system font's hook draws TikTok's text in the imported font file while this is on and
     // the file loads; it wins over SYSTEM_FONT. The file itself lives in PineDrama's files, not here.
     public static final BooleanSetting IMPORTED_FONT = new BooleanSetting("imported_font", FALSE, true);
+    // Off by default, so AMOLED dark theme can be one of Morphe's default picks without turning
+    // every dark mode black. Off keeps PineDrama's own dark grays. Read once per process.
+    public static final BooleanSetting AMOLED_DARK_MODE = new BooleanSetting("amoled_dark_mode", FALSE, true);
     // Off by default: both patches are in the default selection, so the switch is the ask.
     public static final BooleanSetting TURN_OFF_HAPTICS = new BooleanSetting("turn_off_haptics", FALSE);
     public static final BooleanSetting TURN_OFF_SCREEN_TRANSITIONS =

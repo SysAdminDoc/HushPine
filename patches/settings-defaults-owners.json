@@ -54,6 +54,9 @@
       "PROFILE_GRID_SORT",
       "LIKED_GRID_SORT"
     ],
+    "AMOLED dark theme": [
+      "AMOLED_DARK_MODE"
+    ],
     "App lock": [
       "APP_LOCK",
       "APP_LOCK_TIMEOUT"

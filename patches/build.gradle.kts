@@ -491,6 +491,7 @@ val extensionClasses = listOf(
     "app/morphe/patches/pinedrama/misc/inbox/InboxQueryOwnerFixturesTest.class",
     "app/morphe/patches/pinedrama/misc/inbox/InboxRenderedModelsFixturesTest.class",
     "app/morphe/patches/pinedrama/misc/onboarding/FirstLaunchSkipListTest.class",
+    "app/morphe/patches/pinedrama/misc/theme/AmoledThemeSwitchHooksTest.class",
     "app/morphe/patches/pinedrama/privacy/StoreIdentityExtensionTest.class",
 )
 // The plugin copies extensions/*.mpe into the main resources. nativeTest reads this copy instead,

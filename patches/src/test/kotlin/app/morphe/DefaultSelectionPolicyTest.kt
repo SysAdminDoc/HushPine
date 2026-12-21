@@ -19,8 +19,10 @@ import org.junit.Test
  */
 class DefaultSelectionPolicyTest {
     private val keptOut = mapOf(
+        "Accent color" to "rewrites PineDrama's accent colors while patching, with no switch to take it back",
         "Block P2P video relay" to "takes the relay's files out of the APK while patching",
         "Change app name" to "changes the name Android shows for the app",
+        "Custom launcher icon" to "changes the home screen icon while patching, with no switch to take it back",
         "Disable telemetry" to "changes what PineDrama tells TikTok, which might get the account banned",
         "Feature Gate Recorder" to "a developer tool for reading PineDrama's feature gates",
         "Hide CAPTCHA popups" to "skips puzzles TikTok asks for, which might get the account banned",

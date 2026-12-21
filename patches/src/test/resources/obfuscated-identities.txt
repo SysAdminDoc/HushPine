@@ -93,3 +93,11 @@ patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/settings/SettingsPatch
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/settings/SettingsPatch.kt|LX/
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/settings/SettingsPatch.kt|l0
 patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/settings/SettingsPatch.kt|l1
+# Accent color's palette tokens and badge drawables, and the feed's heart and bookmark drawables, for 48.3.3. AccentColorPaletteTest and ReactionColorsTest hold each to the fixture.
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/AccentColorPatch.kt|ag9
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/AccentColorPatch.kt|ai1
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/AccentColorPatch.kt|ai2
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/AccentColorPatch.kt|b1i
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/AccentColorPatch.kt|b2o
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/ReactionColors.kt|b5o
+patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/theme/ReactionColors.kt|b3m

@@ -46,6 +46,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
      */
     public static boolean isAvailable() {
         return SettingsStatus.foldableSplitViewEnabled
+                || SettingsStatus.amoledDarkModeEnabled
                 || SettingsStatus.systemFontEnabled
                 || SettingsStatus.turnOffHapticsEnabled
                 || SettingsStatus.screenTransitionsEnabled
@@ -115,9 +116,20 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 }.zeroMeans("PineDrama's width"));
             }
         }
-        if (SettingsStatus.systemFontEnabled || SettingsStatus.turnOffHapticsEnabled
+        if (SettingsStatus.amoledDarkModeEnabled
+                || SettingsStatus.systemFontEnabled || SettingsStatus.turnOffHapticsEnabled
                 || SettingsStatus.screenTransitionsEnabled) {
             addPreference(new SectionHeadingPreference(context, "Appearance"));
+        }
+        if (SettingsStatus.amoledDarkModeEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "AMOLED dark mode",
+                    "Fills dark mode with the color picked while patching, pure black unless another "
+                            + "was chosen. Turn it off for PineDrama's own dark grays. Light mode "
+                            + "doesn't change. Restart PineDrama to see the change.",
+                    Settings.AMOLED_DARK_MODE
+            ));
         }
         if (SettingsStatus.systemFontEnabled) {
             addPreference(new TogglePreference(

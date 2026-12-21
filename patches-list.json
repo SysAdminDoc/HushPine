@@ -5,6 +5,173 @@
   },
   "patches": [
     {
+      "name": "AMOLED dark theme",
+      "description": "Makes PineDrama's dark mode backgrounds pure black, or a dark color you pick in this patch's options. Black lets OLED screens switch those pixels off. Light mode doesn't change. Turn it on with the AMOLED dark mode switch in HushPine settings > App. It starts off, so PineDrama keeps its own dark grays until you do.",
+      "category": "Interface",
+      "use": true,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "inAppSwitch",
+          "title": "Switch in HushPine settings",
+          "description": "Adds AMOLED dark mode to HushPine settings > App, so you can go back to PineDrama's own dark grays without patching again. Turn this off if a 32-bit Morphe Manager runs out of memory: AMOLED then stays on, and the switch is left out.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "backgroundColor",
+          "title": "Dark background color",
+          "description": "Pick a color, or type a solid color code like #000000. Black lets OLED screens turn those pixels off completely.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "#000000",
+          "values": {
+            "Black": "#000000",
+            "Mocha": "#181825",
+            "Dark gray": "#121212"
+          }
+        },
+        {
+          "key": "amoled_dark_mode",
+          "title": "Default: amoled dark mode",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Accent color",
+      "description": "Swaps the red of PineDrama's main buttons and red text for blue, green, purple, orange, teal or a color code you type in this patch's options, or for the color of the phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it, and so do the red words the search page suggests. Warnings stay red, and so does the follow plus under a video's avatar, since its red is part of the picture. The feed's like heart and save bookmark can take colors of their own.",
+      "category": "Interface",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "accentColor",
+          "title": "Accent color",
+          "description": "Pick a preset, or type a solid color code like #2D7FF9. PineDrama original leaves the red as it is. PineDrama's lighter and darker reds follow the color you pick.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "#FE2C55",
+          "values": {
+            "PineDrama original": "#FE2C55",
+            "Blue": "#2D7FF9",
+            "Green": "#1DA153",
+            "Purple": "#8B5CF6",
+            "Orange": "#F26411",
+            "Teal": "#0F9E8E"
+          }
+        },
+        {
+          "key": "likeColor",
+          "title": "Like color",
+          "description": "The heart on a video you liked, in the feed and in its tap animation. PineDrama original leaves it red. It works in light, dark and AMOLED alike, with or without a new accent.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "#FE2C55",
+          "values": {
+            "PineDrama original": "#FE2C55",
+            "Blue": "#2D7FF9",
+            "Green": "#1DA153",
+            "Purple": "#8B5CF6",
+            "Orange": "#F26411",
+            "Teal": "#0F9E8E"
+          }
+        },
+        {
+          "key": "saveColor",
+          "title": "Save color",
+          "description": "The bookmark on a video you saved to Favorites, in the feed and in its animation. PineDrama original leaves it yellow.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "#FACE15",
+          "values": {
+            "PineDrama original": "#FACE15",
+            "Blue": "#2D7FF9",
+            "Green": "#1DA153",
+            "Purple": "#8B5CF6",
+            "Orange": "#F26411",
+            "Teal": "#0F9E8E",
+            "Red": "#FE2C55"
+          }
+        },
+        {
+          "key": "followWallpaper",
+          "title": "Follow the wallpaper",
+          "description": "On Android 12 and up, buttons and red text take the color of the phone's wallpaper theme and change when the wallpaper does, and the color above is not used. Android 11 and older keep PineDrama's red. The soft see-through reds stay as they are.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Advanced downloads",
       "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story or a video's cover from the share sheet, and pick videos on a profile grid to save in one run. Starts off. Turn it on in HushPine settings > Downloads.",
       "category": "Downloads",
@@ -1694,6 +1861,75 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Custom launcher icon",
+      "description": "Puts PineDrama's home screen icon on pure black or a color you pick, or swaps the mascot for a square picture of your own, on Android 8 and up. Only patching again without it puts the old icon back.",
+      "category": "Interface",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "iconStyle",
+          "title": "Icon style",
+          "description": "PineDrama colors keeps the icon as it is. Black background puts the mascot, or your picture, on pure black.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "pinedrama",
+          "values": {
+            "PineDrama colors": "pinedrama",
+            "Black background": "black"
+          }
+        },
+        {
+          "key": "iconBackground",
+          "title": "Icon background color",
+          "description": "A color like #1E88E5 to put behind the mascot, or behind your picture, instead of the style's own. Leave it empty to keep the style's.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "iconPicture",
+          "title": "Icon picture",
+          "description": "Where to find a square PNG picture of your own, 432 to 1024 pixels on each side, to use instead of PineDrama's mascot. Home screens trim icons to their own shape, so keep what matters in the middle two thirds. A folder works too when the picture is the only PNG in it or is named icon.png. Leave it empty to keep the mascot.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Custom offline videos limit",

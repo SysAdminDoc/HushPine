@@ -122,9 +122,12 @@ class ObfuscatedIdentityTest {
 
         val found = sortedSetOf<String>()
         for ((root, extensionTree) in listOf(patches to false, extension to true)) {
-            // The generated catalogs are data read off the build, with base64 that can look like a name.
+            // Generated catalogs and compressed L10n blob tables carry base64 chunks that can
+            // accidentally match R8 prefixes like `"LX/"`.
             root.walkTopDown().filter {
-                (it.extension == "kt" || it.extension == "java") && !it.name.startsWith("Generated")
+                (it.extension == "kt" || it.extension == "java") &&
+                    !it.name.startsWith("Generated") &&
+                    !(it.name.startsWith("L10nTranslations") && it.name != "L10nTranslations.java")
             }.forEach { file ->
                 val path = file.relativeTo(repo).invariantSeparatorsPath
                 file.readLines().forEach { raw ->

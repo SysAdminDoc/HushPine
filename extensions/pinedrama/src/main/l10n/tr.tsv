@@ -1244,7 +1244,7 @@ The file hushpine-safe-mode couldn't be removed. Delete it from PineDrama's fold
 Hide TikTok Shop in search	Aramada TikTok Shop'u gizle
 Hide the Products block and product cards in search results.	Arama sonuçlarındaki Ürünler bölümünü ve ürün kartlarını gizle.
 Hide PineDrama's Auto scroll button	PineDrama'nın Otomatik kaydırma düğmesini gizle
-Takes PineDrama's own Auto scroll action out of the video panel and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.	PineDrama'nın kendi Otomatik kaydırma eylemini video panelinden, tabletlerde ve açık katlanabilir telefonlarda da videonun yanındaki Otomatik kaydırma anahtarını kaldırır. Otomatik geçiş kapalıyken de çalışır.
+Takes PineDrama's own Auto scroll action out of the video panel, the round Auto scroll button over videos, and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.	PineDrama'nın kendi Otomatik kaydırma eylemini video panelinden, videoların üzerindeki yuvarlak Otomatik kaydırma düğmesini ve tabletlerde ile açık katlanabilir telefonlarda videonun yanındaki Otomatik kaydırma anahtarını kaldırır. Otomatik geçiş kapalıyken de çalışır.
 Hide the unread badges on the bottom tabs	Alt sekmelerdeki okunmamış rozetlerini gizle
 Hide the red counts and dots on every bottom tab, Inbox and Profile included, and the bubble over Inbox that counts new likes, followers, comments and who's LIVE. The inbox itself still shows what came in.	Gelen Kutusu ve Profil dahil tüm alt sekmelerdeki kırmızı sayaçları ve noktaları, ayrıca Gelen Kutusu'nun üstünde yeni beğenileri, takipçileri, yorumları ve kimin LIVE'da olduğunu sayan baloncuğu gizler. Gelen kutusunun kendisi gelenleri göstermeye devam eder.
 Speed while you hold the video	Videoyu basılı tutarken hız
@@ -1981,7 +1981,7 @@ Hide the share prompt after a like	Beğeniden sonra çıkan paylaşım istemini 
 Stop the bubble that asks you to share a video with friends after you like it.	Bir videoyu beğendikten sonra onu arkadaşlarınla paylaşmanı isteyen balonu durdur.
 # context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
 Clean full screen	Temiz tam ekran
-In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	Tam ekranda sonraki videoya geri sayımı ve her yeni bölümün üstündeki başlığı gizler. Temiz ekranda alt çubuk yalnızca videoya dokununca görünür, Android'in durum ve gezinme çubukları da gizlenir.
+In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar and the progress bar show only after a tap on the video, Android's status and navigation bars hide, and the whole video fits the screen.	Tam ekranda sonraki videoya geri sayımı ve her yeni bölümün üstündeki başlığı gizler. Temiz ekranda alt çubuk ve ilerleme çubuğu yalnızca videoya dokununca görünür, Android'in durum ve gezinme çubukları gizlenir ve videonun tamamı ekrana sığar.
 Captions	Altyazılar
 Caption text size	Altyazı metin boyutu
 Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	PineDrama'nın boyutu için 0, ya da %1$d ile %2$d arasında bir değer kullan. Bir sonraki altyazıya uygulanır.
@@ -2050,3 +2050,7 @@ Add a separate button that skips videos using the current sound.	O anki sesi kul
 Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.	Akış videolarını sessiz oynatır ve telefonun ses düzeyine dokunmaz. Açıkken başka bir uygulamadaki müzik çalmaya devam eder.
 Show the mute button on videos	Videolarda sesi kapatma düğmesini göster
 Add a button beside the block control that turns the feed's sound off and on.	Engelleme düğmesinin yanına, akışın sesini kapatıp açan bir düğme ekle.
+# context: Switch in HushPine settings > App > Appearance
+AMOLED dark mode	AMOLED karanlık mod
+# context: Summary under the AMOLED dark mode switch
+Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.	Karanlık modu yama sırasında seçilen renkle doldurur, başka bir renk seçilmediyse tam siyah. PineDrama'nın kendi koyu grileri için kapat. Aydınlık mod değişmez. Değişikliği görmek için PineDrama'yı yeniden başlat.

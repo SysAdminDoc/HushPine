@@ -1,5 +1,8 @@
 {
   "patches": {
+    "AMOLED dark theme": [
+      "amoled_dark_mode"
+    ],
     "Advanced downloads": [
       "download_video_quality",
       "download_ask_quality",
@@ -610,6 +613,12 @@
       "key": "always_show_publish_date",
       "type": "boolean",
       "default": true
+    },
+    "amoled_dark_mode": {
+      "field": "AMOLED_DARK_MODE",
+      "key": "amoled_dark_mode",
+      "type": "boolean",
+      "default": false
     },
     "app_lock": {
       "field": "APP_LOCK",

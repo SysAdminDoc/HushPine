@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.6.0 contains 112 patches for PineDrama 48.2.3. New in this one: Support for PineDrama 48.2.3, feed gestures, `Clean full screen` and a second tap before a like or follow. It needs Morphe Manager 2.11.0 or newer.
 
-The main branch contains 131 patches for PineDrama 48.3.3: v0.6.0's 112 and 19 new ones that aren't in a release yet.
+The main branch contains 134 patches for PineDrama 48.3.3: v0.6.0's 112 and 22 new ones that aren't in a release yet.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -53,15 +53,17 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 131 patches.
+There are 134 patches.
 
 | Patch | What it does |
 |---|---|
+| `Accent color` | Swaps PineDrama's red buttons, red text, unread badges and search suggestions for a preset, a custom color, or your Android 12+ wallpaper theme, with optional custom colors for the like heart and save bookmark. Built in while patching, so only patching again without it puts PineDrama's red back. Expert mode only. |
 | `Advanced downloads` | Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story or a video's cover from the share sheet, and pick videos on a profile grid to save in one run. Starts off. Turn it on in HushPine settings > Downloads. |
 | `Allow Duet and Stitch` | Shows the Duet and Stitch buttons on videos whose creator turned them off, so you can still make one, and Add to Story in the share sheet when the creator turned off content reuse. PineDrama may still refuse some videos or the upload. Starts off. Turn it on in HushPine settings > Share sheet. |
 | `Allow photo comments` | Lets PineDrama's comment box ask PineDrama's server about photo comments, like PineDrama does. PineDrama's server still decides whether your account can post one. Starts off. Turn it on in HushPine settings > Comments. |
 | `Allow screenshots and Circle to Search` | Lets screenshots, screen recordings and Circle to Search work on PineDrama screens that would otherwise come out black. Starts off. Turn it on in HushPine settings > App, then restart PineDrama. |
 | `Always show publish date` | Shows the date a video was posted next to the creator's name, so you can tell how old it is. It can also show the exact time, dates and lengths on profile grids, or sort the videos a grid has loaded. On by default. Turn it off in HushPine settings > Feed screen. |
+| `AMOLED dark theme` | Makes PineDrama's dark mode backgrounds pure black or a dark color you pick while patching, while leaving light mode alone. Starts off so dark mode keeps PineDrama's grays until you turn it on in HushPine settings > App, then restart PineDrama. |
 | `App lock` | Asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in HushPine settings > Privacy. |
 | `Automatic video advance` | Moves on to the next video by itself when one ends, so you can watch hands-free. It can also turn on PineDrama's auto scroll in search results. Starts off. Turn it on in HushPine settings > Playback. |
 | `Block author button` | Adds a button on videos that blocks the creator in one tap, the same block PineDrama's profile menu sends. With Feed filter it can also add a button that hides the creator only on your phone and one that skips the video's sound. Starts off. Turn it on in HushPine settings > Feed screen. |
@@ -81,6 +83,7 @@ There are 131 patches.
 | `Copy bio and IDs` | Lets you long-press a bio to copy it, and adds share sheet buttons that copy a display name, username, user ID or video ID. Starts off. Turn it on in HushPine settings > App. |
 | `Copy comments without username` | When you copy a comment, you get just its text, without the username in front. On by default. Turn it off in HushPine settings > Comments. |
 | `Create stickers` | Adds a Create button to the Saved page of the comment sticker panel. Pick a photo and it turns into one of your saved stickers. Make sticker in a video's share sheet does the same with its cover. Works as soon as you patch it in, with no switch. |
+| `Custom launcher icon` | Puts PineDrama's home screen icon on pure black or a color you pick, or swaps the mascot for a square PNG of your own on Android 8 and up. Built in while patching, so only patching again without it puts the old icon back. Expert mode only. |
 | `Custom offline videos limit` | Lets you pick how many videos PineDrama saves for watching offline, from 1 to 10,000, and keep them until you delete them. Handy when you're often without internet. Starts off. Turn it on in HushPine settings > Downloads. |
 | `Device privacy guard` | Stops PineDrama reading what you copied and gives it a blank advertising ID. Can also hide a VPN connection and root status with details about root tools, and give PineDrama a new device identity. Each switch starts off in HushPine settings > Privacy. Changing Hide root needs a restart. TikTok, which makes PineDrama, can see a new device identity. |
 | `Diagnostic tools` | Adds logs and reports you can save or share when something goes wrong, so a problem is easier to report and fix. Starts off. Turn it on in HushPine settings > Pause and diagnostics. |
@@ -220,7 +223,7 @@ Pause and a settings import can't bring back a language removed at patch time. R
 A few patches change PineDrama with no switch in front of them, and Pause can't reach those:
 
 - Settings itself, which is how you get back to the switch.
-- Hide Play Store update offer and Change app name.
+- Hide Play Store update offer, Change app name, Accent color and Custom launcher icon.
 - Disable screen capture detection, Disable login requirement, Fix Google login and Fix search tab names.
 - Block P2P video relay, Remove unused language packs and Remove voice tools, which take files out of the app.
 - In Downloads, the folder and file name you picked still apply, as do the fallback to a clean video address and the save button on stickers.

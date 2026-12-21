@@ -1244,7 +1244,7 @@ The file hushpine-safe-mode couldn't be removed. Delete it from PineDrama's fold
 Hide TikTok Shop in search	Nascondi TikTok Shop nella ricerca
 Hide the Products block and product cards in search results.	Nasconde il blocco Prodotti e le schede prodotto nei risultati di ricerca.
 Hide PineDrama's Auto scroll button	Nascondi il pulsante Scorrimento automatico di PineDrama
-Takes PineDrama's own Auto scroll action out of the video panel and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.	Rimuove la funzione Scorrimento automatico di PineDrama dal pannello video e il suo interruttore accanto al video su tablet e pieghevoli aperti. Funziona anche con l'avanzamento automatico disattivato.
+Takes PineDrama's own Auto scroll action out of the video panel, the round Auto scroll button over videos, and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.	Rimuove la funzione Scorrimento automatico di PineDrama dal pannello video, il pulsante rotondo Scorrimento automatico sopra i video e il suo interruttore accanto ai video su tablet e pieghevoli aperti. Funziona anche con l'avanzamento automatico disattivato.
 Hide the unread badges on the bottom tabs	Nascondi i badge non letti sulle schede in basso
 Hide the red counts and dots on every bottom tab, Inbox and Profile included, and the bubble over Inbox that counts new likes, followers, comments and who's LIVE. The inbox itself still shows what came in.	Nasconde i contatori rossi e i puntini su tutte le schede in basso, inclusi Posta in arrivo e Profilo, e la bolla sopra Posta in arrivo che conta nuovi Mi piace, follower, commenti e chi è in LIVE. La posta in arrivo continua comunque a mostrare cosa è arrivato.
 Speed while you hold the video	Velocità mentre tieni premuto il video
@@ -1981,7 +1981,7 @@ Hide the share prompt after a like	Nascondi l'invito a condividere dopo un Mi pi
 Stop the bubble that asks you to share a video with friends after you like it.	Blocca il fumetto che ti chiede di condividere un video con gli amici dopo averlo messo mi piace.
 # context: Playback, Player: the switch that clears PineDrama's full screen viewer and clear display (PineDrama's own Clear display mode, named as each table already names it)
 Clean full screen	Schermo intero pulito
-In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.	A schermo intero nasconde il conto alla rovescia del video successivo e il titolo sopra ogni nuovo episodio. In Vista pulita la barra in basso compare solo dopo un tocco sul video, e le barre di stato e di navigazione di Android si nascondono.
+In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar and the progress bar show only after a tap on the video, Android's status and navigation bars hide, and the whole video fits the screen.	A schermo intero nasconde il conto alla rovescia del video successivo e il titolo sopra ogni nuovo episodio. In Vista pulita la barra in basso e la barra di avanzamento compaiono solo dopo un tocco sul video, le barre di stato e di navigazione di Android si nascondono e l'intero video si adatta allo schermo.
 Captions	Sottotitoli
 Caption text size	Dimensione del testo dei sottotitoli
 Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	Usa 0 per la dimensione di PineDrama, oppure da %1$d a %2$d. Si applica dal prossimo sottotitolo.
@@ -2050,3 +2050,7 @@ Add a separate button that skips videos using the current sound.	Aggiungi un pul
 Play feed videos without sound and leave the phone's volume alone. Music from another app keeps playing while it's on.	Riproduce i video del feed senza audio, lasciando inalterato il volume del telefono. La musica di un'altra app continua a essere riprodotta mentre questa opzione è attiva.
 Show the mute button on videos	Mostra il pulsante per disattivare l'audio sui video
 Add a button beside the block control that turns the feed's sound off and on.	Aggiunge un pulsante accanto al controllo di blocco che attiva e disattiva l'audio del feed.
+# context: Switch in HushPine settings > App > Appearance
+AMOLED dark mode	Modalità scura AMOLED
+# context: Summary under the AMOLED dark mode switch
+Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.	Riempie la modalità scura con il colore scelto durante il patch, nero puro se non ne è stato scelto un altro. Disattivala per avere i grigi scuri di PineDrama. La modalità chiara non cambia. Riavvia PineDrama per vedere la modifica.

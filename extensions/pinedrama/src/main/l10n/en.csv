@@ -121,6 +121,7 @@ A web address someone left in a comment can be tapped instead of copied out by h
 AI Tako,AI Tako
 AI chat,AI chat
 AI-generated posts,AI-generated posts
+AMOLED dark mode,AMOLED dark mode
 About %1$s of storage at this limit,About %1$s of storage at this limit
 About HushPine,About HushPine
 About overrides,About overrides
@@ -530,6 +531,7 @@ Field edits were discarded,Field edits were discarded
 Field edits weren't saved,Field edits weren't saved
 Files,Files
 Fill the screen with the video,Fill the screen with the video
+"Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change.","Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for PineDrama's own dark grays. Light mode doesn't change. Restart PineDrama to see the change."
 Filter PineDrama's offline videos,Filter PineDrama's offline videos
 Filter bottom tabs,Filter bottom tabs
 Filter comments by keyword,Filter comments by keyword
@@ -776,7 +778,7 @@ Imported %1$d values,Imported %1$d values
 Imported %1$d values. The menu can undo it.,Imported %1$d values. The menu can undo it.
 Imported: %1$s. Pick another file to replace it.,Imported: %1$s. Pick another file to replace it.
 In a chat,In a chat
-"In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide.","In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar shows only after a tap on the video, and Android's status and navigation bars hide."
+"In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar and the progress bar show only after a tap on the video, Android's status and navigation bars hide, and the whole video fits the screen.","In full screen, hides the countdown to the next video and the title over each new episode. In clear display, the bottom bar and the progress bar show only after a tap on the video, Android's status and navigation bars hide, and the whole video fits the screen."
 Inbox,Inbox
 Include diagnostic events,Include diagnostic events
 Included diagnostics,Included diagnostics
@@ -1648,7 +1650,7 @@ Tag saved videos with their details,Tag saved videos with their details
 Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.,Take the pulsing LIVE ring off the creator's picture in the feed's right column. Tapping the picture of a creator who's live opens their profile instead of the LIVE.
 Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.,Take the story ring off the creator's picture in the feed's right column. Tapping the picture opens the profile instead of the story.
 Takes PineDrama's AI Cast button off the camera's side toolbar. Open the camera again to see the change.,Takes PineDrama's AI Cast button off the camera's side toolbar. Open the camera again to see the change.
-Takes PineDrama's own Auto scroll action out of the video panel and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.,Takes PineDrama's own Auto scroll action out of the video panel and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.
+"Takes PineDrama's own Auto scroll action out of the video panel, the round Auto scroll button over videos, and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too.","Takes PineDrama's own Auto scroll action out of the video panel, the round Auto scroll button over videos, and the Auto scroll switch beside videos on tablets and unfolded foldables. Works with Auto-advance off too."
 Tap Stop or leave the room to save it.,Tap Stop or leave the room to save it.
 Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.,Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.
 Tap again to follow,Tap again to follow
