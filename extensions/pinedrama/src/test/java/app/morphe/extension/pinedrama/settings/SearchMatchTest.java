@@ -97,6 +97,20 @@ public class SearchMatchTest {
                 Arrays.asList("hide_archive"), keys(TRANSLATED, "hide archive"));
     }
 
+    @Test public void aTitleTypedWholeComesFirst() {
+        List<Fixture> english = Arrays.asList(
+                new Fixture("Use a default playback speed", "", "use_speed"),
+                new Fixture("Default playback speed", "", "speed"));
+        assertEquals(Arrays.asList("speed", "use_speed"), keys(english, "default playback speed"));
+        List<Fixture> german = Arrays.asList(
+                new Fixture("Standardgeschwindigkeit verwenden", "", "use_speed", "Use a default playback speed"),
+                new Fixture("Standardgeschwindigkeit", "", "speed", "Default playback speed"));
+        assertEquals("the English title typed whole", Arrays.asList("speed", "use_speed"),
+                keys(german, "default playback speed"));
+        assertEquals("a part of it stays in page order", Arrays.asList("use_speed", "speed"),
+                keys(german, "playback speed"));
+    }
+
     @Test public void anEmptyQueryAndANonMatchFindNothing() {
         assertTrue("clearing the field should leave no results", keys("").isEmpty());
         assertTrue("punctuation alone folds to nothing", keys("???").isEmpty());

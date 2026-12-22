@@ -1,6 +1,7 @@
 package app.morphe.extension.pinedrama.settings.preference;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -113,6 +114,9 @@ public class SettingsSearchAliasesTest {
     @Test public void exactTitlesStillRankFirst() throws Exception {
         PineDramaPreferenceFragment search = attachSearch();
         assertEquals("Sound format", search(search, "sound format").get(0));
+        // Two rows whose titles sit whole inside the title of the switch above them.
+        assertEquals("Default playback speed", search(search, "default playback speed").get(0));
+        assertEquals("Offline videos limit", search(search, "offline videos limit").get(0));
     }
 
     @Test @Config(sdk = 28, qualifiers = "de")
@@ -148,6 +152,16 @@ public class SettingsSearchAliasesTest {
         assertEquals("the row about the archive isn't first: " + found, archive, found.get(0));
         assertTrue("arch no longer finds " + englishOnly + " by its English name: " + found,
                 found.contains(englishOnly));
+    }
+
+    /** A tap opens the choices only when nothing else about the row, its English name included, has the query. */
+    @Test public void aRowFoundByItsEnglishNameOpensItsPage() {
+        SettingsSearchController.SearchResult row = new SettingsSearchController.SearchResult(
+                PineDramaPreferenceFragment.Section.BEHAVIOR, "store", "Aussehen", "", "App", "", "Store app, Tablet");
+        assertTrue("the choice alone has it", row.foundByChoiceOnly("store app"));
+        row.alsoFoundBy("Look like the store app");
+        assertFalse("its English name has it too", row.foundByChoiceOnly("store app"));
+        assertTrue("only the choices have this one", row.foundByChoiceOnly("tablet"));
     }
 
     private static void assertFinds(PineDramaPreferenceFragment search, String query, String title) throws Exception {
