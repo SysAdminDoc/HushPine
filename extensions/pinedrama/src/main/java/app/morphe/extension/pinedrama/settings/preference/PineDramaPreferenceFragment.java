@@ -1189,7 +1189,7 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         searchInput.setKey("action_search_settings");
         searchInput.setOrder(-900);
         screen.addPreference(searchInput);
-        searchIndex = buildSearchIndex(context, FeatureGateLabRuntime.isInstalled());
+        searchIndex = searchableRows(context);
         updateSearchResults("");
         updateSearchLongClicks();
     }
@@ -1350,6 +1350,22 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     private static String releaseVersion() {
         String forTests = releaseVersionForTests;
         return forTests != null ? forTests : Utils.getPatchesReleaseVersion();
+    }
+
+    /**
+     * The rows search looks through. In a translated language each one answers to its English name
+     * as well: Morphe lists the patches in English, and so do most posts about them, and typing
+     * one of those names found nothing (S25 in German, 2026-12-22).
+     */
+    private List<SettingsSearchController.SearchResult> searchableRows(Context context) {
+        List<SettingsSearchController.SearchResult> rows =
+                buildSearchIndex(context, FeatureGateLabRuntime.isInstalled());
+        if (L10n.isTranslated(context)) {
+            for (SettingsSearchController.SearchResult row : rows) {
+                row.alsoFoundBy(L10n.english(context, row.title));
+            }
+        }
+        return rows;
     }
 
     private List<SettingsSearchController.SearchResult> buildSearchIndex(
@@ -2463,7 +2479,7 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         // (Caption background said Dark after it was set to TikTok default, S25 2026-10-18).
         if (searchIndexStale && searchScreen != null) {
             searchIndexStale = false;
-            searchIndex = buildSearchIndex(getActivity(), FeatureGateLabRuntime.isInstalled());
+            searchIndex = searchableRows(getActivity());
             updateSearchResults(searchInput == null ? "" : searchInput.getQuery());
         }
         // A phone asleep over the day's start pauses this screen, so coming back is when the

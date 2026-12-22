@@ -74,13 +74,13 @@ final class SettingsSearchController {
         final String summary;
         final String category;
         /** Folded once when the index is built so per-keystroke filtering stays fast. */
-        final String normalized;
+        private String normalized;
         /** The title alone, folded the same way, so a hit there ranks above a description hit. */
-        final String normalizedTitle;
+        private String normalizedTitle;
         /** A plain switch, which the results flip where it stands instead of opening its page. */
         boolean flipsInPlace;
         /** The row's text without its choice labels, folded, to tell a hit on one of those apart. */
-        private final String normalizedShown;
+        private String normalizedShown;
 
         SearchResult(PineDramaPreferenceFragment.Section section, String key, String title,
                 String summary, String category) {
@@ -103,6 +103,15 @@ final class SettingsSearchController {
             this.normalizedShown = normalizeSearchText(searched);
             this.normalized = choices.isEmpty() ? normalizedShown : normalizeSearchText(searched + " " + choices);
             this.normalizedTitle = normalizeSearchText(title);
+        }
+
+        /** Another name for the title, which finds the row the way the shown title does. */
+        void alsoFoundBy(String name) {
+            String folded = normalizeSearchText(name == null ? "" : name);
+            if (folded.isEmpty()) return;
+            normalized += " " + folded;
+            normalizedShown += " " + folded;
+            normalizedTitle += " " + folded;
         }
 
         /** Found by an option other than the chosen one, which only the row's dialog shows. */

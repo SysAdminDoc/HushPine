@@ -14,6 +14,7 @@
 * `Create stickers`, `Keep recent stickers` and `Load all saved stickers` now say they need a PineDrama from Google Play, and the README has the steps (#14).
 * `Keep unsent messages` (Inbox) is back. It keeps a message in your chat when the other person unsends it, and can mark it as unsent. PineDrama's chat code now comes in a separate part that only Google Play delivers, so it needs a copy saved from Play. It starts off, Morphe leaves it out of the default selection, and its row carries the red ! because TikTok can see it and it might get your account banned.
 * Searching HushPine's settings for `telemetry`, `avatar rings` or `sanitize` now finds the right rows. Those words are in the patches' names in Morphe, but the rows never said them.
+* Searching HushPine's settings in another language now finds a setting by its English name too, which is the name Morphe and most posts use.
 * New `App lock` asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick.
 * New `Run beside the store app` lets a copy renamed with Morphe's Clone app patch sign in while the regular PineDrama stays installed.
 * New `Foldable split comment view` puts comments beside the video on folding phones and tablets when the screen is wide enough.

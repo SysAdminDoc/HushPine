@@ -1,6 +1,7 @@
 package app.morphe.extension.pinedrama.settings.preference;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -119,6 +120,22 @@ public class SettingsSearchAliasesTest {
         PineDramaPreferenceFragment search = attachSearch();
         String photos = L10n.t(owner.get(), "Download original photos").toString();
         assertTrue("Fotos speichern did not find " + photos, search(search, "Fotos speichern").contains(photos));
+    }
+
+    /** Morphe lists the patches in English, whatever language HushPine's settings are in. */
+    @Test @Config(sdk = 28, qualifiers = "de")
+    public void anEnglishNameFindsTheTranslatedRow() throws Exception {
+        PineDramaPreferenceFragment search = attachSearch();
+        for (String name : new String[]{"Automatic Clear display", "Keep captions in Clear display"}) {
+            String shown = L10n.t(owner.get(), name).toString();
+            assertNotEquals("the fixture isn't translated", name, shown);
+            List<String> found = search(search, name);
+            assertTrue(name + " did not find " + shown + ": " + found, found.contains(shown));
+            assertEquals("a whole title isn't the first result: " + found, shown, found.get(0));
+        }
+        // Part of a name, in small letters, the way people type it.
+        assertTrue(search(search, "clear display")
+                .contains(L10n.t(owner.get(), "Automatic Clear display").toString()));
     }
 
     private static void assertFinds(PineDramaPreferenceFragment search, String query, String title) throws Exception {
