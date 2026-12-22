@@ -19,7 +19,7 @@
 * New `App lock` asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick.
 * New `Run beside the store app` lets a copy renamed with Morphe's Clone app patch sign in while the regular PineDrama stays installed.
 * New `Foldable split comment view` puts comments beside the video on folding phones and tablets when the screen is wide enough.
-* New `Block popups` keeps a checklist of PineDrama's popups as they show up. Tick one and it won't come back. Sign-in, age and verification screens are never on it.
+* New `Block popups` keeps a checklist of PineDrama's popups as they show up. Tick one and it won't come back. The offer to put PineDrama's widget on your home screen is one of them. Sign-in, age and verification screens are never on it.
 * New `Remove avatar rings` takes the story and LIVE rings off creators' pictures in the feed, so a tap opens their profile.
 * New `Lift text length limits` lets comments, repost notes and bios run longer than the app normally allows.
 * New `Comment tools` hides comments with words or from accounts you pick and adds a search box to a video's comments.

@@ -28,6 +28,12 @@ import app.morphe.extension.pinedrama.settings.Settings;
 public final class PopupSwitches {
     /** What the checklist calls PineDrama's "Tap the stars to rate your experience" sheet. */
     static final String RATING_PROMPT = "Rate your experience";
+    /** And its offer to put a drama widget on the home screen, made on the way out of a drama. */
+    static final String WIDGET_PROMPT = "Add the drama widget to your home screen";
+
+    /** What a test hands {@link #isWidgetPrompt} in place of PineDrama's own popup. */
+    interface WidgetPromptForTests {
+    }
 
     private static volatile Field nameField;
 
@@ -93,6 +99,15 @@ public final class PopupSwitches {
             Logger.printException(() -> "Block popups: could not check the rating sheet", failure);
             return false;
         }
+    }
+
+    /**
+     * Whether this popup layer task is PineDrama's widget offer, which carries neither a label nor
+     * the id of what raised it. Block popups replaces this body with a check for its two classes,
+     * PineDrama's and the one it shares with TikTok.
+     */
+    static boolean isWidgetPrompt(Object task) {
+        return task instanceof WidgetPromptForTests;
     }
 
     /** The campaign's popupName, or empty when it names none. */

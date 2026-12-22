@@ -63,6 +63,22 @@ class BlockPopupsAnchorsTest {
             }
             assertEquals("$version: what raises the rating sheet: ${triggers.map { it.definingClass }}", 3, triggers.size)
 
+            // The names the extension reads off a popup, and the two widget offers it names itself.
+            val task = (start.implementation!!.instructions.toList()[calls.first().index] as ReferenceInstruction)
+                .let { (it.reference as MethodReference).parameterTypes[1].toString() }
+            for (getter in listOf("getElementLabel", "getTriggerId")) {
+                assertEquals("$version: $task.$getter", listOf("Ljava/lang/String;"), classes[task]!!.methods
+                    .filter { it.name == getter && it.parameterTypes.isEmpty() }.map { it.returnType })
+            }
+            val offers = listOf(WidgetPromptFingerprint, SharedWidgetPromptFingerprint).map { only(version, it, classes) }
+            assertEquals("$version: the two widget offers are classes of their own", 2, offers.distinctBy { it.definingClass }.size)
+            for (offer in offers) {
+                assertTrue("$version: ${offer.definingClass} is a popup layer task",
+                    generateSequence(offer.definingClass) { classes[it]?.superclass }.any { it == task })
+                assertTrue("$version: ${offer.definingClass} asks for the widget",
+                    offer.calls().any { it.name == "requestPinAppWidget" })
+            }
+
             val windDown = windDownSites { classes[it] }
             assertEquals("$version: one check per wind-down trigger", WIND_DOWN_TRIGGERS.size, windDown.triggers.size)
         }

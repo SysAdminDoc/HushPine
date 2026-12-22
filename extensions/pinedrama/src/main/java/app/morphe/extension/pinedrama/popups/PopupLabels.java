@@ -47,7 +47,7 @@ public final class PopupLabels {
     private static final Set<String> SAFETY_WORD = new HashSet<>(Arrays.asList(
             "age", "ban", "pin", "tos", "dsa", "coppa", "pns"));
 
-    private static volatile Method labelGetter;
+    private static volatile Method labelGetter, triggerGetter;
     private static final Set<String> seen = new HashSet<>();
 
     private PopupLabels() {
@@ -89,15 +89,35 @@ public final class PopupLabels {
         return picked().contains(key);
     }
 
-    /** What PineDrama calls the popup, or empty when it names none. */
+    /**
+     * What PineDrama calls the popup, or empty when it names none. Many are queued with no label
+     * and only the id of what raised them, which is a name of the same kind
+     * (drama_inner_feed_entry_prompt_trigger), so that stands in for the label.
+     */
     static String labelOf(Object task) throws ReflectiveOperationException {
-        Method getter = labelGetter;
-        if (getter == null || !getter.getDeclaringClass().isInstance(task)) {
-            getter = task.getClass().getMethod("getElementLabel");
-            labelGetter = getter;
+        if (PopupSwitches.isWidgetPrompt(task)) return PopupSwitches.WIDGET_PROMPT;
+        labelGetter = getter(labelGetter, task, "getElementLabel");
+        Object label = labelGetter.invoke(task);
+        if (label instanceof String && !clean((String) label).isEmpty()) return (String) label;
+        triggerGetter = getter(triggerGetter, task, "getTriggerId");
+        Object trigger = triggerGetter.invoke(task);
+        return trigger instanceof String && namesAPopup((String) trigger) ? (String) trigger : "";
+    }
+
+    private static Method getter(@Nullable Method known, Object task, String name) throws NoSuchMethodException {
+        return known != null && known.getDeclaringClass().isInstance(task) ? known : task.getClass().getMethod(name);
+    }
+
+    /**
+     * Two ids on 48.3.3 say nothing about their popup: the number the save sign-in info prompt has,
+     * and profile_view_did_appear, the moment a privacy sheet waits for.
+     */
+    private static boolean namesAPopup(String trigger) {
+        if (trigger.contains("did_appear")) return false;
+        for (int index = 0; index < trigger.length(); index++) {
+            if (Character.isLetter(trigger.charAt(index))) return true;
         }
-        Object value = getter.invoke(task);
-        return value instanceof String ? (String) value : "";
+        return false;
     }
 
     /** Whether the label, or the class that raised it, belongs to a prompt that is never blocked. */
