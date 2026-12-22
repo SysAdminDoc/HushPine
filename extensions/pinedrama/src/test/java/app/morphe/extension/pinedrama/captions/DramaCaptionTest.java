@@ -194,6 +194,18 @@ public class DramaCaptionTest {
         assertEquals(Typeface.DEFAULT_BOLD, view.getTypeface());
     }
 
+    /** Before Android 9 a font is bold or it isn't, and PineDrama's own is bold. */
+    @Test @Config(sdk = 27) public void onOlderPhonesALightWeightIsNotBold() {
+        for (int weight : new int[]{300, 700, 400}) {
+            Settings.CAPTION_FONT_WEIGHT.save(String.valueOf(weight));
+            view.setText("Weight " + weight);
+            assertEquals("weight " + weight, weight >= 600, view.getTypeface().isBold());
+        }
+        Settings.CAPTION_FONT_WEIGHT.save("default");
+        view.setText("PineDrama's");
+        assertSame(Typeface.DEFAULT_BOLD, view.getTypeface());
+    }
+
     @Test public void captionHeightLiftsFromWhereverPineDramaPutsIt() {
         Settings.CAPTION_BOTTOM_OFFSET.save(50);
         view.setText("A line");
@@ -215,8 +227,8 @@ public class DramaCaptionTest {
         assertEquals(-300 - dp(20), view.getTranslationY(), 0.5f);
     }
 
-    /** These lines start near the middle, so the highest lift would push them off a short picture. */
-    @Test public void aLiftStopsAtTheTopOfThePicture() {
+    /** These lines start near the middle, so the highest lift would push them off a short player. */
+    @Test public void aLiftStopsAtTheTopOfThePlayer() {
         Settings.CAPTION_BOTTOM_OFFSET.save(CaptionStyle.MAX_HEIGHT_DP);
         float nearTop = -view.getTop() + 10;
         view.placeAt(nearTop);

@@ -699,8 +699,8 @@ public class SettingsCardsTest {
                 "remember_clear_display_on_scroll"}) {
             assertSame("Clear display deletes nothing: " + key, SettingsIcons.HIDDEN, SettingsIcons.forKey(key, fallback));
         }
-        assertSame("clearing a list keeps the bin", SettingsIcons.DELETE,
-                SettingsIcons.forKey("clear_viewing_history", fallback));
+        assertSame("clearing something else keeps the bin", SettingsIcons.DELETE,
+                SettingsIcons.forKey("action_clear_history", fallback));
         assertSame(fallback, SettingsIcons.forKey(null, fallback));
     }
 

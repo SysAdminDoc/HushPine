@@ -161,7 +161,10 @@ public final class DramaCaption {
                 : CaptionStyle.heightPx(view);
     }
 
-    /** These captions start near the middle of the picture, so a big lift stops at its top edge. */
+    /**
+     * These captions start near the middle, so a big lift stops at the top of the frame they're in.
+     * That frame is the whole player, so over a wide video the line can end up above the picture.
+     */
     private static float lifted(TextView view, Look look) {
         if (look.lift <= 0) return look.y;
         return Math.min(look.y, Math.max(look.y - look.lift, -view.getTop()));

@@ -2131,8 +2131,8 @@ public final class Probe extends Instrumentation {
                             }
                             Object source = ((java.lang.ref.Reference<?>) staticField(tools, "captionSource")).get();
                             out.append(" waits[clear=").append(staticField(tools, "clear"))
-                                    .append(" cue=").append(String.valueOf(staticField(tools, "cue")).length())
-                                    .append(" sameVideo=").append(java.util.Objects.equals(staticField(tools, "cueId"), staticField(tools, "currentId")))
+                                    .append(" cue=").append(captionCue(tools, false).length())
+                                    .append(" sameVideo=").append(captionCue(tools, true).length() > 0)
                                     .append(" source=").append(source == null ? "none"
                                             : ((android.view.View) source).isAttachedToWindow() ? "attached" : "detached")
                                     .append(" focus=").append(activity.hasWindowFocus()).append(']');
@@ -2365,8 +2365,7 @@ public final class Probe extends Instrumentation {
                                     boolean lineShown = line instanceof android.widget.TextView
                                             && ((android.view.View) line).isShown() && ((android.view.View) line).getHeight() > 0
                                             && ((android.widget.TextView) line).getText().length() > 0;
-                                    boolean cue = String.valueOf(staticField(tools, "cue")).length() > 0
-                                            && java.util.Objects.equals(staticField(tools, "cueId"), staticField(tools, "currentId"));
+                                    boolean cue = captionCue(tools, true).length() > 0;
                                     counts[0]++;
                                     if (cleared) counts[1]++;
                                     if (stripDrawn) counts[2]++;
@@ -4777,6 +4776,22 @@ public final class Probe extends Instrumentation {
             Field field = owner.getDeclaredField(name);
             field.setAccessible(true);
             return field.get(null);
+        }
+
+        /**
+         * The line CaptionTools holds, or nothing. With [forCurrent] a line kept for another video
+         * counts as nothing too.
+         */
+        private static String captionCue(Class<?> tools, boolean forCurrent) throws ReflectiveOperationException {
+            Object cue = staticField(tools, "current");
+            if (cue == null) return "";
+            Field owner = cue.getClass().getDeclaredField("owner");
+            Field line = cue.getClass().getDeclaredField("line");
+            owner.setAccessible(true);
+            line.setAccessible(true);
+            if (forCurrent && !java.util.Objects.equals(owner.get(cue), staticField(tools, "currentId"))) return "";
+            Object text = line.get(cue);
+            return text == null ? "" : text.toString();
         }
 
         /** One holdpath waypoint, "x,y,ms". */

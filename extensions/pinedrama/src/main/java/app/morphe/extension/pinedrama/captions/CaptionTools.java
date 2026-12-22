@@ -346,7 +346,8 @@ public final class CaptionTools {
             return;
         }
         if (Build.VERSION.SDK_INT >= 28) text.setTypeface(Typeface.create(base, weight, false));
-        else text.setTypeface(base, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
+        // Asked for the normal style, a text view keeps a bold font as it is, so the font is made first.
+        else text.setTypeface(Typeface.create(base, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL));
         if (Build.VERSION.SDK_INT >= 26) text.setFontVariationSettings("'wght' " + weight);
     }
 

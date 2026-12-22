@@ -185,7 +185,7 @@ final class SettingsIcons {
             // Before clear, so the Clear display rows don't get a bin.
             {HIDDEN, "display"},
             {DELETE, "clear", "forget", "delete"},
-            // After clear, so Clear viewing history keeps the bin.
+            // After clear, so a row that clears a history keeps the bin.
             {UPDATES, "history", "expired", "time", "streak", "streaks", "budget", "minutes"},
             {EXPORT, "backup", "export", "import", "restore"},
             {BUG, "debug", "log", "logs", "diagnostics", "capture", "recorder"},

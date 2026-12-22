@@ -55,6 +55,13 @@ internal object DramaCaptionPlaceFingerprint : Fingerprint(
     strings = listOf("pos parentH=", "CaptionPos"), parameters = listOf(), returnType = "V",
 )
 
+/** Whether anything in this method writes over [register], as the upper half of a wide value included. */
+internal fun Method.writesOver(register: Int) = implementation!!.instructions.any {
+    val written = (it as? OneRegisterInstruction)?.registerA
+    it.opcode.setsRegister() && written != null &&
+        (written == register || (it.opcode.setsWideRegister() && written + 1 == register))
+}
+
 /** What Subtitle tools hooks in the drama caption's view class. */
 internal class DramaCaptionSites<M : Method>(val style: M, val setText: M, val placeIndex: Int, val placeRegister: Int)
 
@@ -72,6 +79,10 @@ internal fun <M : Method> dramaCaptionSites(view: ClassDef, methods: Iterable<M>
         it.returnType == "V" && it.parameterTypes.size == 1 && it.parameterTypes[0].startsWith("L") &&
             it.callsOnView("setTextSize") && it.callsOnView("setMaxLines")
     }.singleOrNull() ?: throw PatchException("$SUBTITLE_TOOLS: ${view.type} has no single method that styles a drama's caption.")
+    // That hook reads the view out of p0 at the method's returns.
+    if (style.writesOver(style.implementation!!.registerCount - 2)) {
+        throw PatchException("$SUBTITLE_TOOLS: ${view.type} no longer has the caption view at the end of ${style.name}.")
+    }
     val setText = methods.singleOrNull {
         it.name == "setText" && it.returnType == "V" && it.parameterTypes.map(Any::toString) ==
             listOf("Ljava/lang/CharSequence;", "Landroid/widget/TextView\$BufferType;")
@@ -85,6 +96,9 @@ internal fun <M : Method> dramaCaptionSites(view: ClassDef, methods: Iterable<M>
     val self = place.implementation!!.registerCount - 1
     val register = (call.value as? FiveRegisterInstruction)?.takeIf { it.registerC == self }?.registerD
         ?: throw PatchException("$SUBTITLE_TOOLS: the drama caption's setTranslationY isn't a plain call on the caption view.")
+    if (place.writesOver(self)) {
+        throw PatchException("$SUBTITLE_TOOLS: ${view.type} puts something else where ${place.name} had the caption view.")
+    }
     return DramaCaptionSites(style, setText, call.index, register)
 }
 

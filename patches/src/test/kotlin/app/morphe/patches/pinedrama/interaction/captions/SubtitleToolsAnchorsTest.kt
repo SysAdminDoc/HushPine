@@ -1,15 +1,21 @@
 package app.morphe.patches.pinedrama.interaction.captions
 
 import app.morphe.Fixtures
+import app.morphe.patcher.patch.PatchException
 import app.morphe.takes
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.ClassDef
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction32x
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -78,6 +84,13 @@ class SubtitleToolsAnchorsTest {
             assertTrue("$version: the caption view is still in p0 when its style ends", style.instructions.none {
                 it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == self
             })
+            // A build that puts something else in p0 is refused, not hooked with the wrong view.
+            val restyled = dramaView.methods.map { if (it == drama.style) writingOver(it, self) else it }
+            assertTrue("$version: a style that reuses p0", "no longer has the caption view" in
+                assertThrows(PatchException::class.java) { dramaCaptionSites(dramaView, restyled, place) }.message!!)
+            val replaced = writingOver(place, place.implementation!!.registerCount - 1)
+            assertTrue("$version: a placing that reuses p0", "puts something else where" in
+                assertThrows(PatchException::class.java) { dramaCaptionSites(dramaView, dramaView.methods, replaced) }.message!!)
             assertEquals("$version: only the drama caption class styles itself this way", 1, classes.values.count { classDef ->
                 classDef.superclass == "Landroid/widget/TextView;" && classDef.methods.any { method ->
                     method.parameterTypes.map(Any::toString) == drama.style.parameterTypes.map(Any::toString) && method.returnType == "V"
@@ -85,6 +98,17 @@ class SubtitleToolsAnchorsTest {
             })
         }
     }
+
+    /** [method] with a write into [register] in front of everything else it does. */
+    private fun writingOver(method: Method, register: Int) = ImmutableMethod(
+        method.definingClass, method.name, method.parameters, method.returnType, method.accessFlags,
+        method.annotations, method.hiddenApiRestrictions,
+        method.implementation!!.let { body ->
+            ImmutableMethodImplementation(body.registerCount,
+                listOf(ImmutableInstruction32x(Opcode.MOVE_OBJECT_16, register, register)) + body.instructions,
+                null, null)
+        },
+    )
 
     @Test
     fun `the patch hands its hooks, the bridge and its status flag to the extension`() {
