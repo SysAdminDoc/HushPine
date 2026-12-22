@@ -25,6 +25,7 @@ import app.morphe.extension.pinedrama.blockauthor.FeedVisibility;
 import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.preference.SettingsUi;
+import app.morphe.extension.pinedrama.wellbeing.FeedEpisodes;
 import app.morphe.extension.pinedrama.wellbeing.SessionBudget;
 import app.morphe.extension.pinedrama.wellbeing.SessionLockOverlay;
 import app.morphe.extension.pinedrama.wellbeing.SessionPlaybackHold;
@@ -147,6 +148,7 @@ public final class PausePlayback {
 
                         @Override public void onActivityResumed(Activity resumed) {
                             onForeground(resumed);
+                            FeedEpisodes.onResumed(resumed);
                         }
 
                         @Override public void onActivityPaused(Activity paused) {
@@ -165,6 +167,7 @@ public final class PausePlayback {
                         }
 
                         @Override public void onActivityCreated(Activity created, Bundle state) {
+                            FeedEpisodes.onCreated(created, state);
                         }
 
                         @Override public void onActivityStarted(Activity started) {
@@ -173,6 +176,7 @@ public final class PausePlayback {
 
                         @Override public void onActivitySaveInstanceState(
                                 Activity saved, Bundle state) {
+                            FeedEpisodes.onSaveState(saved, state);
                         }
 
                         @Override public void onActivityDestroyed(Activity destroyed) {

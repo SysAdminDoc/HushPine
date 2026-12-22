@@ -504,9 +504,10 @@ public final class SessionPlaybackHold {
         Target owner = held;
         Object manager = heldManager.get();
         if (owner == null) return;
-        Activity activity = Utils.getActivity();
+        Activity activity = FeedEpisodes.feedScreen();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()
-                || !activity.hasWindowFocus() || !FeedVisibility.isOnFeed(activity)) {
+                || !activity.hasWindowFocus()
+                || !(FeedEpisodes.carriesOn(activity) || FeedVisibility.isOnFeed(activity))) {
             forgetHeld();
             return;
         }

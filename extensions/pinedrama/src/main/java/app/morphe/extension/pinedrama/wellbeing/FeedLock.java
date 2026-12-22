@@ -178,10 +178,12 @@ public final class FeedLock {
      * Whether the panel belongs over the main activity now: the lock is on, no link video is
      * being let through, the main activity is the one in front and the recommendation feed is
      * certainly what it shows. A video opened from a profile or search is an activity of its own,
-     * or a page of this one, and the panel must not cover it.
+     * or a page of this one, and the panel must not cover it. An episode player that carries on
+     * from the feed ({@link FeedEpisodes}) is covered like the feed.
      */
-    static boolean coversFeedOn(Activity main) {
-        return covers() && inFront(main) && FeedVisibility.onFeedTab(main);
+    static boolean coversFeedOn(Activity screen) {
+        return covers() && inFront(screen)
+                && (FeedEpisodes.carriesOn(screen) || FeedVisibility.onFeedTab(screen));
     }
 
     /**
@@ -190,15 +192,16 @@ public final class FeedLock {
      * Looser than the lock's in one way: an unknown Home tab still counts as the feed, so a build
      * that renames it keeps the hold.
      */
-    static boolean holdCoversFeedOn(Activity main) {
-        return !linkVideoOnScreen() && inFront(main) && FeedVisibility.isOnFeed(main);
+    static boolean holdCoversFeedOn(Activity screen) {
+        return !linkVideoOnScreen() && inFront(screen)
+                && (FeedEpisodes.carriesOn(screen) || FeedVisibility.isOnFeed(screen));
     }
 
-    /** The main activity is the one in front: a video in an activity of its own is never the feed. */
-    private static boolean inFront(Activity main) {
-        if (main == null) return false;
+    /** This screen is the one in front: a video opened over the feed in an activity of its own isn't the feed. */
+    private static boolean inFront(Activity screen) {
+        if (screen == null) return false;
         Activity front = Utils.getVisibleActivity();
-        return front == null || front == main;
+        return front == null || front == screen;
     }
 
     /** Called at the pager's touch methods, so the idle case is a couple of volatile reads. */

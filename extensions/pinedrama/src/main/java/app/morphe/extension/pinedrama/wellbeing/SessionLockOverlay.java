@@ -240,7 +240,7 @@ public final class SessionLockOverlay {
                 detach();
                 return;
             }
-            Activity activity = Utils.getActivity();
+            Activity activity = FeedEpisodes.feedScreen();
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 // Mid teardown, so there is nothing to attach to yet. The hold is still on and
                 // the player may still be running, so the sound is still worth asking for.
@@ -248,7 +248,8 @@ public final class SessionLockOverlay {
                 return;
             }
             // A video opened from a message, a profile, search or a link is not covered by
-            // either: it is a page of the same activity or one of its own. The feed lock
+            // either: it is a page of the same activity or one of its own. An episode PineDrama
+            // moved on to from the feed is, in the player it opened for it. The feed lock
             // alone is stricter about an unknown Home tab, which the budget takes for the feed.
             boolean onFeed = budgetHold ? FeedLock.holdCoversFeedOn(activity)
                     : FeedLock.coversFeedOn(activity);
@@ -663,7 +664,7 @@ public final class SessionLockOverlay {
         try {
             View overlay = overlayReference.get();
             ViewGroup root = geometryRootReference.get();
-            Activity activity = Utils.getActivity();
+            Activity activity = FeedEpisodes.feedScreen();
             if (overlay == null || overlay.getVisibility() != View.VISIBLE || root == null
                     || parentOf(overlay) != root || activity == null
                     || activity.isFinishing() || activity.isDestroyed()

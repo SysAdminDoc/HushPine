@@ -144,12 +144,12 @@ public final class HoldRamp {
                 detach();
                 return;
             }
-            Activity activity = Utils.getActivity();
+            Activity activity = FeedEpisodes.feedScreen();
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 detach();
                 return;
             }
-            if (!FeedVisibility.isOnFeed(activity) || animationIsOff(activity)) {
+            if (!showsFeed(activity) || animationIsOff(activity)) {
                 detach();
                 return;
             }
@@ -189,12 +189,17 @@ public final class HoldRamp {
             LAYOUT.detach();
             return;
         }
-        Activity activity = Utils.getActivity();
-        if (activity == null || SessionBudget.isLocked() || !FeedVisibility.isOnFeed(activity)) {
+        Activity activity = FeedEpisodes.feedScreen();
+        if (activity == null || SessionBudget.isLocked() || !showsFeed(activity)) {
             detach();
             return;
         }
         placeAboveTabs(activity, cover);
+    }
+
+    /** The feed, or an episode PineDrama moved on to from it, which the hold covers too. */
+    private static boolean showsFeed(Activity activity) {
+        return FeedEpisodes.carriesOn(activity) || FeedVisibility.isOnFeed(activity);
     }
 
     /**
