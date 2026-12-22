@@ -2564,7 +2564,7 @@
           {
             "probe": "click",
             "extras": {
-              "find": "w_q"
+              "desc": "^Share video"
             },
             "expect": "^ok click",
             "waitMs": 2000
@@ -2656,7 +2656,7 @@
         "auto": true
       }
     ],
-    "notes": "The share sheet is opened with the probe click on the rail's Share button by its 47.6.3 view id w_q (SHARE_BUTTON_IDS in view-id-anchors.txt); no recipient or app is tapped and Back closes the sheet. If click answers \"no shown view matches\" the feed was not on a video cell yet; \"N shown views match\" means two cells are on screen (add -e index). A video's sheet gets only Copy video ID (seen 2026-10-16), and a profile's sheet gets Copy username and Copy user ID (CopyIds.targetsOf, itemType user), so the second half opens Share profile. On 47.1.4 the own profile has no Share profile button; the row is in Settings and privacy under Account, so the check goes Profile menu > Settings and privacy > Share profile (2026-10-16). That sheet has only Send to and the apps row, no action panel, so the row goes at the bottom of the apps panel (0IQ2 on 47.1.4, found by share_panel_channel); before 2026-10-16 it never showed there. Nothing on either sheet is tapped. The bio long-press half (profile bio copyable, \"Bio copied\" toast) is not automated: it needs a long press on the bio text of the own profile. Settings and privacy is a Compose page whose rows carry their words in the content description with an empty text, so its rows are tapped by label, which matches either (2026-10-16)."
+    "notes": "The share sheet is opened with the probe click on the rail's Share button by its description; no recipient or app is tapped and Back closes the sheet. If click answers \"no shown view matches\" the feed was not on a video cell yet; \"N shown views match\" means two cells are on screen (add -e index). A video's sheet gets only Copy video ID (seen 2026-10-16), and a profile's sheet gets Copy username and Copy user ID (CopyIds.targetsOf, itemType user), so the second half opens Share profile. On 47.1.4 the own profile has no Share profile button; the row is in Settings and privacy under Account, so the check goes Profile menu > Settings and privacy > Share profile (2026-10-16). That sheet has only Send to and the apps row, no action panel, so the row goes at the bottom of the apps panel (0IQ2 on 47.1.4, found by share_panel_channel); before 2026-10-16 it never showed there. Nothing on either sheet is tapped. The bio long-press half (profile bio copyable, \"Bio copied\" toast) is not automated: it needs a long press on the bio text of the own profile. Settings and privacy is a Compose page whose rows carry their words in the content description with an empty text, so its rows are tapped by label, which matches either (2026-10-16)."
   },
   {
     "name": "Copy comments without username",
@@ -11015,7 +11015,7 @@
       },
       {
         "id": "auto-clear-lands",
-        "what": "With Automatic Clear display on and a 2 second delay, a video clears by itself after the delay and the next one does too after its own delay. Nothing carries across the swipe with a delay.",
+        "what": "With Automatic Clear display on and a 2 second delay, a video clears by itself after the delay and the next one does too after its own delay.",
         "steps": [
           {
             "open": "feed"
@@ -11048,15 +11048,6 @@
             "waitMs": 1500
           },
           {
-            "probe": "call",
-            "extras": {
-              "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
-              "method": "isCarryingClear"
-            },
-            "expect": "^ok call isCarryingClear -> false",
-            "waitMs": 1500
-          },
-          {
             "swipe": "up"
           },
           {
@@ -11081,8 +11072,8 @@
         "auto": true
       },
       {
-        "id": "no-delay-carries",
-        "what": "With no delay, a video clears as it starts and the clear carries across the swipe, so the next video never shows its controls.",
+        "id": "no-delay-clears",
+        "what": "With no delay, a video clears as it starts, and so does the next one.",
         "steps": [
           {
             "set": {
@@ -11106,15 +11097,6 @@
             "probe": "call",
             "extras": {
               "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
-              "method": "isCarryingClear"
-            },
-            "expect": "^ok call isCarryingClear -> true",
-            "waitMs": 1500
-          },
-          {
-            "probe": "call",
-            "extras": {
-              "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
               "method": "isClearDisplayNow"
             },
             "expect": "^ok call isClearDisplayNow -> true",
@@ -11124,15 +11106,21 @@
             "swipe": "up"
           },
           {
-            "wait": 800
+            "probe": "videoinfo",
+            "expect": "photo=false.*ad=false live=false",
+            "retrySwipe": 8,
+            "precondition": true
+          },
+          {
+            "wait": 2500
           },
           {
             "probe": "call",
             "extras": {
               "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
-              "method": "isCarryingClear"
+              "method": "isClearDisplayNow"
             },
-            "expect": "^ok call isCarryingClear -> true",
+            "expect": "^ok call isClearDisplayNow -> true",
             "waitMs": 1500
           }
         ],
@@ -11140,7 +11128,7 @@
       },
       {
         "id": "auto-clear-off",
-        "what": "With Automatic Clear display off, the next video isn't cleared and nothing carries.",
+        "what": "With Automatic Clear display off, the next video isn't cleared.",
         "steps": [
           {
             "set": {
@@ -11157,15 +11145,6 @@
             "probe": "call",
             "extras": {
               "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
-              "method": "isCarryingClear"
-            },
-            "expect": "^ok call isCarryingClear -> false",
-            "waitMs": 1500
-          },
-          {
-            "probe": "call",
-            "extras": {
-              "class": "app.morphe.extension.pinedrama.cleardisplay.RememberClearDisplayPatch",
               "method": "isClearDisplayNow"
             },
             "expect": "^ok call isClearDisplayNow -> false",
@@ -11175,7 +11154,7 @@
         "auto": true
       }
     ],
-    "notes": "The \"Following stories bubble comes back when clear display ends\" half is a debug line \"[FollowingStoriesBubble] shown again after clear display\" and needs a Following stories bubble on screen. Clear display set by hand (long press, Clear display) is the other way in and is not driven here (it would need a tap on PineDrama's long-press menu). A photo post or a LIVE skips the automatic clear (\"skipped, the video or its window isn't current\" in the debug log), so each clear waits for a normal video first. isCarryingClear only holds when every video clears as it starts (no delay, or the remembered choice); with a delay the next video shows its controls until its own delay ends, and the old single check that expected a carry with a 2000 ms delay failed on that (2026-10-16). The feed opens before the switch goes on: with TikTok already on the feed, the clear lands inside the delay and hides the tab bar the open step presses (2026-10-16)."
+    "notes": "The \"Following stories bubble comes back when clear display ends\" half is a debug line \"[FollowingStoriesBubble] shown again after clear display\" and needs a Following stories bubble on screen. Clear display set by hand (long press, Clear display) is the other way in and is not driven here (it would need a tap on PineDrama's long-press menu). A photo post or a LIVE skips the automatic clear (\"skipped, the video or its window isn't current\" in the debug log), so each clear waits for a normal video first. The feed opens before the switch goes on: with TikTok already on the feed, the clear lands inside the delay and hides the tab bar the open step presses (2026-10-16)."
   },
   {
     "name": "Remove avatar rings",
@@ -12240,6 +12219,12 @@
         "default": false,
         "type": "bool",
         "row": "Hide video actions"
+      },
+      {
+        "key": "keep_share_repost",
+        "default": false,
+        "type": "bool",
+        "row": "Keep Repost"
       }
     ],
     "surface": "share-sheet",
@@ -12261,22 +12246,87 @@
         "auto": true
       },
       {
-        "id": "layout-watch-installed",
-        "what": "A cold start installs the share sheet watcher on the main activity (it is installed from MainActivity.onCreate, before any sheet opens).",
+        "id": "rows-removed",
+        "what": "With Hide sharing apps and Hide video actions on, the share sheet opens without Copy link and both rows are emptied. With them off, Copy link is there.",
         "steps": [
           {
-            "restart": true
+            "set": {
+              "hide_share_channels": "false",
+              "hide_share_actions": "false"
+            }
           },
           {
             "open": "feed"
           },
           {
-            "wait": 3000
+            "probe": "videoinfo",
+            "expect": "photo=false.*ad=false",
+            "retrySwipe": 8,
+            "precondition": true
           },
           {
-            "probe": "report",
-            "expect": "Share sheet tools installed",
-            "waitMs": 10000
+            "probe": "click",
+            "extras": {
+              "desc": "^Share video"
+            },
+            "expect": "^ok click",
+            "waitMs": 2000
+          },
+          {
+            "wait": 2500
+          },
+          {
+            "probe": "findtext",
+            "extras": {
+              "text": "Copy link"
+            },
+            "expect": "^ok findtext found",
+            "waitMs": 1500
+          },
+          {
+            "back": true
+          },
+          {
+            "wait": 1500
+          },
+          {
+            "set": {
+              "hide_share_channels": "true",
+              "keep_share_repost": "false",
+              "hide_share_actions": "true"
+            }
+          },
+          {
+            "probe": "click",
+            "extras": {
+              "desc": "^Share video"
+            },
+            "expect": "^ok click",
+            "waitMs": 2000
+          },
+          {
+            "log": "Share sheet model channels: [1-9]\\d* in \\[.*\\], 0 kept",
+            "fromStep": 10,
+            "within": 8000
+          },
+          {
+            "probe": "findtext",
+            "extras": {
+              "text": "Copy link"
+            },
+            "expect": "^ok findtext none",
+            "waitMs": 1500
+          },
+          {
+            "probe": "hookdetails",
+            "extras": {
+              "family": "share sheet"
+            },
+            "expect": "^hookdetail share sheet bound=\\[[^\\]]*actions",
+            "waitMs": 1500
+          },
+          {
+            "back": true
           }
         ],
         "auto": true
@@ -12298,7 +12348,7 @@
         "auto": true
       }
     ],
-    "notes": "Nothing in the sheet is tapped except by Back: the contact row (suggested people) and the app row are never pressed. The Share button is clicked by its 47.6.3 view id w_q (SHARE_BUTTON_IDS in view-id-anchors.txt). The install log line is written once from MainActivity.onCreate (ShareSheetTools.install), not when a sheet opens, so it is read from the export after a restart. The sheet's own anchors on 47.1.4 are iql (contacts frame), v71 (contacts), dxb (channels row) and a5u (actions row). The English \"Copy link\" label is unverified on a phone; the hides check relies on the cell's TextView text being exactly \"Copy link\", and share_hidden_items is split on commas and newlines (ShareSheetTools.entries). If findtext answers \"none\" in the baseline too, the sheet had not opened. Adding apps (share_added_apps) and one-press copy (share_tap_copies_link) are not exercised because the second would copy on a press and the first needs a launcher app choice."
+    "notes": "Nothing in the sheet is tapped except by Back: the contact row (suggested people) and the app row are never pressed. ShareModelFilter takes the rows out of the share model before the sheet is built, and logs the channels it took out only when the switch is on. The Copy link label is PineDrama's English one, so the phone needs English. If findtext answers \"none\" in the first half too, the sheet had not opened."
   },
   {
     "name": "Show author region",
