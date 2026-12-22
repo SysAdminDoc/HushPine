@@ -832,6 +832,9 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         chipSlot.addView(CategoryStrip.build(context, chips(context), true),
                 new android.widget.FrameLayout.LayoutParams(-1, -2));
         pinnedChipsFor = openPage;
+        // A jump to a row scrolls inside the list's own layout pass, which has already measured
+        // this slot empty, so the chips would sit there with no height until something else moved.
+        chipSlot.post(chipSlot::requestLayout);
     }
 
     /**

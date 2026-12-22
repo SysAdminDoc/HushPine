@@ -689,6 +689,8 @@ public class SettingsRedesignTest {
             Shadows.shadowOf(Looper.getMainLooper()).idle();
             assertTrue("the chips scrolled away and nothing pinned them", pinned.getChildCount() > 0);
             View copy = pinned.getChildAt(0);
+            // A jump to a row pins them inside the list's own layout pass (S22, 12-22: no height).
+            assertTrue("the pinned copy takes no room", copy.getHeight() > 0 && pinned.getHeight() > 0);
             assertNotNull("the pinned copy has no hairline", copy.findViewWithTag("hushpine_category_strip_hairline"));
             assertNotNull(copy.findViewWithTag("section_downloads"));
             int[] listAt = new int[2];
