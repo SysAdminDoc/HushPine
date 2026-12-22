@@ -5,7 +5,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
   <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/"><img alt="PineDrama 48.3.3" src="https://img.shields.io/badge/PineDrama-48.3.3-2F6B4F"></a>
-  <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.11.0%2B-8A2BE2" alt="For Morphe Manager 2.11.0 or newer">
+  <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.12.0%2B-8A2BE2" alt="For Morphe Manager 2.12.0 or newer">
 </p>
 
 <p>
@@ -32,7 +32,7 @@ The main branch contains 139 patches for PineDrama 48.3.3: v0.6.0's 112 and 27 n
 ## Install
 
 1. Get PineDrama 48.3.3 from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-3-3-release/), the file marked **BUNDLE** (an `.apkm`). v0.6.0 itself patches [48.2.3](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-2-3-release/). Google Play only offers the newest build, which may not be the one HushPine supports. Manager merges the bundle into a single APK for you.
-2. Use Morphe Manager 2.11.0 or newer. HushPine is built against patcher 2.9.0 now, which Manager 2.11.0 was the first to ship, so older Managers won't load the next release (v0.5.0 still loads on 2.10.2). morphe-desktop 2.7.0 or newer works from a computer if you give it 2 GB of memory (`java -Xmx2g -jar morphe-desktop-2.7.0-all.jar patch ...`).
+2. Use Morphe Manager 2.12.0 or newer. HushPine is built against patcher 2.9.1 now, which Manager 2.12.0 was the first to ship, so older Managers won't load the next release (v0.6.0 still loads on 2.11.0). morphe-desktop 2.8.0 or newer works from a computer if you give it 2 GB of memory (`java -Xmx2g -jar morphe-desktop-2.8.0-all.jar patch ...`).
 3. Add HushPine as a source. On the phone, open [Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine). If **Open in Morphe** leaves you in the browser, open Manager, tap **Sources**, tap **+** and paste `https://github.com/SysAdminDoc/HushPine`. You can also download the `.mpp` file from the [latest release](https://github.com/SysAdminDoc/HushPine/releases/latest) and load it as a local bundle.
 4. Pick the patches. Simple mode selects 99 of the 112. The other 13 need Expert mode in Manager's settings, and they're marked in [Patches](#patches). Manager shows all 112 HushPine patches in categories you can expand or collapse. Leave **Use embedded VM** on under **Settings > Patcher**, since it lets the patcher use whatever memory the phone can spare.
 5. Uninstall store PineDrama, then install the patched app and log in. Android won't put one over the other because they're signed with different keys.
