@@ -2027,7 +2027,8 @@ public final class Probe extends Instrumentation {
                         break;
                     }
                     case "captionstate": {
-                        // The caption strip (dln) and its text (dlu) in one read. A caption line is
+                        // The caption strip and its text in one read, and a drama's own caption view
+                        // (lj4 on 48.3.3), which is a text view of its own. A caption line is
                         // on screen only while it is spoken, and separate reads kept landing after
                         // it had gone. For each shown view with either id: place, size and
                         // background, and for the text its size in pixels and its line count.
@@ -2035,22 +2036,27 @@ public final class Probe extends Instrumentation {
                                 .getMethod("getActivity").invoke(null);
                         if (activity == null) throw new IllegalStateException("no current activity");
                         android.content.res.Resources resources = activity.getResources();
-                        // 47.5.3 names them dln and dlu (47.1.4 had dm5 and dmb): -e strip dm5 -e text dmb.
+                        // The names Caption text size uses on this build, unless -e strip, -e text or
+                        // -e drama says another.
+                        Class<?> style = loader.loadClass("app.morphe.extension.pinedrama.captions.CaptionStyle");
                         String stripName = intent.getStringExtra("strip");
                         String textName = intent.getStringExtra("text");
-                        if (stripName == null) stripName = "dln";
-                        if (textName == null) textName = "dlu";
-                        int strip = resources.getIdentifier(stripName, "id", activity.getPackageName());
-                        int text = resources.getIdentifier(textName, "id", activity.getPackageName());
+                        String dramaName = intent.getStringExtra("drama");
+                        int strip = stripName == null ? captionId(loader, activity, (String[]) staticField(style, "BACKGROUND_IDS"))
+                                : resources.getIdentifier(stripName, "id", activity.getPackageName());
+                        int text = textName == null ? captionId(loader, activity, (String[]) staticField(style, "TEXT_IDS"))
+                                : resources.getIdentifier(textName, "id", activity.getPackageName());
+                        if (dramaName == null) dramaName = "lj4";
+                        int drama = resources.getIdentifier(dramaName, "id", activity.getPackageName());
                         StringBuilder out = new StringBuilder();
                         java.util.ArrayDeque<android.view.View> pending = new java.util.ArrayDeque<>(windowRoots());
                         while (!pending.isEmpty()) {
                             android.view.View view = pending.removeFirst();
                             int id = view.getId();
-                            if (id != 0 && (id == strip || id == text) && view.isShown()) {
+                            if (id != 0 && (id == strip || id == text || id == drama) && view.isShown()) {
                                 int[] where = new int[2];
                                 view.getLocationOnScreen(where);
-                                out.append(' ').append(id == strip ? "strip" : "text")
+                                out.append(' ').append(id == strip ? "strip" : id == text ? "text" : "drama")
                                         .append("[at=").append(where[0]).append(',').append(where[1])
                                         .append(" size=").append(view.getWidth()).append('x').append(view.getHeight())
                                         .append(" bg=").append(describeDrawable(view.getBackground(), 0));
@@ -2059,6 +2065,9 @@ public final class Probe extends Instrumentation {
                                     out.append(" textPx=").append(label.getTextSize())
                                             .append(" textSp=").append(textSp(label, label.getTextSize()))
                                             .append(" lines=").append(label.getLineCount());
+                                    if (id == drama) out.append(" maxLines=").append(label.getMaxLines())
+                                            .append(" ty=").append(view.getTranslationY())
+                                            .append(" chars=").append(label.getText().length());
                                     if (label.getLayout() != null) out.append(" layout:").append(layoutReport(label.getLayout()));
                                 }
                                 if (id == strip) {
@@ -2131,8 +2140,9 @@ public final class Probe extends Instrumentation {
                             out.append(" overlay=unreadable");
                         }
                         // An id this build lacks must not read the same as no caption on screen.
-                        if (strip == 0) out.append(' ').append(stripName).append("=missing");
-                        if (text == 0) out.append(' ').append(textName).append("=missing");
+                        if (strip == 0) out.append(" strip=missing");
+                        if (text == 0) out.append(" text=missing");
+                        if (drama == 0) out.append(" drama=missing");
                         Log.i(TAG, "ok captionstate" + (out.length() == 0 ? " none" : out.toString()));
                         break;
                     }
@@ -2378,7 +2388,7 @@ public final class Probe extends Instrumentation {
                                         + " strip=" + counts[2] + " line=" + counts[3] + " cue=" + counts[4]
                                         + " clearedStrip=" + counts[5] + " clearedLine=" + counts[6]
                                         + " clearedCue=" + counts[7] + " lineWithControls=" + counts[8]
-                                        + (strip == 0 || drawn == 0 ? " dln/dlu=missing" : ""));
+                                        + (strip == 0 || drawn == 0 ? " ids=missing" : ""));
                             }
                         });
                         break;

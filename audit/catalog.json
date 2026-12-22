@@ -14810,7 +14810,7 @@
         "auto": true
       }
     ],
-    "notes": "A caption line is on screen only while it is spoken and only on a video with captions on, so a deterministic check of the bigger text or the dark background needs a captioned video: use probe videoinfo (captions=[lang/format,...]) to find one, turn captions on in PineDrama, then probe captionstate (-e strip dm5 -e text dmb on 47.1.4) and compare the text size with caption_text_size 0 and 24. Saving subtitle files with a download (download_subtitles) is not scripted. The captions family is only recorded once a caption hook binds."
+    "notes": "A caption line is on screen only while it is spoken and only on a video with captions on, so a deterministic check of the bigger text or the dark background needs a captioned video: use probe videoinfo (captions=[lang/format,...]) to find one, turn captions on in PineDrama, then probe captionstate and compare the text size with caption_text_size 0 and 24. Saving subtitle files with a download (download_subtitles) is not scripted. The captions family is only recorded once a caption hook binds."
   },
   {
     "name": "Swipe-left controls",
