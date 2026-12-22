@@ -53,6 +53,9 @@ public final class RiskNoticePreference extends Preference {
     static final String AGAIN_KEY = "hushpine_risk_notice_again";
     static final String AGAIN_SUMMARY = "Read the warning from the top of these settings again";
 
+    /** The card's padding at its end, short of the other side's by the button's own padding. */
+    private static final int END_PADDING_DP = ScreenColors.CARD_SIDE_DP + 4;
+
     private final Runnable dismiss;
 
     /**
@@ -128,6 +131,8 @@ public final class RiskNoticePreference extends Preference {
         LinearLayout.LayoutParams summaryRoom = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         summaryRoom.topMargin = SettingsUi.dp(context, 6);
+        // The card's end padding leaves room for the button's own, so the words keep the rest of it.
+        summaryRoom.setMarginEnd(SettingsUi.dp(context, SettingsHeader.SIDE_DP - END_PADDING_DP));
         card.addView(summary, summaryRoom);
 
         // A text button at the card's end, as tall as a touch target, read out as a button.
@@ -165,7 +170,7 @@ public final class RiskNoticePreference extends Preference {
         surface.setCornerRadius(SettingsUi.dp(context, ScreenColors.CARD_RADIUS_DP));
         view.setBackground(new InsetDrawable(surface, side, SettingsUi.dp(context, 4), side, SettingsUi.dp(context, 8)));
         int inside = SettingsUi.dp(context, SettingsHeader.SIDE_DP);
-        view.setPaddingRelative(inside, SettingsUi.dp(context, 18), SettingsUi.dp(context, ScreenColors.CARD_SIDE_DP + 4),
+        view.setPaddingRelative(inside, SettingsUi.dp(context, 18), SettingsUi.dp(context, END_PADDING_DP),
                 SettingsUi.dp(context, 10));
         int red = RowMarks.red(colors);
         ImageView bang = view.findViewById(android.R.id.icon);

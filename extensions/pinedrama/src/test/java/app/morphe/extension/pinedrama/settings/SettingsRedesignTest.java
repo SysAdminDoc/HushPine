@@ -635,6 +635,13 @@ public class SettingsRedesignTest {
             assertTrue("the ! isn't red: " + Integer.toHexString(red),
                     android.graphics.Color.red(red) > 180 && android.graphics.Color.green(red) < 120);
             assertNotEquals(words.getCurrentTextColor(), red);
+
+            // Its words keep as much room at the card's end as at its start (S22, 12-22: they ran
+            // to within a few dp of the edge).
+            int start = words.getLeft();
+            int end = card.getWidth() - words.getRight();
+            assertTrue("the words sit " + start + " px in at one side and " + end + " at the other",
+                    start > 0 && Math.abs(start - end) <= 1);
         }
     }
 
