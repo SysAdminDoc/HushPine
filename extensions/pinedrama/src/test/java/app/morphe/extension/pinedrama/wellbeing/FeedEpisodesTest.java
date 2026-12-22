@@ -45,9 +45,6 @@ import org.robolectric.util.ReflectionHelpers;
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
 public class FeedEpisodesTest {
-    private static final Setting<?>[] USED = {Settings.SESSION_BUDGET_VIDEOS, Settings.SESSION_BUDGET_MINUTES,
-            Settings.SESSION_BUDGET_LOCK_MINUTES, Settings.SESSION_BUDGET_RAMP,
-            Settings.SESSION_BUDGET_FINISH_VIDEO, Settings.SESSION_BUDGET_STATE, Settings.FEED_LOCK};
     private final AtomicLong now = new AtomicLong(1_797_930_000_000L);
     private boolean screenTime;
 
@@ -69,7 +66,11 @@ public class FeedEpisodesTest {
         android.os.Handler handler = ReflectionHelpers.getStaticField(SessionLockOverlay.class, "MAIN");
         handler.removeCallbacksAndMessages(null);
         SessionBudget.awaitWritesForTests();
-        for (Setting<?> setting : USED) setting.resetToDefault();
+        // Named here, not in a static field: Settings can't load before setUp gives it a context.
+        for (Setting<?> setting : new Setting<?>[]{Settings.SESSION_BUDGET_VIDEOS,
+                Settings.SESSION_BUDGET_MINUTES, Settings.SESSION_BUDGET_LOCK_MINUTES,
+                Settings.SESSION_BUDGET_RAMP, Settings.SESSION_BUDGET_FINISH_VIDEO,
+                Settings.SESSION_BUDGET_STATE, Settings.FEED_LOCK}) setting.resetToDefault();
         SessionBudget.resetForTests();
         FinishLastVideo.resetForTests();
         FeedLock.resetForTests();
