@@ -71,10 +71,6 @@ public final class NavigationTabOptions {
         return KEYS.normalizeRuntimeTag(tag);
     }
 
-    public static boolean isKnownKey(String key) {
-        return KEYS.findOption(key) != null;
-    }
-
     public static TabOption findOption(String key) {
         return KEYS.findOption(key);
     }

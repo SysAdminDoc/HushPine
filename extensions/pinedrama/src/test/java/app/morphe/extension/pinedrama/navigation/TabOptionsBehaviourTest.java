@@ -2,6 +2,7 @@ package app.morphe.extension.pinedrama.navigation;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -47,8 +48,8 @@ public class TabOptionsBehaviourTest {
         assertEquals("RAW:weird tab", NavigationTabOptions.normalizeRuntimeTag("  Weird,Tab\n "));
         assertNull(NavigationTabOptions.normalizeRuntimeTag(null));
         assertNull(NavigationTabOptions.normalizeRuntimeTag("   "));
-        assertTrue(NavigationTabOptions.isKnownKey("hot"));
-        assertFalse(NavigationTabOptions.isKnownKey("RAW:x"));
+        assertNotNull(NavigationTabOptions.findOption("hot"));
+        assertNull(NavigationTabOptions.findOption("RAW:x"));
         assertEquals("Drama", NavigationTabOptions.findOption(" series ").label);
         assertNull(NavigationTabOptions.findOption("HOME"));
     }

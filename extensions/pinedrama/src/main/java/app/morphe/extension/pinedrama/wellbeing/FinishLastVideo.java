@@ -87,11 +87,6 @@ public final class FinishLastVideo {
         return true;
     }
 
-    /** The video being finished, or null when nothing is. */
-    static String finishingId() {
-        return pending() ? finishing : null;
-    }
-
     /** Called from {@code PlayerController.onPlayCompleted} with the video that finished. */
     public static void onPlayCompleted(String awemeId) {
         String id = finishing;
