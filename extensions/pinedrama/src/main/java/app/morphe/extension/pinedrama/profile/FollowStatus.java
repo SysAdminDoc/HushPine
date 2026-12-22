@@ -100,9 +100,15 @@ public final class FollowStatus {
             // The item sets its text after this call returns, so read it once the bind is done.
             text.post(() -> {
                 try {
-                    if (isHandle(text.getText(), username)) {
-                        place(text, label == null ? null : L10n.t(text.getContext(), label), null);
+                    if (!isHandle(text.getText(), username)) return;
+                    if (shown(text.getText()).startsWith("@")) {
+                        // One the name above got, before the @username had its text.
+                        hideLabels(text);
+                    } else if (showsAtHandle(around(text), username)) {
+                        // The name of an account called like its handle. The @username gets the label.
+                        return;
                     }
+                    place(text, label == null ? null : L10n.t(text.getContext(), label), null);
                 } catch (Throwable error) {
                     Logger.printException(() -> "Follow status: could not label the profile header", error);
                 }
@@ -224,6 +230,21 @@ public final class FollowStatus {
         return null;
     }
 
+    /** Whether a visible text in here is the handle written with its @. */
+    private static boolean showsAtHandle(View view, String handle) {
+        if (view.getVisibility() != View.VISIBLE) return false;
+        if (view instanceof TextView) {
+            CharSequence text = ((TextView) view).getText();
+            return !isOurs(view) && shown(text).startsWith("@") && isHandle(text, handle);
+        }
+        if (!(view instanceof ViewGroup)) return false;
+        ViewGroup group = (ViewGroup) view;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            if (showsAtHandle(group.getChildAt(index), handle)) return true;
+        }
+        return false;
+    }
+
     /**
      * Puts the label right after the anchor's row in the nearest vertical LinearLayout above it,
      * or beside the anchor when the only LinearLayout is a horizontal one. Any other layout gets
@@ -320,11 +341,16 @@ public final class FollowStatus {
 
     /** Hides every label of ours near a header item, as a switch turned off asks. */
     private static void hideLabels(View view) {
+        hideLabels(around(view), view);
+    }
+
+    /** The part of the header a label can end up in, as far up as {@link #place} climbs. */
+    private static View around(View view) {
         View root = view;
         for (int step = 0; step < MAX_CLIMB && root.getParent() instanceof View; step++) {
             root = (View) root.getParent();
         }
-        hideLabels(root, view);
+        return root;
     }
 
     private static void hideLabels(View root, View origin) {
