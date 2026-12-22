@@ -539,7 +539,9 @@ public class PausePlaybackTest {
             PausePlayback.install(feedOwner.get());
             feedOwner.start().resume().visible();
 
-            assertTrue("the first video was left to play", PausePlayback.quietenedForTests());
+            var audio = org.robolectric.Shadows.shadowOf((android.media.AudioManager)
+                    RuntimeEnvironment.getApplication().getSystemService(android.content.Context.AUDIO_SERVICE));
+            assertNull("waiting for the tap paused another app's music", audio.getLastAudioFocusRequest());
             View catcher = PausePlayback.catcherForTests();
             assertNotNull("nothing was waiting for the tap", catcher);
             catcher.performClick();

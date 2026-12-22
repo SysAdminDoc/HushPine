@@ -88,6 +88,8 @@ public final class PausePlayback {
      * and a hold in front of it would only be in the way.
      */
     private static boolean firstStartPending;
+    /** The tap came, so the sound the held video asked for is given to it. */
+    private static boolean firstTapReceived;
 
     /** The extras that mark a start as a notification's: the tab it names, and what PineDrama's push check reads. */
     private static final String[] NOTIFICATION_EXTRAS = {
@@ -121,6 +123,8 @@ public final class PausePlayback {
             installed = true;
             feedClass = activity.getClass();
             firstStartPending = state == null && startedFromTheLauncher(activity.getIntent());
+            // The page asks for the sound before onActivityResumed puts the catcher up.
+            if (firstStartPending && firstVideoWanted()) FeedMute.holdForFirstTap();
             // Called from onCreate, ahead of this activity's own start, which adds it again.
             STARTED.add(activity);
             // The activity that shows the feed. These callbacks come for every activity in the
@@ -210,6 +214,7 @@ public final class PausePlayback {
                     waitForATap(activity);
                     return;
                 }
+                FeedMute.cancelFirstTap();
             }
             if (!wasAway) return;
             wasAway = false;
@@ -290,6 +295,7 @@ public final class PausePlayback {
         catcher.setOnClickListener(view -> {
             if (catcherReference.get() != view) return;
             removeCatcher();
+            firstTapReceived = true;
             unquieten();
         });
         cover(activity, root, catcher);
@@ -414,14 +420,16 @@ public final class PausePlayback {
     private static void quieten(Activity activity) {
         Object page = FeedVisibility.playbackPage(activity);
         if (quietOwnerReference.get() != activity || quietPageReference.get() != page) {
+            firstTapReceived = false;
             SessionPlaybackHold.releaseForSwitch(false);
         }
         quietOwnerReference = new WeakReference<>(activity);
         quietPageReference = new WeakReference<>(page);
         SessionPlaybackHold.pauseForSwitch();
         if (quietened) return;
-        // Mute feed videos turns PineDrama's own requests down, so with it on this one would only
-        // pause another app's music. The pause above still stops the video at its first frame.
+        // With PineDrama's own requests turned down, by Mute feed videos or while the first video
+        // waits, this one would only pause another app's music. The pause above still stops the
+        // video at its first frame.
         if (FeedMute.isHoldingFocus()) return;
         AudioManager audio = audioManager();
         if (audio == null) return;
@@ -441,8 +449,10 @@ public final class PausePlayback {
         if (catcherReference.get() != null) return;
         Activity owner = quietOwnerReference.get();
         Object page = quietPageReference.get();
-        handBack(ownsForeground(owner) && page != null
-                && samePage(page, FeedVisibility.playbackPage(owner), owner));
+        boolean resume = ownsForeground(owner) && page != null
+                && samePage(page, FeedVisibility.playbackPage(owner), owner);
+        if (firstTapReceived && resume && !SessionBudget.isLocked()) FeedMute.onFirstTap();
+        handBack(resume);
     }
 
     /** A page opened over the feed must not carry the feed's wait to its own player. */
@@ -473,6 +483,8 @@ public final class PausePlayback {
     /** With {@code resume} false the video is left as PineDrama has it, which going away wants. */
     @SuppressWarnings("deprecation")
     private static void handBack(boolean resume) {
+        firstTapReceived = false;
+        FeedMute.cancelFirstTap();
         SessionPlaybackHold.releaseForSwitch(resume);
         quietOwnerReference.clear();
         quietPageReference.clear();
@@ -509,6 +521,8 @@ public final class PausePlayback {
 
     static void resetForTests() {
         removeCatcher();
+        firstTapReceived = false;
+        FeedMute.cancelFirstTap();
         // The hold's state is static and shared with every other suite in this sandbox.
         SessionPlaybackHold.releaseForSwitch(false);
         quietened = false;

@@ -8,6 +8,7 @@ import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.PausedProcess;
 import app.morphe.extension.pinedrama.settings.Settings;
@@ -610,6 +611,71 @@ public class FeedMuteTest {
         } finally {
             PausedProcess.set(false);
         }
+    }
+
+    /** The page asks as early as onCreate, and the player asks behind the catcher. */
+    private void withFirstVideoHeld(Runnable check) {
+        boolean screenTime = SettingsStatus.screenTimeEnabled;
+        SettingsStatus.screenTimeEnabled = true;
+        Settings.PAUSE_FIRST_VIDEO.save(true);
+        try {
+            Utils.setActivity(feed.get());
+            feed.get().setIntent(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));
+            PausePlayback.install(feed.get());
+            assertTrue("the page took the sound before resume", FeedMute.holdPageFocus("launch"));
+            PausePlayback.onForeground(feed.get());
+            assertNotNull("nothing waited for the tap", PausePlayback.catcherForTests());
+            FeedMute.onControllerPlay(new Controller(feed.get()), video("800"));
+            assertTrue("the player took the sound behind the catcher", FeedMute.holdSessionFocus("session"));
+            assertTrue("the page took the sound behind the catcher", FeedMute.holdPageFocus("page"));
+            idleMain();
+            assertEquals("nothing asks before the tap", List.of(), calls);
+            check.run();
+        } finally {
+            PausePlayback.resetForTests();
+            Settings.PAUSE_FIRST_VIDEO.resetToDefault();
+            SettingsStatus.screenTimeEnabled = screenTime;
+        }
+    }
+
+    @Test public void onlyTheTapAsksForTheFirstVideosSound() {
+        withFirstVideoHeld(() -> {
+            PausePlayback.catcherForTests().performClick();
+            idleMain();
+            assertEquals(List.of("request session session", "request page page"), calls);
+            assertFalse(FeedMute.holdSessionFocus("next"));
+            assertFalse(FeedMute.holdPageFocus("next"));
+        });
+    }
+
+    /** Someone who patched Screen time without Mute feed videos gets the same. */
+    @Test public void theFirstVideoWaitsQuietlyWithoutMuteFeedVideos() {
+        SettingsStatus.feedMuteEnabled = false;
+        withFirstVideoHeld(() -> {
+            PausePlayback.catcherForTests().performClick();
+            idleMain();
+            assertEquals(List.of("request session session", "request page page"), calls);
+            assertFalse(FeedMute.holdPageFocus("next"));
+        });
+    }
+
+    @Test public void tappingAMutedFirstVideoLeavesMusicPlaying() {
+        Settings.FEED_MUTED.save(true);
+        withFirstVideoHeld(() -> {
+            PausePlayback.catcherForTests().performClick();
+            idleMain();
+            assertEquals(List.of(), calls);
+            assertTrue(FeedMute.holdPageFocus("next"));
+        });
+    }
+
+    @Test public void leavingInsteadOfTappingDropsTheFirstVideosRequests() {
+        withFirstVideoHeld(() -> {
+            PausePlayback.onBackground();
+            idleMain();
+            assertEquals(List.of(), calls);
+            assertFalse("a later request was still held", FeedMute.holdPageFocus("next"));
+        });
     }
 
     /** The last call made on the named engine. */

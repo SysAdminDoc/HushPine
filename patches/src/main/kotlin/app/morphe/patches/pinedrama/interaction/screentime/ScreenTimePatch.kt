@@ -14,6 +14,7 @@ import app.morphe.patches.pinedrama.interaction.blockauthor.currentVideoPatch
 import app.morphe.patches.pinedrama.interaction.blockauthor.implementationResume
 import app.morphe.patches.pinedrama.interaction.blockauthor.resolveNativePlayback
 import app.morphe.patches.pinedrama.interaction.blockauthor.sessionPlaybackBridgePatch
+import app.morphe.patches.pinedrama.interaction.feedmute.feedFocusPatch
 import app.morphe.patches.pinedrama.interaction.resume.FeedPlayCompletedFingerprint
 import app.morphe.patches.pinedrama.misc.extension.MainActivityOnCreateFingerprint
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
@@ -64,8 +65,9 @@ val screenTimePatch = bytecodePatch(
     default = true,
 ) {
     category("Feed")
-    // Which video plays, and the player's own pause and resume, come from the last two.
-    dependsOn(settingsPatch, sharedExtensionPatch, currentVideoPatch, sessionPlaybackBridgePatch)
+    // Which video plays, and the player's own pause and resume, come from the next two. The last
+    // keeps PineDrama from taking the sound while the first video waits for its tap.
+    dependsOn(settingsPatch, sharedExtensionPatch, currentVideoPatch, sessionPlaybackBridgePatch, feedFocusPatch)
     compatibleWith(*AppCompatibilities.pineDrama())
 
     execute {
