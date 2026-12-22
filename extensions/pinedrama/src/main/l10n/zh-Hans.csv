@@ -1814,6 +1814,9 @@ picture in picture PiP,画中画 PiP
 search suggestions,搜索建议
 AI chat,AI 聊天
 AI Tako,AI Tako
+telemetry statistics,遥测 统计
+avatar rings,头像光圈
+sanitize sharing links,清理分享链接
 save photos,保存照片
 Lock the feed at set times,在设定时间锁定信息流
 "The feed locks by itself during these hours, on your phone's clock. Write days and hours like Mon-Fri 21:00-07:00; Sat Sun 13:00-15:00. Leave the days out for every day. A time that ends earlier than it starts runs past midnight.",信息流会在这些时间按手机时钟自动锁定。像这样填写日期和时间：Mon-Fri 21:00-07:00; Sat Sun 13:00-15:00。不写日期表示每天。结束早于开始的时间段会跨过午夜.

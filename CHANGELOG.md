@@ -4,7 +4,7 @@
 
 ### Changes
 
-* Retargeted to PineDrama 48.3.3 (version code 2024803030). All 112 patches apply to it. 48.2.3 isn't a target anymore, so update PineDrama before you repatch.
+* Retargeted to PineDrama 48.3.3 (version code 2024803030). All 145 patches apply to it. 48.2.3 isn't a target anymore, so update PineDrama before you repatch.
 * Clean full screen keeps the progress bar out of sight in clear display along with the bottom bar. Both come back when you tap the video, and a finger still dragging the progress bar keeps it there (#15).
 * Portrait videos no longer stretch in clear display with Clean full screen on. Hiding Android's bars made the window taller than the video, so the whole video now fits it, unless you chose Fill the screen (#15).
 * With Clean full screen on, the title and uploader stay off a new episode in the full screen viewer whichever way the viewer gets there (#15).
@@ -13,6 +13,7 @@
 * Feed gestures' `Open search` action now uses PineDrama's own `snssdk845221://search` link instead of TikTok's, so setting a double-tap or long-press to open search actually opens the search page.
 * `Create stickers`, `Keep recent stickers` and `Load all saved stickers` now say they need a PineDrama from Google Play, and the README has the steps (#14).
 * `Keep unsent messages` (Inbox) is back. It keeps a message in your chat when the other person unsends it, and can mark it as unsent. PineDrama's chat code now comes in a separate part that only Google Play delivers, so it needs a copy saved from Play. It starts off, Morphe leaves it out of the default selection, and its row carries the red ! because TikTok can see it and it might get your account banned.
+* Searching HushPine's settings for `telemetry`, `avatar rings` or `sanitize` now finds the right rows. Those words are in the patches' names in Morphe, but the rows never said them.
 * New `App lock` asks for your fingerprint, face or PIN before PineDrama opens, and again when you come back after a time you pick.
 * New `Run beside the store app` lets a copy renamed with Morphe's Clone app patch sign in while the regular PineDrama stays installed.
 * New `Foldable split comment view` puts comments beside the video on folding phones and tablets when the screen is wide enough.

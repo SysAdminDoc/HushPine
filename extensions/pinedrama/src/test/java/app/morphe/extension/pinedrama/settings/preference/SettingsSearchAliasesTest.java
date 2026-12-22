@@ -75,6 +75,11 @@ public class SettingsSearchAliasesTest {
         assertFinds(search, "ai", "Hide the Tako chat");
         assertFinds(search, "ai", "Hide suggested replies");
         assertFinds(search, "save photos", "Download original photos");
+        // The patches' own names in Morphe.
+        assertFinds(search, "telemetry", "Stop analytics and tracking");
+        assertFinds(search, "avatar rings", "Remove story rings");
+        assertFinds(search, "avatar rings", "Remove the LIVE ring");
+        assertFinds(search, "sanitize", "Clean up shared links");
     }
 
     @Test public void anUnselectedChoiceFindsItsRowOnceAndOpensTheChoices() throws Exception {

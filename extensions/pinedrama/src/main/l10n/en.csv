@@ -2014,10 +2014,13 @@ Your settings,Your settings
 "Zero switches this off. Counts every video and episode that comes up and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos HushPine moved past for you.","Zero switches this off. Counts every video and episode that comes up and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos HushPine moved past for you."
 "Zero switches this off. Counts the minutes videos and episodes play. Time on messages, a profile or search doesn't count.","Zero switches this off. Counts the minutes videos and episodes play. Time on messages, a profile or search doesn't count."
 autoplay auto play,autoplay auto play
+avatar rings,avatar rings
 collapsed,collapsed
 debug debugging logs logging,debug debugging logs logging
 expanded,expanded
 picture in picture PiP,picture in picture PiP
+sanitize sharing links,sanitize sharing links
 save photos,save photos
 search suggestions,search suggestions
+telemetry statistics,telemetry statistics
 this creator,this creator
