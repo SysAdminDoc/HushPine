@@ -138,6 +138,18 @@ public class SettingsSearchAliasesTest {
                 .contains(L10n.t(owner.get(), "Automatic Clear display").toString()));
     }
 
+    /** The English names aren't on the screen, so a row that shows what was typed comes first. */
+    @Test @Config(sdk = 28, qualifiers = "de")
+    public void aShownTitleComesBeforeRowsFoundByTheirEnglishNames() throws Exception {
+        PineDramaPreferenceFragment search = attachSearch();
+        String archive = L10n.t(owner.get(), "Hide archive").toString();
+        String englishOnly = L10n.t(owner.get(), "Keep the search button").toString();
+        List<String> found = search(search, "arch");
+        assertEquals("the row about the archive isn't first: " + found, archive, found.get(0));
+        assertTrue("arch no longer finds " + englishOnly + " by its English name: " + found,
+                found.contains(englishOnly));
+    }
+
     private static void assertFinds(PineDramaPreferenceFragment search, String query, String title) throws Exception {
         List<String> titles = search(search, query);
         assertTrue("\"" + query + "\" did not find " + title + ": " + titles, titles.contains(title));

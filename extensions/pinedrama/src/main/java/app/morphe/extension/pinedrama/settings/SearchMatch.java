@@ -17,6 +17,10 @@ import java.util.List;
  * sits inside "accounts", above the rows that are about counts. Inside each group a hit in the
  * title comes before one only in the description: "original photos" listed Photo filename, whose
  * description names Download original photos, above that switch.
+ *
+ * <p>A row's other name (its English title, in a translated language) isn't on the screen, so the
+ * rows found only by it come after every row whose own text has the query: "arch" in German listed
+ * eight rows for the "search" in their English names above Archiv ausblenden.
  */
 public final class SearchMatch {
     private SearchMatch() {
@@ -29,6 +33,9 @@ public final class SearchMatch {
 
         /** The title alone, folded. */
         String titleText();
+
+        /** A name the row answers to without showing it, folded, or "" when it has none. */
+        String otherNameText();
     }
 
     /** The rows {@code query} finds, best first. A query that folds to nothing finds nothing. */
@@ -39,9 +46,16 @@ public final class SearchMatch {
         List<T> words = new ArrayList<>();
         List<T> insideTitle = new ArrayList<>();
         List<T> inside = new ArrayList<>();
+        List<T> otherWords = new ArrayList<>();
+        List<T> insideOther = new ArrayList<>();
         for (T row : rows) {
             String searched = row.searchedText();
-            if (!searched.contains(folded)) continue;
+            if (!searched.contains(folded)) {
+                String other = row.otherNameText();
+                if (SearchText.containsWord(other, folded)) otherWords.add(row);
+                else if (other.contains(folded)) insideOther.add(row);
+                continue;
+            }
             if (SearchText.containsWord(searched, folded)) {
                 (SearchText.containsWord(row.titleText(), folded) ? titleWords : words).add(row);
             } else {
@@ -51,6 +65,8 @@ public final class SearchMatch {
         titleWords.addAll(words);
         titleWords.addAll(insideTitle);
         titleWords.addAll(inside);
+        titleWords.addAll(otherWords);
+        titleWords.addAll(insideOther);
         return titleWords;
     }
 }

@@ -74,13 +74,15 @@ final class SettingsSearchController {
         final String summary;
         final String category;
         /** Folded once when the index is built so per-keystroke filtering stays fast. */
-        private String normalized;
+        private final String normalized;
         /** The title alone, folded the same way, so a hit there ranks above a description hit. */
-        private String normalizedTitle;
+        private final String normalizedTitle;
         /** A plain switch, which the results flip where it stands instead of opening its page. */
         boolean flipsInPlace;
         /** The row's text without its choice labels, folded, to tell a hit on one of those apart. */
-        private String normalizedShown;
+        private final String normalizedShown;
+        /** The English title behind a translated one, folded, or "" when there's none. */
+        private String normalizedOther = "";
 
         SearchResult(PineDramaPreferenceFragment.Section section, String key, String title,
                 String summary, String category) {
@@ -105,19 +107,16 @@ final class SettingsSearchController {
             this.normalizedTitle = normalizeSearchText(title);
         }
 
-        /** Another name for the title, which finds the row the way the shown title does. */
+        /** Another name for the row, which finds it after the rows that show what was typed. */
         void alsoFoundBy(String name) {
-            String folded = normalizeSearchText(name == null ? "" : name);
-            if (folded.isEmpty()) return;
-            normalized += " " + folded;
-            normalizedShown += " " + folded;
-            normalizedTitle += " " + folded;
+            normalizedOther = normalizeSearchText(name == null ? "" : name);
         }
 
         /** Found by an option other than the chosen one, which only the row's dialog shows. */
         boolean foundByChoiceOnly(String query) {
             String folded = normalizeSearchText(query == null ? "" : query);
-            return !folded.isEmpty() && normalized.contains(folded) && !normalizedShown.contains(folded);
+            return !folded.isEmpty() && normalized.contains(folded)
+                    && !normalizedShown.contains(folded) && !normalizedOther.contains(folded);
         }
 
         String displaySummary() {
@@ -133,6 +132,10 @@ final class SettingsSearchController {
 
         @Override public String titleText() {
             return normalizedTitle;
+        }
+
+        @Override public String otherNameText() {
+            return normalizedOther;
         }
     }
 
