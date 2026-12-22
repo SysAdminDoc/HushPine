@@ -480,6 +480,41 @@ public class SettingsRedesignTest {
         }
     }
 
+    /** Reset covers the tabs to keep and a checklist's ticks too (S22, 12-22: Rewards stayed left out). */
+    @Test public void resetPutsPickedTabsAndTickedPopupsBackToo() throws Exception {
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            Settings.BOTTOM_NAVIGATION_TABS.save("HOME,DISCOVER,PROFILE");
+            PineDramaPreferenceFragment tabs = attach(activity, "FEED_NAVIGATION");
+            Preference reset = tabs.findPreference("action_reset_page");
+            assertTrue(reset.getOnPreferenceClickListener().onPreferenceClick(reset));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertEquals("the reset left a tab out", Settings.BOTTOM_NAVIGATION_TABS.defaultValue,
+                    Settings.BOTTOM_NAVIGATION_TABS.savedValue());
+            assertUndoBringsBack(activity, Settings.BOTTOM_NAVIGATION_TABS, "HOME,DISCOVER,PROFILE");
+
+            Settings.POPUP_LABEL_PICKS.save("update app");
+            PineDramaPreferenceFragment screen = attach(activity, "INTERFACE");
+            reset = screen.findPreference("action_reset_page");
+            assertTrue(reset.getOnPreferenceClickListener().onPreferenceClick(reset));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertEquals("the reset left a popup ticked", "", Settings.POPUP_LABEL_PICKS.savedValue());
+            assertUndoBringsBack(activity, Settings.POPUP_LABEL_PICKS, "update app");
+        } finally {
+            Settings.BOTTOM_NAVIGATION_TABS.resetToDefault();
+            Settings.POPUP_LABEL_PICKS.resetToDefault();
+        }
+    }
+
+    private static void assertUndoBringsBack(Activity activity, Setting<?> setting, Object value) {
+        View undo = activity.getWindow().getDecorView().findViewWithTag("hushpine_settings_action_button");
+        assertNotNull("the reset offers no Undo", undo);
+        assertTrue(undo.performClick());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals("Undo didn't bring " + setting.key + " back", value, setting.savedValue());
+    }
+
     /**
      * A restart-gated switch flipped shows the green button pinned under the page, and flipped
      * back it goes away. A press restarts PineDrama.

@@ -1726,6 +1726,23 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     }
 
     /**
+     * The setting Reset to defaults puts back for a row: a switch, a choice, the tabs to keep or a
+     * checklist's ticks. Null for a row it leaves alone.
+     */
+    private static Setting<?> resettable(Preference row) {
+        // A checklist's row goes by a name of its own, not its setting's.
+        if (row instanceof PopupLabelChecklistPreference) return Settings.POPUP_LABEL_PICKS;
+        if (row instanceof ProfileShortcutChecklistPreference) return Settings.PROFILE_SHORTCUT_PICKS;
+        boolean choice = row instanceof android.preference.TwoStatePreference
+                || row instanceof ChoicePreference || row instanceof android.preference.ListPreference
+                || row instanceof TabSelectionPreference;
+        String key = row.getKey();
+        if (!choice || key == null || key.equals(BaseSettings.PAUSED.key)
+                || key.equals(BaseSettings.SAFE_MODE.key)) return null;
+        return Setting.getSettingFromPath(key);
+    }
+
+    /**
      * Puts this page's switches and choices back to their defaults straight away, with Undo on the
      * bar that says so. Files, typed text, backups, Pause and diagnostics stay as they are, and so
      * does a screen time budget while today's is locked.
@@ -1744,12 +1761,7 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         }
         java.util.Map<Setting<?>, Object> before = new java.util.LinkedHashMap<>();
         for (Preference row : allRows(menu)) {
-            boolean choice = row instanceof android.preference.TwoStatePreference
-                    || row instanceof ChoicePreference || row instanceof android.preference.ListPreference;
-            String key = row.getKey();
-            if (!choice || key == null || key.equals(BaseSettings.PAUSED.key)
-                    || key.equals(BaseSettings.SAFE_MODE.key)) continue;
-            Setting<?> setting = Setting.getSettingFromPath(key);
+            Setting<?> setting = resettable(row);
             if (setting == null || java.util.Objects.equals(setting.savedValue(), setting.defaultValue)) continue;
             before.put(setting, setting.savedValue());
         }
