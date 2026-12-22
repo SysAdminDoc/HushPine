@@ -299,9 +299,6 @@ public final class CommentTools {
         if (itemView == null || manager == null) {
             return;
         }
-        // Before the switches below: a sheet is open whichever of the comment tools are on,
-        // and this is the only callback that says so.
-        app.morphe.extension.pinedrama.playback.PausePlayback.onCommentCellBound(itemView);
         CommentBlockTouchTarget.onCellBound(itemView);
 
         boolean block = Settings.BLOCK_FROM_COMMENT.get();

@@ -49,14 +49,15 @@ public class SettingsPagesTest {
     /**
      * The home list under search: each group's name over its categories, About at the end of
      * App, then HushPine's status and the tools, with Ko-fi last. Pause HushPine leads its own
-     * page now. Feed tabs and Screen time stay off it while PineDrama has no hooks for them.
+     * page now.
      */
     private static final String[] HOME_LAYOUT = {
             "# Privacy", "Privacy", "Region",
-            "# Content", "Feed filter", "Comments", "Inbox", "Share sheet",
+            "# Content", "Feed filter", "Feed tabs", "Comments", "Inbox", "Share sheet",
             "# Media and storage", "Playback", "Downloads",
             "# Look", "Feed screen",
-            "# App", "App", "Pause and diagnostics", "Backup and restore", "About HushPine",
+            "# App", "App", "Screen time", "Pause and diagnostics", "Backup and restore",
+            "About HushPine",
             "[status card]", "Report a problem", "Export settings", "Import settings",
             "If your account gets suspended", "Support"};
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();
@@ -577,6 +578,9 @@ public class SettingsPagesTest {
     }
 
     private void captureQuietIndex(String theme) throws Exception {
+        // The risk notice is only over the rows until Got it, so the page people come back to
+        // is the one without it.
+        Settings.RISK_NOTICE_DISMISSED.save(true);
         try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
             Activity activity = owner.get();
             Utils.setContext(activity);
@@ -597,6 +601,8 @@ public class SettingsPagesTest {
             assertTrue("the saving and sharing destinations still need a scroll on a standard phone",
                     positionOf(list, "section_share") <= list.getLastVisiblePosition());
             UiCapture.save(home.getView(), "pages/" + theme + "/settings-quiet-index.png", 390, 844);
+        } finally {
+            Settings.RISK_NOTICE_DISMISSED.resetToDefault();
         }
     }
 

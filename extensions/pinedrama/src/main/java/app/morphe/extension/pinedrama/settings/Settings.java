@@ -447,7 +447,7 @@ public class Settings extends BaseSettings {
     );
     public static final StringSetting FEED_NAVIGATION_OBSERVED_TABS = new StringSetting(
             "feed_navigation_observed_tabs",
-            NavigationTabOptions.HOT,
+            "",
             false,
             false
     );
@@ -470,13 +470,11 @@ public class Settings extends BaseSettings {
             false,
             false
     );
-    /** The red count on Inbox and the dot on Profile, the pull that reopens the app. */
+    /** The red counts and dots on the bottom tabs, the pull that reopens the app. */
     public static final BooleanSetting HIDE_TAB_BADGES = new BooleanSetting("hide_tab_badges", FALSE, true);
-    /** The names under the bottom tab icons, and a name of the user's own for each; empty keeps PineDrama's. Read before each frame. */
+    /** The feed stays where it is on a tap on Home or on the open tab above it, or on a pull down. */
     public static final BooleanSetting KEEP_FOR_YOU_ON_TAB_TAP = new BooleanSetting("keep_for_you_on_tab_tap", FALSE);
     public static final BooleanSetting KEEP_FOR_YOU_ON_PULL_DOWN = new BooleanSetting("keep_for_you_on_pull_down", FALSE);
-    /** The tab PineDrama opens on from its icon: tiktok (its own pick), for_you, following, friends, inbox or profile. */
-    public static final StringSetting START_PAGE = new StringSetting("start_page", "tiktok");
     /** PineDrama's previous, pause and next buttons on the feed, shown without a screen reader. Off by default. */
     public static final BooleanSetting SHOW_FEED_BUTTONS = new BooleanSetting("show_feed_buttons", FALSE);
     public static final BooleanSetting HIDE_TAKO_AI = new BooleanSetting("hide_tako_ai", FALSE, true);
@@ -701,7 +699,7 @@ public class Settings extends BaseSettings {
             "leave_on_rest_reminder", FALSE);
     /**
      * Minutes a PineDrama screen can go without a touch before PineDrama goes to the background, or
-     * zero for never. Off by default, and nothing acts on it while the Screen time page stays hidden.
+     * zero for never. Off by default. See IdleLeave.
      */
     public static final IntegerSetting IDLE_LEAVE_MINUTES = new IntegerSetting(
             "idle_leave_minutes", 0).withRange(0, 240);
@@ -1037,7 +1035,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting LIST_SEARCH = new BooleanSetting("list_search", TRUE, true);
     /** The collections popup from holding the bookmark, dark when TikTok is (issue #142). */
     public static final BooleanSetting DARK_QUICK_FAVORITES = new BooleanSetting("dark_quick_favorites", TRUE);
-    /** The Following and For You names above the feed; the pager under them keeps swiping (issue #32). */
+    /** The tab names above the feed; the pager under them keeps swiping. */
     public static final BooleanSetting HIDE_FEED_TAB_STRIP = new BooleanSetting("hide_feed_tab_strip", FALSE);
     public static final BooleanSetting HIDE_FEED_SEARCH_BUTTON =
             new BooleanSetting("hide_feed_search_button", FALSE, true);

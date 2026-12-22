@@ -111,7 +111,16 @@ public final class Sketches {
         toggle("not_interested_button", RowSketches::notInterestedButton);
         toggle("feed_mute_button", RowSketches::muteButton);
         toggle("keep_captions_clear_display", FeedSketches::keepCaptions);
-        // No Feed tabs or Screen time sketches: HushPine hides both pages, so their rows show nowhere.
+        // Feed tabs: the names over the feed, the tab bar and PineDrama's own feed buttons.
+        toggle("feed_navigation", FeedSketches::filterFeedTabs);
+        toggle("hide_feed_tab_strip", FeedSketches::hideTabNames);
+        toggle("bottom_navigation", FeedSketches::filterBottomTabs);
+        toggle("hide_tab_badges", FeedSketches::hideTabBadges);
+        toggle("show_feed_buttons", FeedSketches::feedButtons);
+        // Screen time: what covers the feed, dims it or sits on it.
+        toggle("feed_lock", FeedSketches::lockFeed);
+        toggle("session_budget_ramp", FeedSketches::fadeBeforeHold);
+        toggle("session_budget_cue", FeedSketches::budgetCue);
         // Playback: the progress bar and how a video fills the screen.
         toggle("auto_advance_hide_panel_action", FeedSketches::hideAutoScroll);
         toggle("show_seekbar", FeedSketches::showSeekbar);

@@ -109,8 +109,8 @@ A message is already on its way,一条消息已经在路上
 A port is a whole number from 1 to 65535,端口是 1 到 65535 之间的整数
 "A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.",屏幕的布局被记录。导出诊断报告以发送它，或点击以记录另一个报告.
 "A small label on the feed shows the minutes or videos left of today's budget, whichever is closer to running out.",信息流上的一个小标签显示了今天预算剩余的分钟或视频，以接近耗尽的为准.
-A tap on Home or on the For You tab while For You is showing no longer reloads it. The video you're on stays.,当“为你推荐”显示时，点击“主页”或“为你推荐”选项卡不再重新加载它。你正在观看的视频将保留.
-A video you paused stays paused when you come back to the app instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.,当你返回应用程序而不是重新开始时，你暂停的视频将保持暂停状态。你留下的游戏将照常开始。它适用于 Android 10 及更高版本.
+"A tap on Home, or on the tab you're already on at the top of the feed, no longer reloads the feed. The video you're on stays.",点击“主页”或信息流上方你已打开的标签页不再重新加载信息流。你正在观看的视频将保留.
+A video you paused in the feed stays paused when you come back to the app instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.,你在信息流中暂停的视频，在你返回应用时会保持暂停，而不会重新播放。离开时仍在播放的视频会照常播放。适用于 Android 10 及更高版本.
 AI-generated posts,AI 生成的帖子
 About %1$s of storage at this limit,在此限制下大约有 %1$s 的存储空间
 About HushPine,关于HushPine
@@ -256,7 +256,7 @@ Choose a preset to fill the SIM details.,选择一个预设来填充 SIM 卡详�
 Choose a subfolder under %1$s.,选择 %1$s 下的子文件夹.
 Choose what reaches your feed,选择哪些内容进入你的信息流
 Choose which bottom tabs stay visible.,选择哪些底部选项卡保持可见.
-"Choose which feed tabs stay visible. If only For You is left, its tab name is hidden.",选择保留哪些信息流标签页. 如果只剩“为你”，其标签名称会隐藏.
+"Choose which tabs above the feed stay visible. If only one is left, its name is hidden. If none would be left, they all stay.",选择信息流上方保留哪些标签页。如果只剩一个，其名称会隐藏。如果一个都不剩，则全部保留.
 Choose which rows and controls appear,选择显示哪些行和控件
 Clean up shared links,清理共享链接
 Clear,清除
@@ -422,7 +422,6 @@ Done,完成
 Download original photos,下载原始照片
 Downloads,下载
 "Drag to move, release to place",拖动即可移动，松开即可放置
-Drama and Series,戏剧和连续剧
 "Draw a larger handle and a slightly thicker line on the progress bar, so it's easier to see where you are.",在进度条上画一个更大的手柄和一条稍粗的线，这样就更容易看到你所在的位置.
 Each area shows how many of the things HushPine looks for were found in this PineDrama and how many are missing.,每个区域显示在这个 PineDrama 中找到了 HushPine 寻找的东西以及丢失了多少东西.
 Empty,空
@@ -447,7 +446,6 @@ Entry %1$d isn't an object.,条目 %1$d 不是对象.
 Errors,错误
 All loaded items are picked or saved. Scroll for more.,已加载的项目均已选中或保存，向下滚动查看更多.
 Expand activity list,展开活动列表
-Explore or Community,探索或社区
 Export CSV,导出CSV
 Export JSON,导出JSON
 Export diagnostic report,导出诊断报告
@@ -469,6 +467,13 @@ Feed filter,信息流过滤器
 Feed screen,信息流界面
 Feed tabs,信息流标签页
 Feed tabs to keep,要保留的信息流选项卡
+Short Video,短视频
+AI fiction,AI 小说
+Drama,短剧
+Discover,发现
+Rewards,奖励
+My list,我的列表
+"None picked, so they all stay",一个都没选，所以全部保留
 "Field %1$s can't be changed on this build. Take it out of the override, or reset the override.",在此版本中无法更改字段 %1$s。将其从超驰中取出，或重置超驰.
 Field edits were discarded,字段编辑被丢弃
 Field edits weren't saved,字段编辑未保存
@@ -489,8 +494,7 @@ Fit the video to the screen,让视频适合屏幕
 Focus,焦点
 Follow probe,跟随探头
 Following,正在关注
-For You,为你
-"For You, Following and the other feed tabs stay behind a calm panel and won't swipe. Messages, profiles and search work as usual, a link to one video still opens that video, and the app opens on Inbox instead of the feed.",对于你来说，关注和其他信息流选项卡保留在平静的面板后面并且不会滑动。消息、个人资料和搜索照常工作，指向一个视频的链接仍然会打开该视频，并且应用程序会在收件箱而不是信息流中打开.
+"Every tab at the top of the feed stays behind a calm panel and won't swipe. Messages, profiles and search work as usual, a link to one video still opens that video, and an episode you open from another tab still plays.",信息流上方的所有标签页都会留在一个安静的面板后面，不能滑动。消息、个人资料和搜索照常工作，指向一个视频的链接仍会打开该视频，从其他标签页打开的剧集仍会播放.
 Forced %1$d of %2$d gates,已强制 %2$d 个门中的 %1$d 个
 Forced %1$d gates,已强制 %1$d 个门
 Forced 1 of %2$d gates,已强制 %2$d 个门中的 1 个
@@ -507,7 +511,6 @@ Forgetting saved videos,忘记保存的视频
 Forgotten. Tap to put them back.,被遗忘了。点击将它们放回去.
 Found %1$s in your chats.,在你的聊天中发现%1$s.
 Frame saved to %1$s,帧保存到 %1$s
-Friends,朋友
 "Friends won't see a green dot or Active now while you're in PineDrama. Needs Ghost mode on. Their status may stop updating for you, and your last status can linger.",当你处于 PineDrama 时，朋友现在不会看到绿点或“活动”。需要开启幽灵模式。他们的状态可能会停止为你更新，并且你的最后状态可能会持续存在.
 Full changelog,完整变更日志
 Full comment sort options,完整评论排序选项
@@ -641,7 +644,7 @@ Hide the plus button under the creator's picture in the right column.,隐藏右�
 "Hide the points banner under the search box and the coin counter floating over search results, which PineDrama shows in some regions. Searching works as before.",隐藏搜索框下方的积分横幅和浮动在搜索结果上方的硬币计数器，在某些地区会显示 PineDrama。搜索工作与以前一样.
 "Hide the rewards button on your profile, if PineDrama shows you one.",隐藏个人资料中的奖励按钮（如果 PineDrama 显示）.
 Hide the quick emoji row and automatic sticker suggestions that appear while you type. The emoji and sticker buttons still work.,隐藏键入时出现的快速表情符号行和自动贴纸建议。表情符号和贴纸按钮仍然有效.
-"Hide the red counts and dots on every bottom tab, Inbox and Profile included, and the bubble over Inbox that counts new likes, followers, comments and who's LIVE. The inbox itself still shows what came in.",隐藏每个底部选项卡（包括收件箱和个人资料）上的红色计数和点，以及收件箱上用于统计新点赞、关注者、评论和 LIVE 的人的气泡。收件箱本身仍然显示收到的内容.
+Hide the red counts and dots on every bottom tab. The inbox itself still shows what came in.,隐藏每个底部标签页上的红色计数和点。收件箱本身仍然显示收到的内容.
 Hide the rewards shortcut,隐藏奖励快捷方式
 Hide the save button in the right column.,隐藏右栏中的保存按钮.
 Remove story rings,删除故事环
@@ -708,8 +711,8 @@ Included diagnostics,包含诊断
 Includes all diagnostic events.,包括所有诊断事件.
 Includes these events: %1$s,包括以下事件：%1$s
 Inserted cards,已插入卡片
-Keep For You on a Home tap,通过主页点击“为你保留”
-Keep For You on a pull down,为你保留下拉菜单
+Keep the feed on a Home tap,点击主页时保留信息流
+Keep the feed on a pull down,下拉时保留信息流
 Keep a paused video paused,使暂停的视频保持暂停状态
 Keep a streak going,保持连胜
 Keep going,继续前进
@@ -837,7 +840,6 @@ Move to the next video when the current one ends. Pauses and open dialogs stop i
 Move up,向上移动
 Mute feed videos,将信息流视频静音
 Muted,静音
-Nearby,附近
 Network proxy,网络代理
 Never from these countries,从来没有来自这些国家
 New comment emoji,新评论表情符号
@@ -932,7 +934,6 @@ Only the first %1$s characters of the sample were checked.,仅检查样本的前
 Only these caption languages,仅这些字幕语言
 Open,打开
 Open HushPine settings,打开 HushPine 设置
-Open PineDrama on,打开 PineDrama 于
 Open and close PineDrama's screens without their slide. Swipes inside a screen still follow your finger.,打开和关闭 PineDrama 的屏幕，无需滑动。在屏幕内滑动仍会跟随你的手指.
 Open external links directly,直接打开外部链接
 Open messages,打开消息
@@ -1004,7 +1005,6 @@ Playing at %1$sx,在 %1$sx 进行比赛
 Playlist posts,播放列表帖子
 Subscriber-only posts,仅限订阅者的帖子
 Plays videos that PineDrama covers with a content warning without asking you to tap through first.,播放 PineDrama 包含内容警告的视频，而不要求你先点按.
-Popular,热门
 Popups,弹出窗口
 Post age,后期年龄
 Post dates in the feed,在信息流中发布日期
@@ -1034,7 +1034,7 @@ Proxy password,代理密码
 Proxy port,代理端口
 Proxy type,代理类型
 Proxy user name,代理用户名
-Pulling down at the top of For You no longer reloads it.,在“为你”顶部向下拉不再重新加载它.
+Pulling down at the top of the feed no longer reloads it.,在信息流顶部下拉不再重新加载它.
 Put %1$s in %2$s first.,首先将 %1$s 放入 %2$s 中.
 Put back the settings saved before the last restore or reset.,恢复上次恢复或重置之前保存的设置.
 Put every setting back to its default straight away. Your current settings are kept for Undo.,立即将所有设置恢复为默认值。你当前的设置将保留以供撤消.
@@ -1109,7 +1109,6 @@ Right column,右栏
 Rows,行数
 SIM country preset,SIM 卡国家/地区预设
 SOCKS5,袜子5
-STEM,科学、技术、工程和数学
 Sample caption to test,要测试的示例标题
 Sample category to test,要测试的样本类别
 Save,保存
@@ -1240,7 +1239,6 @@ Settings restored. The Feature Gate Lab rules were for another PineDrama version
 Several photos in one comment,一条评论里有几张照片
 Share sheet,分享表
 Shares range,股票范围
-Shop,商店
 Shop order updates and coupon messages no longer take up rows in the Inbox. Your orders are unchanged.,商店订单更新和优惠券消息不再占用收件箱中的行。你的订单没有变化.
 Shop posts,商店帖子
 Short date,短日期
@@ -1285,6 +1283,13 @@ Show the whole Activity and New followers lists instead of stopping at a View al
 "Show the whole video instead of cropping it to the window. Nothing changes on a tall phone, where it already fits. On a folding phone opened up, a squarer screen or a split view the sides or the ends stop being cut off. Photo slideshows get the same treatment on a squarer screen.",显示整个视频而不是将其裁剪到窗口。对于已经适合的高手机来说，没有任何变化。在打开的折叠手机上，方形屏幕或分屏视图的侧面或末端不再被切断.在更接近方形的屏幕上，照片幻灯片也会这样处理.
 Bring back PineDrama's translation,恢复 PineDrama 的翻译
 Show what is left of the budget,显示预算的剩余金额
+1 min left,还剩 1 分钟
+%1$s min left,%1$s 还剩几分钟
+1 video left,还剩 1 个视频
+%1$s videos left,剩余 %1$s 视频
+Left PineDrama after no touch,因无触摸已离开 PineDrama
+Tap to start the feed,点击以开始信息流
+"The feed is locked until %1$s. Messages, profiles and search still work.",信息流锁定到 %1$s。私信、个人主页和搜索仍可使用.
 "Show when a video was posted down to the second, with your time zone, in place of PineDrama's short date by the creator's name.",显示视频发布时间，精确到秒，并用你的时区代替 PineDrama 的短日期，并用创建者的姓名表示.
 Show when the camera or microphone is in use,显示何时使用摄像头或麦克风
 App lock,应用锁
@@ -1444,7 +1449,7 @@ That sticker is in a format HushPine can't read,该贴纸的格式为 HushPine �
 The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.,对你帖子的点赞和评论的活动行会离开收件箱。关于他们的通知仍然会到达.
 The Archive row leaves the Inbox. Archived chats are kept.,存档行离开收件箱。存档的聊天记录将被保留.
 The Bulletin board rows PineDrama adds to the Inbox leave the list. Chats and the other rows stay where they are.,公告板行 PineDrama 添加到收件箱离开列表。聊天和其他行保留在原处.
-The Following and For You names above the feed go away. Swiping between the feeds and the search button stay as they are.,信息流上方的“关注”和“为你推荐”名称将消失。在信息流和搜索按钮之间滑动保持原样.
+"The tab names above the feed go away. Swiping between the tabs and the search button stay as they are. You can't hold a tab name to open HushPine settings then, so open them from Settings and privacy.",信息流上方的标签页名称将消失。在标签页之间滑动和搜索按钮保持不变。这样就不能长按标签页名称来打开 HushPine 设置，请从“设置和隐私”中打开.
 The Lab can't check this. PineDrama gets it exactly as typed.,实验室无法检查这一点。 PineDrama 完全按照键入的方式获取它.
 The Lab couldn't open. Go back and open it again.,实验室无法打开。返回并再次打开它.
 "%2$s rules, but the limit is %1$s. Nothing changed.",将有 %2$s 条规则，上限为 %1$s。未做任何更改.
@@ -1748,10 +1753,10 @@ Your filters hid everything PineDrama just sent. Most were %1$s.,你的过滤器
 Your settings,你的设置
 "Zero means no limit. Counts the videos HushPine advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",零意味着没有限制。计算 HushPine 为你提前过去的视频，而不是你自己刷过的视频，并在重建信息流或你更改此数字时重新开始.
 "Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.",零意味着脱离困境的出路始终存在。任何其他数字都是每天工作的次数。一旦用完，保留就会一直保留到新的一天开始。在预算被锁定时被忽略，从而消除了出路.
-"Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.",零显示通知并保留信息流。一旦达到预算，其他任何内容都会覆盖那么多分钟的信息流。消息、个人资料和搜索继续运行，信息流中的任何内容都不会丢失.
+"Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles, search and episodes opened from another tab keep working, and nothing in the feed is thrown away.",零会显示通知，不影响信息流。其他数值会在达到预算后遮住信息流那么多分钟。消息、个人资料、搜索和从其他标签页打开的剧集继续可用，信息流中的任何内容都不会丢失.
 "Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.",零将其关闭。在观看了几分钟之后的简短提醒，以及在同样的情况之后再次提醒。消息、个人资料或搜索的时间不计算在内，并且在信息流暂停时不会显示任何内容.
-"Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.",零将其关闭。计算玩家在信息流中运行的分钟数。消息、个人资料或搜索的时间不计算在内.
-"Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos HushPine moved past for you.",零将其关闭。计算信息流中出现的每个视频，并在达到限制时告诉你。与“播放”下的自动前进会话限制分开，后者仅计算为你移动过去的视频 HushPine.
+"Zero switches this off. Counts the minutes videos and episodes play. Time on messages, a profile or search doesn't count.",零将其关闭。计算视频和剧集播放的分钟数。在消息、个人资料或搜索上花的时间不计算在内.
+"Zero switches this off. Counts every video and episode that comes up and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos HushPine moved past for you.",零将其关闭。计算出现的每个视频和剧集，并在达到限制时告诉你。与“播放”下的自动前进会话限制分开，后者仅计算 HushPine 为你跳过的视频.
 collapsed,崩溃了
 debug debugging logs logging,调试调试日志记录
 expanded,扩大

@@ -120,6 +120,10 @@ public class SettingsStatus {
     public static boolean launcherShortcutsEnabled = false;
     public static boolean firstLaunchSetupEnabled = false;
     public static boolean openOnHomeEnabled = false;
+    public static boolean feedTabsEnabled = false;
+    public static boolean keepFeedInPlaceEnabled = false;
+    public static boolean feedButtonsEnabled = false;
+    public static boolean screenTimeEnabled = false;
     public static boolean amoledDarkModeEnabled = false;
     public static boolean duetStitchEnabled = false;
     public static boolean notificationControlsEnabled = false;
@@ -461,6 +465,22 @@ public class SettingsStatus {
 
     public static void enableFirstLaunchSetup() {
         firstLaunchSetupEnabled = true;
+    }
+
+    public static void enableFeedTabs() {
+        feedTabsEnabled = true;
+    }
+
+    public static void enableKeepFeedInPlace() {
+        keepFeedInPlaceEnabled = true;
+    }
+
+    public static void enableFeedButtons() {
+        feedButtonsEnabled = true;
+    }
+
+    public static void enableScreenTime() {
+        screenTimeEnabled = true;
     }
 
     public static void enableOpenOnHome() {

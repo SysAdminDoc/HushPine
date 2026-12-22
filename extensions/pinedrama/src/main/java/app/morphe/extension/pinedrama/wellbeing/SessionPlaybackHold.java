@@ -406,6 +406,12 @@ public final class SessionPlaybackHold {
         return control(managerOf(controller), !play);
     }
 
+    /** Whether {@code manager} runs the player that reported last. */
+    public static boolean isCurrentPlayer(Object manager) {
+        Target target = current;
+        return manager != null && target != null && managerOf(target.controller.get()) == manager;
+    }
+
     /** The post the player of the last reported video has on screen, or null. */
     public static Object currentPlayingAweme() {
         Target target = current;

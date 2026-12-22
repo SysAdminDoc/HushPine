@@ -8,8 +8,7 @@ package app.morphe.extension.pinedrama.blockauthor;
 
 import app.morphe.extension.shared.Logger;
 
-import app.morphe.extension.pinedrama.wellbeing.SessionBudget;
-import app.morphe.extension.pinedrama.wellbeing.SessionBudgetNotice;
+import app.morphe.extension.pinedrama.wellbeing.ScreenTime;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -82,7 +81,6 @@ public final class CurrentVideoAuthor {
      */
     private static final Object SELECTING = new Object();
 
-    private static volatile long lastClaimAskedAt = Long.MIN_VALUE / 2;
 
     private CurrentVideoAuthor() {
     }
@@ -135,9 +133,10 @@ public final class CurrentVideoAuthor {
      * @param awemeId the playing video's id
      */
     static void onPlaying(String awemeId) {
-        if (awemeId == null || awemeId.isEmpty() || awemeId.equals(playingAwemeId)) {
-            return;
-        }
+        if (awemeId == null || awemeId.isEmpty()) return;
+        // Before the early return: every report of a video still playing counts for Screen time.
+        ScreenTime.onPlaying(awemeId);
+        if (awemeId.equals(playingAwemeId)) return;
         synchronized (SELECTING) {
             if (awemeId.equals(playingAwemeId)) return;
             playingAwemeId = awemeId;
@@ -222,15 +221,7 @@ public final class CurrentVideoAuthor {
         String newId = item == null ? null : item.awemeId;
 
         if (!Objects.equals(previousId, newId)) {
-            SessionBudget.noteVideo(newId);
-            // Before the budget is asked: a last video being finished ends when another comes
-            // up, and the one that just came up may be the one that spends the budget.
-            app.morphe.extension.pinedrama.wellbeing.FinishLastVideo.onVideoChanged(newId);
-            if (SessionBudget.claimNotice()) SessionBudgetNotice.show(newId);
-            // Checked where the day's own notice is checked, on the video change rather than on
-            // the progress callback: the reminder is measured in watched minutes but it should
-            // arrive between videos rather than over one.
-            SessionBudgetNotice.showIntervalNoticeIfDue();
+            ScreenTime.onVideoChanged(newId);
             app.morphe.extension.pinedrama.interaction.TapConfirmation.onVideoChanged();
             app.morphe.extension.pinedrama.captions.CaptionTools.onVideoChanged(newId);
             // Latest first on Following sorts only below the video the reader has reached.
@@ -270,7 +261,6 @@ public final class CurrentVideoAuthor {
     }
 
     static void resetForTests() {
-        lastClaimAskedAt = Long.MIN_VALUE / 2;
         RECENT.clear();
         SELECTED.clear();
         current = null;

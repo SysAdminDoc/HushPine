@@ -39,6 +39,10 @@
 * New `Hide video overlays` lets you hide the Full screen button, place badges and the regional Report button over videos.
 * New `Picture-in-picture` keeps the video playing in a small window when you leave PineDrama.
 * New `Feed text sizes` lets you resize video descriptions, creator names and post dates on the feed.
+* New `Feed and bottom tabs` brings the Feed tabs page to HushPine settings. Pick which tabs stay above the feed and along the bottom, hide the names above the feed, or hide the red counts and dots on the bottom tabs. Home and Profile always stay.
+* New `Keep the feed in place` stops a tap on Home or a pull down from reloading the feed, so you don't lose the video you're on.
+* New `Show feed buttons` shows PineDrama's own previous, pause and next buttons on the feed without a screen reader running.
+* New `Screen time` brings a page of limits you set for yourself. Give the feed a daily number of videos or minutes, lock it now or at set hours, or have the first video wait for a tap. It can also stop the video and leave PineDrama after a while with no touch, in case you fall asleep watching.
 * New `Keep the search button` (Feed screen) puts search back on the feed and Discover when PineDrama has taken it away from your account. PineDrama added its own switch for that in a newer version, and it's set per account (#16).
 * HushPine's settings can show their categories as a grid of tiles. `Show categories as a grid` is at the bottom of the main page, and the same spot puts the rows back.
 * 24 more settings have a picture of what they change behind their `?`, from the story and LIVE rings to comment polls and the buttons HushPine adds to a video.
@@ -52,7 +56,7 @@
 * Pick another order for a profile's videos and the grid you came from follows it when you go back. It used to keep the old order until you opened the profile again.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
-* **Docs:** The README's patch table adds the 28 new patches, and its install steps and supported target name PineDrama 48.3.3 and 140 patches.
+* **Docs:** The README's patch table adds the 33 new patches, and its install steps and supported target name PineDrama 48.3.3 and 145 patches.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The LIVE recorder is out of the extension, along with other code no patch could reach on PineDrama.

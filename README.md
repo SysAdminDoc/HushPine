@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.6.0 contains 112 patches for PineDrama 48.2.3. New in this one: Support for PineDrama 48.2.3, feed gestures, `Clean full screen` and a second tap before a like or follow. It needs Morphe Manager 2.11.0 or newer.
 
-The main branch contains 140 patches for PineDrama 48.3.3: v0.6.0's 112 and 28 new ones that aren't in a release yet.
+The main branch contains 145 patches for PineDrama 48.3.3: v0.6.0's 112 and 33 new ones that aren't in a release yet.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -53,7 +53,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 140 patches.
+There are 145 patches.
 
 | Patch | What it does |
 |---|---|
@@ -100,6 +100,7 @@ There are 140 patches.
 | `Expand activity list` | Shows the whole Activity and New followers lists in the Inbox, so you don't have to tap View all. Starts off. Turn it on in HushPine settings > Inbox. |
 | `Feature Gate Lab` | Adds an advanced page that lists the hidden settings PineDrama uses to test features and lets you change them. It's for people who like to experiment. Starts off. Turn it on in HushPine settings > Pause and diagnostics. |
 | `Feature Gate Recorder` | Records which hidden PineDrama settings the app reads while you use it, and which ones changed. It's a research tool and changes nothing in PineDrama. Start a recording in HushPine settings > Pause and diagnostics. Expert mode only. |
+| `Feed and bottom tabs` | Lets you choose which tabs show above the feed and along the bottom, and hide the names above the feed or the unread badges on the bottom tabs. Starts off. Turn it on in HushPine settings > Feed tabs. |
 | `Feed filter` | Hides ads in the feed, and lets you hide other things you don't want to see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you pick. Hiding ads is on by default. Everything else starts off in HushPine settings > Feed filter. |
 | `Feed text sizes` | Lets you make video descriptions, creator names and post dates bigger or smaller, so they're easier to read. Starts off. Pick the sizes in HushPine settings > Feed screen. |
 | `Fit the video to the screen` | Shows the whole video instead of cutting off its sides on folding phones, squarer screens and split screen, and fits photo slideshows whole on squarer screens. A second switch does the opposite and fills the screen. Starts off. Turn it on in HushPine settings > Playback. |
@@ -134,6 +135,7 @@ There are 140 patches.
 | `Keep the app language` | Lets you keep the language you picked in PineDrama's own settings. When PineDrama starts and decides the phone's language changed, it drops that pick and follows the phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on in HushPine settings > App. |
 | `Keep the search button` | Puts the search button back on the feed and Discover when PineDrama has taken it away from your account. PineDrama may still turn down the searches themselves. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Keep the Favorites tab` | Keeps the Favorites tab and your saved videos on your profile when PineDrama tries out a version of the app that hides them, and makes the collections popup you get by holding the Favorites button dark when PineDrama is. Both are on by default. Turn them off in HushPine settings > App. |
+| `Keep the feed in place` | Stops a tap on Home or a pull down from reloading the feed, so the video you're on stays. Each has its own switch. Starts off. Turn it on in HushPine settings > Feed tabs. |
 | `Keep the screen's refresh rate` | Stops PineDrama slowing your screen down to the video's frame rate, so scrolling stays smooth on 90 or 120 Hz phones. Starts off. Turn it on in HushPine settings > App. |
 | `Keep unsent messages` | Keeps a message in your chat when the other person unsends it, instead of removing it, and can mark it as unsent. A button removes the kept messages. Messages you unsend yourself are still removed. It needs a copy of PineDrama saved from Google Play, since the APKMirror bundle comes without the chat code it changes. Starts off. Turn it on in HushPine settings > Inbox. TikTok can see this, and it might get your PineDrama account banned. |
 | `Lift text length limits` | Lets you write longer comments, repost notes and bios than the app normally allows. PineDrama can still refuse a text that's too long. Starts off. Turn it on in HushPine settings > Comments. |
@@ -167,12 +169,14 @@ There are 140 patches.
 | `Resume videos after scrolling` | When you scroll back to a video, it picks up where you left off instead of starting over. On by default. Turn it off in HushPine settings > Playback. |
 | `Run beside the store app` | Lets a renamed copy of PineDrama, made with Morphe's Clone app patch, sign in while the regular PineDrama stays installed. It does nothing unless Clone app renamed the package. If Google sign-in fails in the copy, use email or phone. |
 | `Sanitize sharing links` | Removes the tracking codes from PineDrama links you share, so the link carries less about you. It can also swap tiktok.com for another site. On by default. Turn it off in HushPine settings > Privacy. |
+| `Screen time` | Adds limits you set for yourself, like a number of videos or minutes a day, hours for the feed and a first video that waits for a tap. Starts off. Turn it on in HushPine settings > Screen time. |
 | `Settings` | Adds the HushPine settings page to PineDrama, at the top of Settings and privacy. Pressing and holding any tab at the top of the feed opens it too. That's where you turn HushPine's features on and off. Works as soon as you patch it in, with no switch. |
 | `Share sheet tools` | Lets you hide the sharing apps, PineDrama's actions row, Not interested and the Send to row from the share sheet. Starts off. Turn it on in HushPine settings > Share sheet. |
 | `Show author region` | Shows the country a video was posted from next to the creator's name. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Show commenter handle and region` | Shows a commenter's @username in place of their display name and the country their account is set to after the comment's time. It can also give each commenter's name a color of its own. Each starts off. Turn them on in HushPine settings > Comments. |
 | `Show engagement rate` | Shows how many people liked, commented on, shared or saved a video compared with how many watched it, next to the creator's name. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Show exact counts` | Shows likes, comments and other counts as full numbers, like 1,234,567 instead of 1.2M. Starts off. Turn it on in HushPine settings > Feed screen. |
+| `Show feed buttons` | Shows PineDrama's own previous, pause and next buttons on the feed, which it normally keeps for people who use a screen reader. Starts off. Turn it on in HushPine settings > Feed tabs. |
 | `Show follow status` | Shows on a profile whether that person follows you back, and marks accounts in your follow lists that don't. Starts off. Turn it on in HushPine settings > App. |
 | `Show LIVE search` | Adds PineDrama's search button inside the LIVE section where PineDrama supports it, so you can look for LIVEs. Starts off. Turn it on in HushPine settings > App. |
 | `Show the progress bar` | Shows the progress bar on videos where PineDrama hides it, so you can see how long a video is and skip around. On by default. Turn it off in HushPine settings > Playback, where you can also show the time beside the bar or give it a bigger handle. A seek bar for video stories is there too. |
