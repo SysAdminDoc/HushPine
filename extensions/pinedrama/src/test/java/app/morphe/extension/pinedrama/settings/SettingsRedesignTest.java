@@ -642,6 +642,12 @@ public class SettingsRedesignTest {
             int end = card.getWidth() - words.getRight();
             assertTrue("the words sit " + start + " px in at one side and " + end + " at the other",
                     start > 0 && Math.abs(start - end) <= 1);
+            // The title's line stops at the same edge, for the languages it fills.
+            View title = card.findViewById(android.R.id.title);
+            android.graphics.Rect line = new android.graphics.Rect(0, 0, title.getWidth(), title.getHeight());
+            ((ViewGroup) card).offsetDescendantRectToMyCoords(title, line);
+            assertTrue("the title ends " + (card.getWidth() - line.right) + " px in and the words " + end,
+                    Math.abs(card.getWidth() - line.right - end) <= 1);
         }
     }
 

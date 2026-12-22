@@ -121,7 +121,12 @@ public final class RiskNoticePreference extends Preference {
         title.setId(android.R.id.title);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        // The card's end padding leaves room for the button's own, so the words keep the rest of it.
+        int rest = SettingsUi.dp(context, SettingsHeader.SIDE_DP - END_PADDING_DP);
+        LinearLayout.LayoutParams titleRoom =
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        titleRoom.setMarginEnd(rest);
+        head.addView(title, titleRoom);
         card.addView(head);
 
         TextView summary = new TextView(context);
@@ -131,8 +136,7 @@ public final class RiskNoticePreference extends Preference {
         LinearLayout.LayoutParams summaryRoom = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         summaryRoom.topMargin = SettingsUi.dp(context, 6);
-        // The card's end padding leaves room for the button's own, so the words keep the rest of it.
-        summaryRoom.setMarginEnd(SettingsUi.dp(context, SettingsHeader.SIDE_DP - END_PADDING_DP));
+        summaryRoom.setMarginEnd(rest);
         card.addView(summary, summaryRoom);
 
         // A text button at the card's end, as tall as a touch target, read out as a button.
