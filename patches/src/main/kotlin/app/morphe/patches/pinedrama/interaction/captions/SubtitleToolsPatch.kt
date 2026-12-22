@@ -47,6 +47,48 @@ internal object ClearTransitionFingerprint : Fingerprint(
 )
 
 /**
+ * Placing a drama's own caption (X.0FjH.LIZJ on 48.3.3), known by the line it logs. Those captions
+ * have a text view class of their own, in the feed and in the episode player, and never go through
+ * the renderer above.
+ */
+internal object DramaCaptionPlaceFingerprint : Fingerprint(
+    strings = listOf("pos parentH=", "CaptionPos"), parameters = listOf(), returnType = "V",
+)
+
+/** What Subtitle tools hooks in the drama caption's view class. */
+internal class DramaCaptionSites<M : Method>(val style: M, val setText: M, val placeIndex: Int, val placeRegister: Int)
+
+/**
+ * The one method that styles the view from a config object, its setText, and the one
+ * setTranslationY that places it, as that call's index and the register its Y is in.
+ */
+internal fun <M : Method> dramaCaptionSites(view: ClassDef, methods: Iterable<M>, place: Method): DramaCaptionSites<M> {
+    if (view.superclass != "Landroid/widget/TextView;") {
+        throw PatchException("$SUBTITLE_TOOLS: ${view.type}, which places a drama's caption, is not a TextView.")
+    }
+    fun Method.callsOnView(name: String) = implementation?.instructions
+        ?.any { it.getReference<MethodReference>()?.name == name } == true
+    val style = methods.filter {
+        it.returnType == "V" && it.parameterTypes.size == 1 && it.parameterTypes[0].startsWith("L") &&
+            it.callsOnView("setTextSize") && it.callsOnView("setMaxLines")
+    }.singleOrNull() ?: throw PatchException("$SUBTITLE_TOOLS: ${view.type} has no single method that styles a drama's caption.")
+    val setText = methods.singleOrNull {
+        it.name == "setText" && it.returnType == "V" && it.parameterTypes.map(Any::toString) ==
+            listOf("Ljava/lang/CharSequence;", "Landroid/widget/TextView\$BufferType;")
+    } ?: throw PatchException("$SUBTITLE_TOOLS: ${view.type} has no setText of its own to hear a drama's lines from.")
+    val call = place.implementation!!.instructions.withIndex().filter { (_, instruction) ->
+        instruction.getReference<MethodReference>()?.let {
+            it.name == "setTranslationY" && it.parameterTypes.map(Any::toString) == listOf("F")
+        } == true
+    }.singleOrNull() ?: throw PatchException("$SUBTITLE_TOOLS: ${view.type} doesn't place a drama's caption with one setTranslationY.")
+    // The hook names the view and the Y in one plain call, so both have to be where this one has them.
+    val self = place.implementation!!.registerCount - 1
+    val register = (call.value as? FiveRegisterInstruction)?.takeIf { it.registerC == self }?.registerD
+        ?: throw PatchException("$SUBTITLE_TOOLS: the drama caption's setTranslationY isn't a plain call on the caption view.")
+    return DramaCaptionSites(style, setText, call.index, register)
+}
+
+/**
  * The renderer's constructor the assem calls: a FrameLayout first and a String last
  * (X.0dCU on 48.2.3).
  */
@@ -149,6 +191,9 @@ val subtitleToolsPatch = bytecodePatch(
         val (layoutIndex, layoutRegister) = captionLayoutSite(render)
         captionReturns(render)
         val clearTransition = ClearTransitionFingerprint.method
+        val dramaPlace = DramaCaptionPlaceFingerprint.method
+        val dramaView = mutableClassDefBy(dramaPlace.definingClass)
+        val drama = dramaCaptionSites(dramaView, dramaView.methods, dramaPlace)
         val extension = mutableClassDefBy("${CAPTIONS_EXTENSION}CaptionTools;")
         val original = extension.methods.singleOrNull { it.name == "rootOf" }
             ?: throw PatchException("$SUBTITLE_TOOLS: the extension has no rootOf to rewrite.")
@@ -163,6 +208,20 @@ val subtitleToolsPatch = bytecodePatch(
             render.addInstructionsAtControlFlowLabel(index,
                 "invoke-static/range { p0 .. p3 }, ${CAPTIONS_EXTENSION}CaptionTools;->onCaption(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V")
         }
+
+        // A drama's captions: over PineDrama's style, before each line, and on the way to its place.
+        drama.style.implementation!!.instructions.withIndex()
+            .filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed()
+            .forEach { index ->
+                drama.style.addInstructionsAtControlFlowLabel(index,
+                    "invoke-static/range { p0 .. p0 }, ${CAPTIONS_EXTENSION}DramaCaption;->onStyle(Landroid/widget/TextView;)V")
+            }
+        drama.setText.addInstruction(0,
+            "invoke-static/range { p0 .. p1 }, ${CAPTIONS_EXTENSION}DramaCaption;->onText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V")
+        dramaPlace.addInstructionsAtControlFlowLabel(drama.placeIndex, """
+            invoke-static { p0, v${drama.placeRegister} }, ${CAPTIONS_EXTENSION}DramaCaption;->place(Landroid/widget/TextView;F)F
+            move-result v${drama.placeRegister}
+        """)
 
         // The video and whether clear display is starting on it, before PineDrama acts on either.
         clearTransition.addInstruction(0,

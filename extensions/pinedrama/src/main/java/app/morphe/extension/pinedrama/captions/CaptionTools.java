@@ -121,6 +121,7 @@ public final class CaptionTools {
             earlyClearId = null;
             takeEarlyLine(id);
             refresh();
+            DramaCaption.onClearChanged();
         });
     }
 
@@ -162,13 +163,20 @@ public final class CaptionTools {
                 if (enabled && !clear && decor != null) noteStrip(decor, true);
                 clear = enabled;
                 refresh();
+                DramaCaption.onClearChanged();
             }
         });
+    }
+
+    /** Whether the video on screen is in clear display. */
+    static boolean isClear() {
+        return clear;
     }
 
     /** Applies the clear-display switch immediately, without waiting for another caption cue. */
     public static void onSettingChanged() {
         Utils.runOnMainThreadNowOrLater(() -> {
+            DramaCaption.onClearChanged();
             if (!Settings.KEEP_CAPTIONS_CLEAR_DISPLAY.get()) {
                 detachOverlay();
                 return;
@@ -268,7 +276,7 @@ public final class CaptionTools {
             if (text.getTextSize() != wanted) text.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, wanted);
             int weight = CaptionStyle.fontWeight();
             if (weight != overlayWeight) {
-                weigh(text, weight);
+                weigh(text, overlayTypeface, weight);
                 overlayWeight = weight;
             }
             int color = CaptionStyle.backgroundColor();
@@ -326,19 +334,19 @@ public final class CaptionTools {
     }
 
     /**
-     * Gives the kept line Caption boldness's weight, built on the font the line started with
-     * (the theme's, which may not be the system one), and PineDrama default puts that font back.
+     * Gives a line Caption boldness's weight, built on the font the line started with ({@code base},
+     * null for the system's), and PineDrama default puts that font back.
      */
-    private static void weigh(TextView text, int weight) {
+    static void weigh(TextView text, Typeface base, int weight) {
         if (weight == 0) {
             // Clearing the variation rebuilds the paint's font from the current one, so it goes
             // first and the starting font itself is what stays.
             if (Build.VERSION.SDK_INT >= 26) text.setFontVariationSettings(null);
-            text.setTypeface(overlayTypeface);
+            text.setTypeface(base);
             return;
         }
-        if (Build.VERSION.SDK_INT >= 28) text.setTypeface(Typeface.create(overlayTypeface, weight, false));
-        else text.setTypeface(overlayTypeface, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
+        if (Build.VERSION.SDK_INT >= 28) text.setTypeface(Typeface.create(base, weight, false));
+        else text.setTypeface(base, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
         if (Build.VERSION.SDK_INT >= 26) text.setFontVariationSettings("'wght' " + weight);
     }
 

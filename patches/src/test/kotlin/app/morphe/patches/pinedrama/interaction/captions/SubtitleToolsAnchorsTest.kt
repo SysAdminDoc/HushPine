@@ -6,6 +6,7 @@ import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.ClassDef
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -60,6 +61,28 @@ class SubtitleToolsAnchorsTest {
             returns.forEach {
                 assertEquals("$version: index $it", Opcode.RETURN_VOID, render.implementation!!.instructions.toList()[it].opcode)
             }
+
+            // A drama's own captions, which have a text view class to themselves.
+            val places = classes.values.flatMap { classDef ->
+                classDef.methods.filter { DramaCaptionPlaceFingerprint.takes(it, classDef) }.map { classDef to it }
+            }
+            assertEquals("$version: where a drama's caption is placed", 1, places.size)
+            val (dramaView, place) = places.single()
+            val drama = dramaCaptionSites(dramaView, dramaView.methods, place)
+            val move = place.implementation!!.instructions.toList()[drama.placeIndex]
+            assertEquals("$version: the place hook sits on setTranslationY",
+                "setTranslationY", move.getReference<MethodReference>()?.name)
+            // The hook reads the view at the style's return, so nothing before it may write over it.
+            val style = drama.style.implementation!!
+            val self = style.registerCount - 2
+            assertTrue("$version: the caption view is still in p0 when its style ends", style.instructions.none {
+                it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == self
+            })
+            assertEquals("$version: only the drama caption class styles itself this way", 1, classes.values.count { classDef ->
+                classDef.superclass == "Landroid/widget/TextView;" && classDef.methods.any { method ->
+                    method.parameterTypes.map(Any::toString) == drama.style.parameterTypes.map(Any::toString) && method.returnType == "V"
+                }
+            })
         }
     }
 
@@ -71,6 +94,9 @@ class SubtitleToolsAnchorsTest {
             "CaptionTools;->onCaption(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V",
             "CaptionStyle;->layout(Landroid/text/Layout;)Landroid/text/Layout;",
             "CaptionTools;->onClear(Ljava/lang/Object;Z)V",
+            "DramaCaption;->onStyle(Landroid/widget/TextView;)V",
+            "DramaCaption;->onText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V",
+            "DramaCaption;->place(Landroid/widget/TextView;F)F",
             "it.name == \"rootOf\"",
             "SettingsStatus;->enableSubtitleTools()V",
         ).forEach { call -> assertTrue("SubtitleToolsPatch.kt names $call", call in source) }
