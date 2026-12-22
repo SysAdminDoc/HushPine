@@ -1029,6 +1029,9 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_FEED_TAB_STRIP = new BooleanSetting("hide_feed_tab_strip", FALSE);
     public static final BooleanSetting HIDE_FEED_SEARCH_BUTTON =
             new BooleanSetting("hide_feed_search_button", FALSE, true);
+    /** Search on Home and Discover for an account PineDrama's server took it away from (#16). */
+    public static final BooleanSetting KEEP_SEARCH_BUTTON =
+            new BooleanSetting("keep_search_button", FALSE, true);
     // Each rewards service getter keeps its first answer until TikTok restarts (#21).
     public static final BooleanSetting HIDE_SEARCH_REWARDS = new BooleanSetting("hide_search_rewards", FALSE, true);
     public static final BooleanSetting HIDE_SEARCH_SUGGESTIONS = new BooleanSetting("hide_search_suggestions", FALSE);

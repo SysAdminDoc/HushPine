@@ -819,6 +819,7 @@ Keep the Favorites tab,Keep the Favorites tab
 Keep the feed on your real SIM,Keep the feed on your real SIM
 Keep the language picked in PineDrama,Keep the language picked in PineDrama
 Keep the screen's refresh rate,Keep the screen's refresh rate
+Keep the search button,Keep the search button
 "Keep the speed you chose for the next video. Off, each new video starts at 1x and a manual choice lasts for that video only.","Keep the speed you chose for the next video. Off, each new video starts at 1x and a manual choice lasts for that video only."
 Keep this string to %1$s characters or fewer,Keep this string to %1$s characters or fewer
 Keep this structured value to %1$s KB or less,Keep this structured value to %1$s KB or less
@@ -1142,6 +1143,7 @@ Pick videos to save from profile grids,Pick videos to save from profile grids
 Picked videos,Picked videos
 Picks the older H.264 video format when PineDrama also offers a newer one (HEVC or ByteVC2). It helps phones that stutter or run hot. Videos without an H.264 version still play.,Picks the older H.264 video format when PineDrama also offers a newer one (HEVC or ByteVC2). It helps phones that stutter or run hot. Videos without an H.264 version still play.
 "Picture: %1$s, %2$s, then %3$s","Picture: %1$s, %2$s, then %3$s"
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.,PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.
 PineDrama can't lock without a phone screen lock,PineDrama can't lock without a phone screen lock
 "PineDrama checks how it was signed and installed. This answers those checks the way the Play Store version would. Try it if follows or likes undo themselves after a refresh. It may not help, since PineDrama has other checks.","PineDrama checks how it was signed and installed. This answers those checks the way the Play Store version would. Try it if follows or likes undo themselves after a refresh. It may not help, since PineDrama has other checks."
 PineDrama closed during these saves,PineDrama closed during these saves

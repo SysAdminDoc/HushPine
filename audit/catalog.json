@@ -6431,6 +6431,67 @@
     "notes": "The automatic check assumes the magnifier's content description is exactly 'Search' in an English UI, and counts only a match in the top bar (y under 200): the 'Search · ...' bar TikTok puts under some videos has a 'Search' icon of its own near the bottom, which failed 47.5.3's first audit with the top magnifier gone. Hide opened-video search (hide_opened_video_search) is a child switch for the search bar under a video opened from search or a profile; it needs a search-opened video and is not covered here."
   },
   {
+    "name": "Keep the search button",
+    "category": "Feed",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/feedtoolbar/KeepSearchButtonPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/featurecontrols/FeatureControls.java"
+    ],
+    "settings": [
+      {
+        "key": "keep_search_button",
+        "default": false,
+        "type": "bool",
+        "row": "Keep the search button",
+        "restart": true
+      }
+    ],
+    "surface": "feed",
+    "checks": [
+      {
+        "id": "hook-present",
+        "what": "The patched dex asks FeatureControls.keepSearchButton, the flag is registered, and Hook status shows PineDrama asked its search switch while it built the feed.",
+        "steps": [
+          {
+            "set": {
+              "keep_search_button": "true"
+            }
+          },
+          {
+            "restart": true
+          },
+          {
+            "open": "feed"
+          },
+          {
+            "wait": 3000
+          },
+          {
+            "apk": "dex-string",
+            "expect": "keepSearchButton"
+          },
+          {
+            "probe": "report",
+            "expect": "registered_switches:[^\\n]*\\bkeepSearchButton\\b"
+          },
+          {
+            "probe": "report",
+            "expect": "in PineDrama"
+          },
+          {
+            "set": {
+              "keep_search_button": "false"
+            }
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "PineDrama's server decides pine_drama_global_search_entrance_enabled per account (default 1). On an account it leaves on, the switch changes nothing on screen, so the visible half needs a test build that answers 0 before the hook. Hide feed search button is a separate gate and still wins on the feed with both on."
+  },
+  {
     "name": "Hide floating promotions",
     "category": "Feed",
     "default": true,

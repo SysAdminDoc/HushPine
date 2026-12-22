@@ -2075,3 +2075,5 @@ Hide the Report button on videos	Ocultar el botón Denunciar en los videos
 Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	Oculta el botón con la bandera que PineDrama pone encima de la foto del creador en algunas regiones. Puedes seguir denunciando un video desde el menú de compartir.
 Hide location labels	Ocultar etiquetas de ubicación
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Oculta las etiquetas de ubicación de los videos. Los videos y tus permisos de ubicación no cambian.
+Keep the search button	Conservar el botón de buscar
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama puede quitar la búsqueda del feed y de Descubrir en algunas cuentas. Activa esto para recuperarla. Aun así, PineDrama puede rechazar las búsquedas.

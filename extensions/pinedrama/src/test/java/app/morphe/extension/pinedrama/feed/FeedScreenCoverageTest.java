@@ -93,7 +93,7 @@ public class FeedScreenCoverageTest {
      * after which its entry says YES, NO or NONE and it comes off this list.
      */
     static final Set<String> WAITING_FOR_A_DEVICE = Set.of(
-            "hide_feed_search_button", "hide_playlist_bar", "hide_event_badge",
+            "hide_feed_search_button", "keep_search_button", "hide_playlist_bar", "hide_event_badge",
             "hide_inserted_cards",
             "caption_text_size", "caption_background", "caption_font_weight",
             "caption_bottom_offset", "caption_landscape_offset",
@@ -155,6 +155,7 @@ public class FeedScreenCoverageTest {
 
         // Whether an opened video shows a search button of its own is the open part.
         put("hide_feed_search_button", YES, UNCHECKED, NONE);
+        put("keep_search_button", YES, UNCHECKED, NONE);
         // Hide video overlays: a slot, a gate and a badge list the cells of both pagers build.
         put("hide_fullscreen_button", YES, YES, NONE);
         put("hide_feed_report_button", YES, YES, NONE);

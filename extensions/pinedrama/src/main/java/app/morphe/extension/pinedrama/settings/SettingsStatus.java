@@ -139,6 +139,7 @@ public class SettingsStatus {
     public static boolean hideFeedSaveButtonEnabled = false;
     public static boolean keepFavoritesTabEnabled = false;
     public static boolean hideFeedSearchButtonEnabled = false;
+    public static boolean keepSearchButtonEnabled = false;
     public static boolean showSeekbarEnabled = false;
     /** Show the progress bar's extras, which a build other than the declared one can leave out
      *  while the bar itself still applies: the time and the bigger handle, the story seek bar and
@@ -539,6 +540,10 @@ public class SettingsStatus {
 
     public static void enableHideFeedSearchButton() {
         hideFeedSearchButtonEnabled = true;
+    }
+
+    public static void enableKeepSearchButton() {
+        keepSearchButtonEnabled = true;
     }
 
     /** Hide inbox items found the group chat banner's update on this build and hooked it. */

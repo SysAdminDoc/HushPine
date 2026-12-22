@@ -2019,3 +2019,5 @@ Hide the Report button on videos,隐藏视频上的举报按钮
 Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.,隐藏 PineDrama 在某些地区放在创作者头像上方的旗帜按钮。你仍然可以从分享菜单举报视频.
 Hide location labels,隐藏位置标签
 Hide place badges on videos. Videos and your location permissions stay unchanged.,隐藏视频上的地点徽章。视频和你的位置权限保持不变.
+Keep the search button,保留搜索按钮
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.,PineDrama 可能会对部分账号移除信息流和“发现”页的搜索。开启后可恢复搜索按钮。PineDrama 仍可能拒绝搜索请求.

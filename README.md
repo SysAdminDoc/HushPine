@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.6.0 contains 112 patches for PineDrama 48.2.3. New in this one: Support for PineDrama 48.2.3, feed gestures, `Clean full screen` and a second tap before a like or follow. It needs Morphe Manager 2.11.0 or newer.
 
-The main branch contains 139 patches for PineDrama 48.3.3: v0.6.0's 112 and 27 new ones that aren't in a release yet.
+The main branch contains 140 patches for PineDrama 48.3.3: v0.6.0's 112 and 28 new ones that aren't in a release yet.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -53,7 +53,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 139 patches.
+There are 140 patches.
 
 | Patch | What it does |
 |---|---|
@@ -132,6 +132,7 @@ There are 139 patches.
 | `Keep pulled sounds` | Plays the sound on videos PineDrama muted for copyright or because of where you live. PineDrama may still say the sound isn't available. Starts off. Turn it on in HushPine settings > Playback. |
 | `Keep recent stickers` | Adds Recently used above Saved in the comment sticker panel, with the last stickers you sent, and keeps it when you close and reopen the app. Works as soon as you patch it in, with no switch. |
 | `Keep the app language` | Lets you keep the language you picked in PineDrama's own settings. When PineDrama starts and decides the phone's language changed, it drops that pick and follows the phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on in HushPine settings > App. |
+| `Keep the search button` | Puts the search button back on the feed and Discover when PineDrama has taken it away from your account. PineDrama may still turn down the searches themselves. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Keep the Favorites tab` | Keeps the Favorites tab and your saved videos on your profile when PineDrama tries out a version of the app that hides them, and makes the collections popup you get by holding the Favorites button dark when PineDrama is. Both are on by default. Turn them off in HushPine settings > App. |
 | `Keep the screen's refresh rate` | Stops PineDrama slowing your screen down to the video's frame rate, so scrolling stays smooth on 90 or 120 Hz phones. Starts off. Turn it on in HushPine settings > App. |
 | `Lift text length limits` | Lets you write longer comments, repost notes and bios than the app normally allows. PineDrama can still refuse a text that's too long. Starts off. Turn it on in HushPine settings > Comments. |

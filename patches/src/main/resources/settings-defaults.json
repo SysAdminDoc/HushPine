@@ -365,6 +365,9 @@
     "Keep the screen's refresh rate": [
       "uncap_refresh_rate"
     ],
+    "Keep the search button": [
+      "keep_search_button"
+    ],
     "Lift text length limits": [
       "lift_length_limits"
     ],
@@ -2013,6 +2016,12 @@
     "keep_pulled_sounds": {
       "field": "KEEP_PULLED_SOUNDS",
       "key": "keep_pulled_sounds",
+      "type": "boolean",
+      "default": false
+    },
+    "keep_search_button": {
+      "field": "KEEP_SEARCH_BUTTON",
+      "key": "keep_search_button",
       "type": "boolean",
       "default": false
     },

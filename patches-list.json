@@ -5383,6 +5383,55 @@
       ]
     },
     {
+      "name": "Keep the search button",
+      "description": "Puts the search button back on the feed and Discover when PineDrama has taken it away from your account. PineDrama may still turn down the searches themselves. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keep_search_button",
+          "title": "Default: keep search button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Lift text length limits",
       "description": "Lets you write longer comments, repost notes and bios than the app normally allows. PineDrama can still refuse a text that's too long. Starts off. Turn it on in HushPine settings > Comments.",
       "category": "Comments",

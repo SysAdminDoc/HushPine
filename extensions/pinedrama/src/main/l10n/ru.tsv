@@ -2210,3 +2210,5 @@ Hide the Report button on videos	Скрывать кнопку «Пожалов�
 Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	Скрывать кнопку-флажок, которую PineDrama показывает над фото автора в некоторых регионах. Пожаловаться на видео по-прежнему можно через меню «Поделиться».
 Hide location labels	Скрывать метки геолокации
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Скрывать значки мест на видео. Видео и разрешения на геолокацию остаются без изменений.
+Keep the search button	Оставить кнопку поиска
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama может убрать поиск из ленты и вкладки Обзор для некоторых аккаунтов. Включите, чтобы вернуть его. Сами запросы PineDrama всё равно может отклонить.

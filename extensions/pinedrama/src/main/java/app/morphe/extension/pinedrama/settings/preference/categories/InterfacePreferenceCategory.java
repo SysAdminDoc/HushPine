@@ -52,6 +52,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.feedTextSizeEnabled
                 || SettingsStatus.blockAuthorEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
+                || SettingsStatus.keepSearchButtonEnabled
                 || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.promotionalBannersEnabled
@@ -300,6 +301,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addAroundTheVideo(Context context) {
         boolean any = SettingsStatus.hideFeedSearchButtonEnabled
+                || SettingsStatus.keepSearchButtonEnabled
                 || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.feedFilterEnabled;
         if (!any) return;
@@ -310,6 +312,14 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the search button on the feed",
                     "Hide the magnifying glass at the top right of the feed. Search in Inbox and suggestions above comments stay unchanged.",
                     Settings.HIDE_FEED_SEARCH_BUTTON
+            ));
+        }
+        if (SettingsStatus.keepSearchButtonEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep the search button",
+                    "PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.",
+                    Settings.KEEP_SEARCH_BUTTON
             ));
         }
         // Hide video overlays brings the controls PineDrama 48.3.3 has a native hook for.

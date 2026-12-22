@@ -38,11 +38,12 @@
 * New `Hide video overlays` lets you hide the Full screen button, place badges and the regional Report button over videos.
 * New `Picture-in-picture` keeps the video playing in a small window when you leave PineDrama.
 * New `Feed text sizes` lets you resize video descriptions, creator names and post dates on the feed.
+* New `Keep the search button` (Feed screen) puts search back on the feed and Discover when PineDrama has taken it away from your account. PineDrama added its own switch for that in a newer version, and it's set per account (#16).
 * HushPine is built against Morphe patcher 2.9.1 now, so it needs Morphe Manager 2.12.0 or newer (morphe-desktop 2.8.0 from a computer). Older Managers won't load it.
 * `Hide the Tako bubble` is now reachable under HushPine settings > Feed filter (its hooks were already in `Feed filter`, while the row sat on a hidden page).
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
-* **Docs:** The README's patch table adds the 27 new patches, and its install steps and supported target name PineDrama 48.3.3 and 139 patches.
+* **Docs:** The README's patch table adds the 28 new patches, and its install steps and supported target name PineDrama 48.3.3 and 140 patches.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The settings screen, the feed filter, the feed filter patch and the Feature Gate Lab are split into smaller files. A settings backup writes its keys in sorted order.

@@ -283,6 +283,9 @@
     "Hide feed search button": [
       "HIDE_FEED_SEARCH_BUTTON"
     ],
+    "Keep the search button": [
+      "KEEP_SEARCH_BUTTON"
+    ],
     "Hide floating promotions": [
       "HIDE_HOMEPAGE_COIN",
       "HIDE_PROFILE_REWARDS_SHORTCUT"

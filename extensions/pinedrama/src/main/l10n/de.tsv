@@ -2078,3 +2078,5 @@ Hide the Report button on videos	Melden-Schaltfläche auf Videos ausblenden
 Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	Blendet die Flaggen-Schaltfläche aus, die PineDrama in manchen Regionen über dem Bild des Creators zeigt. Melden kannst du ein Video weiterhin über das Teilen-Menü.
 Hide location labels	Ortsangaben ausblenden
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Blende Ortsangaben in Videos aus. Videos und deine Standortberechtigungen bleiben unverändert.
+Keep the search button	Suchschaltfläche behalten
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama kann die Suche bei manchen Konten aus dem Feed und aus Entdecken entfernen. Schalte dies ein, um sie zurückzuholen. PineDrama kann die Suchanfragen selbst trotzdem ablehnen.

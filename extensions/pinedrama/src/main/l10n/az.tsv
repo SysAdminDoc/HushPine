@@ -2075,3 +2075,5 @@ Hide the Report button on videos	Videolardakı Şikayət düyməsini gizlədin
 Hide the flag button PineDrama puts above the creator's picture in some regions. You can still report a video from the share menu.	PineDrama-nın bəzi bölgələrdə yaradıcının şəklinin üstünə qoyduğu bayraq düyməsini gizlədin. Videonu yenə də paylaşma menyusundan şikayət edə bilərsiniz.
 Hide location labels	Məkan etiketlərini gizlədin
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Videolardakı məkan nişanlarını gizlədin. Videolar və məkan icazələriniz dəyişmir.
+Keep the search button	Axtarış düyməsini saxlayın
+PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama bəzi hesablarda axtarışı lentdən və Kəşf et bölməsindən götürə bilər. Onu geri qaytarmaq üçün bunu yandırın. PineDrama yenə də axtarışların özünü rədd edə bilər.
