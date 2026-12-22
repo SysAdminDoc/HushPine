@@ -109,6 +109,11 @@ public class SearchMatchTest {
                 keys(german, "default playback speed"));
         assertEquals("a part of it stays in page order", Arrays.asList("use_speed", "speed"),
                 keys(german, "playback speed"));
+        assertEquals("a row that shows the word still comes before a whole name that isn't shown",
+                Arrays.asList("inbox_colors", "inbox"),
+                keys(Arrays.asList(
+                        new Fixture("Posteingang", "", "inbox", "Inbox"),
+                        new Fixture("Inboxfarben", "", "inbox_colors", "Message colors")), "inbox"));
     }
 
     @Test public void anEmptyQueryAndANonMatchFindNothing() {

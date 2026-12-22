@@ -152,6 +152,9 @@ public class SettingsSearchAliasesTest {
         assertEquals("the row about the archive isn't first: " + found, archive, found.get(0));
         assertTrue("arch no longer finds " + englishOnly + " by its English name: " + found,
                 found.contains(englishOnly));
+        // Its English title sits whole inside the one of the switch above it.
+        assertEquals(L10n.t(owner.get(), "Default playback speed").toString(),
+                search(search, "default playback speed").get(0));
     }
 
     /** A tap opens the choices only when nothing else about the row, its English name included, has the query. */
