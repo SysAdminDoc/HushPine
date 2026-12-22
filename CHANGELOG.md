@@ -53,6 +53,7 @@
 * The `?` on a settings row is easier to hit, so a near miss doesn't flip the switch next to it. A greyed-out row now says only what to turn on first, and its `?` still tells you what it does.
 * Restoring a settings file tells you which privacy switches it turned off and where it sends shared links and saves.
 * A setting that needs a restart shows the green `Tap to apply changes` button by itself. A second restart bar used to come up over it.
+* The Clear display settings show a crossed-out eye. They used to have a trash can, and they don't delete anything.
 * Category icons in HushPine's settings aren't cut off at the top and bottom anymore, and the status card lines up with the cards under it.
 * HushPine is built against Morphe patcher 2.9.1 now, so it needs Morphe Manager 2.12.0 or newer (morphe-desktop 2.8.0 from a computer). Older Managers won't load it.
 * `Hide the Tako bubble` is back under HushPine settings > Feed filter.
