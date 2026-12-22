@@ -2335,9 +2335,11 @@ public final class Probe extends Instrumentation {
                         // The caption views sampled every 100 ms on the phone for -e for ms (15000
                         // by default) and reported once, so a short cue isn't lost between two adb
                         // round trips. Counts: cleared (the controls hidden), strip (PineDrama's own
-                        // caption drawn), line (HushPine's kept caption shown with text) and cue
-                        // (HushPine holds a cue for the video on screen). clearedCue is the control:
-                        // a line never seen while cleared means nothing without a cue to show.
+                        // caption drawn), line (HushPine's kept caption shown with text), cue
+                        // (HushPine holds a cue for the video on screen) and drama (a drama's own
+                        // caption view shown with text, which none of the others see). clearedCue is
+                        // the control: a line never seen while cleared means nothing without a cue to
+                        // show, unless clearedDrama says this was a drama.
                         android.app.Activity activity = (android.app.Activity) loader.loadClass(UTILS)
                                 .getMethod("getActivity").invoke(null);
                         if (activity == null) throw new IllegalStateException("no current activity");
@@ -2351,7 +2353,8 @@ public final class Probe extends Instrumentation {
                         int strip = captionId(loader, activity, (String[]) staticField(style, "BACKGROUND_IDS"));
                         int drawn = captionId(loader, activity, (String[]) staticField(style, "TEXT_IDS"));
                         if (strip == 0 || drawn == 0) throw new IllegalStateException("caption ids not on this build");
-                        int[] counts = new int[9];
+                        Class<?> dramas = loader.loadClass("app.morphe.extension.pinedrama.captions.DramaCaption");
+                        int[] counts = new int[11];
                         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
                         long start = android.os.SystemClock.uptimeMillis();
                         main.post(new Runnable() {
@@ -2366,6 +2369,7 @@ public final class Probe extends Instrumentation {
                                             && ((android.view.View) line).isShown() && ((android.view.View) line).getHeight() > 0
                                             && ((android.widget.TextView) line).getText().length() > 0;
                                     boolean cue = captionCue(tools, true).length() > 0;
+                                    boolean drama = dramaCaptionDrawn(dramas);
                                     counts[0]++;
                                     if (cleared) counts[1]++;
                                     if (stripDrawn) counts[2]++;
@@ -2375,6 +2379,8 @@ public final class Probe extends Instrumentation {
                                     if (cleared && lineShown) counts[6]++;
                                     if (cleared && cue) counts[7]++;
                                     if (!cleared && lineShown) counts[8]++;
+                                    if (drama) counts[9]++;
+                                    if (cleared && drama) counts[10]++;
                                 } catch (Exception error) {
                                     Log.e(TAG, "failed captionwatch", error);
                                     return;
@@ -2387,6 +2393,7 @@ public final class Probe extends Instrumentation {
                                         + " strip=" + counts[2] + " line=" + counts[3] + " cue=" + counts[4]
                                         + " clearedStrip=" + counts[5] + " clearedLine=" + counts[6]
                                         + " clearedCue=" + counts[7] + " lineWithControls=" + counts[8]
+                                        + " drama=" + counts[9] + " clearedDrama=" + counts[10]
                                         + (strip == 0 || drawn == 0 ? " ids=missing" : ""));
                             }
                         });
@@ -4544,6 +4551,17 @@ public final class Probe extends Instrumentation {
                 if (!(view instanceof android.view.ViewGroup)) continue;
                 android.view.ViewGroup group = (android.view.ViewGroup) view;
                 for (int i = 0; i < group.getChildCount(); i++) pending.add(group.getChildAt(i));
+            }
+            return false;
+        }
+
+        /** A drama's own caption view on screen with words in it. They're the views DramaCaption styled. */
+        private static boolean dramaCaptionDrawn(Class<?> dramas) throws ReflectiveOperationException {
+            for (Object view : ((java.util.Map<?, ?>) staticField(dramas, "LOOKS")).keySet()) {
+                if (!(view instanceof android.widget.TextView)) continue;
+                android.widget.TextView caption = (android.widget.TextView) view;
+                if (caption.isShown() && caption.getHeight() > 0
+                        && android.text.TextUtils.getTrimmedLength(caption.getText()) > 0) return true;
             }
             return false;
         }

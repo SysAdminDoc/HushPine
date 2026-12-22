@@ -36,7 +36,7 @@ public class PopupSwitchesTest {
     }
 
     public static final class WidgetTask extends Task implements PopupSwitches.WidgetPromptForTests {
-        WidgetTask(String trigger) { super(null, trigger); }
+        WidgetTask(String label, String trigger) { super(label, trigger); }
     }
 
     @Before @After public void emptyList() {
@@ -83,9 +83,42 @@ public class PopupSwitchesTest {
         assertEquals(Collections.emptyList(), PopupLabelCatalog.labels());
     }
 
-    /** PineDrama's own widget offer has no name at all, and the one shared with TikTok has a trigger. */
+    /**
+     * The labels and triggers PineDrama 48.3.3 gives these together. The label alone reads like any
+     * other popup, or is only a number, and the trigger is what says the account has to answer.
+     */
+    @Test public void aHarmlessLabelDoesNotHideWhatRaisedThePopup() {
+        String[][] prompts = {
+                {"91", "account_91_one_click_login_profile"}, {"91", "account_91_one_click_login_inbox"},
+                {"101", "account_101_inbox3p"},
+                {"global_gradient_punish_warning", "pns_compliance_gradient_punish_warning_trigger"},
+                {"store_region_changed_popup", "pns_compliance_store_region_change_trigger"}};
+        for (String[] prompt : prompts) {
+            Settings.POPUP_LABEL_PICKS.save(prompt[0]);
+            assertFalse("dropped " + prompt[0], PopupLabels.shouldDrop(new Task(prompt[0], prompt[1])));
+        }
+        assertEquals(Collections.emptyList(), PopupLabelCatalog.labels());
+    }
+
+    /** A number names nothing: with no trigger beside it there's no telling what the popup asks. */
+    @Test public void aLabelThatIsOnlyANumberIsNeverListed() {
+        for (String trigger : new String[]{"", null}) {
+            Settings.POPUP_LABEL_PICKS.save("91");
+            assertFalse("dropped 91 with the trigger " + trigger, PopupLabels.shouldDrop(new Task("91", trigger)));
+        }
+        assertEquals(Collections.emptyList(), PopupLabelCatalog.labels());
+        // A name no other test uses: each is only put on the list the first time the process sees it.
+        PopupLabels.shouldDrop(new Task("12", "social_bb_archive_reminder_popup"));
+        assertEquals(Collections.singletonList("social_bb_archive_reminder_popup"), PopupLabelCatalog.labels());
+    }
+
+    /**
+     * PineDrama's own widget offer has no name at all, and the one shared with TikTok has a label
+     * and a trigger once the server turns those on.
+     */
     @Test public void bothWidgetOffersAreOneEntry() {
-        WidgetTask own = new WidgetTask(null), shared = new WidgetTask("drama_inner_feed_exit_widget_install_guide");
+        WidgetTask own = new WidgetTask(null, null),
+                shared = new WidgetTask("drama_widget_install_guide", "drama_inner_feed_exit_widget_install_guide");
         assertFalse(PopupLabels.shouldDrop(own));
         assertFalse(PopupLabels.shouldDrop(shared));
         assertEquals(Collections.singletonList(PopupSwitches.WIDGET_PROMPT), PopupLabelCatalog.labels());

@@ -102,9 +102,10 @@ public final class PopupSwitches {
     }
 
     /**
-     * Whether this popup layer task is PineDrama's widget offer, which carries neither a label nor
-     * the id of what raised it. Block popups replaces this body with a check for its two classes,
-     * PineDrama's and the one it shares with TikTok.
+     * Whether this popup layer task is PineDrama's widget offer. PineDrama's own class for it is
+     * queued with no label and no trigger, and the one it shares with TikTok has both or neither,
+     * by a server flag, so the class is what tells. Block popups replaces this body with a check
+     * for the two.
      */
     static boolean isWidgetPrompt(Object task) {
         return task instanceof WidgetPromptForTests;
