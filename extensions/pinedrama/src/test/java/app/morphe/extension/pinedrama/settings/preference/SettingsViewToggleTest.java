@@ -474,6 +474,48 @@ public class SettingsViewToggleTest {
         assertNotNull("the bar came back without its title", read(header, "titleView"));
     }
 
+    /**
+     * A row a search result or a restart comes back to sits under the category chips pinned over
+     * the list's top. It landed behind them, so the row asked for was the one out of sight (S25,
+     * 48.3.3, 2026-12-22).
+     */
+    @Test public void aRowJumpedToSitsUnderThePinnedChips() throws Exception {
+        openHome();
+        String key = Settings.CAPTION_LANGUAGES.key;
+        Object feed = null;
+        Class<?> sections = Class.forName(PineDramaPreferenceFragment.class.getName() + "$Section");
+        for (Object section : sections.getEnumConstants()) {
+            if (section.toString().equals("FEED_FILTER")) feed = section;
+        }
+        assertNotNull("no Feed filters page", feed);
+        Method open = PineDramaPreferenceFragment.class.getDeclaredMethod("openSection", sections, String.class);
+        open.setAccessible(true);
+        open.invoke(page, feed, key);
+        for (int pass = 0; pass < 4; pass++) layoutPage();
+        assertUnderThePinnedChips("a search result", key);
+
+        String marker = page.returnMarker();
+        page = PineDramaPreferenceFragment.home("section:FEED_FILTER#" + key);
+        assertTrue("a restart from here comes back to another row: " + marker, marker.endsWith("#" + key));
+        owner.get().getFragmentManager().beginTransaction().replace(android.R.id.content, page).commit();
+        owner.get().getFragmentManager().executePendingTransactions();
+        for (int pass = 0; pass < 4; pass++) layoutPage();
+        assertUnderThePinnedChips("a restart's row", key);
+    }
+
+    private void assertUnderThePinnedChips(String what, String key) {
+        ViewGroup slot = page.getView().findViewWithTag(PineDramaPreferenceFragment.PINNED_CHIPS_TAG);
+        assertEquals(what + ": the chips aren't pinned, so this proves nothing", 1, slot.getChildCount());
+        int chips = slot.getChildAt(0).getHeight();
+        assertTrue(what + ": the pinned chips have no height", chips > 0);
+        int at = position(keyed(key));
+        View row = list().getChildAt(at - list().getFirstVisiblePosition());
+        assertNotNull(what + " isn't on screen", row);
+        int top = row.getTop() + list().getTop();
+        assertTrue(what + " starts at " + top + ", behind the chips' " + chips, top >= chips);
+        assertTrue(what + " starts at " + top + ", far below the chips' " + chips, top <= chips + dp(48));
+    }
+
     private static Object read(Object owner, String name) throws Exception {
         Field field = owner.getClass().getDeclaredField(name);
         field.setAccessible(true);

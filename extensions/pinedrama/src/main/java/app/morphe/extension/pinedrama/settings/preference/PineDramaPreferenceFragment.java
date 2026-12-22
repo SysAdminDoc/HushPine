@@ -1105,9 +1105,11 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         ListView list = view == null ? null : view.findViewById(android.R.id.list);
         if (list == null || list.getAdapter() == null || list.getFirstVisiblePosition() == 0) return null;
         int first = list.getFirstVisiblePosition();
+        // The rows behind the chips' pinned copy aren't in view either.
+        int covered = chipSlot != null && chipSlot.getChildCount() > 0 ? chipSlot.getChildAt(0).getHeight() : 0;
         for (int index = 0; index < list.getChildCount(); index++) {
             Object item = list.getAdapter().getItem(first + index);
-            if (list.getChildAt(index).getTop() < 0 || !(item instanceof Preference)) continue;
+            if (list.getChildAt(index).getTop() < covered || !(item instanceof Preference)) continue;
             String key = ((Preference) item).getKey();
             if (key != null && !key.isEmpty() && key.indexOf(ROW_MARK) < 0) return key;
         }
@@ -1483,16 +1485,51 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         }
     }
 
-    private static void scrollToPreference(ListView list, String key) {
-        SettingsRowHighlighter.scrollToPreference(list, key);
+    private void scrollToPreference(ListView list, String key) {
+        scrollToPreference(list, key, true);
     }
 
-    private static void scrollToPreference(ListView list, String key, boolean highlight) {
-        SettingsRowHighlighter.scrollToPreference(list, key, highlight);
+    /**
+     * Puts [key]'s row under whatever stays pinned over the list's top. A search result's row is
+     * flashed with some room above it; a restart's return row comes back as it was left.
+     */
+    private void scrollToPreference(ListView list, String key, boolean highlight) {
+        if (list == null) return;
+        SettingsRowHighlighter.scrollToPreference(list, key, rowTop(list, key, highlight), highlight);
     }
 
-    private static void scrollToPreference(ListView list, String key, int top, boolean highlight) {
-        SettingsRowHighlighter.scrollToPreference(list, key, top, highlight);
+    private int rowTop(ListView list, String key, boolean highlight) {
+        return pinnedChipsOver(list, key)
+                + (highlight ? SettingsUi.dp(list.getContext(), SettingsRowHighlighter.ROOM_ABOVE_DP) : 0);
+    }
+
+    /**
+     * How much of the list's top the chips' pinned copy covers once [key]'s row is scrolled there:
+     * its height when the row comes after the page's own chips, and nothing for one above them or
+     * on the main page. A row jumped to used to land right behind the copy (S25, 2026-12-22).
+     */
+    private int pinnedChipsOver(ListView list, String key) {
+        if (openPage == null || chipSlot == null || chipsRow == null || list.getAdapter() == null) return 0;
+        boolean pastChips = false;
+        for (int position = 0; position < list.getAdapter().getCount(); position++) {
+            Object item = list.getAdapter().getItem(position);
+            if (item == chipsRow) {
+                pastChips = true;
+            } else if (item instanceof Preference && key.equals(((Preference) item).getKey())) {
+                return pastChips ? Math.max(0, pinnedChipsHeight(list) - list.getPaddingTop()) : 0;
+            }
+        }
+        return 0;
+    }
+
+    /** The pinned copy's height, measured on a copy of its own while none is up yet. */
+    private int pinnedChipsHeight(ListView list) {
+        View strip = chipSlot.getChildAt(0);
+        if (strip != null && strip.getHeight() > 0) return strip.getHeight();
+        strip = CategoryStrip.build(list.getContext(), chips(list.getContext()), true);
+        strip.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, list.getWidth()), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        return strip.getMeasuredHeight();
     }
 
     static void highlightRow(ListView list, int position) {
@@ -2380,8 +2417,8 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
      * it was showing instead. A row deep in Feed screen opened at the page's top that way. Scroll
      * again after each layout until the row has been laid out on screen; later changes keep it.
      */
-    private static void scrollUntilLaidOut(ListView list, String key) {
-        SettingsRowHighlighter.scrollUntilLaidOut(list, key);
+    private void scrollUntilLaidOut(ListView list, String key) {
+        SettingsRowHighlighter.scrollUntilLaidOut(list, key, () -> rowTop(list, key, true));
     }
 
     /** Search consumes Back; expanded categories never create a navigation history. */
