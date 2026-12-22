@@ -501,6 +501,18 @@ public class SettingsViewToggleTest {
         owner.get().getFragmentManager().executePendingTransactions();
         for (int pass = 0; pass < 4; pass++) layoutPage();
         assertUnderThePinnedChips("a restart's row", key);
+
+        // Scrolled by hand a row can stop right behind the chips, whole but out of sight. A restart
+        // comes back to one that can be seen.
+        list().setSelectionFromTop(position(keyed(key)), dp(8));
+        layoutPage();
+        ViewGroup slot = page.getView().findViewWithTag(PineDramaPreferenceFragment.PINNED_CHIPS_TAG);
+        View behind = list().getChildAt(position(keyed(key)) - list().getFirstVisiblePosition());
+        assertTrue("the row isn't behind the chips, so this proves nothing",
+                behind.getTop() >= 0 && behind.getTop() < slot.getChildAt(0).getHeight());
+        String below = page.returnMarker();
+        assertFalse("a restart comes back to the row behind the chips: " + below, below.endsWith("#" + key));
+        assertTrue("a restart comes back to no row: " + below, below.indexOf('#') > 0);
     }
 
     private void assertUnderThePinnedChips(String what, String key) {
