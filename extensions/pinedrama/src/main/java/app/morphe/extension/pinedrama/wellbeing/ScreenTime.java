@@ -36,8 +36,8 @@ public final class ScreenTime {
      * alone can't start that: after Android closes PineDrama in the background, opening it again
      * brings the episode that was playing straight back, and there's no main activity under it.
      *
-     * <p>Nothing here reads a setting, since the extension's context is set just after this. Only
-     * the main process plays videos, so the others are left as they are.
+     * <p>Nothing here reads a setting. The extension's context is there by now, but PineDrama has
+     * barely started. Only the main process plays videos, so the others are left as they are.
      */
     public static void onApplication(Context context) {
         try {

@@ -141,7 +141,7 @@ public final class PausePlayback {
      * feed twice for one return. Screen time calls this as the application starts, since Android
      * can bring PineDrama back on an episode after closing it, with no main activity to call
      * {@link #install} (S25, 48.3.3, 2026-12-22: the hold was gone and the episode played on).
-     * Reads no setting itself: the extension's context isn't there yet.
+     * Reads no setting itself, since PineDrama has barely started then.
      */
     public static void follow(Application application) {
         try {
