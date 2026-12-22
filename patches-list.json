@@ -5602,6 +5602,64 @@
       ]
     },
     {
+      "name": "Keep unsent messages",
+      "description": "Keeps a message in your chat when the other person unsends it, instead of removing it, and can mark it as unsent. A button removes the kept messages. Messages you unsend yourself are still removed. It needs a copy of PineDrama saved from Google Play, since the APKMirror bundle comes without the chat code it changes. Starts off. Turn it on in HushPine settings > Inbox. TikTok can see this, and it might get your PineDrama account banned.",
+      "category": "Inbox",
+      "use": false,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keep_unsent_messages",
+          "title": "Default: keep unsent messages",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "mark_kept_unsent_messages",
+          "title": "Default: mark kept unsent messages",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Lift text length limits",
       "description": "Lets you write longer comments, repost notes and bios than the app normally allows. PineDrama can still refuse a text that's too long. Starts off. Turn it on in HushPine settings > Comments.",
       "category": "Comments",
@@ -9162,7 +9220,7 @@
     },
     {
       "name": "Subtitle tools",
-      "description": "Lets you make captions bigger or bolder, lift them higher, and change their background. Starts off. Set it up in HushPine settings > Feed screen.",
+      "description": "Lets you make captions bigger or bolder, lift them higher, change their background and keep them on screen in clear display. Starts off. Set it up in HushPine settings > Feed screen.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -9241,6 +9299,24 @@
           "required": false,
           "type": "kotlin.String",
           "default": "default",
+          "values": null
+        },
+        {
+          "key": "keep_captions_clear_display",
+          "title": "Default: keep captions clear display",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "caption_clear_display_offset",
+          "title": "Default: caption clear display offset",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
           "values": null
         }
       ]
