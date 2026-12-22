@@ -491,7 +491,8 @@
       "morphe_language",
       "morphe_show_menu_icons",
       "hide_settings_row",
-      "settings_as_list"
+      "settings_as_list",
+      "settings_category_grid"
     ],
     "Share sheet tools": [
       "hide_share_channels",
@@ -2656,6 +2657,12 @@
     "settings_as_list": {
       "field": "SETTINGS_AS_LIST",
       "key": "settings_as_list",
+      "type": "boolean",
+      "default": false
+    },
+    "settings_category_grid": {
+      "field": "SETTINGS_CATEGORY_GRID",
+      "key": "settings_category_grid",
       "type": "boolean",
       "default": false
     },

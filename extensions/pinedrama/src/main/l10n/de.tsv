@@ -2080,3 +2080,8 @@ Hide location labels	Ortsangaben ausblenden
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Blende Ortsangaben in Videos aus. Videos und deine Standortberechtigungen bleiben unverändert.
 Keep the search button	Suchschaltfläche behalten
 PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama kann die Suche bei manchen Konten aus dem Feed und aus Entdecken entfernen. Schalte dies ein, um sie zurückzuholen. PineDrama kann die Suchanfragen selbst trotzdem ablehnen.
+Show settings by category	Einstellungen nach Kategorie zeigen
+Show categories as rows	Kategorien als Zeilen zeigen
+That file turned off the %1$s switch	Diese Datei hat den Schalter „%1$s“ ausgeschaltet
+That file changed the website in shared links to %1$s	Diese Datei hat die Website in geteilten Links auf %1$s geändert
+That file made the save button send links to %1$s	Durch diese Datei schickt die Speichern-Schaltfläche Links an %1$s

@@ -1491,6 +1491,7 @@ Show a progress bar while a video saves.,Show a progress bar while a video saves
 Show a video preview thumbnail while dragging the progress bar.,Show a video preview thumbnail while dragging the progress bar.
 Show all settings as a list,Show all settings as a list
 Show categories as a grid,Show categories as a grid
+Show categories as rows,Show categories as rows
 Show commenters' handles,Show commenters' handles
 "Show counts as full numbers, like 1,234,567 instead of 1.2M.","Show counts as full numbers, like 1,234,567 instead of 1.2M."
 Show dates on profile grids,Show dates on profile grids
@@ -1513,6 +1514,7 @@ Show only videos with this many likes.,Show only videos with this many likes.
 Show only videos with this many shares.,Show only videos with this many shares.
 Show only videos with this many views.,Show only videos with this many views.
 Show search in LIVE,Show search in LIVE
+Show settings by category,Show settings by category
 Show the Not interested button,Show the Not interested button
 Show the block button on videos,Show the block button on videos
 Show the block sound button,Show the block sound button
@@ -1691,11 +1693,14 @@ That backup was written by a newer HushPine than this one. Nothing was altered.,
 That creator is already in the list,That creator is already in the list
 "That creator pattern could stall the feed, so it wasn't added: %1$s","That creator pattern could stall the feed, so it wasn't added: %1$s"
 "That creator pattern is too long, so it wasn't added: %1$s","That creator pattern is too long, so it wasn't added: %1$s"
+That file changed the website in shared links to %1$s,That file changed the website in shared links to %1$s
 That file is larger than %1$s MB. Choose a smaller font file.,That file is larger than %1$s MB. Choose a smaller font file.
 That file is too large to be a settings backup. Nothing was altered.,That file is too large to be a settings backup. Nothing was altered.
 That file isn't a font Android can use. Choose a .ttf or .otf file.,That file isn't a font Android can use. Choose a .ttf or .otf file.
 "That file isn't a loaded-values export, or it's larger than the Lab accepts","That file isn't a loaded-values export, or it's larger than the Lab accepts"
 "That file isn't readable text, so it may have been damaged in transit. Nothing was altered.","That file isn't readable text, so it may have been damaged in transit. Nothing was altered."
+That file made the save button send links to %1$s,That file made the save button send links to %1$s
+That file turned off the %1$s switch,That file turned off the %1$s switch
 "That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.","That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes."
 That is %1$d minutes today,That is %1$d minutes today
 That is %1$d videos today,That is %1$d videos today

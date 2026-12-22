@@ -39,6 +39,12 @@
 * New `Picture-in-picture` keeps the video playing in a small window when you leave PineDrama.
 * New `Feed text sizes` lets you resize video descriptions, creator names and post dates on the feed.
 * New `Keep the search button` (Feed screen) puts search back on the feed and Discover when PineDrama has taken it away from your account. PineDrama added its own switch for that in a newer version, and it's set per account (#16).
+* HushPine's settings can show their categories as a grid of tiles. `Show categories as a grid` is at the bottom of the main page, and the same spot puts the rows back.
+* 24 more settings have a picture of what they change behind their `?`, from the story and LIVE rings to comment polls and the buttons HushPine adds to a video.
+* The `?` on a settings row is easier to hit, so a near miss doesn't flip the switch next to it. A greyed-out row now says only what to turn on first, and its `?` still tells you what it does.
+* Restoring a settings file tells you which privacy switches it turned off and where it sends shared links and saves.
+* A setting that needs a restart shows the green `Tap to apply changes` button by itself. A second restart bar used to come up over it.
+* Category icons in HushPine's settings aren't cut off at the top and bottom anymore, and the status card lines up with the cards under it.
 * HushPine is built against Morphe patcher 2.9.1 now, so it needs Morphe Manager 2.12.0 or newer (morphe-desktop 2.8.0 from a computer). Older Managers won't load it.
 * `Hide the Tako bubble` is now reachable under HushPine settings > Feed filter (its hooks were already in `Feed filter`, while the row sat on a hidden page).
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.

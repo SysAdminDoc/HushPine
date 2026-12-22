@@ -2077,3 +2077,8 @@ Hide location labels	Ocultar etiquetas de localização
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Oculte etiquetas de localização nos vídeos. Os vídeos e suas permissões de localização não mudam.
 Keep the search button	Manter o botão de busca
 PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	O PineDrama pode tirar a busca do feed e de Descobrir em algumas contas. Ative isto para trazê-la de volta. Mesmo assim, o PineDrama pode recusar as buscas.
+Show settings by category	Mostrar as configurações por categoria
+Show categories as rows	Mostrar as categorias em linhas
+That file turned off the %1$s switch	Esse arquivo desligou a chave “%1$s”
+That file changed the website in shared links to %1$s	Esse arquivo trocou o site nos links compartilhados para %1$s
+That file made the save button send links to %1$s	Com esse arquivo, o botão de salvar manda os links para %1$s

@@ -93,6 +93,23 @@ public final class Sketches {
         toggle("hide_unverified_notices", FeedSketches::hideUnverifiedNotices);
         toggle("hide_check_your_sources", FeedSketches::hideCheckYourSources);
         toggle("automatic_clear_display", FeedSketches::clearDisplay);
+        toggle("hide_story_rings", RowSketches::hideStoryRing);
+        toggle("hide_live_ring", RowSketches::hideLiveRing);
+        toggle("show_exact_counts", RowSketches::exactCounts);
+        toggle("show_author_region", RowSketches::postedFrom);
+        toggle("region_as_flag", RowSketches::countryAsFlag);
+        toggle("show_author_handle", RowSketches::handleForName);
+        toggle("show_engagement_rate", RowSketches::engagementRate);
+        toggle("hide_fullscreen_button", RowSketches::hideFullscreenButton);
+        toggle("hide_feed_report_button", RowSketches::hideReportButton);
+        toggle("hide_location_labels", RowSketches::hideLocation);
+        toggle("hide_share_guide", RowSketches::hideSharePrompt);
+        toggle("hide_tako_ai", RowSketches::hideTakoBubble);
+        toggle("block_author_button", RowSketches::blockButton);
+        toggle("local_hide_button", RowSketches::hideButton);
+        toggle("block_sound_button", RowSketches::blockSoundButton);
+        toggle("not_interested_button", RowSketches::notInterestedButton);
+        toggle("feed_mute_button", RowSketches::muteButton);
         // No Feed tabs or Screen time sketches: HushPine hides both pages, so their rows show nowhere.
         // Playback: the progress bar and how a video fills the screen.
         toggle("auto_advance_hide_panel_action", FeedSketches::hideAutoScroll);
@@ -119,6 +136,11 @@ public final class Sketches {
         toggle("hide_comment_eggs", PageSketches::hideCommentAds);
         toggle("enable_voice_comments", PageSketches::voiceComments);
         toggle("pinedrama_comment_photos", PageSketches::photoComments);
+        toggle("comment_search", RowSketches::commentSearch);
+        toggle("comment_search_folded", RowSketches::foldedCommentSearch);
+        toggle("hide_comment_media", RowSketches::hidePictureComments);
+        toggle("hide_comment_polls", RowSketches::hidePolls);
+        toggle("hide_comment_reply_previews", RowSketches::hideReplyPreviews);
         // Inbox and chats.
         toggle("hide_inbox_new_followers", PageSketches::hideNewFollowers);
         toggle("hide_inbox_activity", PageSketches::hideActivity);
@@ -150,6 +172,8 @@ public final class Sketches {
         toggle("enable_thoughts", PageSketches::turnOnThoughts);
         toggle("profile_background", PageSketches::profileBackground);
         toggle("hide_ai_cast", PageSketches::hideAiCast);
+        toggle("show_follow_status", RowSketches::followStatus);
+        toggle("amoled_dark_mode", RowSketches::amoledDark);
         toggle("hide_launcher_shortcuts", PageSketches::hideLauncherShortcuts);
         toggle("hide_settings_row", PageSketches::hideSettingsRow);
         // Sharing and saving.

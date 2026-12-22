@@ -2021,3 +2021,8 @@ Hide location labels,隐藏位置标签
 Hide place badges on videos. Videos and your location permissions stay unchanged.,隐藏视频上的地点徽章。视频和你的位置权限保持不变.
 Keep the search button,保留搜索按钮
 PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.,PineDrama 可能会对部分账号移除信息流和“发现”页的搜索。开启后可恢复搜索按钮。PineDrama 仍可能拒绝搜索请求.
+Show settings by category,按类别显示设置
+Show categories as rows,按行显示类别
+That file turned off the %1$s switch,该文件关闭了“%1$s”开关
+That file changed the website in shared links to %1$s,该文件将共享链接中的网站改为 %1$s
+That file made the save button send links to %1$s,该文件让保存按钮把链接发送到 %1$s

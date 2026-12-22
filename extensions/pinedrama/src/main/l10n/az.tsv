@@ -2077,3 +2077,8 @@ Hide location labels	Məkan etiketlərini gizlədin
 Hide place badges on videos. Videos and your location permissions stay unchanged.	Videolardakı məkan nişanlarını gizlədin. Videolar və məkan icazələriniz dəyişmir.
 Keep the search button	Axtarış düyməsini saxlayın
 PineDrama can take search off the feed and Discover for some accounts. Turn this on to put it back. PineDrama may still turn down the searches themselves.	PineDrama bəzi hesablarda axtarışı lentdən və Kəşf et bölməsindən götürə bilər. Onu geri qaytarmaq üçün bunu yandırın. PineDrama yenə də axtarışların özünü rədd edə bilər.
+Show settings by category	Ayarları kateqoriyalara görə göstər
+Show categories as rows	Kateqoriyaları sətirlər kimi göstər
+That file turned off the %1$s switch	Həmin fayl «%1$s» açarını söndürdü
+That file changed the website in shared links to %1$s	Həmin fayl paylaşılan linklərdəki saytı %1$s ilə əvəz etdi
+That file made the save button send links to %1$s	Həmin fayldan sonra Saxla düyməsi linkləri %1$s tətbiqinə göndərir
