@@ -201,6 +201,10 @@ public final class FollowStatus {
         return value.equals(wanted);
     }
 
+    /**
+     * The visible text showing {@code value}. The handle sits under the name, so it's looked for from
+     * the bottom up: an account whose name is its handle shows the same text twice.
+     */
     @Nullable
     private static TextView findText(View view, @Nullable String value, boolean handle) {
         if (value == null || value.isEmpty()) return null;
@@ -212,8 +216,9 @@ public final class FollowStatus {
         }
         if (!(view instanceof ViewGroup)) return null;
         ViewGroup group = (ViewGroup) view;
-        for (int index = 0; index < group.getChildCount(); index++) {
-            TextView found = findText(group.getChildAt(index), value, handle);
+        int count = group.getChildCount();
+        for (int index = 0; index < count; index++) {
+            TextView found = findText(group.getChildAt(handle ? count - 1 - index : index), value, handle);
             if (found != null) return found;
         }
         return null;
@@ -259,6 +264,11 @@ public final class FollowStatus {
         if (label == null) {
             if (view != null) view.setVisibility(View.GONE);
             return null;
+        }
+        if (view != null && layout.indexOfChild(view) < layout.indexOfChild(after)) {
+            // An earlier bind anchored it higher up, on a cell that showed no handle.
+            layout.removeView(view);
+            layout.addView(view, layout.indexOfChild(after) + 1);
         }
         if (view == null) {
             view = new TextView(anchor.getContext());

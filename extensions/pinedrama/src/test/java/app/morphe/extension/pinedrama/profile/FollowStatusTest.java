@@ -225,6 +225,34 @@ public class FollowStatusTest {
         assertEquals(3, names.getChildCount());
     }
 
+    @Test public void aNameThatIsAlsoTheHandleGetsItsLabelUnderBoth() {
+        LinearLayout names = column();
+        text(names, "cocoshop");
+        text(names, "cocoshop");
+        FollowStatus.onRelationCell(names, item(user("7", "cocoshop", "cocoshop", 1, 0)));
+        idle();
+        assertEquals(3, names.getChildCount());
+        assertEquals(FollowStatus.LABEL_TAG, names.getChildAt(2).getTag());
+    }
+
+    @Test public void aLabelPlacedUnderTheNameMovesBelowTheHandleOnTheNextBind() {
+        LinearLayout names = column();
+        TextView nickname = text(names, "Jo");
+        TextView handle = text(names, "jo.smith");
+        handle.setVisibility(View.GONE);
+        FollowStatus.onRelationCell(names, item(user("5", "jo.smith", "Jo", 1, 0)));
+        idle();
+        assertEquals(FollowStatus.LABEL_TAG, names.getChildAt(1).getTag());
+
+        nickname.setText("Sam");
+        handle.setText("sam.w");
+        handle.setVisibility(View.VISIBLE);
+        FollowStatus.onRelationCell(names, item(user("6", "sam.w", "Sam", 1, 0)));
+        idle();
+        assertEquals(3, names.getChildCount());
+        assertEquals(FollowStatus.LABEL_TAG, names.getChildAt(2).getTag());
+    }
+
     @Test public void theListItemsAccountIsFoundByItsType() {
         User account = user("5", "jo.smith", "Jo", 1, 0);
         assertSame(account, FollowStatus.userOf(item(account)));
