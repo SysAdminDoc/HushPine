@@ -194,6 +194,32 @@ internal fun MutableMethod.passCampaignToChecklist() {
     )
 }
 
+/**
+ * Where PineDrama queues its "Tap the stars to rate your experience" sheet, whichever of its
+ * three triggers asked: the popup layer takes the task from here without a label, so the
+ * checklist never saw it (S22, 48.3.3). Named by the setting that picks the sheet's layout, which
+ * only this method reads with a parameter.
+ */
+internal object RatingPromptFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    strings = listOf("praise_dialog_opt_type"),
+)
+
+/** Asks the checklist before the rating sheet is built, and builds nothing once it's ticked. */
+internal fun MutableMethod.passRatingPromptToChecklist() {
+    addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $POPUP_SWITCHES->dropRatingPrompt()Z
+            move-result v0
+            if-eqz v0, :morphe_rating_prompt
+            return-void
+        """,
+        ExternalLabel("morphe_rating_prompt", getInstruction(0)),
+    )
+}
+
 @Suppress("unused")
 val blockPopupsPatch = bytecodePatch(
     name = "Block popups",
@@ -217,6 +243,7 @@ val blockPopupsPatch = bytecodePatch(
         for (call in calls.asReversed()) method.hookPopupFilterCall(call)
 
         PopSuiteTriggerFingerprint.method.passCampaignToChecklist()
+        RatingPromptFingerprint.method.passRatingPromptToChecklist()
         SettingsStatusLoadFingerprint.method.addInstruction(0, "invoke-static {}, $SETTINGS_STATUS->enablePopupLabels()V")
 
         windDown.triggers.forEach { trigger ->

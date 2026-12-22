@@ -26,6 +26,9 @@ import app.morphe.extension.pinedrama.settings.Settings;
  * <p>Hushfeed's LIVE bubble switch isn't here: PineDrama 48.2.3 has no LiveBubbleUtil.
  */
 public final class PopupSwitches {
+    /** What the checklist calls PineDrama's "Tap the stars to rate your experience" sheet. */
+    static final String RATING_PROMPT = "Rate your experience";
+
     private static volatile Field nameField;
 
     private PopupSwitches() {
@@ -73,6 +76,22 @@ public final class PopupSwitches {
             invoke.invoke(callback);
         } catch (Throwable failure) {
             Logger.printException(() -> "Block popups: could not report a skipped campaign", failure);
+        }
+    }
+
+    /**
+     * Injection point, first thing where PineDrama queues its rating sheet, whose task carries no
+     * label. Records it for the checklist under {@link #RATING_PROMPT} and answers whether the
+     * reader ticked it, in which case the sheet is never built.
+     */
+    public static boolean dropRatingPrompt() {
+        try {
+            if (!PopupLabels.shouldDrop(RATING_PROMPT, null)) return false;
+            Logger.printDebug(() -> "Block popups: skipped the rating sheet");
+            return true;
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Block popups: could not check the rating sheet", failure);
+            return false;
         }
     }
 
