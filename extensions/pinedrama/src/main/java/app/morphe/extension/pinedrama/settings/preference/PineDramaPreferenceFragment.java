@@ -2425,6 +2425,7 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         budgetTicks.removeCallbacks(budgetTick);
         // The new rows the person has had on screen are no longer new next time.
         NewSettingDots.commit();
+        app.morphe.extension.pinedrama.feed.GridSort.settingsClosed();
         super.onPause();
     }
 

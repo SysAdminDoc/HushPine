@@ -46,7 +46,9 @@
 * A setting that needs a restart shows the green `Tap to apply changes` button by itself. A second restart bar used to come up over it.
 * Category icons in HushPine's settings aren't cut off at the top and bottom anymore, and the status card lines up with the cards under it.
 * HushPine is built against Morphe patcher 2.9.1 now, so it needs Morphe Manager 2.12.0 or newer (morphe-desktop 2.8.0 from a computer). Older Managers won't load it.
-* `Hide the Tako bubble` is now reachable under HushPine settings > Feed filter (its hooks were already in `Feed filter`, while the row sat on a hidden page).
+* `Hide the Tako bubble` is back under HushPine settings > Feed filter.
+* `Stop analytics and tracking` now stops PineDrama's performance and error reports as well. They went out by a route of their own and got past it.
+* Pick another order for a profile's videos and the grid you came from follows it when you go back. It used to keep the old order until you opened the profile again.
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
 * **Docs:** The README's patch table adds the 28 new patches, and its install steps and supported target name PineDrama 48.3.3 and 140 patches.
