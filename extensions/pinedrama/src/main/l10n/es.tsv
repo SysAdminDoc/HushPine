@@ -662,7 +662,7 @@ Never from these countries	Nunca desde estos países
 No	No
 No creator to block on this video	No hay creador para bloquear en este video
 No creator to hide on this video	No hay creador para ocultar en este video
-No creators are hidden yet. Hide one from a video, or add a handle above.	Todavia no hay creadores ocultos. Oculta uno desde un video o agrega un nombre arriba.
+No creators are hidden yet. Hide one from a video, or add a handle above.	Todavía no hay creadores ocultos. Oculta uno desde un video o agrega un nombre arriba.
 No current value	Sin valor actual
 No current value and no active override	No hay ningún valor actual ni una sobrescritura activa
 No delay	Sin retraso
@@ -670,10 +670,10 @@ No gate data is available. Refresh values from the menu to try again.	No hay dat
 No gate reads were recorded. Use a PineDrama feature while recording.	No se registró ninguna lectura de interruptores. Usa una función de PineDrama mientras grabas.
 No gates match this filter.	Ningún interruptor coincide con este filtro.
 No gates match this search and filter.	Ningún interruptor coincide con esta búsqueda y este filtro.
-No hidden creators match this search. Clear the search to see them all.	Ningun creador oculto coincide con esta busqueda. Borra la busqueda para verlos todos.
+No hidden creators match this search. Clear the search to see them all.	Ningún creador oculto coincide con esta búsqueda. Borra la búsqueda para verlos todos.
 No limit	Sin límite
 No matching comments. Try a different word, or clear the search with the X in the box.	No hay comentarios que coincidan. Prueba otra palabra o borra la búsqueda con la X del campo.
-No matching countries. Try a country name or a two-letter code.	No hay paises coincidentes. Prueba un nombre de pais o un codigo de dos letras.
+No matching countries. Try a country name or a two-letter code.	No hay países coincidentes. Prueba un nombre de país o un código de dos letras.
 No matching diagnostics found	No se encontraron diagnósticos que coincidan
 No matching settings	Ningún ajuste coincide
 No preset selected. Choose a preset above.	No hay preset seleccionado. Elige un preset arriba.
@@ -1986,7 +1986,7 @@ In full screen, hides the countdown to the next video and the title over each ne
 Captions	Subtítulos
 Caption text size	Tamaño del texto de los subtítulos
 Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	Usa 0 para el tamaño de PineDrama, o de %1$d a %2$d. Se aplica al siguiente subtítulo.
-PineDrama's size	Tamano de PineDrama
+PineDrama's size	Tamaño de PineDrama
 %1$s point	%1$s punto
 %1$s points	%1$s puntos
 Caption height	Altura de los subtítulos

@@ -145,7 +145,7 @@ Try a different word or clear the search. Switches from patches you didn't tick 
 Unblock	Entblocken
 Add a creator	Creator hinzufügen
 Add hidden creator	Ausgeblendeten Creator hinzufügen
-Added %1$s	%1$s hinzugefuegt
+Added %1$s	%1$s hinzugefügt
 Ads	Anzeigen
 Auto-advance videos	Videos automatisch weiterschalten
 Advanced	Erweitert
@@ -676,15 +676,15 @@ No gates match this search and filter.	Keine Schalter passen zu dieser Suche und
 No hidden creators match this search. Clear the search to see them all.	Keine ausgeblendeten Ersteller passen zu dieser Suche. Suche leeren, um alle zu sehen.
 No limit	Keine Grenze
 No matching comments. Try a different word, or clear the search with the X in the box.	Keine passenden Kommentare. Versuche es mit einem anderen Wort oder lösche die Suche mit dem X im Feld.
-No matching countries. Try a country name or a two-letter code.	Keine passenden Laender. Versuche einen Laendernamen oder einen Zwei-Buchstaben-Code.
+No matching countries. Try a country name or a two-letter code.	Keine passenden Länder. Versuche einen Ländernamen oder einen Zwei-Buchstaben-Code.
 No matching diagnostics found	Keine passenden Diagnosedaten gefunden
 No matching settings	Keine passenden Einstellungen
-No preset selected. Choose a preset above.	Kein Preset ausgewaehlt. Waehle oben ein Preset.
+No preset selected. Choose a preset above.	Kein Preset ausgewählt. Wähle oben ein Preset.
 No recording yet. Start one, use a feature, then return here.	Noch keine Aufzeichnung. Starte eine, nutze eine Funktion und komm dann hierher zurück.
 No seen videos recorded yet.	Noch keine gesehenen Videos aufgezeichnet.
 No sound to block on this video	Bei diesem Video gibt es keinen Sound zum Blockieren
 No suggested accounts to clear	Keine Kontovorschläge zu entfernen
-No video selected. Open a video first.	Kein Video ausgewaehlt. Oeffne zuerst ein Video.
+No video selected. Open a video first.	Kein Video ausgewählt. Öffne zuerst ein Video.
 None of these gates had an override to reset	Keiner dieser Schalter war überschrieben
 None of these gates takes a true or false value	Keiner dieser Schalter nimmt einen true- oder false-Wert
 None recorded	Nichts aufgezeichnet
@@ -1989,7 +1989,7 @@ In full screen, hides the countdown to the next video and the title over each ne
 Captions	Untertitel
 Caption text size	Textgröße der Untertitel
 Use 0 for PineDrama's size, or %1$d to %2$d. Applies to the next caption.	0 für PineDramas Größe, sonst %1$d bis %2$d. Gilt ab dem nächsten Untertitel.
-PineDrama's size	PineDramas Groesse
+PineDrama's size	PineDramas Größe
 %1$s point	%1$s Punkt
 %1$s points	%1$s Punkte
 Caption height	Untertitelhöhe
