@@ -1747,22 +1747,6 @@ Pick all	Tümünü seç
 Picked %1$s. Save, then tap Pick all for more.	%1$s seçildi. Kaydet, sonra Tümünü seç'e yine dokun.
 All loaded items are picked or saved. Scroll for more.	Yüklenenlerin hepsi seçildi ya da kaydedildi. Kaydır.
 
-Record LIVEs you watch	İzlediğin LIVE'ları kaydet
-Record	Kaydet
-Stop	Durdur
-Stop recording this LIVE	Bu LIVE'ın kaydını durdur
-Record this LIVE from now	Bu LIVE'ı şimdiden kaydet
-Saving the recording	Kayıt kaydediliyor
-LIVE recording saved to %1$s	LIVE kaydı %1$s konumuna kaydedildi
-LIVE ended or dropped. Recording saved to %1$s	LIVE bitti veya koptu. Kayıt kaydedildi: %1$s
-Storage almost full. Recording saved to %1$s	Depolama dolmak üzere. Kayıt kaydedildi: %1$s
-Size limit reached. Recording saved to %1$s	Boyut sınırına ulaşıldı. Kaydedildi: %1$s
-PineDrama closed. What was recorded is saved to %1$s	PineDrama kapandı. Kayıt kaydedildi: %1$s
-Recording stopped early. Saved to %1$s	Kayıt erken durdu. Kaydedildi: %1$s
-This LIVE's stream can't be saved	Bu LIVE'ın yayını kaydedilemiyor
-There isn't enough room on the phone to record	Kayıt için telefonda yeterli yer yok
-Nothing was recorded	Hiçbir şey kaydedilmedi
-The recording couldn't be saved. Try again.	Kayıt kaydedilemedi. Tekrar dene.
 Can't retry those photos. Save the post again.	Fotoğraflar denenemez. Gönderiyi tekrar kaydet.
 Show the time zone	Saat dilimini göster
 Puts your time zone after the time to the second, like EDT.	Saniyesine kadar gösterilen saatin ardına saat dilimini ekler, örneğin EDT.
@@ -1835,24 +1819,12 @@ Sorts a profile or Liked grid with pinned videos first. While an order is on, th
 Sort loaded videos on Liked grids	Beğenilenler ızgaralarında yüklenen videoları sırala
 Same as profile grids	Profil ızgaralarıyla aynı
 Sort this grid	Bu ızgarayı sırala
-Recording this LIVE's screen	Bu LIVE'ın ekranı kaydediliyor
-Tap Stop or leave the room to save it.	Kaydetmek için Durdur'a dokunun veya odadan çıkın.
 Allow photo comments	Fotoğraflı yorumlara izin ver
 Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.	Yorum kutusunda galeri sekmesini gösterir, böylece bir yoruma fotoğraf ekleyebilirsin. PineDrama bunu herkes için kapatır ve hesabının fotoğraf paylaşıp paylaşamayacağına yine sunucusu karar verir.
 Lift text length limits	Metin uzunluğu sınırlarını kaldır
 Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.	Yorumlar, repost notları ve biyografin PineDrama uygulamasının durduğu uzunluğu geçebilsin. PineDrama sunucuları uzun bir metni yine de reddedebilir.
-This screen recording has no sound	Bu ekran kaydında ses yok
-Export recording files	Kayıt dosyalarını dışa aktar
-Delete recording files	Kayıt dosyalarını sil
-The publication state of these older recording files is unknown. Export a copy or delete the retained files.	Bu eski kayıt dosyalarının yayımlanma durumu bilinmiyor. Bir kopyasını dışa aktarın veya saklanan dosyaları silin.
-The screen recording did not finish. Its files can be exported but may not play.	Ekran kaydı tamamlanmadı. Dosyalar dışa aktarılabilir, ancak oynatılamayabilir.
-Recording files need recovery	Kayıt dosyalarının kurtarılması gerekiyor
-The recovery record is damaged. Export a copy of the recording files or delete them.	Kurtarma kaydı bozulmuş. Kayıt dosyalarının bir kopyasını dışa aktarın veya dosyaları silin.
-Export may be incomplete. The recordings are kept.	Dışa aktarma eksik olabilir. Kayıtlar saklı.
-Some recording files remain. Try deleting them again.	Bazı kayıt dosyaları kaldı. Tekrar sil.
 
 # context: Explicit recording Retry when the original stop reason was not retained.
-Recovered recording saved to %1$s	Kurtarılan kayıt %1$s konumuna kaydedildi
 
 # context: Settings search switch location action, gesture hint, and missing original row.
 Open setting location	Ayarın konumunu aç
@@ -2013,6 +1985,10 @@ Caption height	Altyazı yüksekliği
 Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Telefon dikken konuşma altyazılarını PineDrama'nın konumunun üstüne kaldırır. PineDrama'nın konumu için 0, en fazla %1$d kullan.
 Caption height in landscape	Yatayda altyazı yüksekliği
 Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Telefon yatayken konuşma altyazılarını PineDrama'nın konumunun üstüne kaldırır. PineDrama'nın konumu için 0, en fazla %1$d kullan.
+Keep captions in Clear display	Temiz ekranda altyazıları koru
+Show the current spoken caption while the other controls are hidden.	Diğer kontroller gizliyken o an konuşulan altyazıyı göster.
+Caption height in Clear display	Temiz ekranda altyazı yüksekliği
+Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.	Temiz ekranda tutulan altyazıyı olağan konumunun üstüne kaldırır. Olağan konum için 0, en fazla %1$d kullan.
 Caption boldness	Altyazı kalınlığı
 Light	İnce
 Normal	Normal

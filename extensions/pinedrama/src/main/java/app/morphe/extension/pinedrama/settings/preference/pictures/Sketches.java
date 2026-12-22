@@ -110,6 +110,7 @@ public final class Sketches {
         toggle("block_sound_button", RowSketches::blockSoundButton);
         toggle("not_interested_button", RowSketches::notInterestedButton);
         toggle("feed_mute_button", RowSketches::muteButton);
+        toggle("keep_captions_clear_display", FeedSketches::keepCaptions);
         // No Feed tabs or Screen time sketches: HushPine hides both pages, so their rows show nowhere.
         // Playback: the progress bar and how a video fills the screen.
         toggle("auto_advance_hide_panel_action", FeedSketches::hideAutoScroll);

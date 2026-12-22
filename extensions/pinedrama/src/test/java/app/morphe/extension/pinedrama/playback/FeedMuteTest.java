@@ -97,7 +97,6 @@ public class FeedMuteTest {
         FeedMute.resetForTests();
         Settings.FEED_MUTED.resetToDefault();
         Settings.FEED_MUTE_BUTTON.resetToDefault();
-        Settings.FOCUS_WAITS_FOR_VIDEO.resetToDefault();
         SettingsStatus.feedMuteEnabled = wasEnabled;
         feed.pause().stop().destroy();
     }
@@ -155,7 +154,6 @@ public class FeedMuteTest {
         assertEquals("FEED MUTE", FeedMute.Report.INSTANCE.title());
         // The button is opt-in: a fresh install draws nothing on the video.
         assertEquals(List.of("Mute feed videos: off", "Mute button on the feed: turned off",
-                "Other apps play until a video starts: off",
                 "Feed players muted since PineDrama started: 0", "Audio focus requests turned down: 0"),
                 FeedMute.Report.INSTANCE.lines());
 
@@ -168,7 +166,6 @@ public class FeedMuteTest {
         assertTrue(FeedMute.holdSessionFocus("helper"));
 
         assertEquals(List.of("Mute feed videos: on", "Mute button on the feed: shown",
-                "Other apps play until a video starts: off",
                 "Feed players muted since PineDrama started: 1", "Audio focus requests turned down: 1"),
                 FeedMute.Report.INSTANCE.lines());
     }
@@ -608,7 +605,6 @@ public class FeedMuteTest {
             assertEquals(List.of("Mute feed videos: on",
                     "HushPine is paused, so the feed plays with its sound",
                     "Mute button on the feed: shown",
-                    "Other apps play until a video starts: off",
                     "Feed players muted since PineDrama started: 0", "Audio focus requests turned down: 0"),
                     FeedMute.Report.INSTANCE.lines());
         } finally {

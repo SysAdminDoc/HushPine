@@ -25,14 +25,14 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Adds pointer halos in unused row space: around the comment heart (Larger comment Like target),
- * and around the control Block from comment puts in the thumbs down's place, grown to 48 x 48 dp
- * where the row has room. Native listeners, layout and semantics stay intact.
+ * Adds a pointer halo in unused row space around the control Block from comment puts in the thumbs
+ * down's place, grown to 48 x 48 dp where the row has room. Native listeners, layout and semantics
+ * stay intact.
  *
  * <p>A view holds one TouchDelegate, so every halo on a host goes through one {@link Host}, which
  * hands each press to the halo it landed in and nowhere else.
  */
-public final class CommentLikeTouchTarget {
+public final class CommentBlockTouchTarget {
     private static final WeakHashMap<View, Boolean> ROWS = new WeakHashMap<>();
     private static final WeakHashMap<View, WeakReference<Binding>> BINDINGS = new WeakHashMap<>();
 
@@ -42,13 +42,13 @@ public final class CommentLikeTouchTarget {
      */
     public static void attachBlockHalo(View button) {
         if (button == null) return;
-        attach(button, binding(button), true);
+        attach(button, binding(button));
     }
 
     /** The control goes back to PineDrama, and its halo with it. */
     public static void detachBlockHalo(View button) {
         Binding binding = button == null ? null : binding(button);
-        if (binding == null || !binding.block) return;
+        if (binding == null) return;
         binding.wanted = false;
         binding.release();
     }
@@ -56,16 +56,15 @@ public final class CommentLikeTouchTarget {
     /** A row boundary prevents a halo from reaching another comment or the sheet's controls. */
     public static void onCellBound(View row) {
         if (row == null) return;
-        if (!Settings.LARGER_COMMENT_LIKE_TARGET.get() && !Settings.BLOCK_FROM_COMMENT.get()
-                && BINDINGS.isEmpty()) return;
+        if (!Settings.BLOCK_FROM_COMMENT.get() && BINDINGS.isEmpty()) return;
         ROWS.put(row, Boolean.TRUE);
         visit(row);
     }
 
-    private static void attach(View view, Binding binding, boolean block) {
+    private static void attach(View view, Binding binding) {
         try {
             if (binding == null) {
-                binding = new Binding(view, block);
+                binding = new Binding(view);
                 BINDINGS.put(view, new WeakReference<>(binding));
                 view.addOnAttachStateChangeListener(binding);
             }
@@ -152,8 +151,7 @@ public final class CommentLikeTouchTarget {
 
     private static final class Binding implements Runnable, View.OnAttachStateChangeListener {
         final View target;
-        final boolean block;
-        final int padding, minimum, slop;
+        final int minimum, slop;
         final Rect original = new Rect();
         final Region area = new Region();
         Host host;
@@ -162,21 +160,15 @@ public final class CommentLikeTouchTarget {
         float downX, downY;
         long downTime;
 
-        Binding(View target, boolean block) {
+        Binding(View target) {
             this.target = target;
-            this.block = block;
             float density = target.getResources().getDisplayMetrics().density;
-            padding = Math.round(12 * density);
             minimum = Math.round(48 * density);
             slop = ViewConfiguration.get(target.getContext()).getScaledTouchSlop();
         }
 
         boolean enabled() {
-            return block ? wanted && Settings.BLOCK_FROM_COMMENT.get() : Settings.LARGER_COMMENT_LIKE_TARGET.get();
-        }
-
-        String family() {
-            return block ? "comment block target" : "comment like target";
+            return wanted && Settings.BLOCK_FROM_COMMENT.get();
         }
 
         @Override public void run() {
@@ -202,13 +194,8 @@ public final class CommentLikeTouchTarget {
                 // Existing delegates may have invisible regions of their own. Leave them alone.
                 if (existing != null && !(existing instanceof Host)) break;
                 if (geometry(candidate)) {
-                    // The heart takes the first ancestor with room. The block control's own row
-                    // of buttons is as tall as it is, so it takes whichever ancestor lets it
-                    // reach furthest toward 48 dp.
-                    if (!block) {
-                        attachTo(candidate);
-                        return;
-                    }
+                    // The control's own row of buttons is as tall as it is, so it takes whichever
+                    // ancestor lets it reach furthest toward 48 dp.
                     Rect bounds = area.getBounds();
                     long reach = (long) bounds.width() * bounds.height();
                     if (reach > bestReach) {
@@ -227,7 +214,7 @@ public final class CommentLikeTouchTarget {
             shared.add(this);
             host = shared;
             if (existing == null) candidate.setTouchDelegate(shared);
-            HookStatus.bound(family(), "blank-space halo attached");
+            HookStatus.bound("comment block target", "blank-space halo attached");
         }
 
         /** Subtract every visible sibling, including nonclickable text, not just other buttons. */
@@ -239,19 +226,15 @@ public final class CommentLikeTouchTarget {
             original.set(0, 0, target.getWidth(), target.getHeight());
             candidate.offsetDescendantRectToMyCoords(target, original);
             Rect expanded = new Rect(original);
-            if (block) {
-                // Only as far as 48 dp across and down, not a fixed ring: the control is wider
-                // than it is tall, and the next row's text sits close below it. What one side
-                // lacks the room for, the other side takes, so a neighbour flush against the
-                // control doesn't leave it short.
-                int[] room = room(candidate);
-                int[] across = split(minimum - original.width(), room[0], room[2]);
-                int[] down = split(minimum - original.height(), room[1], room[3]);
-                expanded.set(original.left - across[0], original.top - down[0],
-                        original.right + across[1], original.bottom + down[1]);
-            } else {
-                expanded.inset(-padding, -padding);
-            }
+            // Only as far as 48 dp across and down, not a fixed ring: the control is wider than it
+            // is tall, and the next row's text sits close below it. What one side lacks the room
+            // for, the other side takes, so a neighbour flush against the control doesn't leave
+            // it short.
+            int[] room = room(candidate);
+            int[] across = split(minimum - original.width(), room[0], room[2]);
+            int[] down = split(minimum - original.height(), room[1], room[3]);
+            expanded.set(original.left - across[0], original.top - down[0],
+                    original.right + across[1], original.bottom + down[1]);
             if (!expanded.intersect(0, 0, candidate.getWidth(), candidate.getHeight())) return false;
             area.set(expanded);
             View current = target;
@@ -389,5 +372,5 @@ public final class CommentLikeTouchTarget {
         @Override public void onViewDetachedFromWindow(View view) { view.removeCallbacks(this); release(); }
     }
 
-    private CommentLikeTouchTarget() { }
+    private CommentBlockTouchTarget() { }
 }

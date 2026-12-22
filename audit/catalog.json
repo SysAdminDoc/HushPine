@@ -2111,8 +2111,7 @@
         "steps": [
           {
             "set": {
-              "comment_sort_controls": "true",
-              "compact_comment_header": "false"
+              "comment_sort_controls": "true"
             }
           },
           {
@@ -10860,12 +10859,6 @@
         "default": true,
         "type": "bool",
         "row": "Keep Clear display across videos"
-      },
-      {
-        "key": "keep_captions_clear_display",
-        "default": false,
-        "type": "bool",
-        "row": "Keep captions in Clear display"
       }
     ],
     "surface": "feed",
@@ -14422,6 +14415,12 @@
         "default": false,
         "type": "bool",
         "row": "Keep captions in Clear display"
+      },
+      {
+        "key": "caption_clear_display_offset",
+        "default": 0,
+        "type": "int",
+        "row": "Caption height in Clear display"
       }
     ],
     "surface": "feed",

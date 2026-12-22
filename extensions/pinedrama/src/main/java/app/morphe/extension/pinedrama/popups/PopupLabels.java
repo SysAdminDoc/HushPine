@@ -186,11 +186,4 @@ public final class PopupLabels {
         if (label == null) return "";
         return label.trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
     }
-
-    /** For tests: forget which labels this process has recorded. */
-    static void forgetSeen() {
-        synchronized (seen) {
-            seen.clear();
-        }
-    }
 }

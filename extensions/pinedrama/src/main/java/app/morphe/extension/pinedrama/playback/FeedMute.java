@@ -529,7 +529,6 @@ public final class FeedMute {
             // The saved choice, like the line above: Pause reads every switch as off, which would
             // report a button the reader never turned off.
             lines.add("Mute button on the feed: " + (Settings.FEED_MUTE_BUTTON.savedValue() ? "shown" : "turned off"));
-            lines.add("Other apps play until a video starts: " + (Settings.FOCUS_WAITS_FOR_VIDEO.savedValue() ? "on" : "off"));
             // One player plays many videos, so this counts players, not videos.
             lines.add("Feed players muted since PineDrama started: " + SILENCED.get());
             lines.add("Audio focus requests turned down: " + FOCUS_HELD.get());

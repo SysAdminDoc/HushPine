@@ -10,6 +10,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patches.pinedrama.interaction.blockauthor.currentVideoPatch
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
 import app.morphe.patches.pinedrama.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.pinedrama.misc.settings.configurableBytecodePatch as bytecodePatch
@@ -36,6 +37,13 @@ private const val SUBTITLE_TOOLS = "Subtitle tools"
 internal object CaptionViewFingerprint : Fingerprint(
     definingClass = "Lcom/ss/android/ugc/aweme/autocaption/refactor/CLACaptionAssemV2;",
     name = "onViewCreated", parameters = listOf("Landroid/view/View;"), returnType = "V",
+)
+
+/** The clear mode component telling a video it is entering or leaving clear display. */
+internal object ClearTransitionFingerprint : Fingerprint(
+    definingClass = "Lcom/ss/android/ugc/feed/platform/panel/clearmode/ClearModePanelComponent;",
+    strings = listOf("triggerImmersiveClearMode   isClean: "),
+    parameters = listOf("Lcom/ss/android/ugc/aweme/feed/model/Aweme;", "Z"), returnType = "V",
 )
 
 /**
@@ -120,11 +128,12 @@ internal fun captionReturns(render: Method): List<Int> {
 @Suppress("unused")
 val subtitleToolsPatch = bytecodePatch(
     name = "Subtitle tools",
-    description = "Lets you make captions bigger or bolder, lift them higher, and change their " +
-        "background. Starts off. Set it up in HushPine settings > Feed screen.",
+    description = "Lets you make captions bigger or bolder, lift them higher, change their " +
+        "background and keep them on screen in clear display. Starts off. Set it up in HushPine " +
+        "settings > Feed screen.",
 ) {
     category("Playback")
-    dependsOn(settingsPatch, sharedExtensionPatch)
+    dependsOn(settingsPatch, sharedExtensionPatch, currentVideoPatch)
     compatibleWith(*AppCompatibilities.pineDrama())
 
     execute {
@@ -139,6 +148,7 @@ val subtitleToolsPatch = bytecodePatch(
         }
         val (layoutIndex, layoutRegister) = captionLayoutSite(render)
         captionReturns(render)
+        val clearTransition = ClearTransitionFingerprint.method
         val extension = mutableClassDefBy("${CAPTIONS_EXTENSION}CaptionTools;")
         val original = extension.methods.singleOrNull { it.name == "rootOf" }
             ?: throw PatchException("$SUBTITLE_TOOLS: the extension has no rootOf to rewrite.")
@@ -153,6 +163,10 @@ val subtitleToolsPatch = bytecodePatch(
             render.addInstructionsAtControlFlowLabel(index,
                 "invoke-static/range { p0 .. p3 }, ${CAPTIONS_EXTENSION}CaptionTools;->onCaption(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V")
         }
+
+        // The video and whether clear display is starting on it, before PineDrama acts on either.
+        clearTransition.addInstruction(0,
+            "invoke-static/range { p1 .. p2 }, ${CAPTIONS_EXTENSION}CaptionTools;->onClear(Ljava/lang/Object;Z)V")
 
         val bridge = original.cloneMutable(additionalRegisters = 1)
         extension.methods.remove(original)

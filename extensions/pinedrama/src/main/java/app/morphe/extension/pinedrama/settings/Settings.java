@@ -805,8 +805,6 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting FEED_MUTED = new BooleanSetting("feed_muted", FALSE, false, false);
     public static final BooleanSetting FEED_MUTE_BUTTON = new BooleanSetting("feed_mute_button", FALSE);
-    /** TikTok's audio focus waits for a video to play, so opening the app or a chat leaves other apps' music alone (#283). */
-    public static final BooleanSetting FOCUS_WAITS_FOR_VIDEO = new BooleanSetting("focus_waits_for_video", FALSE);
     /** Native description and creator name, independently of spoken subtitles. Zero keeps PineDrama's size. */
     public static final IntegerSetting FEED_DESCRIPTION_TEXT_SIZE =
             new IntegerSetting("feed_description_text_size", 0).withRange(0, 48);
@@ -1085,11 +1083,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SHOW_COMMENTER_REGION = new BooleanSetting("show_commenter_region", FALSE);
     /** Each commenter's name in a color of its own, the same for that account every time. Read on each bind. */
     public static final BooleanSetting COLOR_COMMENTER_NAMES = new BooleanSetting("color_commenter_names", FALSE);
-    /** Every video's comments open with its caption at the top. */
-    public static final BooleanSetting COMPACT_COMMENT_HEADER =
-            new BooleanSetting("compact_comment_header", FALSE, true);
-    public static final BooleanSetting LARGER_COMMENT_LIKE_TARGET =
-            new BooleanSetting("larger_comment_like_target", FALSE, true);
     public static final BooleanSetting HIDE_COMMENT_EGGS = new BooleanSetting("hide_comment_eggs", FALSE);
     public static final BooleanSetting COMMENT_SORT_CONTROLS = new BooleanSetting("comment_sort_controls", FALSE);
     public static final BooleanSetting COMMENTS_FULL_HEIGHT = new BooleanSetting("comments_full_height", FALSE);

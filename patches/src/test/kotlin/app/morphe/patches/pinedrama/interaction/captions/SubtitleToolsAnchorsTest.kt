@@ -16,8 +16,8 @@ import java.io.File
 /**
  * Where Subtitle tools meets PineDrama's caption renderer, held to every PineDrama build the
  * bundle declares: the renderer the caption assem builds, the FrameLayout the bridge reads, the
- * one setTextLayout call the layout hook sits on, and returns where this, the id, the state and
- * the line are still in p0 to p3.
+ * one setTextLayout call the layout hook sits on, returns where this, the id, the state and the
+ * line are still in p0 to p3, and the one method that starts and ends clear display on a video.
  */
 class SubtitleToolsAnchorsTest {
     @Test
@@ -34,6 +34,10 @@ class SubtitleToolsAnchorsTest {
                 classDef.methods.filter { CaptionViewFingerprint.takes(it, classDef) }
             }
             assertEquals("$version: the caption assem's onViewCreated", 1, views.size)
+            val transitions = classes.values.flatMap { classDef ->
+                classDef.methods.filter { ClearTransitionFingerprint.takes(it, classDef) }
+            }
+            assertEquals("$version: the clear display transition", 1, transitions.size)
             val constructor = captionRendererConstructor(views.single())
             val renderer = classes[constructor.definingClass]
             assertNotNull("$version: ${constructor.definingClass} is in the dex", renderer)
@@ -60,12 +64,13 @@ class SubtitleToolsAnchorsTest {
     }
 
     @Test
-    fun `the patch hands both hooks, the bridge and its status flag to the extension`() {
+    fun `the patch hands its hooks, the bridge and its status flag to the extension`() {
         val root = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
         val source = File(root, "app/morphe/patches/pinedrama/interaction/captions/SubtitleToolsPatch.kt").readText()
         listOf(
             "CaptionTools;->onCaption(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V",
             "CaptionStyle;->layout(Landroid/text/Layout;)Landroid/text/Layout;",
+            "CaptionTools;->onClear(Ljava/lang/Object;Z)V",
             "it.name == \"rootOf\"",
             "SettingsStatus;->enableSubtitleTools()V",
         ).forEach { call -> assertTrue("SubtitleToolsPatch.kt names $call", call in source) }

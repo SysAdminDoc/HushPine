@@ -19,7 +19,7 @@
 * New `Remove avatar rings` takes the story and LIVE rings off creators' pictures in the feed, so a tap opens their profile.
 * New `Lift text length limits` lets comments, repost notes and bios run longer than the app normally allows.
 * New `Comment tools` hides comments with words or from accounts you pick and adds a search box to a video's comments.
-* New `Subtitle tools` makes captions bigger or bolder and can lift them higher or change the box behind them.
+* New `Subtitle tools` makes captions bigger or bolder and can lift them higher or change the box behind them. `Keep captions in Clear display` leaves the spoken line on screen while everything else is hidden.
 * New `Share sheet tools` can take the sharing apps, PineDrama's actions row, Not interested and the Send to row out of the share sheet.
 * New `Copy bio and IDs`. A long press copies a bio, and the share sheet gets buttons that copy a display name, username, user ID or video ID.
 * New `Show exact counts` shows full numbers like 1,234,567 instead of 1.2M.
@@ -55,6 +55,7 @@
 * **Docs:** The README's patch table adds the 28 new patches, and its install steps and supported target name PineDrama 48.3.3 and 140 patches.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
+* **Tooling:** The LIVE recorder is out of the extension, along with other code no patch could reach on PineDrama.
 * **Tooling:** The settings screen, the feed filter, the feed filter patch and the Feature Gate Lab are split into smaller files. A settings backup writes its keys in sorted order.
 * **Tooling:** The patches use patcher 2.9.0's newer calls, each one declares the PineDrama builds it was checked on, and a warning in the patch tests fails the build.
 * **Tooling:** A GitHub workflow runs the unit tests and Android Lint on each push to main and checks that the generated translation tables and patch defaults are current. Gradle gets a metaspace limit so a plain `./gradlew` run doesn't run out of memory, and the release and retarget scripts find Python through one shared helper.

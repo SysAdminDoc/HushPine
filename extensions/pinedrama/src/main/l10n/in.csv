@@ -1721,22 +1721,6 @@ Picked videos,Video terpilih
 Pick all,Pilih semua
 "Picked %1$s. Save, then tap Pick all for more.","%1$s dipilih. Simpan, lalu ketuk Pilih semua lagi."
 All loaded items are picked or saved. Scroll for more.,Semua dipilih atau disimpan. Gulir untuk lainnya.
-Record LIVEs you watch,Rekam LIVE yang kamu tonton
-Record,Rekam
-Stop,Berhenti
-Stop recording this LIVE,Hentikan perekaman LIVE ini
-Record this LIVE from now,Rekam LIVE ini mulai sekarang
-Saving the recording,Menyimpan rekaman
-LIVE recording saved to %1$s,Rekaman LIVE disimpan di %1$s
-LIVE ended or dropped. Recording saved to %1$s,LIVE berakhir atau terputus. Rekaman disimpan di %1$s
-Storage almost full. Recording saved to %1$s,Penyimpanan hampir penuh. Rekaman disimpan di %1$s
-Size limit reached. Recording saved to %1$s,Batas ukuran tercapai. Rekaman disimpan di %1$s
-PineDrama closed. What was recorded is saved to %1$s,PineDrama ditutup. Rekaman disimpan di %1$s
-Recording stopped early. Saved to %1$s,Rekaman berhenti lebih awal. Disimpan di %1$s
-This LIVE's stream can't be saved,Siaran LIVE ini tidak bisa disimpan
-There isn't enough room on the phone to record,Ruang di ponsel tidak cukup untuk merekam
-Nothing was recorded,Tidak ada yang terekam
-The recording couldn't be saved. Try again.,Rekaman tidak bisa disimpan. Coba lagi.
 Can't retry those photos. Save the post again.,Foto itu tak bisa diulang. Simpan postingan lagi.
 Show the time zone,Tampilkan zona waktu
 "Puts your time zone after the time to the second, like EDT.","Menaruh zona waktumu setelah waktu hingga detik, seperti EDT."
@@ -1808,22 +1792,10 @@ Least liked first,Paling sedikit disukai dulu
 Sort loaded videos on Liked grids,Urutkan video yang dimuat di kisi Disukai
 Same as profile grids,Sama seperti kisi profil
 Sort this grid,Urutkan kisi ini
-Recording this LIVE's screen,Merekam layar LIVE ini
-Tap Stop or leave the room to save it.,Ketuk Berhenti atau keluar dari ruangan untuk menyimpannya.
 Allow photo comments,Izinkan komentar foto
 "Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.","Tampilkan tab galeri di kotak komentar agar kamu bisa menambahkan foto ke komentar. PineDrama mematikannya untuk semua orang, dan servernya tetap menentukan apakah akunmu bisa mempostingnya."
 Lift text length limits,Lepas batas panjang teks
 "Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.","Biarkan komentar, catatan repost, dan bio kamu melewati panjang yang dibatasi aplikasi PineDrama. Server PineDrama tetap bisa menolak teks yang panjang."
-This screen recording has no sound,Rekaman layar ini tidak memiliki suara
-Export recording files,Ekspor berkas rekaman
-Delete recording files,Hapus berkas rekaman
-The publication state of these older recording files is unknown. Export a copy or delete the retained files.,Status publikasi berkas rekaman lama ini tidak diketahui. Ekspor salinan atau hapus berkas yang disimpan.
-The screen recording did not finish. Its files can be exported but may not play.,"Rekaman layar tidak selesai. Berkasnya dapat diekspor, tetapi mungkin tidak dapat diputar."
-Recording files need recovery,File rekaman perlu dipulihkan
-The recovery record is damaged. Export a copy of the recording files or delete them.,Catatan pemulihan rusak. Ekspor salinan file rekaman atau hapus file tersebut.
-Export may be incomplete. The recordings are kept.,Ekspor mungkin tak lengkap. Rekaman tetap disimpan.
-Some recording files remain. Try deleting them again.,Beberapa file rekaman masih tersisa. Coba hapus lagi.
-Recovered recording saved to %1$s,Rekaman yang dipulihkan disimpan ke %1$s
 Open setting location,Buka lokasi setelan
 Expanded,Diperluas
 Collapsed,Diciutkan
@@ -1958,6 +1930,10 @@ Caption height,Tinggi keterangan
 "Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.","Menaikkan teks ucapan di atas posisi PineDrama saat ponsel tegak. Pakai 0 untuk posisi PineDrama, atau hingga %1$d."
 Caption height in landscape,Tinggi keterangan saat mendatar
 "Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.","Menaikkan teks ucapan di atas posisi PineDrama saat ponsel mendatar. Pakai 0 untuk posisi PineDrama, atau hingga %1$d."
+Keep captions in Clear display,Pertahankan keterangan saat tampilan bersih
+Show the current spoken caption while the other controls are hidden.,Tampilkan teks ucapan yang sedang berjalan meski kontrol lain disembunyikan.
+Caption height in Clear display,Tinggi keterangan saat tampilan bersih
+"Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.","Menaikkan keterangan yang dipertahankan saat tampilan bersih di atas posisi biasanya. Pakai 0 untuk posisi biasa, atau hingga %1$d."
 Caption boldness,Ketebalan keterangan
 Light,Tipis
 Normal,Normal

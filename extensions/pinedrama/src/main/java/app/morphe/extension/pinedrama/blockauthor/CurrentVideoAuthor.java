@@ -82,8 +82,6 @@ public final class CurrentVideoAuthor {
      */
     private static final Object SELECTING = new Object();
 
-    /** Runs between the player's lookup and its select, so a test can land a bind there. */
-    private static volatile Runnable betweenLookupAndSelectForTests;
     private static volatile long lastClaimAskedAt = Long.MIN_VALUE / 2;
 
     private CurrentVideoAuthor() {
@@ -149,8 +147,6 @@ public final class CurrentVideoAuthor {
             // the previous creator. The bind that follows finds the id playing and selects it.
             Item found = RECENT.get(awemeId);
             if (found == null) found = SELECTED.get(awemeId);
-            Runnable hook = betweenLookupAndSelectForTests;
-            if (hook != null) hook.run();
             // A video the player names that is not the LIVE on screen means the reader has moved
             // on from it. The LIVE's own id is left alone: a preview can report through the player.
             Item live = liveItem;
@@ -273,12 +269,7 @@ public final class CurrentVideoAuthor {
         return item == null ? null : item.aweme;
     }
 
-    static void setBetweenLookupAndSelectForTests(Runnable hook) {
-        betweenLookupAndSelectForTests = hook;
-    }
-
     static void resetForTests() {
-        betweenLookupAndSelectForTests = null;
         lastClaimAskedAt = Long.MIN_VALUE / 2;
         RECENT.clear();
         SELECTED.clear();

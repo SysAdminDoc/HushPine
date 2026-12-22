@@ -327,6 +327,14 @@ final class FeedSketches {
         hides(p, on, CONTROLS);
     }
 
+    /** Clear display on a talking video, then the same with the spoken line still there. */
+    static void keepCaptions(Phone p, boolean on) {
+        feed(p, USUAL & ~CONTROLS, 0);
+        if (!on) return;
+        p.rect(14, TABS - 27, 70, TABS - 17, 2, p.bar);
+        p.text(19, TABS - 22, 46, p.accent);
+    }
+
     /** A recommendation card between videos, then a video in its place. */
     static void hideInsertedCards(Phone p, boolean on) {
         if (on) {

@@ -1750,22 +1750,6 @@ Pick all	Alle auswählen
 Picked %1$s. Save, then tap Pick all for more.	%1$s gewählt. Speichern, mehr mit „Alle auswählen“.
 All loaded items are picked or saved. Scroll for more.	Alles ist gewählt oder gespeichert. Scroll weiter.
 
-Record LIVEs you watch	LIVEs aufnehmen, die du schaust
-Record	Aufnehmen
-Stop	Stopp
-Stop recording this LIVE	Aufnahme dieses LIVE beenden
-Record this LIVE from now	Dieses LIVE ab jetzt aufnehmen
-Saving the recording	Aufnahme wird gespeichert
-LIVE recording saved to %1$s	LIVE-Aufnahme gespeichert in %1$s
-LIVE ended or dropped. Recording saved to %1$s	LIVE beendet oder getrennt. Gespeichert unter %1$s
-Storage almost full. Recording saved to %1$s	Speicher fast voll. Gespeichert unter %1$s
-Size limit reached. Recording saved to %1$s	Größenlimit erreicht. Gespeichert unter %1$s
-PineDrama closed. What was recorded is saved to %1$s	PineDrama geschlossen. Gespeichert unter %1$s
-Recording stopped early. Saved to %1$s	Aufnahme vorzeitig beendet. Gespeichert unter %1$s
-This LIVE's stream can't be saved	Der Stream dieses LIVE lässt sich nicht speichern
-There isn't enough room on the phone to record	Auf dem Telefon ist nicht genug Platz für die Aufnahme
-Nothing was recorded	Es wurde nichts aufgenommen
-The recording couldn't be saved. Try again.	Aufnahme nicht gespeichert. Versuch es erneut.
 Can't retry those photos. Save the post again.	Fotos nicht erneut möglich. Speichere den Beitrag neu.
 Show the time zone	Zeitzone anzeigen
 Puts your time zone after the time to the second, like EDT.	Setzt deine Zeitzone hinter die sekundengenaue Uhrzeit, etwa MESZ.
@@ -1838,24 +1822,12 @@ Sorts a profile or Liked grid with pinned videos first. While an order is on, th
 Sort loaded videos on Liked grids	Geladene Videos in Rastern mit „Gefällt mir“-Angaben sortieren
 Same as profile grids	Wie Profilraster
 Sort this grid	Dieses Raster sortieren
-Recording this LIVE's screen	Der Bildschirm dieses LIVE wird aufgenommen
-Tap Stop or leave the room to save it.	Tippe auf Stopp oder verlasse den Raum, um die Aufnahme zu speichern.
 Allow photo comments	Fotokommentare erlauben
 Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.	Zeigt den Galerie-Tab im Kommentarfeld, damit du ein Foto an einen Kommentar anhängen kannst. PineDrama schaltet ihn für alle aus, und ob dein Konto eins posten darf, entscheidet weiterhin sein Server.
 Lift text length limits	Längenbegrenzungen für Text aufheben
 Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.	Kommentare, Repost-Notizen und deine Bio dürfen länger werden, als die PineDrama-App sonst erlaubt. Die Server von PineDrama können einen langen Text trotzdem ablehnen.
-This screen recording has no sound	Diese Bildschirmaufnahme hat keinen Ton
-Export recording files	Aufnahmedateien exportieren
-Delete recording files	Aufnahmedateien löschen
-The publication state of these older recording files is unknown. Export a copy or delete the retained files.	Der Veröffentlichungsstatus dieser älteren Aufnahmedateien ist unbekannt. Exportiere eine Kopie oder lösche die aufbewahrten Dateien.
-The screen recording did not finish. Its files can be exported but may not play.	Die Bildschirmaufnahme wurde nicht abgeschlossen. Ihre Dateien können exportiert werden, sind aber möglicherweise nicht abspielbar.
-Recording files need recovery	Aufnahmedateien müssen wiederhergestellt werden
-The recovery record is damaged. Export a copy of the recording files or delete them.	Der Wiederherstellungseintrag ist beschädigt. Exportiere eine Kopie der Aufnahmedateien oder lösche sie.
-Export may be incomplete. The recordings are kept.	Export evtl. unvollständig. Aufnahmen bleiben erhalten.
-Some recording files remain. Try deleting them again.	Aufnahmedateien übrig. Lösche sie erneut.
 
 # context: Explicit recording Retry when the original stop reason was not retained.
-Recovered recording saved to %1$s	Wiederhergestellte Aufnahme in %1$s gespeichert
 
 # context: Settings search switch location action, gesture hint, and missing original row.
 Open setting location	Zur Einstellung springen
@@ -2016,6 +1988,10 @@ Caption height	Untertitelhöhe
 Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Hebt gesprochene Untertitel über PineDramas Stelle, solange das Handy aufrecht ist. 0 für PineDramas Stelle, oder bis zu %1$d.
 Caption height in landscape	Untertitelhöhe im Querformat
 Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Hebt gesprochene Untertitel über PineDramas Stelle, solange das Handy quer liegt. 0 für PineDramas Stelle, oder bis zu %1$d.
+Keep captions in Clear display	Untertitel in der freien Ansicht behalten
+Show the current spoken caption while the other controls are hidden.	Den aktuell gesprochenen Untertitel anzeigen, während die anderen Bedienelemente ausgeblendet sind.
+Caption height in Clear display	Untertitelhöhe in der freien Ansicht
+Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.	Hebt den behaltenen Untertitel in der freien Ansicht über seine übliche Stelle. 0 für die übliche Stelle, oder bis zu %1$d.
 Caption boldness	Schriftstärke der Untertitel
 Light	Leicht
 Normal	Normal

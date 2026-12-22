@@ -177,10 +177,6 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         return !expandable || expanded;
     }
 
-    boolean isAbout() {
-        return menuIcon == Icon.ABOUT;
-    }
-
     /** Use the available list width, including after resizing a split-screen window. */
     private static final class MenuRow extends LinearLayout {
         TextView pageTitle;

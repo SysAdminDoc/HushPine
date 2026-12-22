@@ -1747,22 +1747,6 @@ Pick all	Elegir todos
 Picked %1$s. Save, then tap Pick all for more.	Elegidos %1$s. Guarda y toca Elegir todos para más.
 All loaded items are picked or saved. Scroll for more.	Todo lo cargado está elegido o guardado. Baja para más.
 
-Record LIVEs you watch	Grabar los LIVE que ves
-Record	Grabar
-Stop	Detener
-Stop recording this LIVE	Detener la grabación de este LIVE
-Record this LIVE from now	Grabar este LIVE desde ahora
-Saving the recording	Guardando la grabación
-LIVE recording saved to %1$s	Grabación del LIVE guardada en %1$s
-LIVE ended or dropped. Recording saved to %1$s	El LIVE terminó o se cortó. Grabación guardada en %1$s
-Storage almost full. Recording saved to %1$s	Almacenamiento casi lleno. Grabación guardada en %1$s
-Size limit reached. Recording saved to %1$s	Límite de tamaño alcanzado. Grabación guardada en %1$s
-PineDrama closed. What was recorded is saved to %1$s	PineDrama se cerró. Lo grabado se guardó en %1$s
-Recording stopped early. Saved to %1$s	Grabación detenida antes de tiempo. Guardada en %1$s
-This LIVE's stream can't be saved	La transmisión de este LIVE no se puede guardar
-There isn't enough room on the phone to record	No hay espacio suficiente en el teléfono para grabar
-Nothing was recorded	No se grabó nada
-The recording couldn't be saved. Try again.	No se guardó la grabación. Reintenta.
 Can't retry those photos. Save the post again.	No se reintentan esas fotos. Vuelve a guardar el post.
 Show the time zone	Mostrar la zona horaria
 Puts your time zone after the time to the second, like EDT.	Pone tu zona horaria después de la hora al segundo, como EDT.
@@ -1835,24 +1819,12 @@ Sorts a profile or Liked grid with pinned videos first. While an order is on, th
 Sort loaded videos on Liked grids	Ordenar los vídeos cargados en las cuadrículas de Me gusta
 Same as profile grids	Igual que las cuadrículas de perfil
 Sort this grid	Ordenar esta cuadrícula
-Recording this LIVE's screen	Grabando la pantalla de este LIVE
-Tap Stop or leave the room to save it.	Toca Detener o sal de la sala para guardarlo.
 Allow photo comments	Permitir comentarios con foto
 Show the gallery tab in the comment box, so you can add a photo to a comment. PineDrama turns it off for everyone, and its server still decides whether your account can post one.	Muestra la pestaña de galería en el cuadro de comentarios para que puedas añadir una foto a un comentario. PineDrama la desactiva para todos, y su servidor sigue decidiendo si tu cuenta puede publicarla.
 Lift text length limits	Quitar los límites de longitud del texto
 Let comments, repost notes and your bio run past the length PineDrama's app stops at. PineDrama's servers can still turn down a long text.	Deja que los comentarios, las notas de reposts y tu biografía pasen del largo en el que se detiene la app de PineDrama. Los servidores de PineDrama aún pueden rechazar un texto largo.
-This screen recording has no sound	Esta grabación de pantalla no tiene sonido
-Export recording files	Exportar archivos de grabación
-Delete recording files	Eliminar archivos de grabación
-The publication state of these older recording files is unknown. Export a copy or delete the retained files.	Se desconoce el estado de publicación de estos archivos de grabación antiguos. Exporta una copia o elimina los archivos conservados.
-The screen recording did not finish. Its files can be exported but may not play.	La grabación de pantalla no terminó. Sus archivos se pueden exportar, pero es posible que no se reproduzcan.
-Recording files need recovery	Los archivos de grabación necesitan recuperación
-The recovery record is damaged. Export a copy of the recording files or delete them.	El registro de recuperación está dañado. Exporta una copia de los archivos de grabación o elimínalos.
-Export may be incomplete. The recordings are kept.	Quizá no se exportó todo. Las grabaciones siguen ahí.
-Some recording files remain. Try deleting them again.	Quedan grabaciones. Bórralas de nuevo.
 
 # context: Explicit recording Retry when the original stop reason was not retained.
-Recovered recording saved to %1$s	Grabación recuperada guardada en %1$s
 
 # context: Settings search switch location action, gesture hint, and missing original row.
 Open setting location	Ir a la ubicación del ajuste
@@ -2013,6 +1985,10 @@ Caption height	Altura de los subtítulos
 Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Sube los subtítulos hablados por encima del sitio de PineDrama con el teléfono en vertical. Usa 0 para el sitio de PineDrama, o hasta %1$d.
 Caption height in landscape	Altura de los subtítulos en horizontal
 Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Sube los subtítulos hablados por encima del sitio de PineDrama con el teléfono en horizontal. Usa 0 para el sitio de PineDrama, o hasta %1$d.
+Keep captions in Clear display	Mantener los subtítulos con los controles ocultos
+Show the current spoken caption while the other controls are hidden.	Mostrar el subtítulo que se está diciendo mientras los demás controles están ocultos.
+Caption height in Clear display	Altura de los subtítulos con los controles ocultos
+Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.	Sube el subtítulo que se mantiene con los controles ocultos por encima de su sitio habitual. Usa 0 para el sitio habitual, o hasta %1$d.
 Caption boldness	Grosor de los subtítulos
 Light	Fino
 Normal	Normal
