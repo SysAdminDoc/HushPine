@@ -196,11 +196,19 @@ public class SettingPicturesTest {
         }
     }
 
+    /** What [row]'s sheet says: a switch's own text, with the ban warning under it on a row that carries one. */
+    private static String expectedText(Activity activity, Preference row) {
+        String text = described(row);
+        if (!RowMarks.mightBan(row)) return text;
+        String line = RowMarks.line(activity, row);
+        return text == null ? line : text + "\n" + line;
+    }
+
     /**
      * What [row]'s sheet says under its picture, from the row's own summary: a switch's description
      * without the line saying what to turn on first, a choice's note under its value, or nothing.
      */
-    private static String expectedText(Preference row) {
+    private static String described(Preference row) {
         if (row.getSummary() == null) return null;
         String text = String.valueOf(row.getSummary());
         String waiting = row.isEnabled() ? null : RowMarks.waiting(row);
@@ -243,7 +251,7 @@ public class SettingPicturesTest {
                     Shadows.shadowOf(Looper.getMainLooper()).idle();
                     AlertDialog sheet = ShadowAlertDialog.getLatestAlertDialog();
                     assertNotNull(name + "'s ? opens the sheet", sheet);
-                    assertSheet(sheet, String.valueOf(row.getTitle()), expectedText(row));
+                    assertSheet(sheet, String.valueOf(row.getTitle()), expectedText(activity, row));
                     sheet.dismiss();
                     ShadowAlertDialog.reset();
                     opened.add(key);

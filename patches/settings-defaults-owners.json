@@ -365,6 +365,10 @@
     "Lift text length limits": [
       "LIFT_LENGTH_LIMITS"
     ],
+    "Keep unsent messages": [
+      "KEEP_UNSENT_MESSAGES",
+      "MARK_KEPT_UNSENT_MESSAGES"
+    ],
     "Limit background traffic": [
       "LIMIT_BACKGROUND_TRAFFIC"
     ],

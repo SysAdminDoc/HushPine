@@ -8742,6 +8742,54 @@
     "notes": "highest stays 0.0 until PineDrama asks the window for a rate above zero with the switch on, so a feed where PineDrama never caps reads inconclusive after ten swipes. On the S22 at 2026-10-16 no TikTok window asked for one: `dumpsys window windows` prints preferredRefreshRate only when it's set, and it was nowhere, so TikTok 47.1.4 may only cap some videos or none. The fingerprint check at patch time is what shows the hook is in place. On 47.5.3 (2026-10-23, S22) 'highest-rate-read-on-video-start' read inconclusive the same way: no PineDrama window asked for a rate."
   },
   {
+    "name": "Keep unsent messages",
+    "category": "Inbox",
+    "default": false,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/inbox/KeepUnsentPatch.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/shared/ModuleDex.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/KeepUnsent.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/KeptUnsentStore.java"
+    ],
+    "settings": [
+      {
+        "key": "keep_unsent_messages",
+        "default": false,
+        "type": "bool",
+        "row": "Keep unsent messages"
+      },
+      {
+        "key": "mark_kept_unsent_messages",
+        "default": true,
+        "type": "bool",
+        "row": "Mark kept messages"
+      }
+    ],
+    "surface": "app-start",
+    "checks": [
+      {
+        "id": "registered",
+        "what": "The patch edited PineDrama's chat module and registered its switch. Reads inconclusive on an APK without the module (the APKMirror bundle), where the patch leaves itself out.",
+        "steps": [
+          {
+            "probe": "hasclass",
+            "extras": {
+              "names": "com.ss.android.ugc.aweme.im.sticker.df.panel.ui.favorite.FavStickerPageCell"
+            },
+            "preconditionExpect": "\\bFavStickerPageCell=present\\b"
+          },
+          {
+            "probe": "report",
+            "expect": "registered_switches:[^\\n]*\\bkeepUnsent\\b"
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "The recall, ext update, refresh and converter steps it hooks are in the on-demand module df_im_bootfinish, a ZIP of dex files at lib/<abi>/libdex_df_im_bootfinish.so that only Google Play delivers. The patch puts its edited classes in a new classes.dex in front of the module's own. The natural check takes two accounts that message each other: turn the switch on, have the other account send a message and unsend it, and it stays in the chat with (unsent) after its text, then Clear kept messages turns it into PineDrama's usual notice."
+  },
+  {
     "name": "Lift text length limits",
     "category": "Comments",
     "default": true,

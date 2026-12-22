@@ -160,6 +160,8 @@ public final class Sketches {
         toggle("hide_chat_sticker_banner", PageSketches::hideStickerSuggestions);
         toggle("hide_chat_ai_replies", PageSketches::hideSuggestedReplies);
         toggle("hide_message_streaks", PageSketches::hideMessageStreaks);
+        toggle("keep_unsent_messages", PageSketches::keepUnsent);
+        toggle("mark_kept_unsent_messages", PageSketches::markKeptMessages);
         // Search, profiles and the rest of the app.
         toggle("enable_live_search", PageSketches::liveSearch);
         toggle("hide_search_suggestions", PageSketches::hideSearchSuggestions);

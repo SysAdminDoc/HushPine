@@ -243,6 +243,7 @@ public class SettingsRedesignTest {
         String[][] rows = {
                 {"PRIVACY", Settings.DISABLE_ANALYTICS.key, "Stop analytics and tracking"},
                 {"INTERFACE", Settings.HIDE_CAPTCHA_POPUPS.key, "Hide CAPTCHA popups"},
+                {"INBOX", Settings.KEEP_UNSENT_MESSAGES.key, "Keep unsent messages"},
         };
         try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
             Activity activity = owner.get();
@@ -264,8 +265,15 @@ public class SettingsRedesignTest {
                 android.app.AlertDialog sheet = ShadowAlertDialog.getLatestAlertDialog();
                 assertNotNull(row[2] + "'s ? opened nothing", sheet);
                 String said = String.valueOf(Shadows.shadowOf(sheet).getMessage());
-                assertTrue(row[2] + "'s help sheet: " + said,
-                        said.startsWith(String.valueOf(preference.getSummary())) && said.endsWith("\n" + BAN_LINE));
+                // Keep unsent messages says how many it kept, so its description stays in the row
+                // and the sheet has the line alone, under the picture.
+                String description = String.valueOf(preference.getSummary());
+                TextView line = shown.findViewById(android.R.id.summary);
+                boolean inSight = line != null && String.valueOf(line.getText()).startsWith(description);
+                assertEquals(row[2] + "'s description in the row",
+                        row[1].equals(Settings.KEEP_UNSENT_MESSAGES.key), inSight);
+                assertEquals(row[2] + "'s help sheet",
+                        inSight ? BAN_LINE : description + "\n" + BAN_LINE, said);
                 sheet.dismiss();
                 ShadowAlertDialog.reset();
                 sheets++;
