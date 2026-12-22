@@ -3,10 +3,12 @@ package app.morphe.extension.pinedrama.wellbeing;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.os.Bundle;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
@@ -127,7 +129,66 @@ public class FeedEpisodesTest {
                 Settings.FEED_LOCK.save(true);
                 SessionLockOverlay.sync();
                 assertCovers("the lock stayed behind on the feed", player.get());
+
+                player.recreate();
+                idle();
+                assertCovers("a rotation dropped the lock", player.get());
             }
+        }
+    }
+
+    /**
+     * The lock covers the feed only when it's sure of it, and the budget covers what looks like it.
+     * An episode opened while the Home tab is unknown follows the same split.
+     */
+    @Test public void theFeedLockLeavesAnEpisodeAloneThatMayNotBeFromTheFeed() {
+        try (var main = Robolectric.buildActivity(MainActivity.class).setup().visible()) {
+            openTheFeed(main.get());
+            seedHomeTab(null);
+            assertTrue("the budget no longer takes an unknown tab for the feed",
+                    FeedVisibility.isOnFeed(main.get()));
+            try (var player = open(SeriesInnerFeedActivity.class, main)) {
+                Settings.FEED_LOCK.save(true);
+                assertUncovered("the lock covered an episode it can't place", player.get());
+
+                spendTheBudgetOn("episode-4");
+                SessionLockOverlay.sync();
+                assertCovers("the hold left it alone too", player.get());
+            }
+        }
+    }
+
+    /**
+     * Android closes PineDrama in the background and brings back the episode that was on top, with
+     * no main activity under it. The hold started from the main activity's onCreate alone, so the
+     * episode played on through it (S25, 48.3.3, 2026-12-22).
+     */
+    @Test public void anEpisodeAndroidBringsBackAloneIsHeldToo() {
+        Utils.setActivity(null);
+        ScreenTime.onApplication(RuntimeEnvironment.getApplication());
+        spendTheBudgetOn("episode-5");
+
+        Bundle fromTheFeed = new Bundle();
+        fromTheFeed.putBoolean("hushpine_episode_from_feed", true);
+        try (var player = Robolectric.buildActivity(SeriesInnerFeedActivity.class)
+                .setup(fromTheFeed).visible()) {
+            idle();
+            assertCovers("the episode came back without the hold", player.get());
+            assertTrue("the held episode kept its sound", quietened());
+        }
+    }
+
+    /** One from a profile or search that comes back the same way plays, sound and all. */
+    @Test public void anotherEpisodeAndroidBringsBackAloneKeepsPlaying() {
+        Utils.setActivity(null);
+        ScreenTime.onApplication(RuntimeEnvironment.getApplication());
+        spendTheBudgetOn("episode-6");
+
+        try (var player = Robolectric.buildActivity(SeriesInnerFeedActivity.class)
+                .setup(new Bundle()).visible()) {
+            idle();
+            assertUncovered("an episode from a profile was covered", player.get());
+            assertFalse("an episode from a profile lost its sound", quietened());
         }
     }
 
@@ -148,6 +209,8 @@ public class FeedEpisodesTest {
                 assertNotNull("nothing faded with twenty seconds left", HoldRamp.coverForTests());
                 assertSame(root(player.get()), HoldRamp.coverForTests().getParent());
             }
+            // Nothing asks about the fade again until the next video plays.
+            assertNull("the fade still holds the closed player", HoldRamp.coverForTests());
         }
     }
 
@@ -222,6 +285,10 @@ public class FeedEpisodesTest {
         WeakReference<View> reference =
                 ReflectionHelpers.getStaticField(SessionLockOverlay.class, "overlayReference");
         return reference.get();
+    }
+
+    private static boolean quietened() {
+        return ReflectionHelpers.<Boolean>getStaticField(SessionLockOverlay.class, "quietened");
     }
 
     private static void seedHomeTab(View home) {

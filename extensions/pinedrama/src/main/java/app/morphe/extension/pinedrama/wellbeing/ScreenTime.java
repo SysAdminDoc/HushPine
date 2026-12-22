@@ -5,15 +5,18 @@
 package app.morphe.extension.pinedrama.wellbeing;
 
 import android.app.Activity;
+import android.app.Application;
+import android.content.Context;
 import android.os.Bundle;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.pinedrama.playback.PausePlayback;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
 
 /**
- * Where the Screen time patch reaches the rest of Screen time: the main activity starting, and a
- * video playing.
+ * Where the Screen time patch reaches the rest of Screen time: PineDrama and its main activity
+ * starting, and a video playing.
  */
 public final class ScreenTime {
     /**
@@ -25,6 +28,28 @@ public final class ScreenTime {
     private static volatile long lastClaimAskedAt = Long.MIN_VALUE / 2;
 
     private ScreenTime() {
+    }
+
+    /**
+     * Called from the application's attachBaseContext, before any screen exists. The hold, the
+     * feed lock, the fade and the idle wait all follow PineDrama's screens, and the main activity
+     * alone can't start that: after Android closes PineDrama in the background, opening it again
+     * brings the episode that was playing straight back, and there's no main activity under it.
+     *
+     * <p>Nothing here reads a setting, since the extension's context is set just after this. Only
+     * the main process plays videos, so the others are left as they are.
+     */
+    public static void onApplication(Context context) {
+        try {
+            if (!(context instanceof Application) || !Utils.isMainProcess(context)) return;
+            Application application = (Application) context;
+            // First, so the others find the new screen in front when they're told about it.
+            Utils.followActivities(application);
+            IdleLeave.follow(application);
+            PausePlayback.follow(application);
+        } catch (Throwable failure) {
+            Logger.printInfo(() -> "Screen time could not follow PineDrama's screens: " + failure);
+        }
     }
 
     /**

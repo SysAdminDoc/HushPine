@@ -183,7 +183,7 @@ public final class FeedLock {
      */
     static boolean coversFeedOn(Activity screen) {
         return covers() && inFront(screen)
-                && (FeedEpisodes.carriesOn(screen) || FeedVisibility.onFeedTab(screen));
+                && (FeedEpisodes.certainlyCarriesOn(screen) || FeedVisibility.onFeedTab(screen));
     }
 
     /**

@@ -243,6 +243,15 @@ public final class HoldRamp {
         return cover;
     }
 
+    /**
+     * The screen the cover is on is gone. Nothing asks again until the next video plays, and the
+     * layout listener held the closed screen and its whole view tree until then.
+     */
+    static void onDestroyed(Activity activity) {
+        View cover = coverReference.get();
+        if (cover != null && cover.getContext() == activity) detach();
+    }
+
     private static void detach() {
         LAYOUT.detach();
         View cover = coverReference.get();

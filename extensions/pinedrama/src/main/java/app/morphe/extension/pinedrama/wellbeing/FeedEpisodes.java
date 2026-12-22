@@ -28,8 +28,12 @@ public final class FeedEpisodes {
     static final String PLAYER = "com.ss.android.ugc.aweme.series.innerfeed.activity.SeriesInnerFeedActivity";
     /** Carries the mark over a rotation or a return after Android closed the screen. */
     private static final String FROM_FEED = "hushpine_episode_from_feed";
+    /** The same for an opener that was certainly the feed. */
+    private static final String FROM_FEED_TAB = "hushpine_episode_from_feed_tab";
 
     private static final Set<Activity> FROM_THE_FEED = Collections.newSetFromMap(new WeakHashMap<>());
+    /** The ones among them the feed lock may cover, which asks for more than the budget does. */
+    private static final Set<Activity> FROM_THE_FEED_TAB = Collections.newSetFromMap(new WeakHashMap<>());
 
     private FeedEpisodes() {
     }
@@ -39,22 +43,37 @@ public final class FeedEpisodes {
         try {
             if (!isPlayer(created)) return;
             boolean fromFeed;
+            boolean fromFeedTab;
             if (state != null) {
                 fromFeed = state.getBoolean(FROM_FEED);
+                fromFeedTab = state.getBoolean(FROM_FEED_TAB);
             } else {
                 Activity opener = Utils.getVisibleActivity();
+                boolean main = opener != null && opener == Utils.getActivity();
                 // One series opened from another carries on from wherever the first came from.
-                fromFeed = FROM_THE_FEED.contains(opener)
-                        || opener != null && opener == Utils.getActivity() && FeedVisibility.isOnFeed(opener);
+                fromFeed = FROM_THE_FEED.contains(opener) || main && FeedVisibility.isOnFeed(opener);
+                fromFeedTab = FROM_THE_FEED_TAB.contains(opener) || main && FeedVisibility.onFeedTab(opener);
             }
             if (fromFeed) FROM_THE_FEED.add(created);
+            if (fromFeed && fromFeedTab) FROM_THE_FEED_TAB.add(created);
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not tell where an episode was opened from", failure);
         }
     }
 
     public static void onSaveState(Activity saved, Bundle state) {
-        if (state != null && FROM_THE_FEED.contains(saved)) state.putBoolean(FROM_FEED, true);
+        if (state == null || !FROM_THE_FEED.contains(saved)) return;
+        state.putBoolean(FROM_FEED, true);
+        if (FROM_THE_FEED_TAB.contains(saved)) state.putBoolean(FROM_FEED_TAB, true);
+    }
+
+    /** A closed screen takes the fade drawn on it along, with nothing left holding on to it. */
+    public static void onDestroyed(Activity destroyed) {
+        try {
+            HoldRamp.onDestroyed(destroyed);
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not take the fade off a closed screen", failure);
+        }
     }
 
     /**
@@ -73,6 +92,15 @@ public final class FeedEpisodes {
         return activity != null && FROM_THE_FEED.contains(activity);
     }
 
+    /**
+     * Whether it certainly carries on from the feed, which is what the feed lock asks for. The
+     * budget takes an unknown Home tab, or a video page over the feed, for the feed; the lock never
+     * covers either, so it doesn't cover the episode they open.
+     */
+    static boolean certainlyCarriesOn(Activity activity) {
+        return activity != null && FROM_THE_FEED_TAB.contains(activity);
+    }
+
     /** The screen the feed is on: an episode player carrying it on while in front, else the main one. */
     static Activity feedScreen() {
         Activity front = Utils.getVisibleActivity();
@@ -85,5 +113,6 @@ public final class FeedEpisodes {
 
     static void resetForTests() {
         FROM_THE_FEED.clear();
+        FROM_THE_FEED_TAB.clear();
     }
 }

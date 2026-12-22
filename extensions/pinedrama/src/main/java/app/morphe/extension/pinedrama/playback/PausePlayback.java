@@ -70,6 +70,8 @@ public final class PausePlayback {
     /** A root that takes the catcher off on every pass is left alone after this many tries. */
     static final int MAX_PUTS_BACK = 5;
     private static boolean installed;
+    /** The application whose screens are followed already, so nothing is followed twice. */
+    private static WeakReference<Application> followed = new WeakReference<>(null);
     /** PineDrama's screens that are started, weakly: the app is away once the last one stops. */
     private static final java.util.Set<Activity> STARTED =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
@@ -80,7 +82,7 @@ public final class PausePlayback {
      */
     private static boolean wasAway;
 
-    /** The feed's activity, from install: only its resumes are the feed coming up. */
+    /** The feed's activity, from install: only its resumes are the feed coming up. None before it. */
     private static Class<?> feedClass;
 
     /**
@@ -103,9 +105,8 @@ public final class PausePlayback {
     // ------------------------------------------------------------------ coming back to the app
 
     /**
-     * Called from the main activity's onCreate. Registers once for the whole process: an
-     * activity is created again on a configuration change the host does not swallow, and a
-     * second registration would quieten the feed twice for one return.
+     * Called from the main activity's onCreate, and does its work once for the whole process: an
+     * activity is created again on a configuration change the host does not swallow.
      */
     public static void install(Activity activity) {
         install(activity, null);
@@ -118,20 +119,37 @@ public final class PausePlayback {
      */
     public static void install(Activity activity, Bundle state) {
         try {
-            if (installed || activity == null) return;
-            Application application = activity.getApplication();
-            if (application == null) return;
+            if (activity == null || activity.getApplication() == null) return;
+            follow(activity.getApplication());
+            if (installed) return;
             installed = true;
+            // The feed's first start isn't a return, even when another screen was up before it.
+            wasAway = false;
             feedClass = activity.getClass();
             firstStartPending = state == null && startedFromTheLauncher(activity.getIntent());
             // The page asks for the sound before onActivityResumed puts the catcher up.
             if (firstStartPending && firstVideoWanted()) FeedMute.holdForFirstTap();
             // Called from onCreate, ahead of this activity's own start, which adds it again.
             STARTED.add(activity);
-            // The activity that shows the feed. These callbacks come for every activity in the
-            // process, and a screen of PineDrama's own that covered the feed (messages, a web page,
-            // HushPine's settings) pauses on the way back with the feed's player already stopped.
-            final Class<?> feed = activity.getClass();
+        } catch (Throwable error) {
+            Logger.printException(() -> "Could not get the feed's first start ready", error);
+        }
+    }
+
+    /**
+     * Follows PineDrama's screens, once per application: a second registration would quieten the
+     * feed twice for one return. Screen time calls this as the application starts, since Android
+     * can bring PineDrama back on an episode after closing it, with no main activity to call
+     * {@link #install} (S25, 48.3.3, 2026-12-22: the hold was gone and the episode played on).
+     * Reads no setting itself: the extension's context isn't there yet.
+     */
+    public static void follow(Application application) {
+        try {
+            if (application == null || followed.get() == application) return;
+            followed = new WeakReference<>(application);
+            // These callbacks come for every activity in the process, and a screen of PineDrama's
+            // own that covered the feed (messages, a web page, HushPine's settings) pauses on the
+            // way back with the feed's player already stopped, so the feed's own are told apart.
             application.registerActivityLifecycleCallbacks(
                     new Application.ActivityLifecycleCallbacks() {
                         // Before the activity's own lifecycle observers, where PineDrama's player
@@ -139,11 +157,11 @@ public final class PausePlayback {
                         // older have no such callback: there the observers run before any the
                         // application gets, so Keep paused has nothing true to read and stays out.
                         @Override public void onActivityPrePaused(Activity paused) {
-                            if (paused.getClass() == feed) KeepPaused.onLeaving(paused);
+                            if (paused.getClass() == feedClass) KeepPaused.onLeaving(paused);
                         }
 
                         @Override public void onActivityPreResumed(Activity resumed) {
-                            if (resumed.getClass() == feed) KeepPaused.onReturning();
+                            if (resumed.getClass() == feedClass) KeepPaused.onReturning();
                         }
 
                         @Override public void onActivityResumed(Activity resumed) {
@@ -163,7 +181,7 @@ public final class PausePlayback {
                             // The feed going behind another of PineDrama's screens still lets go of
                             // what it held: kept, it paused whatever played on the screen in
                             // front, an episode opened from the feed.
-                            else if (stopped.getClass() == feed) letGo();
+                            else if (stopped.getClass() == feedClass) letGo();
                         }
 
                         @Override public void onActivityCreated(Activity created, Bundle state) {
@@ -180,6 +198,7 @@ public final class PausePlayback {
                         }
 
                         @Override public void onActivityDestroyed(Activity destroyed) {
+                            FeedEpisodes.onDestroyed(destroyed);
                         }
                     });
         } catch (Throwable error) {

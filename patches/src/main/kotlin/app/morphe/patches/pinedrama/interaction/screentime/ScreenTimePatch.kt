@@ -16,7 +16,9 @@ import app.morphe.patches.pinedrama.interaction.blockauthor.resolveNativePlaybac
 import app.morphe.patches.pinedrama.interaction.blockauthor.sessionPlaybackBridgePatch
 import app.morphe.patches.pinedrama.interaction.feedmute.feedFocusPatch
 import app.morphe.patches.pinedrama.interaction.resume.FeedPlayCompletedFingerprint
+import app.morphe.patches.pinedrama.misc.extension.HostApplicationAttachBaseContextFingerprint
 import app.morphe.patches.pinedrama.misc.extension.MainActivityOnCreateFingerprint
+import app.morphe.patches.pinedrama.misc.extension.afterHostAttach
 import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
 import app.morphe.patches.pinedrama.misc.navigation.MainNewIntentFingerprint
 import app.morphe.patches.pinedrama.misc.settings.SettingsStatusLoadFingerprint
@@ -79,10 +81,18 @@ val screenTimePatch = bytecodePatch(
         val reminder = DailyScreenTimeReminderFingerprint.method
         val reminderAt = reminder.reminderAttachedAt()
             ?: throw PatchException("$PATCH_NAME: the daily reminder's onViewCreated has no super call.")
+        val attach = HostApplicationAttachBaseContextFingerprint.method
+        val attachedAt = attach.afterHostAttach(PATCH_NAME)
         val nativeResume = resolveNativePlayback().let { mutableClassDefBy(it.implementation).methods.implementationResume(it) }
 
-        // The main activity starting: the pause switches follow the app from here, and a link it
-        // was opened with may play its video through a locked feed.
+        // PineDrama starting: its screens are followed from here. After Android closes PineDrama in
+        // the background, an episode comes back without the main activity under it.
+        attach.addInstruction(
+            attachedAt,
+            "invoke-static/range { p0 .. p0 }, $WELLBEING/ScreenTime;->onApplication(Landroid/content/Context;)V",
+        )
+        // The main activity starting: the feed's first start is told apart here, and a link it was
+        // opened with may play its video through a locked feed.
         MainActivityOnCreateFingerprint.method.addInstruction(
             0,
             "invoke-static/range { p0 .. p1 }, " +

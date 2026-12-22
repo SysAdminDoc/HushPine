@@ -7,7 +7,9 @@ package app.morphe.patches.pinedrama.interaction.screentime
 import app.morphe.Fixtures
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.pinedrama.interaction.blockauthor.PlayerPlayFingerprint
+import app.morphe.patches.pinedrama.misc.extension.HostApplicationAttachBaseContextFingerprint
 import app.morphe.patches.pinedrama.misc.extension.MainActivityOnCreateFingerprint
+import app.morphe.patches.pinedrama.misc.extension.afterHostAttach
 import app.morphe.takes
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
@@ -21,10 +23,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Screen time's own hooks on each declared build: the main activity's start, the daily reminder
- * once it's attached, the feed pager's touches and the play a paused video is asked about first.
- * The link into the running app, the end of a video and the player's own resume are held by
- * FeedLockAnchorsTest, FinishLastVideoAnchorsTest and AppLockAnchorsTest.
+ * Screen time's own hooks on each declared build: PineDrama's own start and its main activity's, the
+ * daily reminder once it's attached, the feed pager's touches and the play a paused video is asked
+ * about first. The link into the running app, the end of a video and the player's own resume are
+ * held by FeedLockAnchorsTest, FinishLastVideoAnchorsTest and AppLockAnchorsTest.
  */
 class ScreenTimeAnchorsTest {
     @Test
@@ -33,6 +35,7 @@ class ScreenTimeAnchorsTest {
             val version = Fixtures.versionOf(apk)
             val reminders = mutableListOf<Method>()
             val starts = mutableListOf<Method>()
+            val attaches = mutableListOf<Method>()
             val plays = mutableListOf<Method>()
             var pager: ClassDef? = null
             val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
@@ -43,12 +46,21 @@ class ScreenTimeAnchorsTest {
                         if (method.implementation == null) continue
                         if (DailyScreenTimeReminderFingerprint.takes(method, classDef)) reminders += method
                         if (MainActivityOnCreateFingerprint.takes(method, classDef)) starts += method
+                        if (HostApplicationAttachBaseContextFingerprint.takes(method, classDef)) attaches += method
                         if (PlayerPlayFingerprint.takes(method, classDef)) plays += method
                     }
                 }
             }
 
             assertEquals("$version: main activity onCreate", 1, starts.size)
+            // PineDrama's own start, where its screens are followed from. AppLockAnchorsTest holds
+            // that p0 is the application there and that nothing is split from its result.
+            assertEquals("$version: host application attachBaseContext", 1, attaches.size)
+            val attach = attaches.single()
+            val attached = attach.afterHostAttach("Screen time")
+            val before = attach.implementation!!.instructions.toList()[attached - 1]
+            assertEquals("$version: the start isn't right after the framework call", "attachBaseContext",
+                before.getReference<MethodReference>()?.name)
             assertEquals("$version: daily reminders", 1, reminders.size)
             val at = reminders.single().reminderAttachedAt()
             assertNotNull("$version: the reminder's onViewCreated has no super call", at)

@@ -242,6 +242,14 @@ public final class SessionLockOverlay {
             }
             Activity activity = FeedEpisodes.feedScreen();
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+                // No feed at all behind the screen in front: Android closed PineDrama and brought
+                // back a video from a profile or search alone. It isn't covered, so it keeps its
+                // sound.
+                Activity front = Utils.getVisibleActivity();
+                if (front != null && front != activity) {
+                    releaseQuiet();
+                    return;
+                }
                 // Mid teardown, so there is nothing to attach to yet. The hold is still on and
                 // the player may still be running, so the sound is still worth asking for.
                 requestQuiet();

@@ -81,14 +81,18 @@ public final class IdleLeave {
         return Math.max(0, Settings.IDLE_LEAVE_MINUTES.get()) * 60_000L;
     }
 
-    /**
-     * Called on each start of the main activity, with the extension's context set. Follows every
-     * PineDrama screen from here on, since a video opened from a profile or search plays in an
-     * activity of its own. Touches no window: views wait for the first resume.
-     */
+    /** Called on each start of the main activity, for a build whose application start was missed. */
     public static void onMainActivityCreate(Activity activity) {
+        follow(activity == null ? null : activity.getApplication());
+    }
+
+    /**
+     * Follows every PineDrama screen from here on, once per application, since a video opened from
+     * a profile or search plays in an activity of its own. Touches no window and reads no setting:
+     * both wait for the first resume.
+     */
+    static void follow(Application application) {
         try {
-            Application application = activity == null ? null : activity.getApplication();
             if (application == null || followed.get() == application) return;
             followed = new WeakReference<>(application);
             application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
