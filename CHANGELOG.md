@@ -73,7 +73,7 @@
 * **Tooling:** Builds with the Morphe patches plugin 2.3.1, which makes its tasks work with Gradle's configuration cache. It brings the same Android Gradle plugin and Kotlin as 2.3.0.
 * **Tooling:** The release step says the Morphe Manager floor once in the README's release line. v0.6.0's summary already ended with it, and the tool added it again.
 * **Tooling:** The Feature Gate Lab's preset preview test waits for the Lab's own catalog load before it swaps in its test catalog. On a busy machine that load could land between the test's two previews, and the second one only said "Still reading".
-* **Tooling:** The checks on GitHub get as far as the tests now. The Gradle wrapper had no executable bit, so every run stopped before it built anything.
+* **Tooling:** The checks on GitHub get as far as the tests now. The Gradle wrapper had no executable bit, so every run stopped before it built anything. Three build files that only a fresh Linux machine downloads had no checksum on record either.
 
 ## 0.6.0 (2026-12-12)
 
