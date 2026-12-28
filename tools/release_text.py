@@ -375,9 +375,14 @@ def index(args) -> None:
     swap(edits, readme, r"^HushPine v\d+\.\d+\.\d+ contains \d+ patches for PineDrama .*$",
          f"HushPine v{args.version} contains {count} patches for PineDrama {spoken(targets)}. New in this one: "
          f"{readme_summary} It needs Morphe Manager {manager} or newer.")
-    swap(edits, readme, r"^The main branch contains \d+ patches, .*$",
+    # Between releases the line also says which build main targets ("145 patches for PineDrama 48.3.4: ...").
+    swap(edits, readme, r"^The main branch contains \d+ patches\b.*$",
          f"The main branch contains {count} patches, the same set as v{args.version}.")
     swap(edits, readme, r"shows all \d+ HushPine patches", f"shows all {count} HushPine patches")
+    # Step 4 describes the release too, and Manager's Simple mode takes the patches marked "use".
+    default = sum(1 for patch in catalog_patches() if patch.get("use"))
+    swap(edits, readme, r"Simple mode selects \d+ of the \d+\. The other \d+ need",
+         f"Simple mode selects {default} of the {count}. The other {count - default} need")
     swap(edits, ROOT / ".github/ISSUE_TEMPLATE/bug_report.yml",
          r"placeholder: Version \d+\.\d+\.\d+ for PineDrama \d+\.\d+\.\d+(?!\.?\d)",
          f"placeholder: Version {args.version} for PineDrama {targets[-1]}")
