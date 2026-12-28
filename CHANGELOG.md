@@ -74,6 +74,7 @@
 * **Tooling:** The release step says the Morphe Manager floor once in the README's release line. v0.6.0's summary already ended with it, and the tool added it again.
 * **Tooling:** The Feature Gate Lab's preset preview test waits for the Lab's own catalog load before it swaps in its test catalog. On a busy machine that load could land between the test's two previews, and the second one only said "Still reading".
 * **Tooling:** The checks on GitHub get as far as the tests now. The Gradle wrapper had no executable bit, so every run stopped before it built anything. Three build files that only a fresh Linux machine downloads had no checksum on record either, and the translation checks could only open two of their tables on Windows.
+* **Tooling:** Built with patcher 2.9.2, the one Morphe Manager 2.13.0 and morphe-desktop 2.9.0 ship, so the next release needs one of those or newer.
 
 ## 0.6.0 (2026-12-12)
 
