@@ -403,8 +403,6 @@ if ($DryRun) {
 if ($problems.Count) { throw "Can't start: $($problems -join '; ')" }
 
 $env:MORPHE_SIGNING_KEY = Get-RepoEnv 'BUNDLE_SIGNING_KEY'
-$env:GITHUB_ACTOR = gh api user --jq .login
-$env:GITHUB_TOKEN = gh auth token
 
 if (-not (Test-Path -LiteralPath (Join-Path $work '.git'))) {
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $work) | Out-Null

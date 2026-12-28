@@ -275,7 +275,7 @@ The [latest release](https://github.com/SysAdminDoc/HushPine/releases/latest) sh
 
 ## Building from source
 
-You need JDK 21 or newer, an Android SDK set in `local.properties`, and `GITHUB_ACTOR` plus a `GITHUB_TOKEN` with `read:packages` for the Morphe dependencies on GitHub Packages. On Windows, run the runtime tests on JDK 25, since JDK 21 there couldn't replace a file through `File.renameTo`.
+You need JDK 21 or newer and an Android SDK set in `local.properties`. No GitHub token is needed, since the Morphe plugin and patcher come from the Gradle Plugin Portal and Maven Central. On Windows, run the runtime tests on JDK 25, since JDK 21 there couldn't replace a file through `File.renameTo`.
 
 ```bash
 pwsh -File scripts/gen-patch-defaults.ps1
