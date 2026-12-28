@@ -78,6 +78,12 @@
 * **Tooling:** The Feature Gate Lab's preset preview test waits for the Lab's own catalog load before it swaps in its test catalog. On a busy machine that load could land between the test's two previews, and the second one only said "Still reading".
 * **Tooling:** The checks on GitHub get as far as the tests now. The Gradle wrapper had no executable bit, so every run stopped before it built anything. Three build files that only a fresh Linux machine downloads had no checksum on record either, and the translation checks could only open two of their tables on Windows.
 * **Tooling:** Built with patcher 2.9.2, the one Morphe Manager 2.13.0 and morphe-desktop 2.9.0 ship, so the next release needs one of those or newer.
+* **Tooling:** Builds no longer need a GitHub token, since nothing comes from GitHub Packages any more.
+* **Tooling:** The build classpath moves to jose4j 0.9.6, jdom2 2.0.6.1 and commons-lang3 3.22.0, out of three published advisories.
+* **Tooling:** A retarget prints the README's next-release line with both hashes, and a release carries the .apkm hash over.
+* **Docs:** The README installs the PineDrama build the published release patches, and names the next one under Supported target.
+* **Tooling:** The release test step stops on a stale settings defaults catalog.
+* **Docs:** The optimizer credit links kveld9's project on Codeberg, and the Ghost mode credit notes its repository is gone.
 
 ## 0.6.0 (2026-12-12)
 
