@@ -93,6 +93,7 @@
 * **Docs:** The optimizer credit links kveld9's project on Codeberg, and the Ghost mode credit notes its repository is gone.
 * **Tooling:** A fixture test lists every reader of PineDrama's signing certificate with why each one is answered, and fails on a new one.
 * **Tooling:** The source notice tests take a Codeberg link as a credit, so the patch tests pass on main again. They only knew GitHub and GitLab links, and three optimizer files credit a project that moved to Codeberg.
+* **Tooling:** The store identity code checked the Android version twice in a row, and lint failed the build on the second check. It's checked once now.
 
 ## 0.6.0 (2026-12-12)
 

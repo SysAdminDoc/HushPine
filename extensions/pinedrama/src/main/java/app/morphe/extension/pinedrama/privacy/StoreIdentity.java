@@ -170,8 +170,8 @@ public final class StoreIdentity {
                 }
             }
             PackageInfo info = manager.getPackageInfo(packageName, flags);
-            // The version check again, where lint can see it guards the Android 9 class.
-            if (signingInfo && Build.VERSION.SDK_INT >= 28) StoreSigningInfo.remember(info);
+            // signingInfo is only true on Android 9 and later, which is where that class exists.
+            if (signingInfo) StoreSigningInfo.remember(info);
             if (!signatures) return info;
             info.signatures = signatures();
             if (flags == PackageManager.GET_SIGNATURES) signedOnly = info;
