@@ -318,11 +318,11 @@ HushPine stands on a lot of other people's work, and the licence asks that this 
 
 - [SysAdminDoc/hushfeed](https://github.com/SysAdminDoc/hushfeed) at commit `f3ab1fc96`, which held these patches until the split. Its changelog has their history.
 - [icysymmetra/tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe), the Metra patches Hushfeed was forked from. Most of the original patch set, the settings framework and the Feature Gate Lab come from there.
-- [kveld9/kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches/tree/fcb1768620b8f98a6dd31e801074589ce9a63356) for the optional optimizer patches, adapted from v1.23.1 at commit `fcb1768620b8f98a6dd31e801074589ce9a63356`.
+- [kveld9/kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches/src/tag/v1.23.1) for the optional optimizer patches, adapted from v1.23.1 at commit `fcb1768620b8f98a6dd31e801074589ce9a63356`. That commit was on GitHub, and the project has since moved to Codeberg.
 - [ReVanced](https://gitlab.com/revanced/revanced-patches), whose TikTok patches the whole lineage continues, and [RookieEnough/De-Vanced](https://github.com/RookieEnough/De-Vanced), which upstream was built from.
 - [hxreborn/hxreborn-tiktok-patches](https://github.com/hxreborn/hxreborn-tiktok-patches) for the inbox injectors and several feed card filters.
 - [BlueDragon4251/tiktok-patches-for-morphe](https://github.com/BlueDragon4251/tiktok-patches-for-morphe) for the gate recorder and the download quality ideas.
-- [eduardo3677-ai/tiktok-patches-for-morphe](https://github.com/eduardo3677-ai/tiktok-patches-for-morphe) for Ghost mode.
+- eduardo3677-ai's tiktok-patches-for-morphe for Ghost mode. The repository is gone from GitHub.
 - [na-x-ril/onlynazril-patches](https://github.com/na-x-ril/onlynazril-patches) for Show commenter handle and region, the imported font in Use system font, and Profile background.
 - [@lyyako](https://github.com/lyyako) for the sanitize sharing links hook, the seekbar patch, the anti-recording patch, `Open external links directly` and `Always show publish date`.
 - [@oscski](https://github.com/oscski) for `Disable the long press repost`.
