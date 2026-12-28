@@ -2,12 +2,15 @@ package app.morphe.extension.pinedrama.privacy;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -20,7 +23,9 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowLog;
+import org.robolectric.shadows.ShadowSigningInfo;
 
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -176,6 +181,64 @@ public class StoreIdentityTest {
         } finally {
             BaseSettings.DEBUG.save(false);
         }
+    }
+
+    /**
+     * From Android 9 a read can ask for the signing certificates and read the SigningInfo instead.
+     * PineDrama's passkey sign-in check hashes its own that way, and the wrapper's answer used to
+     * pass it through with the patcher's key.
+     */
+    @Test public void aSigningCertificateReadOfPineDramaGetsItsCertificate() {
+        PackageManager pm = context.getPackageManager();
+        signWithPatcherKey(ownPackage);
+        PackageInfo info = StoreIdentity.packageInfo(pm, ownPackage, StoreIdentity.GET_SIGNING_CERTIFICATES);
+        assertNotNull("a signing certificate read of its own package should be answered", info);
+        assertNotNull("the answer lost the SigningInfo", info.signingInfo);
+        byte[] store = StoreIdentity.signatures()[0].toByteArray();
+        Signature[] signers = StoreSigningInfo.apkContentsSignersOf(info.signingInfo);
+        assertEquals(1, signers.length);
+        assertArrayEquals(store, signers[0].toByteArray());
+        Signature[] history = StoreSigningInfo.signingCertificateHistoryOf(info.signingInfo);
+        assertEquals(1, history.length);
+        assertArrayEquals(store, history[0].toByteArray());
+        assertFalse(StoreSigningInfo.hasMultipleSignersOf(info.signingInfo));
+    }
+
+    @Test public void anotherPackagesSigningCertificatesReadAsTheyAre() throws Exception {
+        PackageManager pm = context.getPackageManager();
+        PackageInfo other = new PackageInfo();
+        other.packageName = "com.example.other";
+        other.applicationInfo = new android.content.pm.ApplicationInfo();
+        other.applicationInfo.packageName = other.packageName;
+        other.signingInfo = signingInfo(PATCHER_KEY);
+        org.robolectric.Shadows.shadowOf(pm).installPackage(other);
+        assertNull(StoreIdentity.packageInfo(pm, "com.example.other", StoreIdentity.GET_SIGNING_CERTIFICATES));
+        SigningInfo real = pm.getPackageInfo("com.example.other", StoreIdentity.GET_SIGNING_CERTIFICATES).signingInfo;
+        assertArrayEquals(PATCHER_KEY, StoreSigningInfo.apkContentsSignersOf(real)[0].toByteArray());
+    }
+
+    @Test public void offPineDramasSigningCertificatesReadAsTheyAre() throws Exception {
+        PackageManager pm = context.getPackageManager();
+        signWithPatcherKey(ownPackage);
+        Settings.STORE_IDENTITY.save(false);
+        assertNull(StoreIdentity.packageInfo(pm, ownPackage, StoreIdentity.GET_SIGNING_CERTIFICATES));
+        SigningInfo real = pm.getPackageInfo(ownPackage, StoreIdentity.GET_SIGNING_CERTIFICATES).signingInfo;
+        assertArrayEquals(PATCHER_KEY, StoreSigningInfo.apkContentsSignersOf(real)[0].toByteArray());
+    }
+
+    /** A DER blob standing in for the patcher's key; only its bytes are compared. */
+    private static final byte[] PATCHER_KEY = {0x30, 0x03, 0x02, 0x01, 0x07};
+
+    private void signWithPatcherKey(String packageName) {
+        org.robolectric.Shadows.shadowOf(context.getPackageManager())
+                .getInternalMutablePackageInfo(packageName).signingInfo = signingInfo(PATCHER_KEY);
+    }
+
+    private static SigningInfo signingInfo(byte[] der) {
+        SigningInfo info = new SigningInfo();
+        ShadowSigningInfo shadow = Shadow.extract(info);
+        shadow.setSignatures(new Signature[]{new Signature(der)});
+        return info;
     }
 
     static List<String> answersLogged() {
