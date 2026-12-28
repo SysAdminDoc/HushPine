@@ -296,7 +296,7 @@ Where things live:
 
 - `patches/`: the Kotlin patches and their fingerprints.
 - `extensions/pinedrama/`: the Java code that runs inside PineDrama, with its Robolectric tests.
-- `scripts/`: patching and checking scripts. `release/release.ps1` runs a release from one command and picks up from the step that stopped.
+- `scripts/`: patching and checking scripts, among them the whole-app walk every release has to pass before it goes out.
 - `tools/`: release text and What's new generation, plus the test-only probe a device check drives.
 - `audit/`: the patch audit. `catalog.json` says how to prove each patch works on a phone, and `results/` keeps what each PineDrama version showed.
 - `patches-list.json` is the generated patch catalog. `patches-bundle.json` is the Morphe source index and only changes at release time.

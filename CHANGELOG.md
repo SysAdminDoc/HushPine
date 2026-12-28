@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* **Tooling:** The repo's own release script is gone. Releases now run through the shared Hush release driver, which shipped 0.7.0.
+
 ## 0.7.0 (2026-12-28)
 
 ### Changes
