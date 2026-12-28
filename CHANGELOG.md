@@ -66,6 +66,13 @@
 * `Block popups` no longer offers PineDrama's personalized ads choice or the sheet that asks you to link an account. The account sheet could show up in the list as "unknown". Number-only entries an older build saved drop off the list too.
 * A diagnostic report now lists the last five times PineDrama closed, newest first. After a freeze or a native crash it also carries the stack Android kept, so a crash that left no Java error can still be read. Ported from HushGram.
 * New patch, `Fix notifications on OPPO, OnePlus and realme`. On those phones PineDrama also signs up for OPPO's push service, which only delivers to the app as PineDrama signed it, so those notifications never reached a patched copy. PineDrama now uses Google's push service there, the way it does on a Samsung or a Pixel. Other phones don't change. It's in the default selection, with no switch. Ported from Hushfeed.
+* Pausing HushPine no longer turns off `Look like the store app`, so a paused PineDrama still looks like the Play Store build, the way stock PineDrama does. To check whether that patch is behind a problem, turn off its `Pass PineDrama's install checks` row instead (#16).
+* `Look like the store app` also answers PineDrama's Android 9 signing certificate check, the one its passkey sign-in reports.
+* The diagnostic report's hook status says what `Look like the store app` answered in that run, or that it's off.
+* Settings search finds a setting by its patch's name in Morphe, so typing `Look like the store app` finds its switch.
+* New patch, `UI scale`, makes PineDrama's whole interface smaller. Pick a size under `UI size` in HushPine settings > App, then restart PineDrama. Ported from Hushfeed.
+* You can pick episodes in a drama's episode list (its detail page and the list view of the Episodes sheet) and save them in one run. Episodes you haven't unlocked can't be picked.
+* Paid episodes you haven't unlocked no longer get a pick circle on any grid.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The LIVE recorder is out of the extension, along with other code no patch could reach on PineDrama.
@@ -84,6 +91,7 @@
 * **Docs:** The README installs the PineDrama build the published release patches, and names the next one under Supported target.
 * **Tooling:** The release test step stops on a stale settings defaults catalog.
 * **Docs:** The optimizer credit links kveld9's project on Codeberg, and the Ghost mode credit notes its repository is gone.
+* **Tooling:** A fixture test lists every reader of PineDrama's signing certificate with why each one is answered, and fails on a new one.
 
 ## 0.6.0 (2026-12-12)
 
