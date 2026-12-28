@@ -40,7 +40,9 @@ import java.util.WeakHashMap;
 
 /**
  * Picking several videos on a profile, Liked or Favorites grid, or in a Favorites collection
- * folder, and saving them in one run (#27).
+ * folder, and saving them in one run (#27). A drama's episode lists, its detail page and the list
+ * form of its Episodes sheet, hand over their rows instead (see {@link #bindRow}), and a paid
+ * episode the account hasn't unlocked gets no circle anywhere ({@link PaidLock}, Discussion #12).
  *
  * <p>Each grid's cell holder hands every bind to {@link #bind}: the cell's root view and the post
  * PineDrama is about to draw in it. RecyclerView recycles cells, so the same view shows one post and
@@ -75,6 +77,10 @@ public final class GridPicker {
     private static final Map<View, Object> BOUND = new WeakHashMap<>();
     /** The fields that hold a row's post, by the row's class. */
     private static final Map<Class<?>, List<Field>> POST_FIELDS = new HashMap<>();
+    /** PineDrama's episode model, which a drama detail page row keeps in a field. */
+    static final String EPISODE_MODEL = "com.ss.android.ugc.aweme.model.PaidVideoItem";
+    /** The fields that hold a row's episode model, by the row's class. */
+    private static final Map<Class<?>, List<Field>> EPISODE_FIELDS = new HashMap<>();
     /** The picked posts by id, in the order they were picked. */
     private static final LinkedHashMap<String, Object> PICKED = new LinkedHashMap<>();
     /** The bar counting the picks, and the activity it sits in. */
@@ -122,6 +128,21 @@ public final class GridPicker {
     }
 
     /**
+     * A drama episode list's row bind, before PineDrama draws {@code row} in {@code cell}: the row
+     * wraps the episode's post (see {@link #postIn}), which goes on to {@link #bind}. A row with no
+     * post, or an episode the account hasn't unlocked, gets no circle. Never throws.
+     */
+    public static void bindRow(View cell, Object row) {
+        Object post = null;
+        try {
+            post = postIn(row);
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not read an episode row", failure);
+        }
+        bind(cell, post);
+    }
+
+    /**
      * Where the circle and the cover go: the cell itself when it is a FrameLayout, as a profile
      * grid's is, or a full-size layer of ours laid last in it otherwise. A Favorites collection
      * folder's cell is a ConstraintLayout (X/10J3 on 47.1.4), which would put both in its top
@@ -141,10 +162,14 @@ public final class GridPicker {
         return created;
     }
 
-    /** The post's id when it can be picked; null for a story, an ad or an unreadable item. */
+    /**
+     * The post's id when it can be picked; null for a story, an ad, a paid episode the account
+     * hasn't unlocked or an unreadable item.
+     */
     static String pickableId(Object item) {
         if (item == null || StoryShareSave.isStory(item)) return null;
         if (Boolean.TRUE.equals(Reflect.invoke(item, "isAd"))) return null;
+        if (PaidLock.locked(item)) return null;
         String id = Reflect.string(item, "getAid", "aid");
         return id == null || id.isEmpty() ? null : id;
     }
@@ -351,7 +376,9 @@ public final class GridPicker {
      * list, or the post it wraps. A Favorites collection folder's list holds rows (X/10Hq on
      * 47.1.4) with the post in one field beside an int, and its header and banner rows have none
      * there, so they come back null and are passed over like a story. The field is found by its
-     * type, since PineDrama renames it between builds.
+     * type, since PineDrama renames it between builds. A drama detail page row (X/0KRT on 48.3.4)
+     * keeps PineDrama's episode model instead, and its post is the model's {@code aweme}, or
+     * {@code fullAweme} while that is all it has.
      */
     static Object postIn(Object row) {
         if (row == null || row instanceof Aweme) return row;
@@ -363,7 +390,39 @@ public final class GridPicker {
                 // An unreadable field holds nothing to pick.
             }
         }
+        for (Field field : episodeFields(row.getClass())) {
+            try {
+                Object episode = field.get(row);
+                if (episode == null) continue;
+                for (String name : new String[]{"aweme", "fullAweme"}) {
+                    Field post = Reflect.field(episode.getClass(), name);
+                    Object value = post == null ? null : post.get(episode);
+                    if (value instanceof Aweme) return value;
+                }
+            } catch (Throwable ignored) {
+                // An unreadable episode holds nothing to pick.
+            }
+        }
         return null;
+    }
+
+    private static List<Field> episodeFields(Class<?> type) {
+        List<Field> fields = EPISODE_FIELDS.get(type);
+        if (fields != null) return fields;
+        fields = new ArrayList<>();
+        for (Class<?> current = type; current != null && current != Object.class; current = current.getSuperclass()) {
+            for (Field field : current.getDeclaredFields()) {
+                if (Modifier.isStatic(field.getModifiers()) || !EPISODE_MODEL.equals(field.getType().getName())) continue;
+                try {
+                    field.setAccessible(true);
+                    fields.add(field);
+                } catch (Throwable ignored) {
+                    // Left out: a field that can't be opened can't be read either.
+                }
+            }
+        }
+        EPISODE_FIELDS.put(type, fields);
+        return fields;
     }
 
     private static List<Field> postFields(Class<?> type) {

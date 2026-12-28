@@ -20,6 +20,8 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.PaidContentInfo;
+import com.ss.android.ugc.aweme.model.PaidVideoItem;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.PausedProcess;
@@ -46,7 +48,9 @@ import org.robolectric.shadows.ShadowToast;
  * Picking posts on a profile grid (#27): a recycled cell answers for the post it shows now and
  * never for one it showed before, picks are kept by post and survive scrolling, a story or an ad
  * gets no circle, the run takes at most {@link GridPicker#MAX_PICKED}, Save hands the picks over
- * in the order picked, and off or paused the cell is PineDrama's as it was.
+ * in the order picked, and off or paused the cell is PineDrama's as it was. A drama episode
+ * list's row is picked as the episode it wraps, and a paid episode the account hasn't unlocked
+ * gets no circle and never reaches a run (Discussion #12).
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, qualifiers = "en")
@@ -531,5 +535,82 @@ public class GridPickerTest {
         GridPicker.bind(view, new Post("1"));
         GridPicker.bind(null, new Post("1"));
         assertNull(GridPicker.boundTo(view));
+    }
+
+    /** A drama episode's post with PineDrama's paid flag and paid details, named as in its dex. */
+    public static final class Episode extends Aweme {
+        final String aid;
+        final boolean paid;
+        final PaidContentInfo details;
+
+        Episode(String aid, boolean paid, PaidContentInfo details) {
+            this.aid = aid;
+            this.paid = paid;
+            this.details = details;
+        }
+
+        @Override public String getAid() { return aid; }
+        public boolean isPaidContent() { return paid; }
+        public PaidContentInfo getMPaidContentInfo() { return details; }
+    }
+
+    /** A drama detail page row: the episode model in a field beside the row's flags. */
+    public static final class EpisodeRow {
+        final PaidVideoItem item;
+        final boolean playing;
+
+        EpisodeRow(Aweme post) {
+            this.item = new PaidVideoItem(post, null);
+            this.playing = false;
+        }
+    }
+
+    private static PaidContentInfo paidDetails(boolean purchased, boolean intro, boolean limitedFree) {
+        PaidContentInfo details = new PaidContentInfo();
+        details.purchased = purchased;
+        details.intro = intro;
+        details.limitedFree = limitedFree;
+        return details;
+    }
+
+    @Test public void anEpisodeRowIsPickedAndSavedAsTheEpisodeItWraps() {
+        Episode episode = new Episode("e1", false, null);
+        FrameLayout cell = cell();
+        GridPicker.bindRow(cell, new EpisodeRow(episode));
+        assertNotNull("an episode row got no circle", circle(cell));
+        circle(cell).performClick();
+        assertTrue(GridPicker.isPicked("e1"));
+        barText("Save").performClick();
+        assertEquals("a run holds the episode, never the row", List.of(episode), runs.get(0));
+    }
+
+    @Test public void aLockedEpisodeTakesNoCircleAndPickAllNeverTakesIt() {
+        Settings.CHECK_SAVED_VIDEOS.save(false);
+        Episode locked = new Episode("locked", true, paidDetails(false, false, false));
+        Episode noDetails = new Episode("no details", true, null);
+        Episode bought = new Episode("bought", true, paidDetails(true, false, false));
+        Episode intro = new Episode("intro", true, paidDetails(false, true, false));
+        Episode limitedFree = new Episode("limited free", true, paidDetails(false, false, true));
+        Episode free = new Episode("free", false, null);
+
+        FrameLayout lockedCell = cell();
+        GridPicker.bindRow(lockedCell, new EpisodeRow(locked));
+        assertNull("a locked episode got a circle", circle(lockedCell));
+        GridPicker.bind(lockedCell, locked);
+        assertNull("a locked episode handed over as a post got a circle", circle(lockedCell));
+        GridPicker.bindRow(lockedCell, new EpisodeRow(noDetails));
+        assertNull("a paid episode without its paid details got a circle", circle(lockedCell));
+
+        RecyclerView list = list(new EpisodeRow(locked), new EpisodeRow(bought), new EpisodeRow(noDetails),
+                new EpisodeRow(intro), new EpisodeRow(limitedFree), new EpisodeRow(free));
+        FrameLayout cell = cellIn(list);
+        GridPicker.bindRow(cell, new EpisodeRow(free));
+        circle(cell).performClick();
+        barText("Pick all").performClick();
+        assertFalse(GridPicker.isPicked("locked"));
+        assertFalse(GridPicker.isPicked("no details"));
+        barText("Save").performClick();
+        assertEquals("only episodes the account can watch reach a run",
+                List.of(free, bought, intro, limitedFree), runs.get(0));
     }
 }
