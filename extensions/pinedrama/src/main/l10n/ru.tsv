@@ -2228,3 +2228,6 @@ Show categories as rows	Показать категории строками
 That file turned off the %1$s switch	Этот файл выключил переключатель «%1$s»
 That file changed the website in shared links to %1$s	Этот файл заменил сайт в отправляемых ссылках на %1$s
 That file made the save button send links to %1$s	После этого файла кнопка сохранения отправляет ссылки в %1$s
+
+UI size	Размер интерфейса
+Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	Уменьшает весь интерфейс PineDrama, и текст, и кнопки, чтобы на экране помещалось больше. При 100 всё остаётся как есть. Перезапустите PineDrama, чтобы увидеть изменения.

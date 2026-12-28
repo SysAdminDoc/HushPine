@@ -132,6 +132,9 @@ public class Settings extends BaseSettings {
     // Use system font's hook draws TikTok's text in the imported font file while this is on and
     // the file loads; it wins over SYSTEM_FONT. The file itself lives in PineDrama's files, not here.
     public static final BooleanSetting IMPORTED_FONT = new BooleanSetting("imported_font", FALSE, true);
+    // UI scale: the percent PineDrama's density factor is scaled by. 100 changes nothing.
+    public static final IntegerSetting UI_SCALE_PERCENT =
+            new IntegerSetting("ui_scale_percent", 100, true).withRange(50, 100);
     // Off by default, so AMOLED dark theme can be one of Morphe's default picks without turning
     // every dark mode black. Off keeps PineDrama's own dark grays. Read once per process.
     public static final BooleanSetting AMOLED_DARK_MODE = new BooleanSetting("amoled_dark_mode", FALSE, true);

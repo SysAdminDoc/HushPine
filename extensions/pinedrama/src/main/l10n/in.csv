@@ -2024,3 +2024,5 @@ Show categories as rows,Tampilkan kategori sebagai baris
 That file turned off the %1$s switch,File itu mematikan sakelar %1$s
 That file changed the website in shared links to %1$s,File itu mengganti situs di tautan yang dibagikan menjadi %1$s
 That file made the save button send links to %1$s,File itu membuat tombol simpan mengirim tautan ke %1$s
+UI size,Ukuran antarmuka
+"Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.","Membuat seluruh antarmuka PineDrama lebih kecil, teks maupun tombolnya, agar lebih banyak yang muat di layar. Nilai 100 membiarkannya seperti semula. Mulai ulang PineDrama untuk melihat perubahannya."

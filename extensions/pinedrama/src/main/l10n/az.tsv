@@ -2087,3 +2087,6 @@ Show categories as rows	Kateqoriyaları sətirlər kimi göstər
 That file turned off the %1$s switch	Həmin fayl «%1$s» açarını söndürdü
 That file changed the website in shared links to %1$s	Həmin fayl paylaşılan linklərdəki saytı %1$s ilə əvəz etdi
 That file made the save button send links to %1$s	Həmin fayldan sonra Saxla düyməsi linkləri %1$s tətbiqinə göndərir
+
+UI size	İnterfeys ölçüsü
+Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	PineDrama-nın bütün interfeysini, mətni də, düymələri də kiçildir ki, ekrana daha çox şey sığsın. 100 onu olduğu kimi saxlayır. Dəyişikliyi görmək üçün PineDrama-nı yenidən başladın.

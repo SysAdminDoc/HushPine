@@ -2090,3 +2090,6 @@ Show categories as rows	Kategorien als Zeilen zeigen
 That file turned off the %1$s switch	Diese Datei hat den Schalter „%1$s“ ausgeschaltet
 That file changed the website in shared links to %1$s	Diese Datei hat die Website in geteilten Links auf %1$s geändert
 That file made the save button send links to %1$s	Durch diese Datei schickt die Speichern-Schaltfläche Links an %1$s
+
+UI size	Oberflächengröße
+Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	Macht die ganze Oberfläche von PineDrama kleiner, Text und Schaltflächen gleichermaßen, damit mehr auf den Bildschirm passt. Bei 100 bleibt sie, wie sie ist. Starte PineDrama neu, um die Änderung zu sehen.

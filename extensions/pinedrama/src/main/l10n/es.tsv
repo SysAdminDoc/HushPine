@@ -2087,3 +2087,6 @@ Show categories as rows	Mostrar las categorías en filas
 That file turned off the %1$s switch	Ese archivo desactivó el interruptor «%1$s»
 That file changed the website in shared links to %1$s	Ese archivo cambió el sitio web de los enlaces compartidos a %1$s
 That file made the save button send links to %1$s	Con ese archivo, el botón de guardar envía los enlaces a %1$s
+
+UI size	Tamaño de la interfaz
+Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	Hace más pequeña toda la interfaz de PineDrama, tanto el texto como los botones, para que quepa más en la pantalla. Con 100 se queda como está. Reinicia PineDrama para ver el cambio.
