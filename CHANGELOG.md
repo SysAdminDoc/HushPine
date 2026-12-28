@@ -63,6 +63,9 @@
 * **Docs:** The README's install steps drop the note about 0.5.0's PineDrama 48.0.4 now that 0.6.0 is out.
 * **Docs:** `Show the progress bar` stops mentioning a seek bar on sound previews. PineDrama 48.2.3 and later have no sound page to put one on.
 * **Docs:** The README's patch table adds the 33 new patches, and its install steps and supported target name PineDrama 48.3.4 and 145 patches.
+* `Block popups` no longer offers PineDrama's personalized ads choice or the sheet that asks you to link an account. The account sheet could show up in the list as "unknown". Number-only entries an older build saved drop off the list too.
+* A diagnostic report now lists the last five times PineDrama closed, newest first. After a freeze or a native crash it also carries the stack Android kept, so a crash that left no Java error can still be read. Ported from HushGram.
+* New patch, `Fix notifications on OPPO, OnePlus and realme`. On those phones PineDrama also signs up for OPPO's push service, which only delivers to the app as PineDrama signed it, so those notifications never reached a patched copy. PineDrama now uses Google's push service there, the way it does on a Samsung or a Pixel. Other phones don't change. It's in the default selection, with no switch. Ported from Hushfeed.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone: the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
 * **Tooling:** The LIVE recorder is out of the extension, along with other code no patch could reach on PineDrama.
