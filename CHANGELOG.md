@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.0 (2026-12-28)
+
 ### Changes
 
 * Retargeted to PineDrama 48.3.4 (version code 2024803040). All 147 patches apply to it. 48.2.3 isn't a target anymore, so update PineDrama before you repatch.
