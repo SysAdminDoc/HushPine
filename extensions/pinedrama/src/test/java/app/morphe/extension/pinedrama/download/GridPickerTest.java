@@ -492,9 +492,9 @@ public class GridPickerTest {
     @Test public void aCellThatIsNotAFrameLayoutGetsALayerOfOursAndGetsItBack() {
         // A Favorites collection folder's cell is a ConstraintLayout: the circle and cover go in a
         // full-size layer laid last in it, not loose in its top left corner.
-        android.widget.LinearLayout cell = new android.widget.LinearLayout(activity);
+        android.widget.RelativeLayout cell = new android.widget.RelativeLayout(activity);
         View tikTok = new View(activity);
-        cell.addView(tikTok, new android.widget.LinearLayout.LayoutParams(300, 400));
+        cell.addView(tikTok, new android.widget.RelativeLayout.LayoutParams(300, 400));
         ViewGroup content = activity.findViewById(android.R.id.content);
         content.addView(cell, new FrameLayout.LayoutParams(300, 400));
         GridPicker.bind(cell, new Post("1"));
@@ -521,6 +521,69 @@ public class GridPickerTest {
         GridPicker.bind(cell, new Post("1"));
         assertEquals("our layer stayed on the cell", 1, cell.getChildCount());
         assertSame(tikTok, cell.getChildAt(0));
+    }
+
+    @Test public void aListRowKeepsItsTextWithTheLayerLaidOverTheWholeRow() {
+        // A playlist's or a drama's Episodes sheet row: a horizontal LinearLayout holding the
+        // cover and a text column that takes the rest of the row (seen on 48.3.4).
+        android.widget.LinearLayout row = new android.widget.LinearLayout(activity);
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        View thumbnail = new View(activity);
+        row.addView(thumbnail, new android.widget.LinearLayout.LayoutParams(168, 168));
+        TextView text = new TextView(activity);
+        text.setText("Part 95");
+        row.addView(text, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        content.addView(row, new FrameLayout.LayoutParams(1000, -2));
+        GridPicker.bindRow(row, new EpisodeRow(new Episode("e1", false, null)));
+
+        row.measure(View.MeasureSpec.makeMeasureSpec(1000, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        row.layout(0, 0, 1000, row.getMeasuredHeight());
+        assertEquals("the row's text column lost its width to the layer", 832, text.getWidth());
+        assertEquals("the layer made the row taller", 168, row.getHeight());
+        View layer = circle(row).getParent() instanceof View ? (View) circle(row).getParent() : null;
+        assertNotNull(layer);
+        assertSame(row, layer.getParent());
+        assertEquals("the layer doesn't cover the row", 1000, layer.getWidth());
+        assertEquals("the layer doesn't cover the row", 168, layer.getHeight());
+
+        circle(row).performClick();
+        assertTrue(GridPicker.isPicked("e1"));
+        GridPicker.clear();
+        Settings.PICK_GRID_VIDEOS.save(false);
+        GridPicker.bindRow(row, new EpisodeRow(new Episode("e1", false, null)));
+        assertEquals("our layer stayed on the row", 2, row.getChildCount());
+        row.layout(0, 0, 1000, 168);
+    }
+
+    @Test public void theBarGoesInTheSheetsWindowAndThePicksGoWhenTheSheetCloses() {
+        android.app.Dialog sheet = new android.app.Dialog(activity);
+        FrameLayout box = new FrameLayout(activity);
+        sheet.setContentView(box);
+        sheet.show();
+        idle();
+        FrameLayout cell = new FrameLayout(activity);
+        cell.addView(new View(activity), new FrameLayout.LayoutParams(-1, -1));
+        box.addView(cell, new FrameLayout.LayoutParams(300, 400));
+        GridPicker.bind(cell, new Post("1"));
+        circle(cell).performClick();
+        assertSame("the bar sits behind the sheet, in the activity's window",
+                sheet.getWindow().getDecorView(), GridPicker.barForTests().getRootView());
+
+        sheet.dismiss();
+        idle();
+        assertEquals("picks stayed behind a closed sheet", 0, GridPicker.pickedCount());
+    }
+
+    @Test public void thePlayingRowsCircleStillSaysItIsNotPicked() {
+        FrameLayout cell = cell();
+        GridPicker.bind(cell, new Post("1"));
+        // PineDrama marks the row that's playing, and a row passes that on to its children.
+        cell.setSelected(true);
+        AccessibilityNodeInfo info = AccessibilityNodeInfo.obtain();
+        circle(cell).onInitializeAccessibilityNodeInfo(info);
+        assertFalse("an unpicked circle read as picked", info.isChecked());
     }
 
     @Test public void pickAllIsOnlyOfferedWhereTheListCanBeRead() {

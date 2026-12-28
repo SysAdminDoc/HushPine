@@ -156,10 +156,44 @@ public final class GridPicker {
             layer.bringToFront();
             return (FrameLayout) layer;
         }
+        if (cell instanceof LinearLayout) {
+            // A list row (a playlist's or a drama's Episodes sheet row) lays its children out one
+            // after another, so a full-size layer would take the text column's share of the row.
+            RowLayer created = new RowLayer(cell.getContext());
+            created.setTag(LAYER_TAG);
+            cell.addView(created, new LinearLayout.LayoutParams(0, 0));
+            cell.addOnLayoutChangeListener(created);
+            return created;
+        }
         FrameLayout created = new FrameLayout(cell.getContext());
         created.setTag(LAYER_TAG);
         cell.addView(created, new ViewGroup.LayoutParams(-1, -1));
         return created;
+    }
+
+    /**
+     * The layer in a cell that is a LinearLayout. It takes no room in the row's own layout, and
+     * each time the row lays itself out it is laid over the whole row, so the circle and the
+     * cover sit where they do on a grid cell and the row keeps its text.
+     */
+    static final class RowLayer extends FrameLayout implements View.OnLayoutChangeListener {
+        RowLayer(Context context) {
+            super(context);
+        }
+
+        @Override
+        public void onLayoutChange(View row, int left, int top, int right, int bottom,
+                                   int oldLeft, int oldTop, int oldRight, int oldBottom) {
+            if (getParent() != row) {
+                row.removeOnLayoutChangeListener(this);
+                return;
+            }
+            int width = right - left;
+            int height = bottom - top;
+            measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                    MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
+            layout(0, 0, width, height);
+        }
     }
 
     /**
@@ -220,7 +254,9 @@ public final class GridPicker {
                     super.onInitializeAccessibilityNodeInfo(view, info);
                     info.setClassName("android.widget.CheckBox");
                     info.setCheckable(true);
-                    info.setChecked(view.isSelected());
+                    // Read from the picks, not the view: PineDrama marks the playing row selected,
+                    // and a row passes that on to every view in it, the circle included.
+                    info.setChecked(isPicked(pickableId(BOUND.get(cell))));
                 }
             });
             circle.setOnClickListener(view -> toggle(cell));
@@ -256,6 +292,7 @@ public final class GridPicker {
     private static void strip(ViewGroup cell) {
         for (String tag : new String[]{CIRCLE_TAG, COVER_TAG, LAYER_TAG}) {
             View ours = cell.findViewWithTag(tag);
+            if (ours instanceof View.OnLayoutChangeListener) cell.removeOnLayoutChangeListener((View.OnLayoutChangeListener) ours);
             if (ours != null && ours.getParent() instanceof ViewGroup) ((ViewGroup) ours.getParent()).removeView(ours);
         }
     }
@@ -470,10 +507,12 @@ public final class GridPicker {
         Activity activity = activityOf(cell);
         if (activity == null) return;
         View shown = bar.get();
-        ViewGroup content = activity.findViewById(android.R.id.content);
+        ViewGroup content = contentOf(cell, activity);
         if (content == null) return;
         if (shown != null && shown.getParent() != content) {
-            // Picked on another screen than the bar's: the bar follows the picking.
+            // Picked on another screen than the bar's: the bar follows the picking. It is let go
+            // first, so taking it down here doesn't read as its screen closing.
+            bar = new WeakReference<>(null);
             if (shown.getParent() instanceof ViewGroup) ((ViewGroup) shown.getParent()).removeView(shown);
             shown = null;
         }
@@ -494,7 +533,22 @@ public final class GridPicker {
         if (pickAll != null) pickAll.setVisibility(listOf(cell) != null ? View.VISIBLE : View.GONE);
     }
 
+    /**
+     * The content view of the window the cell is in. A sheet such as a playlist's or a drama's
+     * Episodes sheet is a window of its own over the activity's, so a bar in the activity's
+     * window would sit behind the sheet until it closed.
+     */
+    private static ViewGroup contentOf(View cell, Activity activity) {
+        View root = cell.getRootView();
+        View content = root == null ? null : root.findViewById(android.R.id.content);
+        if (content instanceof ViewGroup) return (ViewGroup) content;
+        return activity.findViewById(android.R.id.content);
+    }
+
     private static View newBar(Activity activity, ViewGroup content) {
+        View decor = activity.getWindow() == null ? null : activity.getWindow().getDecorView();
+        // In a sheet's window the bar goes when the sheet closes, and the picks go with it.
+        boolean sheet = content.getRootView() != decor;
         LinearLayout row = new LinearLayout(activity);
         row.setTag(BAR_TAG);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -532,7 +586,7 @@ public final class GridPicker {
 
             @Override public void onViewDetachedFromWindow(View view) {
                 if (bar.get() != view) return;
-                if (activity.isFinishing() || activity.isDestroyed()) {
+                if (sheet || activity.isFinishing() || activity.isDestroyed()) {
                     PICKED.clear();
                     bar = new WeakReference<>(null);
                     refresh();
