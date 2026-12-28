@@ -1355,14 +1355,18 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
     /**
      * The rows search looks through. In a translated language each one answers to its English name
      * as well: Morphe lists the patches in English, and so do most posts about them, and typing
-     * one of those names found nothing (S25 in German, 2026-12-22).
+     * one of those names found nothing (S25 in German, 2026-12-22). Every row also answers to the
+     * name of the patch that owns its setting, in any language: Look like the store app's switch
+     * is called Pass PineDrama's install checks, and typing the patch's name found nothing (#16).
      */
     private List<SettingsSearchController.SearchResult> searchableRows(Context context) {
         List<SettingsSearchController.SearchResult> rows =
                 buildSearchIndex(context, FeatureGateLabRuntime.isInstalled());
-        if (L10n.isTranslated(context)) {
-            for (SettingsSearchController.SearchResult row : rows) {
-                row.alsoFoundBy(L10n.english(context, row.title));
+        boolean translated = L10n.isTranslated(context);
+        for (SettingsSearchController.SearchResult row : rows) {
+            if (translated) row.alsoFoundBy(L10n.english(context, row.title));
+            for (String patch : SettingsSearchController.patchNamesFor(row.key)) {
+                row.alsoFoundBy(patch);
             }
         }
         return rows;
