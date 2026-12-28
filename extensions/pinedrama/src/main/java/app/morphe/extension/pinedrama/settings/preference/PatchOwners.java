@@ -133,6 +133,7 @@ final class PatchOwners {
             {"Translate comments", "comment_batch_translation", "dont_auto_translate_languages", "no_video_auto_translate", "translate_into", "comment_translate_button", "show_translation_settings"},
             {"Turn off haptics", "turn_off_haptics"},
             {"Turn off screen transitions", "turn_off_screen_transitions"},
+            {"UI scale", "ui_scale_percent"},
             {"Use non-personalized search", "enable_non_personalized_search"},
             {"Use system font", "system_font", "system_emoji", "imported_font"},
     };
