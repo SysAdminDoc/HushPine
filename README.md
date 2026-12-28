@@ -4,7 +4,7 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-4E9F7C" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
-  <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/"><img alt="PineDrama 48.2.3" src="https://img.shields.io/badge/PineDrama-48.2.3-2F6B4F"></a>
+  <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/"><img alt="PineDrama 48.3.4" src="https://img.shields.io/badge/PineDrama-48.3.4-2F6B4F"></a>
   <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.13.0%2B-8A2BE2" alt="For Morphe Manager 2.13.0 or newer">
 </p>
 
@@ -20,9 +20,9 @@ HushPine is a set of [Morphe](https://morphe.software) patches for PineDrama, Ti
 
 Most switches start off, so a freshly patched PineDrama looks and works the way it ships until you turn something on. Changes are listed in the [changelog](CHANGELOG.md). This repo split off from [Hushfeed](https://github.com/SysAdminDoc/hushfeed), which now covers TikTok only.
 
-HushPine v0.6.0 contains 112 patches for PineDrama 48.2.3. New in this one: Support for PineDrama 48.2.3, feed gestures, `Clean full screen` and a second tap before a like or follow. It needs Morphe Manager 2.11.0 or newer.
+HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 147 patches for PineDrama 48.3.4: v0.6.0's 112 and 35 new ones that aren't in a release yet.
+The main branch contains 147 patches, the same set as v0.7.0.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -31,10 +31,10 @@ The main branch contains 147 patches for PineDrama 48.3.4: v0.6.0's 112 and 35 n
 
 ## Install
 
-1. Get PineDrama 48.2.3 from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-2-3-release/), the file marked **BUNDLE** (an `.apkm`). That's the build the latest release patches. Google Play only offers the newest build, which may not be the one HushPine supports. Manager merges the bundle into a single APK for you.
+1. Get PineDrama 48.3.4 from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-3-4-release/), the file marked **BUNDLE** (an `.apkm`). That's the build the latest release patches. Google Play only offers the newest build, which may not be the one HushPine supports. Manager merges the bundle into a single APK for you.
 2. Use Morphe Manager 2.13.0 or newer. HushPine is built against patcher 2.9.2 now, which Manager 2.13.0 was the first to ship, so older Managers won't load the next release (v0.6.0 still loads on 2.11.0). morphe-desktop 2.9.0 or newer works from a computer if you give it 2 GB of memory (`java -Xmx2g -jar morphe-desktop-2.9.0-all.jar patch ...`).
 3. Add HushPine as a source. On the phone, open [Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine). If **Open in Morphe** leaves you in the browser, open Manager, tap **Sources**, tap **+** and paste `https://github.com/SysAdminDoc/HushPine`. You can also download the `.mpp` file from the [latest release](https://github.com/SysAdminDoc/HushPine/releases/latest) and load it as a local bundle.
-4. Pick the patches. Simple mode selects 99 of the 112. The other 13 need Expert mode in Manager's settings, and they're marked in [Patches](#patches). Manager shows all 112 HushPine patches in categories you can expand or collapse. Leave **Use embedded VM** on under **Settings > Patcher**, since it lets the patcher use whatever memory the phone can spare.
+4. Pick the patches. Simple mode selects 130 of the 147. The other 17 need Expert mode in Manager's settings, and they're marked in [Patches](#patches). Manager shows all 147 HushPine patches in categories you can expand or collapse. Leave **Use embedded VM** on under **Settings > Patcher**, since it lets the patcher use whatever memory the phone can spare.
 5. Uninstall store PineDrama, then install the patched app and log in. Android won't put one over the other because they're signed with different keys.
 
 Want stickers in comments, or `Keep unsent messages`? PineDrama keeps both in a part that only Google Play delivers, so with the APKMirror bundle the comment box only has emojis. Install PineDrama from Play, log in and leave it open until the comment box offers stickers. Then pick **Use installed app** in Manager in place of the bundle from step 1. Check the version first, since Play may already be past the one HushPine supports.
@@ -263,11 +263,10 @@ If PineDrama closes while saves are still going, the next time you open it the d
 ## Supported target
 
 - App: PineDrama, the package `com.ss.android.ttmd.video`
-- Version: [48.2.3](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-2-3-release/), on APKMirror since 2026-12-11.
-- Build: version code 2024802030, arm64-v8a and armeabi-v7a, minSdk 23
-- SHA-256 of the APK every patch was verified against: `cff33fba3f77de9ad815f2e8adee79ed180ddd964061142e31e1a42a5f9595a8` (48.2.3)
-- SHA-256 of the `.apkm` you download: `09a7ac3630abe42f443e8fbf2ba6d484e3e2b37cebe724ca889d44cbe3b5c091`
-- Next release: PineDrama 48.3.4, [on APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-3-4-release/) since 2026-12-23 (version code 2024803040, arm64-v8a and armeabi-v7a, minSdk 23), SHA-256 `89c1ea617dc0319dbc708229b31d39b3ec22c27ce48e1f19829cdb49b22ec52a` after merging and `5e0599957e3c15c87b01f1d6c789bf22fa36766e03604b8965ec322036b0467a` for the `.apkm`.
+- Version: [48.3.4](https://www.apkmirror.com/apk/tiktok-pte-ltd/pinedrama-short-dramas/pinedrama-short-dramas-48-3-4-release/), on APKMirror since 2026-12-23.
+- Build: version code 2024803040, arm64-v8a and armeabi-v7a, minSdk 23
+- SHA-256 of the APK every patch was verified against: `89c1ea617dc0319dbc708229b31d39b3ec22c27ce48e1f19829cdb49b22ec52a` (48.3.4)
+- SHA-256 of the `.apkm` you download: `5e0599957e3c15c87b01f1d6c789bf22fa36766e03604b8965ec322036b0467a`
 
 The first hash is the bundle after merging, so yours can differ if your tool merges it another way. Check the `.apkm` with `Get-FileHash -Algorithm SHA256 .\pinedrama.apkm` on Windows or `sha256sum pinedrama.apkm` on Linux and macOS.
 
