@@ -187,7 +187,12 @@ function Step-cut {
     Push-Main
 }
 
-function Step-test { Invoke-Gradle $Repo.Tests }
+function Step-test {
+    # A stale settings-defaults.json becomes the bundle's default settings, and no Gradle test holds the
+    # catalog against the Java declarations, so the generator's own check runs first and stops the step.
+    & (Join-Path $work 'scripts/gen-patch-defaults.ps1') -Root $work -Check
+    Invoke-Gradle $Repo.Tests
+}
 
 function Step-bundle {
     Invoke-Gradle @(':patches:buildAndroid')
