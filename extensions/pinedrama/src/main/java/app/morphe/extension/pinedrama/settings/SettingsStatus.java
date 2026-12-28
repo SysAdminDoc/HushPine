@@ -751,6 +751,8 @@ public class SettingsStatus {
     public static void enableGoogleLoginFix() { googleLoginFixEnabled = true; }
     public static boolean searchTabNameFixEnabled = false;
     public static void enableSearchTabNameFix() { searchTabNameFixEnabled = true; }
+    public static boolean oppoPushFixEnabled = false;
+    public static void enableOppoPushFix() { oppoPushFixEnabled = true; }
     public static boolean commentPublishDiagnosticsEnabled = false;
     public static void enableCommentPublishDiagnostics() { commentPublishDiagnosticsEnabled = true; }
     public static boolean commentSendFixEnabled = false;
