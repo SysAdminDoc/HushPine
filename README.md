@@ -147,7 +147,7 @@ There are 146 patches.
 | `Load all saved stickers` | Loads every sticker you saved when you open the sticker panel. PineDrama otherwise shows only the first 100 and never loads the rest. Needs a PineDrama from Google Play, since the APKMirror bundle comes without the sticker panel. Works as soon as you patch it in, with no switch. |
 | `Location access governor` | Gives PineDrama no location when it asks, so it can't see where you are from your phone's location services. Starts off. Turn it on in HushPine settings > Privacy. |
 | `Long-press controls` | Lets a long press on a video like it, open the comments, copy the link, save the sound or the frame on screen, or set a sleep timer, and can jump back or forward from the edges of the video. Starts off. Pick an action in HushPine settings > Feed screen. |
-| `Look like the store app` | Makes the patched app answer PineDrama's checks as if it came from the Play Store, which can help when follows or likes undo themselves or reward coins won't collect. PineDrama has other checks, so it may not be enough. On once picked. Turn it off in HushPine settings > App. Expert mode only. |
+| `Look like the store app` | Makes the patched app answer PineDrama's checks as if it came from the Play Store, which can help when follows or likes undo themselves or reward coins won't collect. PineDrama has other checks, so it may not be enough. On once picked, and it keeps working while HushPine is paused. Turn it off in HushPine settings > App. Expert mode only. |
 | `Mute feed videos` | Mutes feed videos without changing your phone's volume, so music from another app keeps playing. You can also add a mute button on videos. Starts off. Turn it on in HushPine settings > Playback. |
 | `Network proxy` | Sends PineDrama's feed, search and comments through a proxy server you set up. Videos and LIVEs still load directly, and so do HushPine's own saves and short-link lookups. Other apps aren't affected. Starts off. Turn it on in HushPine settings > Region, then restart PineDrama. |
 | `Network request report` | Counts the requests PineDrama sends to its servers and adds the totals to the diagnostic report. It changes nothing in PineDrama, but it has no switch and most people don't need it. Expert mode only. |
@@ -241,6 +241,8 @@ A few patches change PineDrama with no switch in front of them, and Pause can't 
 - Disable screen capture detection, Disable login requirement, Fix Google login and Fix search tab names.
 - Block P2P video relay, Remove unused language packs and Remove voice tools, which take files out of the app.
 - In Downloads, the folder and file name you picked still apply, as do the fallback to a clean video address and the save button on stickers.
+
+Look like the store app keeps answering as the Play Store build while paused, because an official PineDrama from Google Play carries the store's certificate and installer too. To find out whether it's behind a problem, leave Pause off and turn its row **Pass PineDrama's install checks** off in HushPine settings > App, then restart PineDrama. The diagnostic export's hook status says what it answered in that run.
 
 ### PineDrama closes right after it opens
 

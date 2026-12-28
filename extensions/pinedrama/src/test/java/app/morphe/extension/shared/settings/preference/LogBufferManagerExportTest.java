@@ -144,6 +144,87 @@ public class LogBufferManagerExportTest {
         assertEquals("the slot stayed taken after the stalled save returned", 2, media.inserts.get());
     }
 
+    /**
+     * #16's search was tested paused, which nobody could tell from the report. The hook status now
+     * says what Look like the store app did: bound before PineDrama asks anything.
+     */
+    @Test public void theHookStatusSaysTheStoreIdentityIsBoundBeforeAnythingAsks() {
+        withStoreIdentity(() -> {
+            assertEquals("store identity: bound but not yet asked", storeIdentityLine());
+        });
+    }
+
+    /** Answered, paused or not, with no paused mark: a pause leaves it answering (#16). */
+    @Test public void theHookStatusNamesWhatTheStoreIdentityAnswered() {
+        withStoreIdentity(() -> {
+            Context context = RuntimeEnvironment.getApplication();
+            android.content.pm.PackageManager pm = context.getPackageManager();
+            app.morphe.extension.pinedrama.privacy.StoreIdentity.packageInfo(
+                    pm, context.getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
+            assertEquals("store identity: answered certificate", storeIdentityLine());
+
+            setPaused(true);
+            try {
+                app.morphe.extension.pinedrama.privacy.StoreIdentity.installerFor(pm, context.getPackageName());
+                assertEquals("store identity: answered certificate, installer", storeIdentityLine());
+            } finally {
+                setPaused(false);
+            }
+        });
+    }
+
+    @Test public void theHookStatusSaysWhenTheStoreIdentityIsOff() {
+        withStoreIdentity(() -> {
+            app.morphe.extension.pinedrama.settings.Settings.STORE_IDENTITY.save(false);
+            assertEquals("store identity: off", storeIdentityLine());
+
+            // Turned off partway through a run, PineDrama keeps what it already worked out.
+            app.morphe.extension.pinedrama.settings.Settings.STORE_IDENTITY.save(true);
+            Context context = RuntimeEnvironment.getApplication();
+            app.morphe.extension.pinedrama.privacy.StoreIdentity.installerFor(
+                    context.getPackageManager(), context.getPackageName());
+            app.morphe.extension.pinedrama.settings.Settings.STORE_IDENTITY.save(false);
+            assertEquals("store identity: off, after answering installer earlier in this run", storeIdentityLine());
+        });
+    }
+
+    /** Runs {@code check} on a build with Look like the store app, nothing asked yet, the switch on. */
+    private static void withStoreIdentity(Runnable check) {
+        boolean enabled = app.morphe.extension.pinedrama.settings.SettingsStatus.storeIdentityEnabled;
+        app.morphe.extension.pinedrama.settings.SettingsStatus.storeIdentityEnabled = true;
+        app.morphe.extension.shared.Utils.setContext(RuntimeEnvironment.getApplication());
+        app.morphe.extension.pinedrama.privacy.StoreIdentity.forgetAnswersForTests();
+        app.morphe.extension.pinedrama.privacy.StoreIdentity.registerStatus();
+        app.morphe.extension.pinedrama.settings.Settings.STORE_IDENTITY.resetToDefault();
+        try {
+            check.run();
+        } finally {
+            app.morphe.extension.pinedrama.settings.SettingsStatus.storeIdentityEnabled = enabled;
+            app.morphe.extension.pinedrama.privacy.StoreIdentity.forgetAnswersForTests();
+            app.morphe.extension.pinedrama.settings.Settings.STORE_IDENTITY.resetToDefault();
+        }
+    }
+
+    /** The store identity line in an exported report's hook status, or null when there's none. */
+    private static String storeIdentityLine() {
+        reportAMissingView();
+        String report = LogBufferManager.buildExportText();
+        int start = report.indexOf("[HOOK STATUS]\n");
+        assertTrue("the report has no hook status: " + report, start >= 0);
+        int end = report.indexOf("\n\n", start);
+        String hooks = report.substring(start, end < 0 ? report.length() : end);
+        for (String line : hooks.split("\n")) {
+            if (line.startsWith("store identity")) return line;
+        }
+        return null;
+    }
+
+    private static void setPaused(boolean paused) {
+        org.robolectric.util.ReflectionHelpers.callStaticMethod(
+                app.morphe.extension.shared.settings.Setting.class, "setPausedForProcess",
+                org.robolectric.util.ReflectionHelpers.ClassParameter.from(boolean.class, paused));
+    }
+
     private static void reportAMissingView() {
         app.morphe.extension.shared.settings.BaseSettings.DEBUG_LOG_FILTERS.save("all");
         app.morphe.extension.shared.diagnostics.HookStatus.clear();

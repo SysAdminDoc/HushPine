@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;
@@ -14,6 +15,7 @@ import android.content.pm.SigningInfo;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.pinedrama.settings.Settings;
 
 import org.junit.After;
@@ -26,6 +28,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowLog;
 import org.robolectric.shadows.ShadowSigningInfo;
+import org.robolectric.util.ReflectionHelpers;
 
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -58,6 +61,7 @@ public class StoreIdentityTest {
     }
 
     @After public void tearDown() {
+        setPaused(false);
         Settings.STORE_IDENTITY.save(Settings.STORE_IDENTITY.defaultValue);
         Settings.STORE_IDENTITY_INSTALLER.save(Settings.STORE_IDENTITY_INSTALLER.defaultValue);
     }
@@ -224,6 +228,33 @@ public class StoreIdentityTest {
         assertNull(StoreIdentity.packageInfo(pm, ownPackage, StoreIdentity.GET_SIGNING_CERTIFICATES));
         SigningInfo real = pm.getPackageInfo(ownPackage, StoreIdentity.GET_SIGNING_CERTIFICATES).signingInfo;
         assertArrayEquals(PATCHER_KEY, StoreSigningInfo.apkContentsSignersOf(real)[0].toByteArray());
+    }
+
+    /**
+     * Pause is for comparing with stock PineDrama, which carries the store's certificate and
+     * installer. A paused #16 search went out with the patcher's certificate instead and was read
+     * as the store identity not helping, so a pause leaves it answering.
+     */
+    @Test public void pausedItStillAnswersAsTheStoreBuild() {
+        PackageManager pm = context.getPackageManager();
+        pm.setInstallerPackageName(ownPackage, "com.morphe.manager");
+        Settings.STORE_IDENTITY.resetToDefault();
+        Settings.STORE_IDENTITY_INSTALLER.resetToDefault();
+        setPaused(true);
+        try {
+            assertTrue("paused, PineDrama's own package isn't answered", StoreIdentity.answersFor(ownPackage));
+            PackageInfo info = StoreIdentity.packageInfo(pm, ownPackage, PackageManager.GET_SIGNATURES);
+            assertNotNull("paused, a read of its own certificate went unanswered", info);
+            assertArrayEquals(StoreIdentity.signatures()[0].toByteArray(), info.signatures[0].toByteArray());
+            assertEquals(StoreIdentity.STORE, StoreIdentity.installerFor(pm, ownPackage));
+        } finally {
+            setPaused(false);
+        }
+    }
+
+    static void setPaused(boolean paused) {
+        ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess",
+                ReflectionHelpers.ClassParameter.from(boolean.class, paused));
     }
 
     /** A DER blob standing in for the patcher's key; only its bytes are compared. */

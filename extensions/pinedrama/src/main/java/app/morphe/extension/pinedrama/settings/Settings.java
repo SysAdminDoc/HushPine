@@ -1164,6 +1164,11 @@ public class Settings extends BaseSettings {
                 DOWNLOAD_COMMENT_MEDIA_FILENAME_TEMPLATE);
         // Pausing HushPine is no way past App lock, so the lock keeps the reader's choice.
         Setting.keepWhenPaused(APP_LOCK, APP_LOCK_TIMEOUT);
+        // Pause is there to compare with stock PineDrama, and stock carries the store's certificate
+        // and installer, so answering them while paused is the stock-like state. Paused, a #16
+        // search went out with the patcher's certificate and was read as the store identity not
+        // helping. The README says to turn its row off to test it instead.
+        Setting.keepWhenPaused(STORE_IDENTITY, STORE_IDENTITY_INSTALLER);
 
         if (!DOWNLOAD_PATHS_MIGRATED.savedValue()) {
             String legacyPath = DOWNLOAD_PATH.savedValue();

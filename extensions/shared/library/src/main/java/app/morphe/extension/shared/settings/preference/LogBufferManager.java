@@ -371,6 +371,11 @@ public final class LogBufferManager {
                 if (hooks.length() > 0) hooks.append('\n');
                 hooks.append(DiagnosticRedactor.redact(line));
             }
+            // A state line says for itself whether a pause changes it, so it carries no mark.
+            for (String line : app.morphe.extension.shared.diagnostics.HookStatus.stateLines()) {
+                if (hooks.length() > 0) hooks.append('\n');
+                hooks.append(DiagnosticRedactor.redact(line));
+            }
         }
 
         // A family exists from the first layout pass, so an all-bound table must not make a

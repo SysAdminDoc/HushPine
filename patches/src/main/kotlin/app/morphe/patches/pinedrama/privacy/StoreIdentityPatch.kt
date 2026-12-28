@@ -10,7 +10,7 @@ import app.morphe.patches.pinedrama.misc.extension.sharedExtensionPatch
 import app.morphe.patches.pinedrama.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.pinedrama.misc.settings.settingsPatch
 import app.morphe.patches.pinedrama.shared.requireLocals
-import app.morphe.util.addInstruction
+import app.morphe.util.addInstructions
 import app.morphe.util.addInstructionsWithLabels
 
 private const val EXTENSION = "Lapp/morphe/extension/pinedrama/privacy/StoreIdentity;"
@@ -69,9 +69,14 @@ val storeIdentityPatch = bytecodePatch(
     compatibleWith(*AppCompatibilities.pineDrama())
 
     execute {
-        SettingsStatusLoadFingerprint.method.addInstruction(
+        // The second call gives the diagnostic report's hook status its store identity line from
+        // the moment settings open, so a report made before PineDrama asked anything says so.
+        SettingsStatusLoadFingerprint.method.addInstructions(
             0,
-            "invoke-static {}, Lapp/morphe/extension/pinedrama/settings/SettingsStatus;->enableStoreIdentity()V",
+            """
+                invoke-static {}, Lapp/morphe/extension/pinedrama/settings/SettingsStatus;->enableStoreIdentity()V
+                invoke-static {}, $EXTENSION->registerStatus()V
+            """,
         )
 
         // PineDrama's own cached self-package lookup. When the extension answers with a package that

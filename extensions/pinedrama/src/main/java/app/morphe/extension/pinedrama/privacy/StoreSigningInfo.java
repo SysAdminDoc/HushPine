@@ -64,6 +64,7 @@ public final class StoreSigningInfo {
 
     private static boolean answered(@Nullable SigningInfo info) {
         if (info == null || !OWN.containsKey(info)) return false;
+        StoreIdentity.answered(StoreIdentity.SIGNING_CERTIFICATE_READ);
         if (!logged) {
             logged = true;
             Logger.printInfo(() -> "Store identity: the store build's certificate answered a signing certificate read");
