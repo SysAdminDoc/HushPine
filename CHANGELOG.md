@@ -71,7 +71,7 @@
 * The diagnostic report's hook status says what `Look like the store app` answered in that run, or that it's off.
 * Settings search finds a setting by its patch's name in Morphe, so typing `Look like the store app` finds its switch.
 * New patch, `UI scale`, makes PineDrama's whole interface smaller. Pick a size under `UI size` in HushPine settings > App, then restart PineDrama. Ported from Hushfeed.
-* You can pick episodes in a drama's episode list (its detail page and the list view of the Episodes sheet) and save them in one run. Episodes you haven't unlocked can't be picked.
+* With `Pick videos to save from profile grids` on, episode lists take the pick circles too, like a playlist's parts sheet or the list view of a drama's Episodes sheet, so you can save several episodes in one run. Episodes you haven't unlocked can't be picked.
 * Paid episodes you haven't unlocked no longer get a pick circle on any grid.
 * **Tooling:** Translations are generated as one shared key table plus a compressed blob per language, which takes about 36,000 lines out of the source. 53 strings nothing showed anymore are gone from every language.
 * **Tooling:** Dead code is gone. That's the Friends feed's mutuals-only hooks, and the seen-history Save, Restore and Import screens that no settings page opened.
