@@ -362,9 +362,23 @@ public class SettingsLookTest {
             TextView title = row.findViewById(android.R.id.title);
             assertEquals("Report a problem", String.valueOf(title.getText()));
             assertTrue("what it does isn't behind a ?", title.getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
-            View export = rendered(list, positionOf(list, PineDramaPreferenceFragment.EXPORT_KEY));
-            assertFalse("Export grew a ? with nothing behind it",
-                    ((TextView) export.findViewById(android.R.id.title)).getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
+        }
+    }
+
+    /** Export settings and Import settings say what they do behind their ?, like Report a problem. */
+    @Test public void exportAndImportKeepWhatTheyDoBehindTheirMark() throws Exception {
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            PineDramaPreferenceFragment home = attach(activity, null);
+            ListView list = list(home);
+            for (String key : new String[]{PineDramaPreferenceFragment.EXPORT_KEY, PineDramaPreferenceFragment.IMPORT_KEY}) {
+                View row = rendered(list, positionOf(list, key));
+                TextView title = row.findViewById(android.R.id.title);
+                assertTrue(title.getText() + " has no ?", title.getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
+                TextView summary = row.findViewById(android.R.id.summary);
+                assertFalse(title.getText() + " shows its line instead", summary != null && summary.isShown());
+            }
         }
     }
 
