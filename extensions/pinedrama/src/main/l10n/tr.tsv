@@ -2090,3 +2090,7 @@ That file made the save button send links to %1$s	O dosyayla Kaydet düğmesi ba
 
 UI size	Arayüz boyutu
 Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	PineDrama'nın tüm arayüzünü, metni de düğmeleri de küçültür, böylece ekrana daha çok şey sığar. 100 onu olduğu gibi bırakır. Değişikliği görmek için PineDrama'yı yeniden başlat.
+# context: the one sentence on the card at the top of HushPine's main settings page, under About your PineDrama account; a red ! marks the switches TikTok can see
+TikTok can see the switches with a red !, so leave those off if you'd rather play it safe.	TikTok kırmızı ! işaretli anahtarları görebilir, bu yüzden riske girmek istemiyorsanız bunları kapalı bırakın.
+# context: a button on that card, before Got it, that searches the settings for the switches marked with a red !
+See them	Göster

@@ -2093,3 +2093,7 @@ That file made the save button send links to %1$s	Durch diese Datei schickt die 
 
 UI size	Oberflächengröße
 Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	Macht die ganze Oberfläche von PineDrama kleiner, Text und Schaltflächen gleichermaßen, damit mehr auf den Bildschirm passt. Bei 100 bleibt sie, wie sie ist. Starte PineDrama neu, um die Änderung zu sehen.
+# context: the one sentence on the card at the top of HushPine's main settings page, under About your PineDrama account; a red ! marks the switches TikTok can see
+TikTok can see the switches with a red !, so leave those off if you'd rather play it safe.	TikTok sieht die Schalter mit einem roten !, also lass sie aus, wenn du auf Nummer sicher gehen willst.
+# context: a button on that card, before Got it, that searches the settings for the switches marked with a red !
+See them	Anzeigen

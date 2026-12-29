@@ -231,6 +231,8 @@ final class SettingsSearchController {
                     choices.toString().trim()
             );
             result.flipsInPlace = flipsInPlace(preference);
+            // A red ! switch is found by its red line too, which is how the notice's See them lists them.
+            if (RowMarks.marked(preference)) result.alsoFoundBy(RowMarks.line(preference.getContext(), preference));
             results.add(result);
         }
     }

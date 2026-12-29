@@ -218,7 +218,59 @@ public class SettingsLookTest {
     }
 
     /** Item 6: one sentence with See them and Got it, and See them lists the red ! switches. */
+    @Test public void theNoticeIsOneSentenceAndSeeThemListsTheRedMarkSwitches() throws Exception {
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            PineDramaPreferenceFragment home = attach(activity, null);
+            ListView list = list(home);
+            View card = rendered(list, positionOf(list, RiskNoticePreference.KEY));
+            String words = String.valueOf(((TextView) card.findViewById(android.R.id.summary)).getText());
+            assertTrue("the notice isn't a sentence: " + words, words.endsWith("."));
+            assertFalse("the notice is more than one sentence: " + words,
+                    words.substring(0, words.length() - 1).contains(". "));
+            assertFalse("the notice claims a ban: " + words, words.toLowerCase(java.util.Locale.ROOT).contains("banned"));
+            View see = card.findViewWithTag(RiskNoticePreference.SEE_TAG);
+            View gotIt = card.findViewWithTag(RiskNoticePreference.BUTTON_TAG);
+            assertNotNull(see);
+            assertNotNull(gotIt);
+            assertEquals("See them", String.valueOf(((TextView) see).getText()));
+            assertEquals("the card has more than See them and Got it", 2, ((ViewGroup) see.getParent()).getChildCount());
+            assertTrue("See them doesn't come before Got it", see.getRight() <= gotIt.getLeft());
+            assertEquals("Got it doesn't end the card's line",
+                    ((View) gotIt.getParent()).getWidth(), gotIt.getRight());
+
+            assertTrue(see.performClick());
+            idle();
+            java.util.Set<String> found = new java.util.HashSet<>();
+            for (int position = 0; position < list.getAdapter().getCount(); position++) {
+                Object item = list.getAdapter().getItem(position);
+                if (item instanceof Preference && ((Preference) item).getTitle() != null) {
+                    found.add(String.valueOf(((Preference) item).getTitle()));
+                }
+            }
+            for (String marked : new String[]{"Ghost mode", "Hide online status", "Stop analytics and tracking",
+                    "Hide CAPTCHA popups", "Keep unsent messages"}) {
+                assertTrue("See them didn't list " + marked + ": " + found, found.contains(marked));
+            }
+            assertFalse("See them listed a switch TikTok can't see: " + found, found.contains("Hide root"));
+        }
+    }
+
     /** Item 6: a build with none of the red ! switches has no See them to show an empty list. */
+    @Test public void aBuildWithNoRedMarkSwitchesHasNoSeeThem() throws Exception {
+        for (Field field : statuses.keySet()) field.setBoolean(null, false);
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            PineDramaPreferenceFragment home = attach(activity, null);
+            ListView list = list(home);
+            View card = rendered(list, positionOf(list, RiskNoticePreference.KEY));
+            assertNull(card.findViewWithTag(RiskNoticePreference.SEE_TAG));
+            assertNotNull(card.findViewWithTag(RiskNoticePreference.BUTTON_TAG));
+        }
+    }
+
     /** Item 7: a page's rows have no leading icon, and a short value ends the title's line. */
     @Test public void pageRowsHaveNoIconAndAShortValueEndsTheTitlesLine() throws Exception {
         try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {

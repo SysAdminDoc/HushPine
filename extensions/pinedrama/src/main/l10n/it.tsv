@@ -2090,3 +2090,7 @@ That file made the save button send links to %1$s	Con quel file il pulsante di s
 
 UI size	Dimensione dell'interfaccia
 Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.	Rimpicciolisce tutta l'interfaccia di PineDrama, testo e pulsanti allo stesso modo, così sullo schermo entra di più. Con 100 resta com'è. Riavvia PineDrama per vedere la modifica.
+# context: the one sentence on the card at the top of HushPine's main settings page, under About your PineDrama account; a red ! marks the switches TikTok can see
+TikTok can see the switches with a red !, so leave those off if you'd rather play it safe.	TikTok può vedere gli interruttori con un ! rosso, quindi lasciali disattivati se preferisci andare sul sicuro.
+# context: a button on that card, before Got it, that searches the settings for the switches marked with a red !
+See them	Mostrali

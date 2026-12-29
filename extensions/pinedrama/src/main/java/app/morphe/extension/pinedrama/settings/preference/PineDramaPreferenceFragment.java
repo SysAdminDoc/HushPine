@@ -1565,7 +1565,8 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         screen.addPreference(pageHeader);
         riskNotice = null;
         if (!Settings.RISK_NOTICE_DISMISSED.savedValue()) {
-            riskNotice = new RiskNoticePreference(context, this::dismissRiskNotice);
+            riskNotice = new RiskNoticePreference(context, this::dismissRiskNotice,
+                    RowMarks.anyInBuild() ? this::seeMarkedSwitches : null);
             screen.addPreference(riskNotice);
         }
         searchEntry = new SettingsSearchEntryPreference(context, preference -> {
@@ -1640,6 +1641,20 @@ public class PineDramaPreferenceFragment extends AbstractPreferenceFragment {
         PreferenceScreen screen = getPreferenceScreen();
         if (screen != null && riskNotice != null) screen.removePreference(riskNotice);
         riskNotice = null;
+    }
+
+    /**
+     * See them on the risk notice: Search opens with the red line in it, which every switch TikTok
+     * can see carries, so the results are those switches (HushGram's See them; HushPine has no page
+     * of them to open instead).
+     */
+    private void seeMarkedSwitches() {
+        Activity activity = getActivity();
+        if (activity == null) return;
+        String line = L10n.t(activity, "TikTok can see this.");
+        openSearch();
+        if (searchInput != null) searchInput.setQuery(line);
+        if (!line.equals(shownSearch)) updateSearchResults(line);
     }
 
     /** Where a card ends early on the main page: each row of its last part is a card of its own. */

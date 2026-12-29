@@ -159,23 +159,44 @@ public class SettingsRedesignTest {
         }
     }
 
-    /** The notice claims only what reports show: no PineDrama account bans have been reported. */
+    /**
+     * The notice claims only what reports show: the card says in one sentence what TikTok can see,
+     * and the whole note in About says no PineDrama account bans have been reported.
+     */
     @Test public void theNoticeSaysOnlyWhatReportsShow() throws Exception {
         try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
             Activity activity = owner.get();
             Utils.setContext(activity);
             PineDramaPreferenceFragment home = attach(activity, null);
             ListView list = list(home);
-            View card = rendered(list, positionOf(list, RISK_NOTICE));
-            String words = allText(card);
-            assertTrue("the notice names the company: " + words,
-                    words.contains("TikTok, the company behind PineDrama"));
-            assertTrue("the notice says what reports show: " + words,
-                    words.contains("we haven't seen any reports of PineDrama accounts being banned"));
-            assertFalse("the notice claims bans no one has reported: " + words,
-                    words.contains("can suspend") || words.contains("could get banned")
-                            || words.contains("spare account"));
+            String words = allText(rendered(list, positionOf(list, RISK_NOTICE)));
+            assertTrue("the card doesn't say what TikTok can see: " + words,
+                    words.contains("TikTok can see the switches with a red !"));
+            assertClaimsNoBans("the card", words);
+
+            Preference about = home.findPreference("hub_about");
+            assertTrue(about.getOnPreferenceClickListener().onPreferenceClick(about));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            Preference again = home.findPreference(RISK_AGAIN);
+            assertTrue(again.getOnPreferenceClickListener().onPreferenceClick(again));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            android.app.AlertDialog shown = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull("About's notice row showed nothing", shown);
+            String note = String.valueOf(Shadows.shadowOf(shown).getMessage());
+            assertTrue("the note names the company: " + note,
+                    note.contains("TikTok, the company behind PineDrama"));
+            assertTrue("the note says what reports show: " + note,
+                    note.contains("we haven't seen any reports of PineDrama accounts being banned"));
+            assertClaimsNoBans("the note", note);
+            shown.dismiss();
         }
+    }
+
+    /** The kept ban-risk switches say they might get the account banned; nothing claims more. */
+    private static void assertClaimsNoBans(String where, String words) {
+        assertFalse(where + " claims bans no one has reported: " + words,
+                words.contains("can suspend") || words.contains("could get banned")
+                        || words.contains("spare account"));
     }
 
     /**

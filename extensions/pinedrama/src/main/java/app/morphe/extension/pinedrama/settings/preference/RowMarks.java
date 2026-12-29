@@ -42,6 +42,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.pinedrama.settings.L10n;
 import app.morphe.extension.pinedrama.settings.Settings;
+import app.morphe.extension.pinedrama.settings.SettingsStatus;
 
 /**
  * Two marks a row can carry on top of the page's own styling.
@@ -127,6 +128,17 @@ final class RowMarks {
         return mightBan(row)
                 ? L10n.t(context, "TikTok can see this. Using it might get your account banned.")
                 : L10n.t(context, "TikTok can see this.");
+    }
+
+    /**
+     * Whether this build has a switch with a red "!", for the notice's See them to find: the patch
+     * flags its rows are gated on in their pages.
+     */
+    static boolean anyInBuild() {
+        return SettingsStatus.ghostModeEnabled || SettingsStatus.watchHistoryEnabled
+                || SettingsStatus.simSpoofEnabled || SettingsStatus.regionSpoofEnabled
+                || SettingsStatus.devicePrivacyGuardEnabled || SettingsStatus.disableTelemetryEnabled
+                || SettingsStatus.captchaPopupSuppressionEnabled || SettingsStatus.keepUnsentEnabled;
     }
 
     /** Paints the marks [preference] earns on its [row], and takes off those it doesn't. */
