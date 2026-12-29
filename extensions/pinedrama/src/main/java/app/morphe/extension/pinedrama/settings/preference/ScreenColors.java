@@ -474,6 +474,9 @@ public final class ScreenColors {
         RelativeLayout.LayoutParams summaryAt = (RelativeLayout.LayoutParams) summary.getLayoutParams();
         if (wanted) {
             titleAt.addRule(RelativeLayout.START_OF, android.R.id.summary);
+            // Held at the row's start: anchored only by its end, a short title sat against the value
+            // (HushThreads, 2026-12-28).
+            titleAt.addRule(RelativeLayout.ALIGN_PARENT_START);
             summaryAt.removeRule(RelativeLayout.BELOW);
             summaryAt.removeRule(RelativeLayout.ALIGN_START);
             summaryAt.removeRule(RelativeLayout.ALIGN_LEFT);
@@ -483,6 +486,7 @@ public final class ScreenColors {
         } else if (atEnd(summary)) {
             // Android's own layout: the summary under the title, lined up with its start.
             titleAt.removeRule(RelativeLayout.START_OF);
+            titleAt.removeRule(RelativeLayout.ALIGN_PARENT_START);
             summaryAt.removeRule(RelativeLayout.ALIGN_BASELINE);
             summaryAt.removeRule(RelativeLayout.ALIGN_PARENT_END);
             summaryAt.addRule(RelativeLayout.BELOW, android.R.id.title);

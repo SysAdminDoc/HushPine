@@ -90,6 +90,16 @@ final class RowMarks {
             // Unsent messages kept against the sender's recall.
             Settings.KEEP_UNSENT_MESSAGES.key)));
 
+    /**
+     * The main page's rows under the categories whose line goes behind their "?", so the bottom of
+     * the page reads as names. Export and Import have no line today; they're listed so one given a
+     * line later puts it behind its "?" too.
+     */
+    private static final Set<String> EXPLAINED = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            PineDramaPreferenceFragment.REPORT_PROBLEM_KEY,
+            PineDramaPreferenceFragment.EXPORT_KEY,
+            PineDramaPreferenceFragment.IMPORT_KEY)));
+
     /** The red on the dark look: Material's error at tone 60, 5.3:1 on the black page. */
     static final int DARK_RED = 0xFFFF5449;
 
@@ -161,6 +171,16 @@ final class RowMarks {
                 sheet = text.substring(end + 1);
                 sight = waiting == null ? text.substring(0, end) : text.substring(0, end) + "\n" + waiting;
             }
+        } else if (!onPage && EXPLAINED.contains(preference.getKey()) && !TextUtils.isEmpty(preference.getSummary())) {
+            // The main page's rows under the categories read as their names alone, and what one
+            // does waits behind its "?" (HushGram's Row.explained, the 2026-12-28 look). A screen
+            // reader exploring by touch hears it in the row instead.
+            if (wanted(context)) {
+                sheet = preference.getSummary();
+                sight = null;
+            } else {
+                sight = preference.getSummary();
+            }
         }
         // A row with a picture keeps the badge whatever its line says, greyed too: the sheet holds
         // the picture over the description, or alone.
@@ -181,6 +201,7 @@ final class RowMarks {
             summary.setVisibility(View.GONE);
         } else if (sight != own) {
             summary.setText(sight);
+            summary.setVisibility(View.VISIBLE);
         }
     }
 
@@ -307,10 +328,12 @@ final class RowMarks {
             if (end instanceof Beside || end instanceof Mark) {
                 title.setCompoundDrawablesRelative(drawables[0], drawables[1], dot, drawables[3]);
             }
+            fillWidth(title, false);
             title.setOnTouchListener(null);
             row.setOnTouchListener(null);
             return;
         }
+        fillWidth(title, true);
         row.setOnTouchListener((view, event) -> {
             if (!nearMark(view, title, event.getX(), event.getY())) return false;
             if (event.getActionMasked() == MotionEvent.ACTION_UP) show(view.getContext(), name, description, key);
@@ -329,6 +352,27 @@ final class RowMarks {
             return true;
         });
     }
+
+    /**
+     * The title across the row while it wears the "?", so the "?" sits in a column by the switch or
+     * the chevron and the marks line up down the card (HushGram's ScreenColors.fillWidth, the
+     * 2026-12-28 look); back to the width its row gave it without one, so a new setting's dot stays
+     * where it was.
+     */
+    private static void fillWidth(TextView title, boolean fill) {
+        ViewGroup.LayoutParams size = title.getLayoutParams();
+        if (size == null) return;
+        Object own = title.getTag(TAG_OWN_WIDTH);
+        if (fill && own == null) title.setTag(TAG_OWN_WIDTH, size.width);
+        if (!fill && !(own instanceof Integer)) return;
+        int width = fill ? ViewGroup.LayoutParams.MATCH_PARENT : (Integer) own;
+        if (size.width == width) return;
+        size.width = width;
+        title.setLayoutParams(size);
+    }
+
+    /** Keyed tag in the app's id space: the width a title had before the "?" stretched it. */
+    private static final int TAG_OWN_WIDTH = 0x7f7f4009;
 
     /** The badge's tap target, in dp each way: Android's 48 dp minimum. */
     static final int TARGET_DP = 48;

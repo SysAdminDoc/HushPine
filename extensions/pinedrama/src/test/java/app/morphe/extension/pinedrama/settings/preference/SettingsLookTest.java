@@ -270,7 +270,52 @@ public class SettingsLookTest {
 
 
     /** Item 7: a switch's "?" sits in a column by the switch, and a short value's name keeps the row's start. */
+    @Test public void theMarkSitsBySwitchAndAValuesNameKeepsTheStart() throws Exception {
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            PineDramaPreferenceFragment page = attach(activity, "PLAYBACK");
+            ListView list = list(page);
+            View row = rendered(list, positionOf(list, Settings.AUTO_ADVANCE.key));
+            TextView title = row.findViewById(android.R.id.title);
+            assertTrue("the switch has no ?", title.getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
+            View text = (View) title.getParent();
+            assertEquals("the ? isn't at the end of the text column", text.getWidth() - text.getPaddingRight(), title.getRight());
+            View widget = row.findViewById(android.R.id.widget_frame);
+            int[] mark = new int[2];
+            int[] knob = new int[2];
+            title.getLocationOnScreen(mark);
+            widget.getLocationOnScreen(knob);
+            int gap = knob[0] - (mark[0] + title.getWidth());
+            assertTrue("the ? isn't by the switch: " + gap + " px", gap >= 0 && gap <= dp(activity, 24));
+
+            PineDramaPreferenceFragment downloads = attach(activity, "DOWNLOADS");
+            ListView choices = list(downloads);
+            View choice = rendered(choices, positionOf(choices, "download_video_quality"));
+            TextView name = choice.findViewById(android.R.id.title);
+            assertEquals("a short value's name left the row's start", 0, name.getLeft());
+        }
+    }
+
     /** Item 8: Report a problem shows its name alone, with what it does behind its "?". */
+    @Test public void reportAProblemShowsItsNameWithItsLineBehindTheMark() throws Exception {
+        try (var owner = Robolectric.buildActivity(ThemeActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            PineDramaPreferenceFragment home = attach(activity, null);
+            ListView list = list(home);
+            View row = rendered(list, positionOf(list, PineDramaPreferenceFragment.REPORT_PROBLEM_KEY));
+            TextView summary = row.findViewById(android.R.id.summary);
+            assertFalse("Report a problem still shows its line", summary != null && summary.isShown());
+            TextView title = row.findViewById(android.R.id.title);
+            assertEquals("Report a problem", String.valueOf(title.getText()));
+            assertTrue("what it does isn't behind a ?", title.getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
+            View export = rendered(list, positionOf(list, PineDramaPreferenceFragment.EXPORT_KEY));
+            assertFalse("Export grew a ? with nothing behind it",
+                    ((TextView) export.findViewById(android.R.id.title)).getCompoundDrawablesRelative()[2] instanceof RowMarks.Mark);
+        }
+    }
+
     private static String summaryOf(View row) {
         TextView summary = row.findViewById(android.R.id.summary);
         return summary == null || !summary.isShown() ? "" : String.valueOf(summary.getText());
