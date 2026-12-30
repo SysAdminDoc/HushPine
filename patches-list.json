@@ -4499,6 +4499,55 @@
       ]
     },
     {
+      "name": "Hide hashtag page button",
+      "description": "Hides the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag. Starts off. Turn it on in HushPine settings > Feed screen.",
+      "category": "Feed",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803040,
+                "ARMEABI_V7A": 2024803040,
+                "X86": 2024803040,
+                "X86_64": 2024803040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hide_hashtag_button",
+          "title": "Default: hide hashtag button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Hide inbox items",
       "description": "Lets you hide Inbox rows you don't use, like message requests and TikTok Shop, plus call buttons and suggested replies in chats. Each has its own switch. Also offers search in loaded Activity notifications. Starts off. Turn it on in HushPine settings > Inbox.",
       "category": "Inbox",

@@ -55,6 +55,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.keepSearchButtonEnabled
                 || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.feedFilterEnabled
+                || SettingsStatus.hideHashtagButtonEnabled
                 || SettingsStatus.promotionalBannersEnabled
                 || SettingsStatus.captchaPopupSuppressionEnabled
                 || SettingsStatus.sensitiveWarningsEnabled
@@ -303,7 +304,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
         boolean any = SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.keepSearchButtonEnabled
                 || SettingsStatus.videoOverlaysEnabled
-                || SettingsStatus.feedFilterEnabled;
+                || SettingsStatus.feedFilterEnabled
+                || SettingsStatus.hideHashtagButtonEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Around the video"));
         if (SettingsStatus.hideFeedSearchButtonEnabled) {
@@ -376,6 +378,14 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the share prompt after a like",
                     "Stop the bubble that asks you to share a video with friends after you like it.",
                     Settings.HIDE_SHARE_GUIDE
+            ));
+        }
+        if (SettingsStatus.hideHashtagButtonEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the hashtag page button",
+                    "Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.",
+                    Settings.HIDE_HASHTAG_BUTTON
             ));
         }
     }

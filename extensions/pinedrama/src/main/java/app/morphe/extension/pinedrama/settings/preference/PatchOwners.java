@@ -61,6 +61,7 @@ final class PatchOwners {
             {"Hide feed save button", "hide_feed_save_button"},
             {"Hide feed search button", "hide_feed_search_button"},
             {"Hide floating promotions", "hide_homepage_coin", "hide_profile_rewards_shortcut"},
+            {"Hide hashtag page button", "hide_hashtag_button"},
             {"Hide inbox items", "hide_inbox_new_followers", "hide_inbox_activity", "hide_inbox_archive", "hide_inbox_tako", "hide_inbox_shop", "hide_inbox_bulletin_boards", "hide_inbox_suggested_accounts", "hide_inbox_message_requests", "hide_inbox_conversations", "hide_inbox_add_people", "hide_inbox_search", "inbox_loaded_search", "hide_inbox_activity_status", "hide_inbox_group_chat_banner", "hide_chat_call_buttons", "hide_chat_sticker_banner", "hide_chat_ai_replies", "turn_off_chat_double_tap", "turn_off_chat_swipe_reply", "hide_inbox_custom_titles"},
             {"Hide profile shortcuts", "hidden_profile_shortcuts", "profile_shortcut_picks", "hide_profile_thoughts", "enable_thoughts"},
             {"Hide search suggestions", "hide_search_rewards", "hide_search_suggestions"},

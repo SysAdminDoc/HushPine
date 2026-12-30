@@ -167,6 +167,8 @@ public class FeedScreenCoverageTest {
         put("hide_inserted_cards", YES, UNCHECKED, NONE);
         // The feed's panel and the detail pager's each have one prompt method, and both are guarded.
         put("hide_share_guide", YES, YES, NONE);
+        // The camera button is on the hashtag page itself, which neither pager draws.
+        put("hide_hashtag_button", NONE, NONE, NONE);
 
         // Popups. The promotion and popup hooks sit where PineDrama parses or raises them, which
         // every window goes through.

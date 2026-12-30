@@ -290,6 +290,9 @@
       "HIDE_HOMEPAGE_COIN",
       "HIDE_PROFILE_REWARDS_SHORTCUT"
     ],
+    "Hide hashtag page button": [
+      "HIDE_HASHTAG_BUTTON"
+    ],
     "Hide inbox items": [
       "HIDE_INBOX_NEW_FOLLOWERS",
       "HIDE_INBOX_ACTIVITY",

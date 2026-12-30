@@ -6751,6 +6751,44 @@
     "notes": "What is on screen depends on what the server serves to the test account (promotions and the rewards shortcut are account and region features), so there is no automatic view id check. The patch filters PineDrama's TouchPoint model objects (NormalPendant, TimerPendant, SunshinePendant, CoinBottomTab, BottomTabBubble) before the UI binds them and nulls them, which leaves nothing to find in the view tree either way. Both switches are restart-flagged. hide_profile_rewards_shortcut hides the gift box when the profile header binds it, so on 47.1.4 a live flip left it on a profile TikTok had already drawn, even after opening the profile again; after a restart it is gone (2026-10-16), and the check restarts TikTok after each set."
   },
   {
+    "name": "Hide hashtag page button",
+    "category": "Feed",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/hashtagpage/HideHashtagPageButtonPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/feed/HashtagPageButton.java"
+    ],
+    "settings": [
+      {
+        "key": "hide_hashtag_button",
+        "default": false,
+        "type": "bool",
+        "row": "Hide the hashtag page button"
+      }
+    ],
+    "surface": "other",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.hideHashtagButtonEnabled is true, so the hashtag page's onResume took the hook and the extension loaded it.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "hideHashtagButtonEnabled"
+            },
+            "expect": "\\bhideHashtagButtonEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "The hashtag half of Hushfeed's Hide sound page buttons (#535 there). PineDrama keeps TikTok's hashtag page (ChallengeDetailActivity) but has no sound page, so only this half came over. The hook runs first in the page's onResume and watches its layout for ShootAssem's container (48.3.4:l_c, the third id ShootAssem loads, after the label and the icon), hiding every visible copy outside the scrolling lists and putting them back when the switch goes off. The id is held by RuntimeViewIdAnchorsTest. Check on a phone: open a hashtag page from a video's caption or search, and with the switch on the camera button at the bottom is gone; turn it off, leave and reopen the page, and it's back. The runner doesn't open a hashtag page."
+  },
+  {
     "name": "Hide inbox items",
     "category": "Inbox",
     "default": true,

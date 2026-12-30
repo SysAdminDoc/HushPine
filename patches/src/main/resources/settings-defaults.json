@@ -303,6 +303,9 @@
       "hide_homepage_coin",
       "hide_profile_rewards_shortcut"
     ],
+    "Hide hashtag page button": [
+      "hide_hashtag_button"
+    ],
     "Hide inbox items": [
       "hide_inbox_new_followers",
       "hide_inbox_activity",
@@ -1726,6 +1729,12 @@
     "hide_fullscreen_button": {
       "field": "HIDE_FULLSCREEN_BUTTON",
       "key": "hide_fullscreen_button",
+      "type": "boolean",
+      "default": false
+    },
+    "hide_hashtag_button": {
+      "field": "HIDE_HASHTAG_BUTTON",
+      "key": "hide_hashtag_button",
       "type": "boolean",
       "default": false
     },

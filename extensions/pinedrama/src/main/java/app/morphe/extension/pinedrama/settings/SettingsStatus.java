@@ -145,6 +145,7 @@ public class SettingsStatus {
     public static boolean hideFeedSaveButtonEnabled = false;
     public static boolean keepFavoritesTabEnabled = false;
     public static boolean hideFeedSearchButtonEnabled = false;
+    public static boolean hideHashtagButtonEnabled = false;
     public static boolean keepSearchButtonEnabled = false;
     public static boolean showSeekbarEnabled = false;
     /** Show the progress bar's extras, which a build other than the declared one can leave out
@@ -570,6 +571,10 @@ public class SettingsStatus {
 
     public static void enableHideFeedSearchButton() {
         hideFeedSearchButtonEnabled = true;
+    }
+
+    public static void enableHideHashtagButton() {
+        hideHashtagButtonEnabled = true;
     }
 
     public static void enableKeepSearchButton() {

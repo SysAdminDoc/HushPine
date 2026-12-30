@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 148 patches.
+There are 149 patches.
 
 | Patch | What it does |
 |---|---|
@@ -120,6 +120,7 @@ There are 148 patches.
 | `Hide feed save button` | Removes the save button from the right side of the feed, for a cleaner screen. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Hide feed search button` | Removes the search button from the top right of the feed, for a cleaner screen. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Hide floating promotions` | Hides the floating promotion badges, coins, timers and reward pop-ups on the feed, and can hide the rewards button on your profile. Starts off. Turn it on in HushPine settings > Feed screen, and App for the rewards button. |
+| `Hide hashtag page button` | Hides the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Hide inbox items` | Lets you hide Inbox rows you don't use, like message requests and TikTok Shop, plus call buttons and suggested replies in chats. Each has its own switch. Also offers search in loaded Activity notifications. Starts off. Turn it on in HushPine settings > Inbox. |
 | `Hide Play Store update offer` | Stops the Play Store offering to swap the patched PineDrama for the store version. The catch: a build with a lower version number won't install over it, and uninstalling to go back can erase PineDrama's data on your phone. Expert mode only. |
 | `Hide profile shortcuts` | Hides the shortcuts you pick from under a profile's bio, if PineDrama shows any there. Starts off. Turn it on in HushPine settings > App, then restart PineDrama. |
