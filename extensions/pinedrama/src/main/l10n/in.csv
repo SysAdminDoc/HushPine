@@ -2030,3 +2030,5 @@ UI size,Ukuran antarmuka
 "Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart PineDrama to see the change.","Membuat seluruh antarmuka PineDrama lebih kecil, teks maupun tombolnya, agar lebih banyak yang muat di layar. Nilai 100 membiarkannya seperti semula. Mulai ulang PineDrama untuk melihat perubahannya."
 "TikTok can see the switches with a red !, so leave those off if you'd rather play it safe.","TikTok bisa melihat sakelar bertanda ! merah, jadi biarkan mati kalau kamu ingin main aman."
 See them,Lihat
+Hide TikTok's sticker sets,Sembunyikan set stiker TikTok
+"TikTok's own sticker sets stop showing in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay.","Set stiker milik TikTok sendiri tidak ditampilkan lagi di panel stiker di komentar dan chat, baik yang ditambahkan untukmu maupun yang dari toko stiker. Set yang kamu buat tetap ada."

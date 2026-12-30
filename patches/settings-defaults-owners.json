@@ -328,6 +328,9 @@
     "Hide the launcher shortcuts": [
       "HIDE_LAUNCHER_SHORTCUTS"
     ],
+    "Hide TikTok's sticker sets": [
+      "HIDE_TIKTOK_STICKER_SETS"
+    ],
     "Hide video overlays": [
       "HIDE_FULLSCREEN_BUTTON",
       "HIDE_FEED_REPORT_BUTTON",

@@ -134,6 +134,7 @@ public class SettingsStatus {
     public static boolean chatDeclutterEnabled = false;
     public static boolean expandActivityListEnabled = false;
     public static boolean hideCommentEggsEnabled = false;
+    public static boolean hideTikTokStickerSetsEnabled = false;
     public static boolean commentSortControlsEnabled = false;
     public static boolean commentsFullHeightEnabled = false;
     public static boolean ghostModeEnabled = false;
@@ -518,6 +519,10 @@ public class SettingsStatus {
 
     public static void enableHideCommentEggs() {
         hideCommentEggsEnabled = true;
+    }
+
+    public static void enableHideTikTokStickerSets() {
+        hideTikTokStickerSetsEnabled = true;
     }
 
     public static void enableCommentSortControls() {

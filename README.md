@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 147 patches.
+There are 148 patches.
 
 | Patch | What it does |
 |---|---|
@@ -127,6 +127,7 @@ There are 147 patches.
 | `Hide suggested accounts` | Hides PineDrama's People you may like suggestions in the Inbox, on profiles and in the feed. It uses the same switch as Hide inbox items. Starts off. Turn it on in HushPine settings > Inbox. |
 | `Hide the launcher shortcuts` | Empties the menu that pops up when you press and hold PineDrama's icon on your home screen. Tapping the icon still opens the app. Starts off. Turn it on in HushPine settings > App. |
 | `Hide the risk control CAPTCHA` | Lets Hide CAPTCHA popups also skip the puzzle PineDrama's account safety check raises while you're just browsing. SMS and two-step checks always show. Expert mode only. TikTok can see this, and it might get your PineDrama account banned. |
+| `Hide TikTok's sticker sets` | Hides TikTok's own sticker sets in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay. Starts off. Turn it on in HushPine settings > Comments. |
 | `Hide video overlays` | Lets you hide the Full screen button and place badges over videos, plus the Report button some regions get above the creator's picture. Each has its own switch. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Hold-and-slide 2x lock` | Turns on PineDrama's own gesture where you hold a video, slide down and let go to keep it playing fast without holding. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `In-app browser privacy guard` | Stops websites you open in PineDrama's built-in browser from reaching into the PineDrama app. PineDrama's own pages, like Watch history and checkout, keep working. Starts off. Turn it on in HushPine settings > Privacy. |

@@ -7790,6 +7790,43 @@
     "notes": "This extends Hide CAPTCHA popups to PineDrama's account safety (Turing) check. It is off by default because it sits on the account checks; SMS and two-step checks always show. It uses the same switch (hide_browsing_captcha_popups, restart-required), so its observable behavior is the same hard-to-provoke thing: a puzzle raised while only browsing. Registered-and-in-dex is the applied proof; there is no way to raise a risk-control puzzle on demand."
   },
   {
+    "name": "Hide TikTok's sticker sets",
+    "category": "Comments",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/comment/HideTikTokStickerSetsPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/comment/StickerSets.java"
+    ],
+    "settings": [
+      {
+        "key": "hide_tiktok_sticker_sets",
+        "default": false,
+        "type": "bool",
+        "row": "Hide TikTok's sticker sets"
+      }
+    ],
+    "surface": "comments",
+    "checks": [
+      {
+        "id": "injected",
+        "what": "The patched dex carries the sticker set filter and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran.)",
+        "steps": [
+          {
+            "apk": "dex-string",
+            "expect": "Lapp/morphe/extension/pinedrama/comment/StickerSets;"
+          },
+          {
+            "probe": "report",
+            "expect": "registered_switches:[^\\n]*\\bhideTikTokStickerSets\\b"
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Hushfeed #640. PineDrama keeps TikTok's sticker panel: its sets collector (Y.AgS128S0100000_4.emit$64 on 48.3.4) gets the account's sets as one list and splits it with the curated check (X.0U7A.LJII) between the curated sets section (StickerPanelAssemViewModel.MQ0) and the sticker sets section. StickerSets.panelSets takes the whole list before the split and, with the switch on, drops the sets TikTok's own sticker accounts made, curated sets you didn't make and sets with no author, and keeps the ones you made, added or subscribed to. Check on a phone: open a video's comments, tap the sticker button, and with the switch on TikTok's own sets leave the panel while Emoji and the store button stay; turn it off and they come back. Opening the panel needs the comment box's sticker button, which the runner doesn't drive."
+  },
+  {
     "name": "Hide video overlays",
     "category": "Feed",
     "default": true,

@@ -1085,6 +1085,9 @@ public class Settings extends BaseSettings {
     /** Each commenter's name in a color of its own, the same for that account every time. Read on each bind. */
     public static final BooleanSetting COLOR_COMMENTER_NAMES = new BooleanSetting("color_commenter_names", FALSE);
     public static final BooleanSetting HIDE_COMMENT_EGGS = new BooleanSetting("hide_comment_eggs", FALSE);
+    /** TikTok's own sets in the sticker panel of comments and chats, the ones it doesn't let you remove. */
+    public static final BooleanSetting HIDE_TIKTOK_STICKER_SETS =
+            new BooleanSetting("hide_tiktok_sticker_sets", FALSE);
     public static final BooleanSetting COMMENT_SORT_CONTROLS = new BooleanSetting("comment_sort_controls", FALSE);
     public static final BooleanSetting COMMENTS_FULL_HEIGHT = new BooleanSetting("comments_full_height", FALSE);
     // Profile shortcuts (#49): the pills under a profile's bio. Names typed to hide, comma separated;
