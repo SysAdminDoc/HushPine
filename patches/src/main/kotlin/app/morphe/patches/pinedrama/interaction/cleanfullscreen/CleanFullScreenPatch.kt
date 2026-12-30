@@ -6,6 +6,7 @@ package app.morphe.patches.pinedrama.interaction.cleanfullscreen
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.pinedrama.interaction.looping.LANDSCAPE_AUTOPLAY_HINT
 import app.morphe.patches.pinedrama.interaction.videofit.videoFitPatch
@@ -23,7 +24,9 @@ import app.morphe.util.addInstructionsWithLabels
 import app.morphe.util.getReference
 import app.morphe.util.implementationOrPatchException
 import app.morphe.util.singleOrPatchException
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -47,6 +50,9 @@ internal const val TITLE_CLEAN = "TITLE_CLEAN"
 
 /** The value it takes with nothing over the video. */
 internal const val FULL_CLEAN = "FULL_CLEAN"
+
+/** The value it takes with everything over the video, which a flash shows before going clean. */
+internal const val NO_CLEAN = "NO_CLEAN"
 
 /** What the two clear display bars call themselves in their own log, and the line they build under. */
 internal const val CLEAR_BAR = "ClearModeImmersiveBarController"
@@ -107,6 +113,44 @@ internal fun cleanModeSetterOf(start: Method): MethodReference {
         .singleOrPatchException("$PATCH: the clean mode setter ${start.definingClass}->${start.name} calls")
 }
 
+/**
+ * The view model's flash: everything over the video for three seconds, then the mode it was
+ * aimed at. Opening the viewer, each new episode, coming back from comments and a tap all ask
+ * for it. It is the view model's one step that takes nothing and reads [NO_CLEAN].
+ */
+internal fun ClassDef.controlsFlash(): Method =
+    methods.filter { it.isPlainStep() && it.readsField(NO_CLEAN) }
+        .singleOrPatchException("$PATCH: the controls flash in $type")
+
+/** The flash's end, which goes to the aimed-at mode now: the step that drops what's pending. */
+internal fun ClassDef.cleanNow(): Method =
+    methods.filter { method ->
+        method.isPlainStep() && method.implementation?.instructions?.any {
+            it.getReference<MethodReference>()?.let { called ->
+                called.definingClass == "Landroid/os/Handler;" && called.name == "removeCallbacksAndMessages"
+            } == true
+        } == true
+    }.singleOrPatchException("$PATCH: the clean-now step in $type")
+
+private fun Method.isPlainStep(): Boolean =
+    name != "<init>" && parameterTypes.isEmpty() && returnType == "V" && !AccessFlags.STATIC.isSet(accessFlags)
+
+/** Whether an instruction calls [target]. */
+internal fun Instruction.calls(target: Method): Boolean =
+    getReference<MethodReference>()?.let {
+        it.definingClass == target.definingClass && MethodUtil.methodSignaturesMatch(it, target)
+    } == true
+
+/**
+ * The tap on the viewer: clean, it flashes everything, and with everything showing it goes clean.
+ * It is the one method outside the view model that reads [NO_CLEAN] and calls both steps.
+ */
+internal fun Method.isTapToggle(flash: Method, cleanNow: Method): Boolean {
+    if (definingClass == flash.definingClass || !readsField(NO_CLEAN)) return false
+    val code = implementation?.instructions ?: return false
+    return code.any { it.calls(flash) } && code.any { it.calls(cleanNow) }
+}
+
 internal fun Method.readsField(name: String): Boolean =
     implementation?.instructions?.any {
         it.opcode == Opcode.SGET_OBJECT && it.getReference<FieldReference>()?.name == name
@@ -134,7 +178,8 @@ internal fun Method.buildsClearBar(): Boolean =
 val cleanFullScreenPatch = bytecodePatch(
     name = "Clean full screen",
     description = "In PineDrama's full screen view, takes away the Up next countdown and the " +
-        "title that shows over each new episode. In clear display, the bottom bar and the " +
+        "title and uploader that show as it opens and over each new episode, so only a tap " +
+        "brings them up. In clear display, the bottom bar and the " +
         "progress bar stay hidden until you tap the video, Android's status and navigation bars " +
         "hide too, and the whole video fits the screen instead of stretching. Starts off. Turn " +
         "it on in HushPine settings > Playback.",
@@ -174,9 +219,9 @@ val cleanFullScreenPatch = bytecodePatch(
 
         // Every mode the viewer takes goes through one setter, so the title-only mode is also
         // swapped for the fully clean one there, whatever path asked for it.
-        val setter = cleanModeSetterOf(start).let { found ->
-            mutableClassDefBy(found.definingClass).methods.first { MethodUtil.methodSignaturesMatch(it, found) }
-        }
+        val found = cleanModeSetterOf(start)
+        val viewModel = mutableClassDefBy(found.definingClass)
+        val setter = viewModel.methods.first { MethodUtil.methodSignaturesMatch(it, found) }
         val mode = setter.parameterTypes.single().toString()
         setter.requireLocals(PATCH, 1)
         setter.addInstructionsWithLabels(
@@ -187,6 +232,40 @@ val cleanFullScreenPatch = bytecodePatch(
                 if-eqz v0, :morphe_keep_clean_mode
                 sget-object p1, $mode->$FULL_CLEAN:$mode
                 :morphe_keep_clean_mode
+                nop
+            """,
+        )
+
+        // Opening the viewer and each new episode flash everything over the video on the way to
+        // clean, which leaves the title and uploader up for three seconds (#15). A tap marks its
+        // own flash as it asks for it, and every other flash goes straight to its end.
+        val flash = viewModel.controlsFlash().let { step ->
+            viewModel.methods.first { MethodUtil.methodSignaturesMatch(it, step) }
+        }
+        val cleanNow = viewModel.cleanNow()
+        val toggles = mutableListOf<Method>()
+        classDefForEach { definition -> definition.methods.filterTo(toggles) { it.isTapToggle(flash, cleanNow) } }
+        val toggle = toggles.singleOrPatchException("$PATCH: the tap that flashes the viewer").let { tap ->
+            mutableClassDefBy(tap.definingClass).methods.first { MethodUtil.methodSignaturesMatch(it, tap) }
+        }
+        val tapCode = toggle.implementationOrPatchException(PATCH).instructions.toList()
+        tapCode.indices.filter { tapCode[it].calls(flash) }.asReversed().forEach { index ->
+            toggle.addInstructionsAtControlFlowLabel(index, "invoke-static {}, $EXTENSION->tapShowsControls()V")
+        }
+        val flashCode = flash.implementationOrPatchException(PATCH).instructions.toList()
+        val shown = flashCode.indexOfFirst {
+            it.opcode == Opcode.SGET_OBJECT && it.getReference<FieldReference>()?.name == NO_CLEAN
+        }
+        flash.requireLocals(PATCH, 1)
+        flash.addInstructionsWithLabels(
+            shown,
+            """
+                invoke-static {}, $EXTENSION->skipControlsFlash()Z
+                move-result v0
+                if-eqz v0, :morphe_flash
+                invoke-virtual { p0 }, ${cleanNow.definingClass}->${cleanNow.name}()V
+                return-void
+                :morphe_flash
                 nop
             """,
         )

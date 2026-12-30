@@ -1337,7 +1337,7 @@
     },
     {
       "name": "Clean full screen",
-      "description": "In PineDrama's full screen view, takes away the Up next countdown and the title that shows over each new episode. In clear display, the bottom bar and the progress bar stay hidden until you tap the video, Android's status and navigation bars hide too, and the whole video fits the screen instead of stretching. Starts off. Turn it on in HushPine settings > Playback.",
+      "description": "In PineDrama's full screen view, takes away the Up next countdown and the title and uploader that show as it opens and over each new episode, so only a tap brings them up. In clear display, the bottom bar and the progress bar stay hidden until you tap the video, Android's status and navigation bars hide too, and the whole video fits the screen instead of stretching. Starts off. Turn it on in HushPine settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [

@@ -7,6 +7,7 @@
 * The account card at the top of the settings is one sentence now. Its **See them** button lists every switch TikTok can see. The whole note is still under About HushPine.
 * `Report a problem`, `Export settings` and `Import settings` show just their names. What each one does is behind its `?`.
 * The status card and HushPine's dialogs lost their outlines, and buttons like Diagnostics and Close are plain text now.
+* With Clean full screen on, the full screen viewer no longer shows the title and uploader for three seconds each time it opens or a new episode starts. A tap on the video still brings them up (#15).
 * **Tooling:** The bug report form sends people to Pause and diagnostics for the diagnostic report. It still named the old Diagnostics page.
 * **Tooling:** The repo's own release script is gone. Releases now run through the shared Hush release driver, which shipped 0.7.0.
 

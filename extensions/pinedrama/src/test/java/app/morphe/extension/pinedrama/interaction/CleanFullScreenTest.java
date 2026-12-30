@@ -153,6 +153,16 @@ public class CleanFullScreenTest {
         assertFalse(CleanFullScreen.dropTitleMode(null));
     }
 
+    @Test public void onlyATapStillFlashesTheTitleAndUploader() {
+        assertFalse("off by default, so PineDrama flashes as it likes", CleanFullScreen.skipControlsFlash());
+
+        Settings.CLEAN_FULL_SCREEN.save(true);
+        assertTrue("opening the viewer or a new episode goes clean at once", CleanFullScreen.skipControlsFlash());
+        CleanFullScreen.tapShowsControls();
+        assertFalse("a tap still shows them", CleanFullScreen.skipControlsFlash());
+        assertTrue("and only that one flash", CleanFullScreen.skipControlsFlash());
+    }
+
     @Test public void withTheSwitchOffClearDisplayIsPineDramas() {
         Object callback = activity.getWindow().getCallback();
         int before = systemUi();
