@@ -50,6 +50,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.authorRegionEnabled
                 || SettingsStatus.engagementRateEnabled
                 || SettingsStatus.feedTextSizeEnabled
+                || SettingsStatus.hideCaptionExtrasEnabled
                 || SettingsStatus.blockAuthorEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.keepSearchButtonEnabled
@@ -192,7 +193,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
         boolean any = SettingsStatus.alwaysShowPublishDateEnabled
                 || SettingsStatus.authorRegionEnabled
                 || SettingsStatus.engagementRateEnabled
-                || SettingsStatus.feedTextSizeEnabled;
+                || SettingsStatus.feedTextSizeEnabled
+                || SettingsStatus.hideCaptionExtrasEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Video info"));
         if (SettingsStatus.feedTextSizeEnabled) {
@@ -212,6 +214,26 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
             };
             authorSize.zeroMeans("PineDrama's size");
             addPreference(authorSize);
+        }
+        if (SettingsStatus.hideCaptionExtrasEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide search words in captions",
+                    "PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.",
+                    Settings.HIDE_CAPTION_SEARCH_WORDS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide hashtags in captions",
+                    "Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.",
+                    Settings.HIDE_CAPTION_HASHTAGS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide See translation under captions",
+                    "Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.",
+                    Settings.HIDE_CAPTION_TRANSLATE_LINK
+            ));
         }
         if (SettingsStatus.authorRegionEnabled) {
             addPreference(new TogglePreference(

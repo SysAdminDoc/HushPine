@@ -2034,3 +2034,9 @@ Hide TikTok's sticker sets,隐藏 TikTok 的贴纸集
 "TikTok's own sticker sets stop showing in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay.",TikTok 自己的贴纸集不再显示在评论和聊天的贴纸面板中，包括它为你添加的和贴纸商店里的。你创建的贴纸集会保留.
 Hide the hashtag page button,隐藏话题页上的按钮
 Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.,隐藏话题页底部用来打开相机、发布带有该话题的视频的按钮.
+Hide search words in captions,隐藏文案中的搜索词
+"PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.",PineDrama 会在文案中的一些词下面加上虚线，点按这些词会打开搜索。开启后它们只是普通文字，点按时与点按文案的其他部分效果相同.
+Hide hashtags in captions,隐藏文案中的话题标签
+"Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.",在视频和照片帖子的文案中去掉话题标签。其余文字保留，只有话题标签的文案不占位置.
+Hide See translation under captions,隐藏文案下方的“查看翻译”
+"Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.",隐藏视频和照片帖子文案下方的“查看翻译”链接，以及取代它的“正在翻译”和“查看原文”文字。PineDrama 自动翻译的文案仍显示译文.

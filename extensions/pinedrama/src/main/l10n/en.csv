@@ -634,6 +634,7 @@ Hide Not interested,Hide Not interested
 Hide PineDrama's Auto scroll button,Hide PineDrama's Auto scroll button
 Hide PineDrama's short drama episodes and the cards that promote them.,Hide PineDrama's short drama episodes and the cards that promote them.
 Hide PineDrama's wind-down screens,Hide PineDrama's wind-down screens
+Hide See translation under captions,Hide See translation under captions
 Hide Series,Hide Series
 Hide Thoughts on profiles,Hide Thoughts on profiles
 Hide TikTok Shop,Hide TikTok Shop
@@ -659,6 +660,7 @@ Hide every direct message conversation. Leaves the Inbox empty apart from whatev
 "Hide floating promotion badges, coins, and timer banners on the feed.","Hide floating promotion badges, coins, and timer banners on the feed."
 Hide floating promotions,Hide floating promotions
 Hide gaming LIVEs,Hide gaming LIVEs
+Hide hashtags in captions,Hide hashtags in captions
 Hide inserted cards,Hide inserted cards
 Hide location labels,Hide location labels
 Hide message requests,Hide message requests
@@ -684,6 +686,7 @@ Hide root,Hide root
 Hide root status and details about root tools from PineDrama.,Hide root status and details about root tools from PineDrama.
 Hide rows by title,Hide rows by title
 Hide search rewards,Hide search rewards
+Hide search words in captions,Hide search words in captions
 Hide sharing apps,Hide sharing apps
 Hide shopping LIVEs,Hide shopping LIVEs
 Hide spam comments,Hide spam comments
@@ -705,6 +708,7 @@ Hide the HushPine row,Hide the HushPine row
 Hide the Inbox search button,Hide the Inbox search button
 Hide the Products block and product cards in search results.,Hide the Products block and product cards in search results.
 Hide the Report button on videos,Hide the Report button on videos
+"Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.","Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated."
 Hide the Send to row,Hide the Send to row
 Hide the Share via row.,Hide the Share via row.
 "Hide the Tako AI bubble above the profile button or in the bottom corner of videos, the Ask bar under videos, the Ask Tako button on the search page, the Ask Tako tab on search results and the Tako bar above comments.","Hide the Tako AI bubble above the profile button or in the bottom corner of videos, the Ask bar under videos, the Ask Tako button on the search page, the Ask Tako tab on search results and the Tako bar above comments."
@@ -871,6 +875,7 @@ Least viewed first,Least viewed first
 Leave after no touch,Leave after no touch
 Leave maximum empty to keep it unlimited.,Leave maximum empty to keep it unlimited.
 "Leave out the interest picker, the language and gender questions, the creators to follow, the swipe up tutorial and PineDrama's notification page when PineDrama runs its setup. Consent, age and sign-in screens still show.","Leave out the interest picker, the language and gender questions, the creators to follow, the swipe up tutorial and PineDrama's notification page when PineDrama runs its setup. Consent, age and sign-in screens still show."
+"Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.","Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room."
 Leave the sound out of the saved video. Save the sound as well still writes the sound file beside it if you want both.,Leave the sound out of the saved video. Save the sound as well still writes the sound file beside it if you want both.
 Leave when PineDrama says time is up,Leave when PineDrama says time is up
 Left,Left
@@ -1172,6 +1177,7 @@ PineDrama is locked,PineDrama is locked
 PineDrama isn't ready. Open your Inbox first.,PineDrama isn't ready. Open your Inbox first.
 "PineDrama may have taken this message. Delivery isn't confirmed, so it won't be retried today.","PineDrama may have taken this message. Delivery isn't confirmed, so it won't be retried today."
 PineDrama opens a Share to sheet a few seconds after it saves a video. This stops it. The share button and the saved notice stay as they are.,PineDrama opens a Share to sheet a few seconds after it saves a video. This stops it. The share button and the saved notice stay as they are.
+"PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.","PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption."
 PineDrama read it,PineDrama read it
 "PineDrama read it, but the override couldn't be applied. Reset it and save it again.","PineDrama read it, but the override couldn't be applied. Reset it and save it again."
 PineDrama refused the follow with code %1$s,PineDrama refused the follow with code %1$s

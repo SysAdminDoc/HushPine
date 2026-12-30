@@ -5962,6 +5962,61 @@
     "notes": "A puzzle is something PineDrama raises when it wants to, so the audit cannot make one appear; a quiet account may never see one. When one is shown, the gate decides by whether a write (follow, like, comment, repost, save, post, message, gift, purchase) went out in the last 15 seconds (CaptchaGate.WRITE_WINDOW_MS), whether the route is sign-in, SMS or two-step, or whether nobody is signed in; browsing puzzles are hidden. The info line 'CAPTCHA ...' and Hook status 'risk check hooks' appear when a check reaches the decision. The audit does not follow, like or post, so the write-window side is not exercised."
   },
   {
+    "name": "Hide caption extras",
+    "category": "Interface",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/captionextras/HideCaptionExtrasPatch.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/captionextras/CaptionSearchWords.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/captionextras/CaptionHashtags.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/captionextras/CaptionTranslateLink.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/feed/CaptionSearchWords.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/feed/CaptionHashtags.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/feed/CaptionTranslateLink.java"
+    ],
+    "settings": [
+      {
+        "key": "hide_caption_search_words",
+        "default": false,
+        "type": "bool",
+        "row": "Hide search words in captions"
+      },
+      {
+        "key": "hide_caption_hashtags",
+        "default": false,
+        "type": "bool",
+        "row": "Hide hashtags in captions"
+      },
+      {
+        "key": "hide_caption_translate_link",
+        "default": false,
+        "type": "bool",
+        "row": "Hide See translation under captions"
+      }
+    ],
+    "surface": "feed",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.hideCaptionExtrasEnabled is true, so every caption hook took and the extension loaded them.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "hideCaptionExtrasEnabled"
+            },
+            "expect": "\\bhideCaptionExtrasEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Hide caption extras (#777 there). Three switches on the Feed screen page: search words go back to plain text at the method that finishes a caption (it asks the switch along with PineDrama's own translated flag), hashtags come out of the finished caption, the folded short text, the server translation and photo post captions before the caption is measured, and the See translation link, Translating and See original stay away on videos and photo posts. The fixture tests hold each hook on 48.3.4. Whether a given video's caption has a search word, hashtags or a translate link is up to the feed, so the runner only checks that the patch loaded. Check on a phone: turn each switch on, find a caption with dotted search words, hashtags and See translation (a foreign-language video), and each one goes away on the next video; turn it off and they come back."
+  },
+  {
     "name": "Hide comment popup ads",
     "category": "Comments",
     "default": true,

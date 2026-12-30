@@ -2245,3 +2245,10 @@ TikTok's own sticker sets stop showing in the sticker panel in comments and chat
 
 Hide the hashtag page button	Скрывать кнопку на странице хештега
 Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.	Скрывать кнопку внизу страницы хештега, которая открывает камеру, чтобы опубликовать видео с этим хештегом.
+
+Hide search words in captions	Скрывать слова для поиска в подписях
+PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.	PineDrama ставит под некоторыми словами подписи точечную линию, и нажатие на такое слово открывает поиск. С этой настройкой это обычный текст, и нажатие на него работает так же, как на остальной подписи.
+Hide hashtags in captions	Скрывать хештеги в подписях
+Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Убирать хештеги из подписей к видео и фотопубликациям. Остальной текст остаётся, а подпись из одних хештегов не занимает места.
+Hide See translation under captions	Скрывать «Посмотреть перевод» под подписями
+Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Скрывать ссылку «Посмотреть перевод» под подписями к видео и фотопубликациям, а также надписи «Перевод» и «Показать оригинал», которые её заменяют. Подпись, которую PineDrama переводит сам, по-прежнему показывается в переводе.

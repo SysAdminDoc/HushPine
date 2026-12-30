@@ -137,6 +137,10 @@ public class FeedScreenCoverageTest {
         // The creator row component both pagers' cells build, watched in MainActivity and DetailActivity.
         put("feed_description_text_size", YES, YES, NONE);
         put("feed_author_text_size", YES, YES, NONE);
+        // The method that finishes every caption's text and the caption view's own measure.
+        put("hide_caption_search_words", YES, YES, NONE);
+        put("hide_caption_hashtags", YES, YES, NONE);
+        put("hide_caption_translate_link", YES, YES, NONE);
         put("show_author_region", YES, YES, NONE);
         put("region_as_flag", YES, YES, NONE);
         put("show_author_handle", YES, YES, NONE);

@@ -2104,3 +2104,10 @@ TikTok's own sticker sets stop showing in the sticker panel in comments and chat
 
 Hide the hashtag page button	Esconder o botão da página de hashtag
 Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.	Oculte o botão no fim de uma página de hashtag que abre a câmera para postar um vídeo com essa hashtag.
+
+Hide search words in captions	Esconder as palavras de busca nas legendas
+PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.	O PineDrama coloca uma linha pontilhada embaixo de algumas palavras da legenda, e tocar em uma abre uma busca. Com isto ligado elas são texto comum, e tocar nelas faz o mesmo que no resto da legenda.
+Hide hashtags in captions	Esconder as hashtags nas legendas
+Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Tira as hashtags das legendas, em vídeos e publicações de fotos. O resto do texto fica, e uma legenda só com hashtags não ocupa espaço.
+Hide See translation under captions	Esconder "Ver tradução" embaixo das legendas
+Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Esconde o link "Ver tradução" embaixo das legendas, em vídeos e publicações de fotos, e os textos "Traduzindo" e "Ver original" que ficam no lugar dele. Uma legenda que o PineDrama traduz sozinho continua traduzida.

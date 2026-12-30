@@ -811,6 +811,12 @@ public class Settings extends BaseSettings {
             new IntegerSetting("feed_description_text_size", 0).withRange(0, 48);
     public static final IntegerSetting FEED_AUTHOR_TEXT_SIZE =
             new IntegerSetting("feed_author_text_size", 0).withRange(0, 48);
+    /** The caption words PineDrama marks with a dotted line and opens a search for, back to plain text. */
+    public static final BooleanSetting HIDE_CAPTION_SEARCH_WORDS = new BooleanSetting("hide_caption_search_words", FALSE);
+    /** Leaves the hashtags out of a caption's text before PineDrama measures it. */
+    public static final BooleanSetting HIDE_CAPTION_HASHTAGS = new BooleanSetting("hide_caption_hashtags", FALSE);
+    /** Keeps See translation, Translating and See original from showing under a caption. */
+    public static final BooleanSetting HIDE_CAPTION_TRANSLATE_LINK = new BooleanSetting("hide_caption_translate_link", FALSE);
     /** Only the black strip TikTok keeps for the bar goes; the bar stays over the stream (#137). */
     public static final BooleanSetting HIDE_SENSITIVE_WARNINGS = new BooleanSetting("hide_sensitive_warnings", FALSE);
     /** The Check sources banner on a video PineDrama flags as unverified, and the share warnings that read it. */

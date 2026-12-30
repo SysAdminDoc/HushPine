@@ -55,6 +55,7 @@ final class PatchOwners {
             {"Hide CAPTCHA popups", "hide_browsing_captcha_popups"},
             {"Hide TikTok's sticker sets", "hide_tiktok_sticker_sets"},
             {"Hide already seen videos", "hide_seen_videos", "seen_video_retention_days", "seen_video_mark_percent"},
+            {"Hide caption extras", "hide_caption_search_words", "hide_caption_hashtags", "hide_caption_translate_link"},
             {"Hide comment popup ads", "hide_comment_eggs"},
             {"Hide comment typing suggestions", "hide_comment_quick_reactions"},
             {"Hide feed follow button", "hide_feed_follow_button"},

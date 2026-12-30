@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 149 patches.
+There are 150 patches.
 
 | Patch | What it does |
 |---|---|
@@ -114,6 +114,7 @@ There are 149 patches.
 | `Ghost mode` | Stops PineDrama telling people you viewed their story or profile, or that you're typing. What PineDrama already recorded stays. A separate switch hides your online status. Starts off. Turn it on in HushPine settings > Privacy. TikTok, which makes PineDrama, can see both switches. |
 | `Hide already seen videos` | Remembers the videos you've watched and hides them when the feed sends them again, so you only see new ones. The record stays on your phone. Starts off. Turn it on in HushPine settings > Feed filter. |
 | `Hide CAPTCHA popups` | Skips the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. Starts off. Turn it on in HushPine settings > Feed screen, then restart PineDrama. Expert mode only. TikTok can see this, and it might get your PineDrama account banned. |
+| `Hide caption extras` | Turns the words PineDrama marks for a search in a caption back into plain text, and can leave out the hashtags and the See translation link, on videos and photo posts. All three switches start off in HushPine settings > Feed screen. |
 | `Hide comment popup ads` | Stops the brand animation that pops up over the comments when someone types a word or emoji an advertiser paid for. Starts off. Turn it on in HushPine settings > Comments. |
 | `Hide comment typing suggestions` | Hides the emoji and sticker suggestions that pop up above the comment box while you type. The emoji and sticker buttons still work. Starts off. Turn it on in HushPine settings > Comments. |
 | `Hide feed follow button` | Removes the + follow button under creators' pictures on the feed, so you don't follow someone by accident. Starts off. Turn it on in HushPine settings > Feed screen. |

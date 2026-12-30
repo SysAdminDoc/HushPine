@@ -2104,3 +2104,10 @@ TikTok's own sticker sets stop showing in the sticker panel in comments and chat
 
 Hide the hashtag page button	Heşteq səhifəsindəki düyməni gizlədin
 Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.	Heşteq səhifəsinin altındakı, həmin heşteqlə video paylaşmaq üçün kameranı açan düyməni gizlədin.
+
+Hide search words in captions	Başlıqlardakı axtarış sözlərini gizlədin
+PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.	PineDrama başlıqdakı bəzi sözlərin altına nöqtəli xətt qoyur və birinə toxunanda axtarış açılır. Bu açıq olanda onlar adi mətndir və onlara toxunmaq başlığın qalan hissəsindəki kimi işləyir.
+Hide hashtags in captions	Başlıqlardakı heşteqləri gizlədin
+Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Videolarda və foto paylaşımlarında heşteqləri başlıqdan çıxarın. Mətnin qalanı yerində qalır, yalnız heşteqlərdən ibarət başlıq isə yer tutmur.
+Hide See translation under captions	Başlığın altındakı “Tərcüməyə bax” keçidini gizlədin
+Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Videolarda və foto paylaşımlarında başlığın altındakı “Tərcüməyə bax” keçidini və onun yerinə çıxan “Tərcümə edilir” və “Orijinala baxın” yazılarını gizlədin. PineDrama-un özü tərcümə etdiyi başlıq yenə tərcümədə görünür.

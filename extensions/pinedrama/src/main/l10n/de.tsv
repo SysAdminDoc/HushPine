@@ -2107,3 +2107,10 @@ TikTok's own sticker sets stop showing in the sticker panel in comments and chat
 
 Hide the hashtag page button	Schaltfläche auf Hashtag-Seiten ausblenden
 Hide the button at the bottom of a hashtag page that opens the camera to post a video with that hashtag.	Blende die Schaltfläche unten auf einer Hashtag-Seite aus, die die Kamera öffnet, um ein Video mit diesem Hashtag zu posten.
+
+Hide search words in captions	Suchwörter in Beschreibungen ausblenden
+PineDrama puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.	PineDrama setzt unter manche Wörter einer Beschreibung eine gepunktete Linie, und Antippen öffnet eine Suche. Hiermit sind sie normaler Text, und Antippen bewirkt dasselbe wie im Rest der Beschreibung.
+Hide hashtags in captions	Hashtags in Beschreibungen ausblenden
+Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Lässt die Hashtags in Beschreibungen weg, bei Videos und Fotobeiträgen. Der übrige Text bleibt, und eine Beschreibung nur aus Hashtags braucht keinen Platz.
+Hide See translation under captions	„Übersetzung anzeigen“ unter Beschreibungen ausblenden
+Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Blendet den Link „Übersetzung anzeigen“ unter Beschreibungen aus, bei Videos und Fotobeiträgen, und auch die Texte „Wird übersetzt“ und „Original anzeigen“, die an seine Stelle treten. Eine Beschreibung, die PineDrama von selbst übersetzt, bleibt übersetzt.
