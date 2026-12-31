@@ -76,6 +76,13 @@ public final class GridPicker {
     static final String LAYER_TAG = "hushpine_grid_pick_layer";
     private static final int CIRCLE_DP = 24;
     private static final int TARGET_DP = 48;
+    /**
+     * A numbered episode cell is about 56dp square with its number in the middle, so the full
+     * circle and its 48dp target covered the number and took the tap meant to play the episode.
+     * There the circle is a smaller one tucked into the corner.
+     */
+    static final int SMALL_CIRCLE_DP = 16;
+    static final int SMALL_TARGET_DP = 24;
 
     /** The post each cell shows right now, by its root view. Rewritten on every bind. */
     private static final Map<View, Object> BOUND = new WeakHashMap<>();
@@ -108,6 +115,11 @@ public final class GridPicker {
      * this runs inside PineDrama's RecyclerView bind.
      */
     public static void bind(View cell, Object item) {
+        bindCell(cell, item, false);
+    }
+
+    /** {@link #bind}, with {@code small} for a numbered episode cell (see {@link #SMALL_CIRCLE_DP}). */
+    private static void bindCell(View cell, Object item, boolean small) {
         try {
             if (!(cell instanceof ViewGroup)) return;
             if (!enabled()) {
@@ -125,7 +137,7 @@ public final class GridPicker {
                 return;
             }
             BOUND.put(cell, item);
-            show(cell, host((ViewGroup) cell), id);
+            show(cell, host((ViewGroup) cell), id, small);
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not bind the grid picker", failure);
         }
@@ -159,7 +171,7 @@ public final class GridPicker {
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not read an episode grid cell", failure);
         }
-        bind(cell, episode);
+        bindCell(cell, episode, true);
     }
 
     /**
@@ -176,7 +188,7 @@ public final class GridPicker {
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not read a number sheet cell", failure);
         }
-        bind(cell, post);
+        bindCell(cell, post, true);
     }
 
     /**
@@ -266,7 +278,7 @@ public final class GridPicker {
      * Puts the circle and the cover in the cell's host, or brings them up to date. A tap on
      * either reads the cell, which is what {@link #BOUND} knows, not the host.
      */
-    private static void show(View cell, FrameLayout host, String id) {
+    private static void show(View cell, FrameLayout host, String id, boolean small) {
         Context context = cell.getContext();
         TextView circle = host.findViewWithTag(CIRCLE_TAG);
         View cover = host.findViewWithTag(COVER_TAG);
@@ -284,10 +296,10 @@ public final class GridPicker {
             circle.setTag(CIRCLE_TAG);
             circle.setGravity(Gravity.CENTER);
             circle.setTextColor(Color.WHITE);
-            circle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            circle.setTextSize(TypedValue.COMPLEX_UNIT_SP, small ? 10 : 14);
             circle.setIncludeFontPadding(false);
-            int target = SettingsUi.dp(context, TARGET_DP);
-            int inset = (target - SettingsUi.dp(context, CIRCLE_DP)) / 2;
+            int target = SettingsUi.dp(context, small ? SMALL_TARGET_DP : TARGET_DP);
+            int inset = (target - SettingsUi.dp(context, small ? SMALL_CIRCLE_DP : CIRCLE_DP)) / 2;
             circle.setPadding(inset, inset, inset, inset);
             circle.setContentDescription(L10n.t(context, "Pick for saving"));
             circle.setAccessibilityDelegate(new View.AccessibilityDelegate() {

@@ -774,4 +774,28 @@ public class GridPickerTest {
         assertEquals("the run holds the fetched post", List.of(post), runs.get(0));
         assertEquals("only the open episode was asked for", List.of("open"), asked);
     }
+
+    @Test public void aNumberedEpisodeCellGetsTheSmallCircleSoItsNumberStaysReadable() {
+        int smallTarget = app.morphe.extension.pinedrama.settings.preference.SettingsUi.dp(activity, 24);
+        int smallInset = (smallTarget - app.morphe.extension.pinedrama.settings.preference.SettingsUi.dp(activity, 16)) / 2;
+        int fullTarget = app.morphe.extension.pinedrama.settings.preference.SettingsUi.dp(activity, 48);
+
+        FrameLayout gridCell = cell();
+        GridPicker.bindEpisode(gridCell, new GridRow(new PaidCollectionEpisode(1, "open", true, true, false, false)));
+        Episode free = new Episode("101", false, null);
+        GridEpisode.loadedForTests = vid -> "101".equals(vid) ? free : null;
+        FrameLayout numberCell = cell();
+        GridPicker.bindNumber(numberCell, new NumberRow(1, "101"));
+        for (FrameLayout cell : List.of(gridCell, numberCell)) {
+            TextView circle = circle(cell);
+            assertNotNull("a numbered episode got no circle", circle);
+            assertEquals(smallTarget, circle.getLayoutParams().width);
+            assertEquals(smallTarget, circle.getLayoutParams().height);
+            assertEquals(smallInset, circle.getPaddingLeft());
+        }
+
+        FrameLayout profileCell = cell();
+        GridPicker.bind(profileCell, new Post("1"));
+        assertEquals("a profile grid cell keeps the full circle", fullTarget, circle(profileCell).getLayoutParams().width);
+    }
 }
