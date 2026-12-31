@@ -821,10 +821,13 @@
             }
           },
           {
-            "swipe": "up"
+            "restart": true
           },
           {
-            "wait": 2500
+            "open": "feed"
+          },
+          {
+            "wait": 3000
           },
           {
             "probe": "textviews",
@@ -851,7 +854,7 @@
         "auto": true
       }
     ],
-    "notes": "The patch flips PineDrama's 'hide the post time on main feeds' decision (showPostTimeForMainFeeds). The exact-time check assumes a full time stamp such as 'Oct 2, 2026 3:42:17 PM EDT' is at least 16 characters while PineDrama's relative text ('2d ago', 'Oct 2') is shorter; the first textviews read in that check is only the control that the view exists. Grid dates (publish_date_on_grid) need a profile grid and are not covered."
+    "notes": "The patch flips PineDrama's 'hide the post time on main feeds' decision (showPostTimeForMainFeeds). The exact-time check assumes a full time stamp such as 'Oct 2, 2026 3:42:17 PM EDT' is at least 16 characters while PineDrama's relative text ('2d ago', 'Oct 2') is shorter; the first textviews read in that check is only the control that the view exists. The second read comes after a restart, since the next video in the feed is already laid out when the switch flips. Grid dates (publish_date_on_grid) need a profile grid and are not covered."
   },
   {
     "name": "AMOLED dark theme",
