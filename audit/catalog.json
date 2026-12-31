@@ -9173,7 +9173,7 @@
           },
           {
             "tap": {
-              "text": "^(HushPine test account|\\+ Add bio)$"
+              "text": "^(Hush\\w* test account|\\+ Add bio)$"
             }
           },
           {
@@ -9213,7 +9213,7 @@
           },
           {
             "tap": {
-              "text": "^(HushPine test account|\\+ Add bio)$"
+              "text": "^(Hush\\w* test account|\\+ Add bio)$"
             }
           },
           {
