@@ -2252,3 +2252,12 @@ Hide hashtags in captions	Скрывать хештеги в подписях
 Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Убирать хештеги из подписей к видео и фотопубликациям. Остальной текст остаётся, а подпись из одних хештегов не занимает места.
 Hide See translation under captions	Скрывать «Посмотреть перевод» под подписями
 Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Скрывать ссылку «Посмотреть перевод» под подписями к видео и фотопубликациям, а также надписи «Перевод» и «Показать оригинал», которые её заменяют. Подпись, которую PineDrama переводит сам, по-прежнему показывается в переводе.
+
+Split the Activity page	Разделить страницу активности
+Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.	Показывает новые комментарии вверху страницы активности, а лайки под ними, и каждый список прокручивается отдельно. Панель между ними меняет списки местами или скрывает нижний, пока вы не вернёте его. Если выбрать другой список в разделе «Активность», будет показан только он. Применяется при следующем открытии страницы.
+Swap lists	Поменять списки местами
+Likes	Лайки
+Hide comments	Скрыть комментарии
+Hide likes	Скрыть лайки
+Show comments	Показать комментарии
+Show likes	Показать лайки

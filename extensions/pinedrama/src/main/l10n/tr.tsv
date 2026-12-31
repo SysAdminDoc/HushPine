@@ -2111,3 +2111,12 @@ Hide hashtags in captions	Açıklamalardaki hashtagleri gizle
 Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Videolarda ve fotoğraf gönderilerinde hashtagleri açıklamadan çıkarır. Metnin geri kalanı kalır, yalnızca hashtaglerden oluşan bir açıklama yer kaplamaz.
 Hide See translation under captions	Açıklamaların altındaki "Çeviriyi gör" bağlantısını gizle
 Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Videolarda ve fotoğraf gönderilerinde açıklamaların altındaki "Çeviriyi gör" bağlantısını ve yerine geçen "Çevriliyor" ile "Orijinali gör" yazılarını gizler. PineDrama'un kendiliğinden çevirdiği açıklama yine çevrilmiş görünür.
+
+Split the Activity page	Etkinlik sayfasını böl
+Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.	Etkinlik sayfasının üstünde en yeni yorumlarını, altında beğenileri gösterir; ikisi ayrı ayrı kaydırılır. Aradaki çubuk iki listenin yerini değiştirir ya da sen geri getirene kadar alttakini gizler. Etkinlik'ten başka bir liste seçersen yalnızca o liste gösterilir. Sayfa bir sonraki açıldığında geçerli olur.
+Swap lists	Listelerin yerini değiştir
+Likes	Beğeniler
+Hide comments	Yorumları gizle
+Hide likes	Beğenileri gizle
+Show comments	Yorumları göster
+Show likes	Beğenileri göster

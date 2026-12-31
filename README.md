@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 150 patches.
+There are 151 patches.
 
 | Patch | What it does |
 |---|---|
@@ -193,6 +193,7 @@ There are 150 patches.
 | `Skip passkey sign-in` | Lets you sign in another way, like your password or a code by email or text, when PineDrama wants a passkey. Password managers won't hand a passkey to a patched app, so that step can't finish here. With the switch on, PineDrama treats your phone as one without passkeys. Starts off. Turn it on in HushPine settings > App. |
 | `Skip the splash ad` | Lets you stop the full-screen ad PineDrama can show while it starts up. Starts off. Turn it on in HushPine settings > App. |
 | `Skip update checks` | Lets you stop two background tasks PineDrama uses to check for updates, one of them when your phone starts. Some in-app update prompts may stop. Play Store updates still work. Starts off. Turn it on in HushPine settings > App. |
+| `Split activity list` | Shows the Inbox's Activity page as two lists, your newest comments on top and likes below, each scrolling on its own, with a bar between them that swaps them or hides the lower one. Starts off. Turn it on in HushPine settings > Inbox. |
 | `Stay on the video in full screen` | When a video ends in PineDrama's full screen view, it stays on that video instead of moving to the next one. Swiping still moves on. Starts off. Turn it on in HushPine settings > Playback. |
 | `Stop on-device AI profiling` | Lets you stop PineDrama's built-in AI engine from starting, so it doesn't get a copy of everything PineDrama logs about your use. PineDrama works as if the engine weren't there. Starts off. Turn it on in HushPine settings > Privacy. |
 | `Stop recording watch history` | Stops PineDrama adding the videos you watch to your Watch history. The catch: your views stop counting, and your feed learns less about what you like. Starts off. Turn it on in HushPine settings > Privacy. TikTok, which makes PineDrama, can see this one. |

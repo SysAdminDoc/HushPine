@@ -124,6 +124,7 @@ final class PatchOwners {
             {"Skip passkey sign-in", "skip_passkey_sign_in"},
             {"Skip the splash ad", "skip_splash_ad"},
             {"Skip update checks", "skip_update_checks"},
+            {"Split activity list", "split_activity_list"},
             {"Stay on the video in full screen", "full_screen_hold"},
             {"Stop on-device AI profiling", "stop_ai_profiling"},
             {"Stop recording watch history", "stop_watch_history"},

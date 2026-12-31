@@ -9007,6 +9007,55 @@
       ]
     },
     {
+      "name": "Split activity list",
+      "description": "Shows the Inbox's Activity page as two lists, your newest comments on top and likes below, each scrolling on its own, with a bar between them that swaps them or hides the lower one. Starts off. Turn it on in HushPine settings > Inbox.",
+      "category": "Inbox",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803040,
+                "ARMEABI_V7A": 2024803040,
+                "X86": 2024803040,
+                "X86_64": 2024803040
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "split_activity_list",
+          "title": "Default: split activity list",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Stay on the video in full screen",
       "description": "When a video ends in PineDrama's full screen view, it stays on that video instead of moving to the next one. Swiping still moves on. Starts off. Turn it on in HushPine settings > Playback.",
       "category": "Playback",

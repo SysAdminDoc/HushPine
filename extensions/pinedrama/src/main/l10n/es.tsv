@@ -2111,3 +2111,12 @@ Hide hashtags in captions	Ocultar los hashtags en las descripciones
 Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Quita los hashtags de las descripciones, en videos y publicaciones de fotos. El resto del texto se queda, y una descripción que solo tiene hashtags no ocupa espacio.
 Hide See translation under captions	Ocultar «Ver traducción» bajo las descripciones
 Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Oculta el enlace «Ver traducción» bajo las descripciones, en videos y publicaciones de fotos, y los textos «Traduciendo» y «Ver original» que ocupan su lugar. Una descripción que PineDrama traduce por su cuenta se sigue viendo traducida.
+
+Split the Activity page	Dividir la página de actividad
+Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.	Muestra tus comentarios más recientes arriba en la página de actividad y los Me gusta debajo, cada uno con su propio desplazamiento. La barra entre ellas intercambia las dos listas u oculta la de abajo hasta que la vuelvas a mostrar. Si eliges otra lista en Actividad, se sigue mostrando solo esa lista. Se aplica la próxima vez que se abra la página.
+Swap lists	Intercambiar listas
+Likes	Me gusta
+Hide comments	Ocultar comentarios
+Hide likes	Ocultar Me gusta
+Show comments	Mostrar comentarios
+Show likes	Mostrar Me gusta

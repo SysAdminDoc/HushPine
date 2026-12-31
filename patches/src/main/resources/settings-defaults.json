@@ -605,6 +605,9 @@
     "Skip update checks": [
       "skip_update_checks"
     ],
+    "Split activity list": [
+      "split_activity_list"
+    ],
     "Stay on the video in full screen": [
       "full_screen_hold"
     ],
@@ -3090,6 +3093,12 @@
     "sound_seekbar": {
       "field": "SOUND_SEEKBAR",
       "key": "sound_seekbar",
+      "type": "boolean",
+      "default": false
+    },
+    "split_activity_list": {
+      "field": "SPLIT_ACTIVITY_LIST",
+      "key": "split_activity_list",
       "type": "boolean",
       "default": false
     },

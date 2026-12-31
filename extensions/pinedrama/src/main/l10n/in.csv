@@ -2040,3 +2040,11 @@ Hide hashtags in captions,Sembunyikan tagar di keterangan
 "Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.","Hilangkan tagar dari keterangan, di video dan postingan foto. Sisa teksnya tetap ada, dan keterangan yang hanya berisi tagar tidak memakan tempat."
 Hide See translation under captions,"Sembunyikan ""Lihat terjemahan"" di bawah keterangan"
 "Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.","Sembunyikan tautan ""Lihat terjemahan"" di bawah keterangan, di video dan postingan foto, beserta teks ""Menerjemahkan"" dan ""Lihat asli"" yang menggantikannya. Keterangan yang diterjemahkan PineDrama sendiri tetap tampil dalam terjemahan."
+Split the Activity page,Bagi halaman Aktivitas
+"Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.","Menampilkan komentar terbarumu di bagian atas halaman Aktivitas dan suka di bawahnya, masing-masing bisa digulir sendiri. Bilah di antaranya menukar kedua daftar atau menyembunyikan daftar bawah sampai kamu menampilkannya lagi. Memilih daftar lain dari Aktivitas tetap hanya menampilkan daftar itu. Berlaku saat halaman dibuka berikutnya."
+Swap lists,Tukar daftar
+Likes,Suka
+Hide comments,Sembunyikan komentar
+Hide likes,Sembunyikan suka
+Show comments,Tampilkan komentar
+Show likes,Tampilkan suka

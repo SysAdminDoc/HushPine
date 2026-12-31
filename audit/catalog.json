@@ -14186,6 +14186,56 @@
     "notes": "One of the two tasks runs when the phone boots, which the audit cannot trigger. The in-app update prompt that the description says may stop is server-driven and not reproducible. skip_update_checks is restart-gated."
   },
   {
+    "name": "Split activity list",
+    "category": "Inbox",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/inbox/SplitActivityListPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/ActivitySplit.java"
+    ],
+    "settings": [
+      {
+        "key": "split_activity_list",
+        "default": false,
+        "type": "bool",
+        "row": "Split the Activity page"
+      },
+      {
+        "key": "split_activity_likes_first",
+        "default": false,
+        "type": "bool",
+        "row": "(kept by the split page's swap button, no row)"
+      },
+      {
+        "key": "split_activity_bottom_hidden",
+        "default": false,
+        "type": "bool",
+        "row": "(kept by the split page's hide button, no row)"
+      }
+    ],
+    "surface": "inbox",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.splitActivityListEnabled is true, so the Activity page's hooks and fragment bridge went in and the extension loaded them.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "splitActivityListEnabled"
+            },
+            "expect": "\\bsplitActivityListEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Split activity list. With split_activity_list on, Inbox > Activity shows the newest comments on top and likes below, each scrolling on its own, with a bar that swaps them or hides the lower one (saved in split_activity_likes_first and split_activity_bottom_hidden). Picking another list from Activity still shows just that list. PineDrama renames the fields of ResultFragmentData and GroupFilterStruct that TikTok keeps, so ActivitySplit reads 48.3.4's names, which SplitActivityListAnchorsTest proves from each class's toString; the notice groups (comments 44, likes 3) are AwemeNoticeBuildConfigService's on 48.3.4. The page's rows depend on the account's activity, so the layout is judged by hand: open Inbox > Activity with the switch on and the page shows Comments over Likes, the swap and hide buttons work, picking Likes or Mentions from the title dropdown shows only that list, and with the switch off the page is PineDrama's own."
+  },
+  {
     "name": "Stay on the video in full screen",
     "category": "Playback",
     "default": true,
