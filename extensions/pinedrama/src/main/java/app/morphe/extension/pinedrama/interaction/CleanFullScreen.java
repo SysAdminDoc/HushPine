@@ -131,6 +131,20 @@ public final class CleanFullScreen {
     }
 
     /**
+     * The full screen viewer's older controls, the ones PineDrama runs while its newer layout is
+     * off, have just seen the video start. They show the title and uploader as the viewer opens
+     * and each new episode starts, and fade them a few seconds later (#15).
+     *
+     * @return true to fade them now instead
+     */
+    public static boolean playModeNow() {
+        HookStatus.bound(FAMILY, "landscape video start");
+        if (!on()) return false;
+        Logger.printDebug(() -> "Clean full screen: the title and uploader fade as the video starts");
+        return true;
+    }
+
+    /**
      * True while clear display runs with Android's status and navigation bars hidden. The window
      * is then taller than the shape PineDrama sizes its videos for, and its own sizing stretches
      * a portrait video to cover it, so Fit the video to the screen fits it whole instead.

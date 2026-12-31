@@ -6,6 +6,7 @@ package app.morphe.patches.pinedrama.interaction.cleanfullscreen
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.pinedrama.interaction.looping.LANDSCAPE_AUTOPLAY_HINT
@@ -33,6 +34,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val PATCH = "Clean full screen"
@@ -58,6 +60,15 @@ internal const val NO_CLEAN = "NO_CLEAN"
 internal const val CLEAR_BAR = "ClearModeImmersiveBarController"
 internal const val DRAMA_CLEAR_BAR = "MiniDramaClearModeImmersiveBarController"
 internal const val CLEAR_BAR_BUILD = "createBottomView"
+
+/**
+ * The full screen viewer's cell; a real class name. While PineDrama's newer layout is switched off
+ * on its side, the cell runs its own older controls and never reaches the clean mode part.
+ */
+internal const val LANDSCAPE_CELL = "Lcom/ss/android/ugc/aweme/feed/landscape/LandscapeVideoViewCell;"
+
+/** What the older cell's hide calls itself in its own trace section. */
+internal const val ENTER_PLAY_MODE = "sendEnterPlayModeMessage"
 
 /**
  * The hint's progress handler. All it does is show the countdown over the last five seconds and
@@ -131,6 +142,50 @@ internal fun ClassDef.cleanNow(): Method =
             } == true
         } == true
     }.singleOrPatchException("$PATCH: the clean-now step in $type")
+
+/**
+ * The older cell's delayed hide: the one plain step that posts a runnable to a handler with a
+ * delay. The video starting and every tap ask for it.
+ */
+internal fun ClassDef.delayedHide(): Method =
+    methods.filter { method ->
+        method.isPlainStep() && method.implementation?.instructions?.any { it.postsDelayed() } == true
+    }.singleOrPatchException("$PATCH: the delayed hide in $type")
+
+private fun Instruction.postsDelayed(): Boolean =
+    opcode == Opcode.INVOKE_STATIC && getReference<MethodReference>()?.parameterTypes
+        ?.map(CharSequence::toString) == listOf("Landroid/os/Handler;", "Ljava/lang/Runnable;", "J")
+
+/** The runnable the delayed hide posts, the only thing it builds. */
+internal fun Method.postedRunnable(): String =
+    implementationOrPatchException(PATCH).instructions
+        .filter { it.opcode == Opcode.NEW_INSTANCE }
+        .singleOrPatchException("$PATCH: what $definingClass->$name posts")
+        .getReference<TypeReference>()!!.type
+
+/** Where the older cell's video starts: the one step that takes an int and asks for the delayed hide. */
+internal fun ClassDef.playStart(hide: Method): Method =
+    methods.filter { method ->
+        method.parameterTypes.map(CharSequence::toString) == listOf("I") &&
+            method.implementation?.instructions?.any { it.calls(hide) } == true
+    }.singleOrPatchException("$PATCH: where $type starts its video")
+
+/**
+ * The older cell's play mode, which fades its title, uploader and controls out: the cell step
+ * taking a boolean that the posted runnable's [ENTER_PLAY_MODE] section calls.
+ */
+internal fun ClassDef.playModeCall(): MethodReference =
+    methods.filter { method ->
+        method.implementation?.instructions?.any {
+            it.getReference<StringReference>()?.string?.contains(ENTER_PLAY_MODE) == true
+        } == true
+    }.flatMap { method -> method.implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() } }
+        .filter {
+            it.definingClass == LANDSCAPE_CELL && it.returnType == "V" &&
+                it.parameterTypes.map(CharSequence::toString) == listOf("Z")
+        }
+        .distinctBy { it.name }
+        .singleOrPatchException("$PATCH: the play mode $type's $ENTER_PLAY_MODE asks for")
 
 private fun Method.isPlainStep(): Boolean =
     name != "<init>" && parameterTypes.isEmpty() && returnType == "V" && !AccessFlags.STATIC.isSet(accessFlags)
@@ -266,6 +321,39 @@ val cleanFullScreenPatch = bytecodePatch(
                 invoke-virtual { p0 }, ${cleanNow.definingClass}->${cleanNow.name}()V
                 return-void
                 :morphe_flash
+                nop
+            """,
+        )
+
+        // While PineDrama's newer layout is off, the viewer's cell runs its own older controls.
+        // They show as it opens and fade a few seconds after the video starts (#15), so with the
+        // switch on the start fades them at once. A tap still asks for the delayed hide.
+        val cell = mutableClassDefBy(LANDSCAPE_CELL)
+        val hide = cell.delayedHide()
+        val playMode = (classDefByOrNull(hide.postedRunnable())
+            ?: throw PatchException("$PATCH: no ${hide.postedRunnable()}")).playModeCall()
+        val playStart = cell.playStart(hide).let { found ->
+            cell.methods.first { MethodUtil.methodSignaturesMatch(it, found) }
+        }
+        val startCode = playStart.implementationOrPatchException(PATCH).instructions.toList()
+        val askedAt = startCode.indices.filter { startCode[it].calls(hide) }
+            .singleOrPatchException("$PATCH: the delayed hide in ${playStart.name}")
+        if (startCode.getOrNull(askedAt + 1)?.opcode != Opcode.RETURN_VOID) {
+            throw PatchException("$PATCH: ${playStart.name} does more after asking for the delayed hide")
+        }
+        val self = playStart.implementation!!.registerCount - 2
+        if (self > 15) throw PatchException("$PATCH: ${playStart.name} keeps this in v$self")
+        playStart.requireLocals(PATCH, 1)
+        playStart.addInstructionsAtControlFlowLabel(
+            askedAt,
+            """
+                invoke-static {}, $EXTENSION->playModeNow()Z
+                move-result v0
+                if-eqz v0, :morphe_hide_later
+                const/4 v0, 0x1
+                invoke-virtual { p0, v0 }, $LANDSCAPE_CELL->${playMode.name}(Z)V
+                return-void
+                :morphe_hide_later
                 nop
             """,
         )

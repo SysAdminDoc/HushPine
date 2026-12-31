@@ -177,6 +177,32 @@ class CleanFullScreenAnchorsTest {
     }
 
     @Test
+    fun `the older viewer can fade its title as its video starts`() {
+        Fixtures.forEachDeclared { apk ->
+            val version = Fixtures.versionOf(apk)
+            val classes = classesOf(apk)
+            val cell = classes.getValue(LANDSCAPE_CELL)
+            val hide = cell.delayedHide()
+            val playMode = classes.getValue(hide.postedRunnable()).playModeCall()
+            assertTrue(
+                "$version: the cell has no ${playMode.name}(Z)",
+                cell.methods.any { MethodUtil.methodSignaturesMatch(it, playMode) },
+            )
+            val start = cell.playStart(hide)
+            val code = start.implementation!!.instructions.toList()
+            val asked = code.indices.filter { code[it].calls(hide) }
+            assertEquals("$version: ${start.name} asks for the delayed hide ${asked.size} times", 1, asked.size)
+
+            // Fading at once and leaving has to skip nothing but the delayed hide, and the hook
+            // borrows v0 and calls on this in a register a plain invoke reaches.
+            assertEquals("$version: after the delayed hide", Opcode.RETURN_VOID, code[asked.single() + 1].opcode)
+            val body = start.implementation!!
+            assertTrue("$version: ${start.name} has no local for the answer", body.registerCount - 2 >= 1)
+            assertTrue("$version: ${start.name} keeps this in v${body.registerCount - 2}", body.registerCount - 2 <= 15)
+        }
+    }
+
+    @Test
     fun `only a tap flashes the title and uploader on the way to clean`() {
         Fixtures.forEachDeclared { apk ->
             val version = Fixtures.versionOf(apk)

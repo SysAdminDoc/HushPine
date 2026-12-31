@@ -163,6 +163,12 @@ public class CleanFullScreenTest {
         assertTrue("and only that one flash", CleanFullScreen.skipControlsFlash());
     }
 
+    @Test public void theOlderViewerFadesItsTitleAsTheVideoStartsOnlyWithTheSwitchOn() {
+        assertFalse("off, PineDrama keeps them up for its few seconds", CleanFullScreen.playModeNow());
+        Settings.CLEAN_FULL_SCREEN.save(true);
+        assertTrue("on, they fade as the video starts", CleanFullScreen.playModeNow());
+    }
+
     @Test public void withTheSwitchOffClearDisplayIsPineDramas() {
         Object callback = activity.getWindow().getCallback();
         int before = systemUi();
