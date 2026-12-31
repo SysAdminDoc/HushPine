@@ -273,6 +273,9 @@
       "ghost_mode",
       "ghost_hide_online_status"
     ],
+    "Group likes per comment": [
+      "bundle_activity_likes"
+    ],
     "Hide CAPTCHA popups": [
       "hide_browsing_captcha_popups"
     ],
@@ -928,6 +931,12 @@
       "key": "bottom_navigation_tabs",
       "type": "string",
       "default": "HOME,DISCOVER,REWARDS,MY_LIST,INBOX,PUBLISH,PROFILE"
+    },
+    "bundle_activity_likes": {
+      "field": "BUNDLE_ACTIVITY_LIKES",
+      "key": "bundle_activity_likes",
+      "type": "boolean",
+      "default": false
     },
     "camera_mic_indicator": {
       "field": "CAMERA_MIC_INDICATOR",

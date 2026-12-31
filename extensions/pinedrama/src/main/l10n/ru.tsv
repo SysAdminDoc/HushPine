@@ -2272,3 +2272,5 @@ Couldn't translate this message. Try again.	Сообщение не переве
 PineDrama has no translation for this comment.	В PineDrama нет перевода для этого комментария.
 Comment translation languages	Языки перевода комментариев
 Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.	Введите коды языков, например es, en. Нажмите «Перевести» под комментарием или ответом, чтобы увидеть перевод на каждом языке. Оставьте поле пустым для отключения.
+Group likes per comment	Группировать лайки по комментариям
+Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.	Показывает одну строку для каждого комментария или видео, которое понравилось людям, и учитывает всех, кто поставил лайк, вместо новой строки на каждые несколько лайков. Применяется при следующей загрузке списка лайков.

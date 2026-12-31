@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 152 patches. That's v0.7.0's set plus five ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list` and `Smaller text sizes`.
+The main branch contains 154 patches. That's v0.7.0's set plus seven ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment` and `Group likes per comment`.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 153 patches.
+There are 154 patches.
 
 | Patch | What it does |
 |---|---|
@@ -112,6 +112,7 @@ There are 153 patches.
 | `Foldable split comment view` | On a folding phone or tablet, shows comments beside the video instead of over it when the screen is wide enough. Starts off. Turn it on in HushPine settings > App. |
 | `Follow diagnostics` | Tells you when PineDrama turned down a follow or a like, and why, since the app shows it as if it worked. With diagnostic logging on, the details go in the report too. Works as soon as you patch it in, with no switch. |
 | `Ghost mode` | Stops PineDrama telling people you viewed their story or profile, or that you're typing. What PineDrama already recorded stays. A separate switch hides your online status. Starts off. Turn it on in HushPine settings > Privacy. TikTok, which makes PineDrama, can see both switches. |
+| `Group likes per comment` | Shows one row in the Inbox's Likes list for each comment or video people liked, with everyone counted, instead of a new row every few likes. Starts off. Turn it on in HushPine settings > Inbox. |
 | `Hide already seen videos` | Remembers the videos you've watched and hides them when the feed sends them again, so you only see new ones. The record stays on your phone. Starts off. Turn it on in HushPine settings > Feed filter. |
 | `Hide CAPTCHA popups` | Skips the puzzle PineDrama shows while you're just browsing. A puzzle right after you like, follow or comment still shows, and so do sign-in, SMS and two-step checks. Starts off. Turn it on in HushPine settings > Feed screen, then restart PineDrama. Expert mode only. TikTok can see this, and it might get your PineDrama account banned. |
 | `Hide caption extras` | Turns the words PineDrama marks for a search in a caption back into plain text, and can leave out the hashtags and the See translation link, on videos and photo posts. All three switches start off in HushPine settings > Feed screen. |

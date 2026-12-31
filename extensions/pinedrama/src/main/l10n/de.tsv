@@ -2134,3 +2134,5 @@ Couldn't translate this message. Try again.	Nachricht nicht übersetzt. Versuch 
 PineDrama has no translation for this comment.	PineDrama hat keine Übersetzung für diesen Kommentar.
 Comment translation languages	Sprachen für Kommentarübersetzungen
 Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.	Gib Sprachcodes wie es, en ein. Tippe unter einem Kommentar oder einer Antwort auf Übersetzen, um jede Sprache zu sehen. Zum Ausschalten leer lassen.
+Group likes per comment	Likes pro Kommentar bündeln
+Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.	Zeigt eine Zeile pro Kommentar oder Video, das Leuten gefällt, und zählt alle mit, die es geliked haben, statt alle paar Likes eine neue Zeile. Gilt beim nächsten Laden der Likes-Liste.

@@ -890,6 +890,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SPLIT_ACTIVITY_BOTTOM_HIDDEN = new BooleanSetting("split_activity_bottom_hidden", FALSE);
     /** Whether the split page shows likes above comments; flipped with its swap button. */
     public static final BooleanSetting SPLIT_ACTIVITY_LIKES_FIRST = new BooleanSetting("split_activity_likes_first", FALSE);
+    /** Folds the Likes list's rows into one row per liked comment or video. Read per loaded page. */
+    public static final BooleanSetting BUNDLE_ACTIVITY_LIKES = new BooleanSetting("bundle_activity_likes", FALSE);
     /** Chat screen clutter. Each is off by default and read live when a chat opens. */
     public static final BooleanSetting HIDE_CHAT_CALL_BUTTONS =
             new BooleanSetting("hide_chat_call_buttons", FALSE);

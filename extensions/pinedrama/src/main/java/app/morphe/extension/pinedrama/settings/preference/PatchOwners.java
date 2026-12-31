@@ -52,6 +52,7 @@ final class PatchOwners {
             {"Fit the video to the screen", "fit_video_to_screen", "fill_video_to_screen"},
             {"Foldable split comment view", "foldable_split_view", "foldable_split_view_min_width_dp", "foldable_split_view_panel_side", "foldable_split_view_panel_width"},
             {"Ghost mode", "ghost_mode", "ghost_hide_online_status"},
+            {"Group likes per comment", "bundle_activity_likes"},
             {"Hide CAPTCHA popups", "hide_browsing_captcha_popups"},
             {"Hide TikTok's sticker sets", "hide_tiktok_sticker_sets"},
             {"Hide already seen videos", "hide_seen_videos", "seen_video_retention_days", "seen_video_mark_percent"},

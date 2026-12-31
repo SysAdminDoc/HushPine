@@ -135,6 +135,7 @@ public class SettingsStatus {
     public static boolean chatDeclutterEnabled = false;
     public static boolean expandActivityListEnabled = false;
     public static boolean splitActivityListEnabled = false;
+    public static boolean bundleActivityLikesEnabled = false;
     public static boolean hideCommentEggsEnabled = false;
     public static boolean hideTikTokStickerSetsEnabled = false;
     public static boolean commentSortControlsEnabled = false;
@@ -474,6 +475,10 @@ public class SettingsStatus {
 
     public static void enableSplitActivityList() {
         splitActivityListEnabled = true;
+    }
+
+    public static void enableBundleActivityLikes() {
+        bundleActivityLikesEnabled = true;
     }
 
     public static void enableDuetStitch() {

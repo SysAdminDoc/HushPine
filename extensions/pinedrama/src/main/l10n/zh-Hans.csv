@@ -2058,3 +2058,5 @@ Couldn't translate this message. Try again.,无法翻译此消息，请重试.
 PineDrama has no translation for this comment.,PineDrama 没有这条评论的翻译.
 Comment translation languages,评论翻译语言
 "Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.","输入语言代码，如 es, en。点按评论或回复下方的翻译，即可查看每种语言的译文。留空可关闭此功能."
+Group likes per comment,按评论合并点赞
+"Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.",每条被点赞的评论或视频只显示一行，并计入所有点赞的人，而不是每隔几个赞就新增一行。下次加载点赞列表时生效.

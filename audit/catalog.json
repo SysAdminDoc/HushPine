@@ -14276,6 +14276,44 @@
     "notes": "Ported from Hushfeed's Split activity list. With split_activity_list on, Inbox > Activity shows the newest comments on top and likes below, each scrolling on its own, with a bar that swaps them or hides the lower one (saved in split_activity_likes_first and split_activity_bottom_hidden). Picking another list from Activity still shows just that list. PineDrama renames the fields of ResultFragmentData and GroupFilterStruct that TikTok keeps, so ActivitySplit reads 48.3.4's names, which SplitActivityListAnchorsTest proves from each class's toString; the notice groups (comments 44, likes 3) are AwemeNoticeBuildConfigService's on 48.3.4. The page's rows depend on the account's activity, so the layout is judged by hand: open Inbox > Activity with the switch on and the page shows Comments over Likes, the swap and hide buttons work, picking Likes or Mentions from the title dropdown shows only that list, and with the switch off the page is PineDrama's own."
   },
   {
+    "name": "Group likes per comment",
+    "category": "Inbox",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/inbox/GroupActivityLikesPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/inbox/ActivityLikeBundler.java"
+    ],
+    "settings": [
+      {
+        "key": "bundle_activity_likes",
+        "default": false,
+        "type": "bool",
+        "row": "Group likes per comment"
+      }
+    ],
+    "surface": "inbox",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.bundleActivityLikesEnabled is true, so the page handler and cell bind hooks went in and the extension loaded them.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "bundleActivityLikesEnabled"
+            },
+            "expect": "\\bbundleActivityLikesEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Group likes per comment. With bundle_activity_likes on, each page of the Likes list (notice group 3) folds like rows (type 41) for the same sub type, video and comment into the newest one before NotificationResultViewModel.UQ0 builds the list: counts add up, likers merge by uid up to five, unread carries over, and PineDrama's own cell renders the total. LOAD_MORE pages fold into rows already on screen and the list is redrawn; every other load reason starts over. Works with Split activity list, whose Likes list has its own view model. The rows depend on the account's likes, so it is judged by hand: on an account with a comment that got likes at different times, open Inbox > Activity > Likes with the switch on and that comment shows as one row with the whole count, scrolling down folds older rows into it, and with the switch off the list is PineDrama's own."
+  },
+  {
     "name": "Stay on the video in full screen",
     "category": "Playback",
     "default": true,
