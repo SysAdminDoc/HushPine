@@ -752,6 +752,22 @@ public final class Probe extends Instrumentation {
                         Log.i(TAG, "ok feedpager\n" + out);
                         break;
                     }
+                    case "route": {
+                        // Opens a PineDrama page through its own router (-e uri aweme://...), the
+                        // way PineDrama's code does, for a page no deep link reaches: a drama's
+                        // detail page, which the snssdk deep link activity drops.
+                        String uri = intent.getStringExtra("uri");
+                        if (uri == null) throw new IllegalArgumentException("-e uri is required");
+                        android.app.Activity activity = (android.app.Activity) loader.loadClass(UTILS)
+                                .getMethod("getActivity").invoke(null);
+                        if (activity == null) throw new IllegalStateException("no current activity");
+                        Object route = loader.loadClass("com.bytedance.router.SmartRouter")
+                                .getMethod("buildRoute", android.content.Context.class, String.class)
+                                .invoke(null, activity, uri);
+                        route.getClass().getMethod("open").invoke(route);
+                        Log.i(TAG, "ok route " + uri);
+                        break;
+                    }
                     case "dramaid": {
                         // The current drama's collection id, the catalog id PineDrama's drama
                         // detail page opens with (paidcontent/collections/detail?collection_id=).
