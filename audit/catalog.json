@@ -3147,7 +3147,7 @@
           },
           {
             "probe": "report",
-            "expect": "target_version: 48\\.3\\.3"
+            "expect": "target_version: 48\\.3\\.4"
           }
         ],
         "auto": true
@@ -4429,7 +4429,7 @@
             "extras": {
               "op": "stop"
             },
-            "expect": "\\\"target\\\": \\\"PineDrama 48\\.3\\.3\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
+            "expect": "\\\"target\\\": \\\"PineDrama 48\\.3\\.4\\\"[\\s\\S]*\\\"gate_count\\\": [1-9]"
           }
         ],
         "auto": true
