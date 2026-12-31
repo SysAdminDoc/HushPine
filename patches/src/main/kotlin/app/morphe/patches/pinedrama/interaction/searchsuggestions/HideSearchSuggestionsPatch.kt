@@ -284,11 +284,34 @@ private object DefaultSearchHintFingerprint : Fingerprint(
     custom = { method, _ -> isDefaultSearchHint(method) },
 )
 
+private const val DRAMA_SEARCH_PAGE = "Lcom/ss/android/ugc/aweme/drama/search/middle/DramaSearchIntermediateBase;"
+private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
+
+/**
+ * The drama search page's board container getter (`GG` on 48.3.4), the page's one no-argument
+ * instance method returning a ViewGroup. The board under your history ("Top genres", "Top
+ * searches", "Top hits", "Just in") loads into what it returns (X/0Gu0, built in the fragment's
+ * initView), and the fragment asks for it again before each show or hide (DH, GH, HH, onResume,
+ * the scroll ability's Yh). None of the hooks above reach that board.
+ */
+internal fun isDramaSearchBoardGetter(method: Method): Boolean =
+    method.definingClass == DRAMA_SEARCH_PAGE && method.returnType == VIEW_GROUP &&
+        method.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(method.accessFlags) &&
+        method.implementation != null
+
+private object DramaSearchBoardFingerprint : Fingerprint(
+    definingClass = DRAMA_SEARCH_PAGE,
+    returnType = VIEW_GROUP,
+    parameters = emptyList(),
+    custom = { method, _ -> isDramaSearchBoardGetter(method) },
+)
+
 /**
  * Stops the search page filling itself with things to search for. PineDrama asks for suggested
  * words before you have typed anything and shows them as "You might be interested in" and
- * "Popular searches"; with this on the page does not ask and does not show. What you searched
- * for before is a different list and is left alone.
+ * "Popular searches", and on the drama search page as the board of top genres, searches, hits and
+ * new dramas under your history; with this on the page does not ask and does not show. What you
+ * searched for before is a different list and is left alone.
  */
 @Suppress("unused")
 val hideSearchSuggestionsPatch = bytecodePatch(
@@ -313,6 +336,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         }
         val hintApplier = SearchHintApplierFingerprint.method
         val defaultHint = DefaultSearchHintFingerprint.method
+        val board = DramaSearchBoardFingerprint.method
         val hintModel = hintApplier.parameterTypes.single().toString()
         if (classDefBy(hintModel).methods.none {
                 it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
@@ -347,7 +371,21 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         LynxFirstScreenCacheFingerprint.method.hookFirstScreenCache()
         LynxParameterFingerprint.method.hookInitialLynxParameter()
         SearchReentryFingerprint.method.hookReentryVisibility()
+        board.hookSearchBoard()
     }
+}
+
+internal fun MutableMethod.hookSearchBoard() {
+    implementation!!.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
+        .map { it.index }.asReversed().forEach { index ->
+            val register = getInstruction<OneRegisterInstruction>(index).registerA
+            addInstructionsAtControlFlowLabel(
+                index,
+                "invoke-static/range {v$register .. v$register}, " +
+                    "$EXTENSION->filterBoard($VIEW_GROUP)$VIEW_GROUP\n" +
+                    "move-result-object v$register",
+            )
+        }
 }
 
 internal fun MutableMethod.hookFirstScreenCache() {

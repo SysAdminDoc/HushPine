@@ -1,8 +1,14 @@
 package app.morphe.patches.pinedrama.interaction.searchsuggestions
 
 import app.morphe.Fixtures
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -52,5 +58,35 @@ class SearchHintObserverTest {
             assertTrue("$hintModel has no one-word constructor", classes.single { it.type == hintModel }.methods.any {
                 it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
             })
+        }
+
+    /**
+     * The drama search page has one getter for the board under your history, and every answer it
+     * gives goes through the extension before it returns.
+     */
+    @Test
+    fun `the drama search board getter stays one method and every return is filtered`() =
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val getters = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }
+                .flatMap { it.methods.asSequence() }
+                .filter(::isDramaSearchBoardGetter).toList()
+            assertEquals("drama search board getters ${getters.map { it.name }}", 1, getters.size)
+            val getter = MutableMethod(getters.single())
+            val stockReturns = getter.implementation!!.instructions.count { it.opcode == Opcode.RETURN_OBJECT }
+            getter.hookSearchBoard()
+            val instructions = getter.implementation!!.instructions.toList()
+            val returns = instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
+            assertEquals(stockReturns, returns.size)
+            returns.forEach { (index, ret) ->
+                val register = (ret as OneRegisterInstruction).registerA
+                val call = instructions[index - 2].getReference<MethodReference>()
+                assertEquals("filterBoard", call?.name)
+                assertEquals("Lapp/morphe/extension/pinedrama/search/SearchSuggestions;", call?.definingClass)
+                assertEquals(register, (instructions[index - 2] as RegisterRangeInstruction).startRegister)
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, instructions[index - 1].opcode)
+                assertEquals(register, (instructions[index - 1] as OneRegisterInstruction).registerA)
+            }
         }
 }
