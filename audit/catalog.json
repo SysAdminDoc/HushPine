@@ -7443,7 +7443,10 @@
             "open": "profile"
           },
           {
-            "wait": 3500
+            "log": "Profile shortcuts: \\S+ #\\d+ ",
+            "within": 12000,
+            "fromStep": 2,
+            "precondition": true
           },
           {
             "probe": "get",
@@ -7505,7 +7508,7 @@
         "auto": true
       }
     ],
-    "notes": "Which shortcuts exist depends on the account: the test account shows whatever the server sends. If it has none, the catalog is empty and both checks fail for lack of a precondition rather than a bug. The shortcut titles typed here are English; the checklist normally stores a kind or feature id, and typed titles hide alike (ProfileShortcuts.canonical). Thoughts (hide_profile_thoughts, restart-required) removes the Thoughts bubble; it is a visual check only. On PineDrama 47.5.3 the test account's profile shows no shortcut row (seen 2026-11-01), so shortcut-hidden first waits for any shortcut line and is inconclusive when none is served. Shop and LIVE events in the typed list match by kind."
+    "notes": "Which shortcuts exist depends on the account: the test account shows whatever the server sends. If it has none (@nickelplease on 48.3.4 shows no shortcut row), no 'Profile shortcuts:' line comes and both checks read inconclusive rather than fail. The shortcut titles typed here are English; the checklist normally stores a kind or feature id, and typed titles hide alike (ProfileShortcuts.canonical). Thoughts (hide_profile_thoughts, restart-required) removes the Thoughts bubble; it is a visual check only. On PineDrama 47.5.3 the test account's profile shows no shortcut row (seen 2026-11-01), so shortcut-hidden first waits for any shortcut line and is inconclusive when none is served. Shop and LIVE events in the typed list match by kind."
   },
   {
     "name": "Hide search suggestions",
