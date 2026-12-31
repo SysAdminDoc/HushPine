@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 152 patches.
+There are 153 patches.
 
 | Patch | What it does |
 |---|---|
@@ -205,6 +205,7 @@ There are 152 patches.
 | `Subtitle tools` | Lets you make captions bigger or bolder, lift them higher, change their background and keep them on screen in clear display. Starts off. Set it up in HushPine settings > Feed screen. |
 | `Swipe-left controls` | Lets a left swipe on a video open its comments or do nothing, instead of opening the creator's profile. Starts off. Pick an action in HushPine settings > Feed screen. |
 | `Translate comments` | Translates comments as they load, using PineDrama's own translator, so you don't have to tap Translate on each one. Starts off. Turn it on in HushPine settings > Comments, where more rows list languages PineDrama's automatic translation should leave alone, keep videos in the language they were made in, pick the language translations come out in, and add PineDrama's translate button beside the comment count. |
+| `Translate one comment` | Adds Translate under each comment and reply. List the languages you want, like es, en, in HushPine settings > Comments, and a tap shows the comment in each of them under the original, using PineDrama's own translator. Leave the list empty to keep it off. |
 | `Trust user certificates` | Lets PineDrama trust security certificates you install yourself, so a tool like mitmproxy can show what the app sends. The risk: anyone who gets a certificate onto your phone can read PineDrama's traffic too. Use it only on a test phone. Expert mode only. |
 | `Turn off haptics` | Stops the little vibrations PineDrama makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in HushPine settings > App. |
 | `Turn off screen transitions` | Opens and closes PineDrama's screens without the sliding animation, so moving around feels quicker. Swipes still follow your finger. Starts off. Turn it on in HushPine settings > App. |

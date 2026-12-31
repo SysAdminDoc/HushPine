@@ -27,6 +27,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     /** Whether this page has anything on it. The row into it asks the same question. */
     public static boolean isAvailable() {
         return SettingsStatus.commentTranslationEnabled
+                || SettingsStatus.commentLanguagesEnabled
                 || SettingsStatus.doNotAutoTranslateEnabled
                 || SettingsStatus.videoAutoTranslateEnabled
                 || SettingsStatus.translateIntoEnabled
@@ -54,6 +55,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     @Override
     public void addPreferences(Context context) {
         boolean reading = SettingsStatus.commentTranslationEnabled
+                || SettingsStatus.commentLanguagesEnabled
                 || SettingsStatus.doNotAutoTranslateEnabled
                 || SettingsStatus.videoAutoTranslateEnabled
                 || SettingsStatus.translateIntoEnabled
@@ -75,6 +77,16 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     "Translate comments as they load, using PineDrama's own translator.",
                     Settings.COMMENT_BATCH_TRANSLATION
             ));
+        }
+        if (SettingsStatus.commentLanguagesEnabled) {
+            addPreference(new InputTextPreference(
+                    context,
+                    "Comment translation languages",
+                    "Enter codes like es, en. Tap Translate under a comment or reply to see each language. "
+                            + "Leave blank to turn it off.",
+                    Settings.COMMENT_TRANSLATION_LANGUAGES)
+                    .withCheck(app.morphe.extension.pinedrama.translation.CommentLanguages::problem)
+                    .withNameKeyboard());
         }
         if (SettingsStatus.doNotAutoTranslateEnabled) {
             addPreference(new InputTextPreference(

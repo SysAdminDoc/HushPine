@@ -136,6 +136,7 @@ final class PatchOwners {
             {"Subtitle tools", "caption_text_size", "caption_bottom_offset", "caption_landscape_offset", "caption_font_weight", "caption_background", "keep_captions_clear_display", "caption_clear_display_offset"},
             {"Swipe-left controls", "swipe_left_action"},
             {"Translate comments", "comment_batch_translation", "dont_auto_translate_languages", "no_video_auto_translate", "translate_into", "comment_translate_button", "show_translation_settings"},
+            {"Translate one comment", "comment_translation_languages"},
             {"Turn off haptics", "turn_off_haptics"},
             {"Turn off screen transitions", "turn_off_screen_transitions"},
             {"UI scale", "ui_scale_percent"},

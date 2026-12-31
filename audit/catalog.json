@@ -15453,6 +15453,43 @@
     "notes": "Translation only has work to do when the comments on screen are in another language than the target: with a phone in English and an all-English comment list the translator reads the page and ignores it ('loaded.batch ignored items=' lines), which still satisfies the first check's loaded.batch alternative but proves less. translate_into is left blank so PineDrama's own target is used. #143: the server sets feed_translation_reverse=1 and/or pure_feed_reverse per account. The first takes See translation off descriptions, captions, photo titles and stickers (every CLATranslatabilityServiceImpl check on 47.1.4) and hides the Language page rows. The second only hides the rows there. Bring back PineDrama's translation answers both on the Language page and the first one everywhere (a restart is needed for videos, since PineDrama keeps the first answer for the process)."
   },
   {
+    "name": "Translate one comment",
+    "category": "Comments",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/translation/CommentLanguagesPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/translation/CommentLanguages.java"
+    ],
+    "settings": [
+      {
+        "key": "comment_translation_languages",
+        "default": "",
+        "type": "string",
+        "row": "Comment translation languages"
+      }
+    ],
+    "surface": "comments",
+    "checks": [
+      {
+        "id": "injected",
+        "what": "The patched dex carries the per-comment translator and the patch registered itself. (The dex-string step shows the extension class is shipped; the registered-switch step is what shows the patch ran.)",
+        "steps": [
+          {
+            "apk": "dex-string",
+            "expect": "Lapp/morphe/extension/pinedrama/translation/CommentLanguages;"
+          },
+          {
+            "probe": "report",
+            "expect": "registered_switches:[^\\n]*\\bcommentLanguages\\b"
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Hushfeed #704. The request stub gets PineDrama's own one-comment text request, rebuilt from the batch text request (X/0Tx2.LJ(List, X/0TsR, boolean) on 48.3.4: MultiTranslationBody's comment writer and serializer, the service factory X/08iK.LIZJ with host X/09CY.LIZJ, the service call X/0Tyb.LIZIZ(trgLang, body, group, 2) and the stream's blockingFirst). The answer is CommentMultiTranslationResult with CommentTranslationResult rows. The rows are handed over at the comment cell bind (BaseCommentCell, the same site Comment tools uses). Check on a phone: set Comment translation languages to en, es, open a video's comments, tap Translate under one comment and one reply, and each shows English and Spanish under the original; Show original folds them, and other comments stay as they were. Only a tap starts a translation, so the runner can't drive it."
+  },
+  {
     "name": "Trust user certificates",
     "category": "Privacy",
     "default": false,

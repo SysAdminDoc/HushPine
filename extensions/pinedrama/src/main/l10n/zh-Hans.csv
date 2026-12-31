@@ -2051,3 +2051,10 @@ Show likes,显示点赞
 Smaller text sizes,更小的文字大小
 "Adds three stops below the smallest size on PineDrama's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart PineDrama.",在 PineDrama 自带的“文字大小”滑块（“设置与隐私 > 辅助功能”）上，在最小字号之下再加三档。在那里选一档，然后重启 PineDrama.
 Some episodes didn't load. Try again.,部分剧集未能加载，请重试.
+Translate,翻译
+Show original,显示原文
+Translating…,正在翻译…
+Couldn't translate this message. Try again.,无法翻译此消息，请重试.
+PineDrama has no translation for this comment.,PineDrama 没有这条评论的翻译.
+Comment translation languages,评论翻译语言
+"Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.","输入语言代码，如 es, en。点按评论或回复下方的翻译，即可查看每种语言的译文。留空可关闭此功能."

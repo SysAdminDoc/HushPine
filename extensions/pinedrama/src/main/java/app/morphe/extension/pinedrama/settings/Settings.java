@@ -503,6 +503,9 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting NO_VIDEO_AUTO_TRANSLATE = new BooleanSetting("no_video_auto_translate", FALSE, true);
     /** The one language PineDrama translates into instead of its own choice, empty for PineDrama's (TranslateInto). */
     public static final StringSetting TRANSLATE_INTO = new StringSetting("translate_into", "");
+    /** The languages Translate under a comment asks for, comma separated; empty keeps it off (CommentLanguages). */
+    public static final StringSetting COMMENT_TRANSLATION_LANGUAGES =
+            new StringSetting("comment_translation_languages", "");
     /**
      * TikTok's own translate button in the comment header (#85). No restart: the header asks its
      * gates each time a comment sheet opens.

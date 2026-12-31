@@ -240,6 +240,13 @@ public class SettingsStatus {
         translateIntoEnabled = true;
     }
 
+    /** Translate one comment added Translate under each comment and copied PineDrama's request for one. */
+    public static boolean commentLanguagesEnabled = false;
+
+    public static void enableCommentLanguages() {
+        commentLanguagesEnabled = true;
+    }
+
     /** Translate comments hooked the gates and toggle behind PineDrama's translate button in the comment header. */
     public static boolean commentTranslateButtonEnabled = false;
 

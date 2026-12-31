@@ -340,6 +340,7 @@ Comment media filename,Comment media filename
 Comment panel side,Comment panel side
 Comment panel width,Comment panel width
 Comment sort and dislike styles,Comment sort and dislike styles
+Comment translation languages,Comment translation languages
 "Comment with live photos, the camera or audio","Comment with live photos, the camera or audio"
 Comments,Comments
 Comments aren't available for this video,Comments aren't available for this video
@@ -414,6 +415,7 @@ Couldn't start the import. Try again in a moment.,Couldn't start the import. Try
 Couldn't start the report export. Try again.,Couldn't start the report export. Try again.
 Couldn't start the settings change. Try again in a moment.,Couldn't start the settings change. Try again in a moment.
 Couldn't tell which folder to update. Choose it again.,Couldn't tell which folder to update. Choose it again.
+Couldn't translate this message. Try again.,Couldn't translate this message. Try again.
 Couldn't undo that. Try again.,Couldn't undo that. Try again.
 Couldn't undo the clear. Try again.,Couldn't undo the clear. Try again.
 Couldn't undo the last change. Try again.,Couldn't undo the last change. Try again.
@@ -507,6 +509,7 @@ Enter a valid two-letter country code,Enter a valid two-letter country code
 Enter a whole number,Enter a whole number
 "Enter a whole number, or one like 20K, 1.5M or 2B","Enter a whole number, or one like 20K, 1.5M or 2B"
 "Enter an hour, like 6 or 06:00","Enter an hour, like 6 or 06:00"
+"Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.","Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off."
 Enter true or false,Enter true or false
 Enter up to %1$d comma-separated speeds from %2$s to %3$s,Enter up to %1$d comma-separated speeds from %2$s to %3$s
 Enter who to message below to start.,Enter who to message below to start.
@@ -1176,6 +1179,7 @@ PineDrama default (open the creator's profile),PineDrama default (open the creat
 PineDrama didn't accept the feedback. Try again later.,PineDrama didn't accept the feedback. Try again later.
 "PineDrama gets a blank advertising ID, like the one Android gives after you delete yours. Apps can't use it to recognize your phone.","PineDrama gets a blank advertising ID, like the one Android gives after you delete yours. Apps can't use it to recognize your phone."
 PineDrama gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.,PineDrama gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.
+PineDrama has no translation for this comment.,PineDrama has no translation for this comment.
 "PineDrama hasn't loaded this setting yet. Open the part of the app that uses it, then come back.","PineDrama hasn't loaded this setting yet. Open the part of the app that uses it, then come back."
 PineDrama is locked,PineDrama is locked
 PineDrama isn't ready. Open your Inbox first.,PineDrama isn't ready. Open your Inbox first.
@@ -1534,6 +1538,7 @@ Show only videos with this many favorites.,Show only videos with this many favor
 Show only videos with this many likes.,Show only videos with this many likes.
 Show only videos with this many shares.,Show only videos with this many shares.
 Show only videos with this many views.,Show only videos with this many views.
+Show original,Show original
 Show search in LIVE,Show search in LIVE
 Show settings by category,Show settings by category
 Show the Not interested button,Show the Not interested button
@@ -1871,9 +1876,11 @@ Top left double tap,Top left double tap
 Top right double tap,Top right double tap
 Tracking,Tracking
 "Tracking, device access and links","Tracking, device access and links"
+Translate,Translate
 Translate button in comments,Translate button in comments
 "Translate comments as they load, using PineDrama's own translator.","Translate comments as they load, using PineDrama's own translator."
 Translate into,Translate into
+Translating…,Translating…
 Transparent,Transparent
 Try a different word or clear the search. Switches from patches you didn't tick in Morphe Manager aren't listed.,Try a different word or clear the search. Switches from patches you didn't tick in Morphe Manager aren't listed.
 "Try again, or go back to PineDrama.","Try again, or go back to PineDrama."
