@@ -1017,6 +1017,9 @@ public class Settings extends BaseSettings {
     // on each start and return, so no restart. The minutes, as text, before a return locks again.
     public static final BooleanSetting APP_LOCK = new BooleanSetting("app_lock", FALSE);
     public static final StringSetting APP_LOCK_TIMEOUT = new StringSetting("app_lock_timeout", "0", false, Setting.parent(APP_LOCK));
+    // The date range Account cleanup's removals take: empty for everything, else the mode and its
+    // days (see CleanupRange). Read as each countdown starts, so no restart.
+    public static final StringSetting ACCOUNT_CLEANUP_RANGE = new StringSetting("account_cleanup_range", "");
     // On once the patch is picked, which is the opt-in. A restart, because PineDrama works its
     // signature hash out once and keeps it.
     public static final BooleanSetting STORE_IDENTITY = new BooleanSetting("store_identity", TRUE, true);

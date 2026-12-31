@@ -15,6 +15,7 @@ final class PatchOwners {
 
     static final String[][] PATCHES = {
             {"AMOLED dark theme", "amoled_dark_mode"},
+            {"Account cleanup", "account_cleanup_range"},
             {"Advanced downloads", "download_video_quality", "download_ask_quality", "download_original_photos", "keep_photos_as_sent", "download_photos_as_video", "photo_video_seconds", "download_audio_track", "download_sound_format", "download_watermark_fallback", "download_cover", "save_cover_button", "download_without_sound", "download_progress", "download_saves_at_once", "download_unmetered_only", "download_details", "download_details_json", "download_tags", "download_burn_caption", "check_saved_videos", "mark_saved_videos", "external_downloader_package", "ytdlnis_download_type", "ytdlnis_background", "save_profile_picture", "save_story", "save_story_from_share", "pick_grid_videos", "download_video_path", "download_photo_path", "download_video_filename_template", "download_photo_filename_template"},
             {"Allow Duet and Stitch", "allow_duet_and_stitch", "allow_add_to_story"},
             {"Allow photo comments", "pinedrama_comment_photos"},

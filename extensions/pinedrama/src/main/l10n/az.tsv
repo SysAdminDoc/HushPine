@@ -2137,3 +2137,62 @@ Show Translate on paused videos	Dayandırılmış videolarda Tərcümə et düym
 The picture couldn't be read. Try again.	Şəkil oxunmadı. Yenidən cəhd edin.
 No app here reads pictures. Install the Google app.	Şəkil oxuyan tətbiq yoxdur. Google tətbiqini quraşdırın.
 Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.	Video fasilədə olanda oxutma işarəsinin yanına Tərcümə et düyməsi əlavə edin. Şəkil Google Tərcümə və ya Google Lens-də açılır, yəni Google-a göndərilir.
+Sign in to PineDrama first	Əvvəlcə PineDrama-ya daxil olun
+A removal is already running	Silmə artıq gedir
+Stop	Dayandır
+Removing reposts in %1$d	Yenidən paylaşmalar silinir: %1$d
+Removing notifications in %1$d	Bildirişlər silinir: %1$d
+Removing Favorites in %1$d	Favoritlər silinir: %1$d
+Removing all reposts in %1$d	Yenidən paylaşmalar silinir: %1$d
+Removing all notifications in %1$d	Bildirişlər silinir: %1$d
+Clearing Favorites in %1$d	Favoritlər təmizlənir: %1$d
+Reposts removed: %1$d	Silinən yenidən paylaşmalar: %1$d
+Notifications removed: %1$d	Silinən bildirişlər: %1$d
+Favorites removed: %1$d	Favoritlərdən silinən: %1$d
+Removed: %1$s	Silindi: %1$s
+Skipped %1$s: %2$s	Ötürüldü %1$s: %2$s
+PineDrama refused it (code %1$d)	PineDrama rədd etdi (kod %1$d)
+PineDrama refused it	PineDrama rədd etdi
+Left %1$s: no date	Saxlanıldı %1$s: tarix yoxdur
+Done. %1$d removed, %2$d skipped.	Hazırdır. Silindi: %1$d, ötürüldü: %2$d.
+Stopped. %1$d removed, %2$d skipped.	Dayandırıldı. Silindi: %1$d, ötürüldü: %2$d.
+PineDrama refused. %1$d removed, %2$d skipped.	PineDrama rədd etdi. Silindi: %1$d, ötürüldü: %2$d.
+Network error. %1$d removed, %2$d skipped.	Şəbəkə xətası. Silindi: %1$d, ötürüldü: %2$d.
+Not available on this PineDrama version	Bu PineDrama versiyasında mövcud deyil
+Skipped one with no date	Tarixsiz bir element ötürüldü
+Skipped %1$s with no date	Tarixsiz %1$s element ötürüldü
+Nothing to remove	Silinəcək heç nə yoxdur
+Done. %1$d removed.	Hazırdır. Silindi: %1$d.
+Stopped. %1$d removed.	Dayandırıldı. Silindi: %1$d.
+PineDrama refused. %1$d removed.	PineDrama rədd etdi. Silindi: %1$d.
+Network error. %1$d removed.	Şəbəkə xətası. Silindi: %1$d.
+Cancelled	Ləğv edildi
+Paused while PineDrama wasn't on screen	PineDrama ekranda olmayanda dayandı
+PineDrama's answer: %1$s	PineDrama-nın cavabı: %1$s
+It keeps going if you close this box, and pauses while PineDrama isn't on screen.	Bu qutunu bağlasanız da davam edir, PineDrama ekranda olmayanda isə dayanır.
+Remove all reposts	Bütün yenidən paylaşmaları silin
+Remove all notifications	Bütün bildirişləri silin
+Clear Favorites	Favoritləri təmizləyin
+Checked: %1$d	Yoxlanıldı: %1$d
+Older than %1$s	%1$s tarixindən köhnə
+Newer than %1$s	%1$s tarixindən yeni
+From %1$s to %2$s	%1$s tarixindən %2$s tarixinədək
+Everything	Hamısı
+Only videos posted before %1$s	Yalnız %1$s tarixindən əvvəl paylaşılan videolar
+Only ones older than %1$s	Yalnız %1$s tarixindən köhnə olanlar
+Only videos posted after %1$s	Yalnız %1$s tarixindən sonra paylaşılan videolar
+Only ones newer than %1$s	Yalnız %1$s tarixindən yeni olanlar
+Only videos posted %1$s to %2$s	Yalnız %1$s ilə %2$s arasında paylaşılan videolar
+Only ones from %1$s to %2$s	Yalnız %1$s ilə %2$s arasındakılar
+Removes every repost from your account one after another.	Hesabınızdakı bütün yenidən paylaşmaları bir-bir silir.
+Deletes every notification on your Activity page one after another.	Fəaliyyət səhifənizdəki bütün bildirişləri bir-bir silir.
+Removes every video from Favorites one after another. A date range goes by the video's post date.	Bütün videoları Favoritlərdən bir-bir silir. Tarix aralığı videonun paylaşılma tarixinə görə seçilir.
+Older than a date	Tarixdən köhnə
+Newer than a date	Tarixdən yeni
+Between two dates	İki tarix arasında
+Date range	Tarix aralığı
+Pick a day	Gün seçin
+Pick the first day	İlk günü seçin
+Pick the last day	Son günü seçin
+Clean up your account	Hesabınızı təmizləyin
+Reposts and notifications go by when they were made. Favorites go by the video's post date, since PineDrama doesn't say when you saved one.	Repostlar və bildirişlər yarandıqları vaxta görə seçilir. Favoritlər videonun paylaşılma tarixinə görə seçilir, çünki PineDrama videonu nə vaxt saxladığınızı demir.

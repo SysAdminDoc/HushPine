@@ -16155,5 +16155,50 @@
       }
     ],
     "notes": "Importing a .ttf/.otf (imported_font) needs a file chosen in the Android picker and is not exercised; the 'imported' bound name would appear then. The hook records on the first typeface request after the process starts, hence every phase restarts. How the text looks on screen is a visual review the hook status stands in for."
+  },
+  {
+    "name": "Account cleanup",
+    "category": "Privacy",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/privacy/AccountCleanupPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/AccountCleanup.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/AccountCleanupSources.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/CleanupRunner.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/CleanupBox.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/CleanupRange.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/privacy/TikTokCalls.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/settings/preference/AccountCleanupPreference.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/settings/preference/CleanupRangePreference.java"
+    ],
+    "settings": [
+      {
+        "key": "account_cleanup_range",
+        "default": "",
+        "type": "string",
+        "row": "Date range"
+      }
+    ],
+    "surface": "settings",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.accountCleanupEnabled is true, so the patch is in this APK, its service bridges were filled and the extension loaded it.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "accountCleanupEnabled"
+            },
+            "expect": "\\baccountCleanupEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Account cleanup with only the parts proven on PineDrama 48.3.4: Remove all reposts (UpvoteApi getRepostVideoListMerged with the Reposts tab's scene, carriers and experiments, then deleteUpvote), Clear Favorites (X.05LJ listcollection and collect, then X.0WtG removeinvalid) and Remove all notifications (notice group 602 through INetworkApi doGet and doPost on the API host), with the date range. Remove all likes, the comment removals, the unfollow picker and the picked-posts grid stay out. CleanupRunner's pacing is Hushfeed's unchanged: 1.5 s plus up to 1.5 s random before every request, one request at a time, stop on the first refusal except a notification PineDrama refuses alone, and a wait while PineDrama isn't on screen. The rows change the signed-in account, so no automatic check presses them. Run them by hand on a test account after seeding a few reposts, Favorites and notifications: each shows a five second countdown with Cancel, then a box with a running count and Stop, then the count it reached, and the Reposts tab, Favorites and Activity come back empty."
   }
 ]

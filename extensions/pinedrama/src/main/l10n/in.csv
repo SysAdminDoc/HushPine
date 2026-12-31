@@ -2064,3 +2064,62 @@ Show Translate on paused videos,Tampilkan Terjemahkan di video yang dijeda
 The picture couldn't be read. Try again.,Gambar tidak bisa dibaca. Coba lagi.
 No app here reads pictures. Install the Google app.,Tak ada pembaca gambar. Pasang aplikasi Google.
 "Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.","Menambahkan tombol Terjemahkan di samping ikon putar saat video dijeda. Gambar dibuka di Google Terjemahan atau Google Lens, jadi gambarnya dikirim ke Google."
+Sign in to PineDrama first,Masuk ke PineDrama terlebih dahulu
+A removal is already running,Penghapusan sedang berjalan
+Stop,Berhenti
+Removing reposts in %1$d,Menghapus repost dalam %1$d
+Removing notifications in %1$d,Menghapus notifikasi dalam %1$d
+Removing Favorites in %1$d,Menghapus Favorit dalam %1$d
+Removing all reposts in %1$d,Menghapus semua repost dalam %1$d
+Removing all notifications in %1$d,Menghapus semua notifikasi dalam %1$d
+Clearing Favorites in %1$d,Mengosongkan Favorit dalam %1$d
+Reposts removed: %1$d,Repost dihapus: %1$d
+Notifications removed: %1$d,Notifikasi dihapus: %1$d
+Favorites removed: %1$d,Dihapus dari Favorit: %1$d
+Removed: %1$s,Dihapus: %1$s
+Skipped %1$s: %2$s,Dilewati %1$s: %2$s
+PineDrama refused it (code %1$d),PineDrama menolaknya (kode %1$d)
+PineDrama refused it,PineDrama menolaknya
+Left %1$s: no date,Dibiarkan %1$s: tanpa tanggal
+"Done. %1$d removed, %2$d skipped.","Selesai. %1$d dihapus, %2$d dilewati."
+"Stopped. %1$d removed, %2$d skipped.","Dihentikan. %1$d dihapus, %2$d dilewati."
+"PineDrama refused. %1$d removed, %2$d skipped.","PineDrama menolak. %1$d dihapus, %2$d dilewati."
+"Network error. %1$d removed, %2$d skipped.","Kesalahan jaringan. %1$d dihapus, %2$d dilewati."
+Not available on this PineDrama version,Tidak tersedia di versi PineDrama ini
+Skipped one with no date,Satu tanpa tanggal dilewati
+Skipped %1$s with no date,%1$s tanpa tanggal dilewati
+Nothing to remove,Tidak ada yang perlu dihapus
+Done. %1$d removed.,Selesai. %1$d dihapus.
+Stopped. %1$d removed.,Dihentikan. %1$d dihapus.
+PineDrama refused. %1$d removed.,PineDrama menolak. %1$d dihapus.
+Network error. %1$d removed.,Kesalahan jaringan. %1$d dihapus.
+Cancelled,Dibatalkan
+Paused while PineDrama wasn't on screen,Dijeda selama PineDrama tidak tampil di layar
+PineDrama's answer: %1$s,Jawaban PineDrama: %1$s
+"It keeps going if you close this box, and pauses while PineDrama isn't on screen.","Tetap berjalan jika kamu menutup kotak ini, dan berhenti sejenak selama PineDrama tidak tampil di layar."
+Remove all reposts,Hapus semua repost
+Remove all notifications,Hapus semua notifikasi
+Clear Favorites,Kosongkan Favorit
+Checked: %1$d,Diperiksa: %1$d
+Older than %1$s,Lebih lama dari %1$s
+Newer than %1$s,Lebih baru dari %1$s
+From %1$s to %2$s,Dari %1$s sampai %2$s
+Everything,Semua
+Only videos posted before %1$s,Hanya video yang diunggah sebelum %1$s
+Only ones older than %1$s,Hanya yang lebih lama dari %1$s
+Only videos posted after %1$s,Hanya video yang diunggah setelah %1$s
+Only ones newer than %1$s,Hanya yang lebih baru dari %1$s
+Only videos posted %1$s to %2$s,Hanya video yang diunggah dari %1$s sampai %2$s
+Only ones from %1$s to %2$s,Hanya yang dari %1$s sampai %2$s
+Removes every repost from your account one after another.,Menghapus semua repost dari akun Anda satu per satu.
+Deletes every notification on your Activity page one after another.,Menghapus setiap notifikasi di halaman Aktivitas satu per satu.
+Removes every video from Favorites one after another. A date range goes by the video's post date.,Menghapus setiap video dari Favorit satu per satu. Rentang tanggal mengikuti tanggal unggah video.
+Older than a date,Lebih lama dari tanggal
+Newer than a date,Lebih baru dari tanggal
+Between two dates,Di antara dua tanggal
+Date range,Rentang tanggal
+Pick a day,Pilih hari
+Pick the first day,Pilih hari pertama
+Pick the last day,Pilih hari terakhir
+Clean up your account,Bersihkan akun Anda
+"Reposts and notifications go by when they were made. Favorites go by the video's post date, since PineDrama doesn't say when you saved one.","Repost dan notifikasi dihitung dari kapan dibuat. Favorit dihitung dari tanggal unggah video, karena PineDrama tidak memberi tahu kapan kamu menyimpannya."

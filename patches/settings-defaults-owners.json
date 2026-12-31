@@ -1,5 +1,8 @@
 {
   "patches": {
+    "Account cleanup": [
+      "ACCOUNT_CLEANUP_RANGE"
+    ],
     "Advanced downloads": [
       "DOWNLOAD_VIDEO_QUALITY",
       "DOWNLOAD_ASK_QUALITY",

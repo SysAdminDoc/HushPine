@@ -172,6 +172,7 @@ public class SettingsStatus {
     public static boolean cameraMicIndicatorEnabled = false;
     public static boolean storeIdentityEnabled = false;
     public static boolean appLockEnabled = false;
+    public static boolean accountCleanupEnabled = false;
 
     public static void enableContactListBlocker() {
         contactListBlockerEnabled = true;
@@ -215,6 +216,10 @@ public class SettingsStatus {
 
     public static void enableAppLock() {
         appLockEnabled = true;
+    }
+
+    public static void enableAccountCleanup() {
+        accountCleanupEnabled = true;
     }
 
     public static void enableFeedFilter() {

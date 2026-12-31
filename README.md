@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 156 patches. That's v0.7.0's set plus nine ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment`, `Group likes per comment`, `Paused video buttons` and `Turn profiles and comment pictures on tablets`.
+The main branch contains 157 patches. That's v0.7.0's set plus ten ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment`, `Group likes per comment`, `Paused video buttons`, `Turn profiles and comment pictures on tablets` and `Account cleanup`.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -55,11 +55,12 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 156 patches.
+There are 157 patches.
 
 | Patch | What it does |
 |---|---|
 | `Accent color` | Swaps PineDrama's red buttons, red text, unread badges and search suggestions for a preset, a custom color, or your Android 12+ wallpaper theme, with optional custom colors for the like heart and save bookmark. Built in while patching, so only patching again without it puts PineDrama's red back. Expert mode only. |
+| `Account cleanup` | Adds Remove all reposts, Clear Favorites and Remove all notifications to HushPine settings > Privacy, with a date range that can limit them. A tap counts down five seconds so you can cancel, then takes items off one at a time with a pause of a second and a half or more between requests. Nothing happens until you tap one. |
 | `Advanced downloads` | Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story or a video's cover from the share sheet, and pick videos on a profile grid or episodes in a drama's episode list or grid to save in one run. Starts off. Turn it on in HushPine settings > Downloads. |
 | `Allow Duet and Stitch` | Shows the Duet and Stitch buttons on videos whose creator turned them off, so you can still make one, and Add to Story in the share sheet when the creator turned off content reuse. PineDrama may still refuse some videos or the upload. Starts off. Turn it on in HushPine settings > Share sheet. |
 | `Allow photo comments` | Lets PineDrama's comment box ask PineDrama's server about photo comments, like PineDrama does. PineDrama's server still decides whether your account can post one. Starts off. Turn it on in HushPine settings > Comments. |
@@ -317,7 +318,7 @@ A bundle patched in beside HushPine can hang its own settings off HushPine's. `A
 
 HushPine has no server of its own and collects nothing. Everything it adds runs inside PineDrama on your phone.
 
-It goes online by itself for one job. When you save a video, a photo, a sound, a sticker or a profile picture, it downloads that file over HTTPS from the address PineDrama's own data holds for it. It won't fetch from an address on your own network, and those downloads connect directly even when Network proxy is on. Copy the full link for short links, which is off unless you turn it on, uses the same path to see where a short link leads. Network proxy, once you turn it on, also checks that your proxy answers when PineDrama starts and when it comes back to the screen. Anything else, like translating a comment, goes through PineDrama's own code to its servers.
+It goes online by itself for one job. When you save a video, a photo, a sound, a sticker or a profile picture, it downloads that file over HTTPS from the address PineDrama's own data holds for it. It won't fetch from an address on your own network, and those downloads connect directly even when Network proxy is on. Copy the full link for short links, which is off unless you turn it on, uses the same path to see where a short link leads. Network proxy, once you turn it on, also checks that your proxy answers when PineDrama starts and when it comes back to the screen. Anything else, like translating a comment or the removals Account cleanup makes, goes through PineDrama's own code to its servers.
 
 The only web addresses written into HushPine's code are github.com for this project, ko-fi.com for the Support row, which opens in your browser only when you tap it, gitlab.com and gnu.org for licence texts, git.iem.at and central.sonatype.com for the source links in the MP3 encoder's notice, tiktok.com for the share links PineDrama itself uses, support.tiktok.com for TikTok's help page on banned accounts, which opens in your browser only when you tap it, and music.youtube.com for the double tap or long press action that looks a sound up there. `Disable telemetry` also points some of PineDrama's trackers at localhost, which is your phone itself, so what they send goes nowhere. A test fails the build if another address turns up.
 

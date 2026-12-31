@@ -3,6 +3,9 @@
     "AMOLED dark theme": [
       "amoled_dark_mode"
     ],
+    "Account cleanup": [
+      "account_cleanup_range"
+    ],
     "Advanced downloads": [
       "download_video_quality",
       "download_ask_quality",
@@ -689,6 +692,12 @@
     ]
   },
   "settings": {
+    "account_cleanup_range": {
+      "field": "ACCOUNT_CLEANUP_RANGE",
+      "key": "account_cleanup_range",
+      "type": "string",
+      "default": ""
+    },
     "allow_add_to_story": {
       "field": "ALLOW_ADD_TO_STORY",
       "key": "allow_add_to_story",

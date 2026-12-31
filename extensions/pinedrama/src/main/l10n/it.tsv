@@ -2137,3 +2137,62 @@ Show Translate on paused videos	Mostra Traduci sui video in pausa
 The picture couldn't be read. Try again.	Impossibile leggere l'immagine. Riprova.
 No app here reads pictures. Install the Google app.	Nessuna app legge immagini. Installa l'app Google.
 Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.	Aggiunge un pulsante Traduci accanto all'icona di riproduzione mentre un video è in pausa. L'immagine si apre in Google Traduttore o Google Lens, quindi arriva a Google.
+Sign in to PineDrama first	Prima accedi a PineDrama
+A removal is already running	Una rimozione è già in corso
+Stop	Interrompi
+Removing reposts in %1$d	Rimozione delle ripubblicazioni tra %1$d
+Removing notifications in %1$d	Rimozione delle notifiche tra %1$d
+Removing Favorites in %1$d	Rimozione dai Preferiti tra %1$d
+Removing all reposts in %1$d	Rimozione delle ripubblicazioni tra %1$d
+Removing all notifications in %1$d	Rimozione delle notifiche tra %1$d
+Clearing Favorites in %1$d	Svuotamento dei Preferiti tra %1$d
+Reposts removed: %1$d	Ripubblicazioni rimosse: %1$d
+Notifications removed: %1$d	Notifiche rimosse: %1$d
+Favorites removed: %1$d	Rimossi dai Preferiti: %1$d
+Removed: %1$s	Rimosso: %1$s
+Skipped %1$s: %2$s	Saltato %1$s: %2$s
+PineDrama refused it (code %1$d)	PineDrama l'ha rifiutato (codice %1$d)
+PineDrama refused it	PineDrama l'ha rifiutato
+Left %1$s: no date	Lasciato %1$s: senza data
+Done. %1$d removed, %2$d skipped.	Fatto. %1$d rimossi, %2$d saltati.
+Stopped. %1$d removed, %2$d skipped.	Interrotto. %1$d rimossi, %2$d saltati.
+PineDrama refused. %1$d removed, %2$d skipped.	PineDrama ha rifiutato. %1$d rimossi, %2$d saltati.
+Network error. %1$d removed, %2$d skipped.	Errore di rete. %1$d rimossi, %2$d saltati.
+Not available on this PineDrama version	Non disponibile in questa versione di PineDrama
+Skipped one with no date	Saltato uno senza data
+Skipped %1$s with no date	Saltati %1$s senza data
+Nothing to remove	Niente da rimuovere
+Done. %1$d removed.	Fatto. Rimossi: %1$d.
+Stopped. %1$d removed.	Interrotto. Rimossi: %1$d.
+PineDrama refused. %1$d removed.	PineDrama ha rifiutato. Rimossi: %1$d.
+Network error. %1$d removed.	Errore di rete. Rimossi: %1$d.
+Cancelled	Annullato
+Paused while PineDrama wasn't on screen	In pausa finché PineDrama non era sullo schermo
+PineDrama's answer: %1$s	Risposta di PineDrama: %1$s
+It keeps going if you close this box, and pauses while PineDrama isn't on screen.	Continua anche se chiudi questo riquadro e si mette in pausa finché PineDrama non è sullo schermo.
+Remove all reposts	Rimuovi tutte le ripubblicazioni
+Remove all notifications	Rimuovi tutte le notifiche
+Clear Favorites	Svuota Preferiti
+Checked: %1$d	Controllati: %1$d
+Older than %1$s	Più vecchi del %1$s
+Newer than %1$s	Più recenti del %1$s
+From %1$s to %2$s	Dal %1$s al %2$s
+Everything	Tutto
+Only videos posted before %1$s	Solo i video pubblicati prima del %1$s
+Only ones older than %1$s	Solo quelli più vecchi del %1$s
+Only videos posted after %1$s	Solo i video pubblicati dopo il %1$s
+Only ones newer than %1$s	Solo quelli più recenti del %1$s
+Only videos posted %1$s to %2$s	Solo i video pubblicati dal %1$s al %2$s
+Only ones from %1$s to %2$s	Solo quelli dal %1$s al %2$s
+Removes every repost from your account one after another.	Elimina una alla volta tutte le ripubblicazioni del tuo account.
+Deletes every notification on your Activity page one after another.	Elimina ogni notifica della pagina Attività, una dopo l'altra.
+Removes every video from Favorites one after another. A date range goes by the video's post date.	Rimuove ogni video dai Preferiti, uno dopo l'altro. Un intervallo di date conta dalla data di pubblicazione del video.
+Older than a date	Più vecchi di una data
+Newer than a date	Più recenti di una data
+Between two dates	Tra due date
+Date range	Intervallo di date
+Pick a day	Scegli un giorno
+Pick the first day	Scegli il primo giorno
+Pick the last day	Scegli l'ultimo giorno
+Clean up your account	Ripulisci il tuo account
+Reposts and notifications go by when they were made. Favorites go by the video's post date, since PineDrama doesn't say when you saved one.	Repost e notifiche contano da quando sono stati creati. I Preferiti contano dalla data di pubblicazione del video, perché PineDrama non dice quando hai salvato un video.
