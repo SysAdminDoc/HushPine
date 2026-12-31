@@ -45,6 +45,8 @@ import java.util.WeakHashMap;
  * episode the account hasn't unlocked gets no circle anywhere ({@link PaidLock}, Discussion #12).
  * The in-player panel's numbered episode grid holds no post at all, only the episode's id and
  * paid flags ({@link #bindEpisode}), so Save fetches those posts first and never a locked one.
+ * The mix player's number sheet holds even less, the episode's number and id ({@link #bindNumber}),
+ * so its cells stand for the posts PineDrama has already loaded, and nothing is fetched for them.
  *
  * <p>Each grid's cell holder hands every bind to {@link #bind}: the cell's root view and the post
  * PineDrama is about to draw in it. RecyclerView recycles cells, so the same view shows one post and
@@ -158,6 +160,23 @@ public final class GridPicker {
             Logger.printException(() -> "Could not read an episode grid cell", failure);
         }
         bind(cell, episode);
+    }
+
+    /**
+     * A cell of the mix player's number sheet (DramaMixVideoDialog), before PineDrama draws
+     * {@code row} in {@code cell}. The row holds only the episode's number and id, so the cell
+     * stands for the post PineDrama has loaded under that id ({@link GridEpisode#loadedPost}),
+     * which the paid lock then answers for. An episode that isn't loaded gets no circle and is
+     * never fetched. Never throws.
+     */
+    public static void bindNumber(View cell, Object row) {
+        Object post = null;
+        try {
+            post = GridEpisode.loadedPost(row);
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not read a number sheet cell", failure);
+        }
+        bind(cell, post);
     }
 
     /**
@@ -438,6 +457,7 @@ public final class GridPicker {
             for (Object row : new ArrayList<>(posts)) {
                 Object post = postIn(row);
                 if (post == null) post = GridEpisode.of(row);
+                if (post == null) post = GridEpisode.loadedPost(row);
                 String id = pickableId(post);
                 if (id == null || PICKED.containsKey(id)) continue;
                 if (skipSaved && SavedVideoArchive.isSaved(id)) continue;
@@ -697,5 +717,6 @@ public final class GridPicker {
         lastCell = new WeakReference<>(null);
         runsForTests = null;
         GridEpisode.fetcherForTests = null;
+        GridEpisode.loadedForTests = null;
     }
 }

@@ -689,6 +689,67 @@ public class GridPickerTest {
         }
     }
 
+    /** The number sheet's model (X/05fL on 48.3.4): the episode's number, its id and three flags. */
+    public static final class NumberModel {
+        final int LIZ;
+        final String LIZIZ;
+        final boolean LIZJ;
+        final boolean LIZLLL;
+        final boolean LJ;
+
+        NumberModel(int number, String vid) {
+            this.LIZ = number;
+            this.LIZIZ = vid;
+            this.LIZJ = false;
+            this.LIZLLL = true;
+            this.LJ = false;
+        }
+    }
+
+    /** The number sheet's row (X/05fY): the model beside the tap callback. */
+    public static final class NumberRow {
+        final NumberModel LL;
+        final Runnable LLIILII;
+
+        NumberRow(int number, String vid) {
+            this.LL = new NumberModel(number, vid);
+            this.LLIILII = () -> { };
+        }
+    }
+
+    @Test public void aNumberSheetCellStandsForTheLoadedPostAndNothingElseIsPickedOrFetched() {
+        Settings.CHECK_SAVED_VIDEOS.save(false);
+        Episode free = new Episode("101", false, null);
+        Episode locked = new Episode("102", true, paidDetails(false, false, false));
+        Episode bought = new Episode("103", true, paidDetails(true, false, false));
+        java.util.Map<String, Object> loaded = new java.util.HashMap<>();
+        loaded.put("101", free);
+        loaded.put("102", locked);
+        loaded.put("103", bought);
+        GridEpisode.loadedForTests = loaded::get;
+        GridEpisode.fetcherForTests = vid -> {
+            throw new AssertionError("a number sheet episode was fetched: " + vid);
+        };
+
+        FrameLayout lockedCell = cell();
+        GridPicker.bindNumber(lockedCell, new NumberRow(2, "102"));
+        assertNull("a locked episode got a circle", circle(lockedCell));
+        GridPicker.bindNumber(lockedCell, new NumberRow(4, "104"));
+        assertNull("an episode PineDrama hasn't loaded got a circle", circle(lockedCell));
+
+        RecyclerView list = list(new NumberRow(1, "101"), new NumberRow(2, "102"),
+                new NumberRow(3, "103"), new NumberRow(4, "104"));
+        FrameLayout cell = cellIn(list);
+        GridPicker.bindNumber(cell, new NumberRow(3, "103"));
+        assertNotNull("a bought episode got no circle", circle(cell));
+        circle(cell).performClick();
+        barText("Pick all").performClick();
+        assertFalse(GridPicker.isPicked("102"));
+        assertFalse(GridPicker.isPicked("104"));
+        barText("Save").performClick();
+        assertEquals("the run holds the loaded posts the account can watch", List.of(bought, free), runs.get(0));
+    }
+
     @Test public void aGridEpisodeIsFetchedByItsIdOnSaveAndALockedOneIsNeverFetched() throws Exception {
         List<String> asked = new ArrayList<>();
         Episode post = new Episode("open", false, null);

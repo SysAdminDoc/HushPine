@@ -14,6 +14,7 @@
 * New patch, `Split activity list`. The Inbox's Activity page shows your newest comments on top and likes underneath, each scrolling on its own. A bar between them swaps the two lists or hides the lower one. Ported from Hushfeed.
 * New patch, `Smaller text sizes`. PineDrama's own Text size slider, under Settings and privacy > Accessibility, gets three more stops below its smallest, so more fits on screen. Ported from Hushfeed.
 * `Advanced downloads` lets you pick episodes in the player's numbered episode grid too. Save loads each picked episode first, and a locked paid episode never gets a circle.
+* The number view of a playlist's or drama's episode sheet takes the pick circles too. Only episodes PineDrama has already loaded and you can watch get one.
 * New patch, `Translate one comment`. It adds Translate under each comment and reply and shows the comment in every language you list in HushPine settings > Comments. Ported from Hushfeed.
 * New patch, `Group likes per comment`. The Inbox's Likes list gets one row for each comment or video people liked, with everyone counted, instead of a new row every few likes. Ported from Hushfeed.
 * New patch, `Paused video buttons`. While a video is paused, a Translate button sits beside the play icon and opens the frame in Google Translate or Google Lens. Ported from Hushfeed.
