@@ -160,13 +160,14 @@ public final class CaptionStyle {
         // An outline's edge reaches past the letters, so the layout keeps a stroke's width of room.
         int room = (int) Math.ceil(stroke);
         int width = width(original.getWidth(), original.getPaint().getTextSize(), paint.getTextSize(), cap) + room;
-        Layout built = build(original, paint, width, stroke);
+        CharSequence text = scaledLineHeights(original.getText(), original.getPaint().getTextSize(), paint);
+        Layout built = build(original, text, paint, width, stroke);
         // PineDrama sizes the caption view to its layout and builds that layout as wide as its
         // longest line, so the strip behind it fits the text. A layout left wider than its text
         // left an empty band beside it (refutation review of ecf26b6c).
         int longest = longestLine(built) + room;
         if (longest > 0 && longest < width) {
-            Layout fitted = build(original, paint, longest, stroke);
+            Layout fitted = build(original, text, paint, longest, stroke);
             if (fitted.getLineCount() == built.getLineCount()) return fitted;
         }
         return built;
@@ -242,13 +243,87 @@ public final class CaptionStyle {
         }
     }
 
-    private static Layout build(Layout original, TextPaint paint, int width, float stroke) {
+    private static Layout build(Layout original, CharSequence text, TextPaint paint, int width, float stroke) {
         if (stroke > 0) {
-            return new OutlinedLayout(original.getText(), paint, width,
+            return new OutlinedLayout(text, paint, width,
                     original.getAlignment(), original.getSpacingMultiplier(), original.getSpacingAdd(), stroke);
         }
-        return new StaticLayout(original.getText(), paint, width,
+        return new StaticLayout(text, paint, width,
                 original.getAlignment(), original.getSpacingMultiplier(), original.getSpacingAdd(), true);
+    }
+
+    /**
+     * PineDrama's caption text carries a span that sets each line's height in pixels for its own
+     * caption size ({@code X.0IWf}, a {@code LineHeightSpan.WithDensity}, on 48.3.4). Kept as it is,
+     * a bigger caption got PineDrama's line height and its lines drew over each other. Each such
+     * span is wrapped so it still decides at PineDrama's size, and its answer is scaled to the
+     * chosen one. The words stay the same; at PineDrama's own size the text comes back as it was.
+     */
+    static CharSequence scaledLineHeights(CharSequence text, float originalSize, TextPaint paint) {
+        float ratio = originalSize > 0 ? paint.getTextSize() / originalSize : 1;
+        if (!(text instanceof android.text.Spanned) || Math.abs(ratio - 1) < 0.01f) return text;
+        android.text.Spanned spanned = (android.text.Spanned) text;
+        android.text.style.LineHeightSpan[] spans = spanned.getSpans(0, text.length(), android.text.style.LineHeightSpan.class);
+        android.text.SpannableString copy = null;
+        TextPaint basis = null;
+        for (android.text.style.LineHeightSpan span : spans) {
+            // A span with another job too (a style, a background, a margin) stays as it is, so
+            // nothing else about the caption changes.
+            if (span instanceof android.text.style.CharacterStyle || span instanceof android.text.style.LineBackgroundSpan
+                    || span instanceof android.text.style.LeadingMarginSpan || span instanceof android.text.style.AlignmentSpan) {
+                continue;
+            }
+            if (copy == null) {
+                copy = new android.text.SpannableString(text);
+                basis = new TextPaint(paint);
+                basis.setTextSize(originalSize);
+            }
+            int start = spanned.getSpanStart(span);
+            int end = spanned.getSpanEnd(span);
+            int flags = spanned.getSpanFlags(span);
+            copy.removeSpan(span);
+            copy.setSpan(new ScaledLineHeight(span, ratio, basis), start, end, flags);
+        }
+        return copy == null ? text : copy;
+    }
+
+    /** One of PineDrama's line height spans, answering for a caption {@code ratio} times its size. */
+    static final class ScaledLineHeight implements android.text.style.LineHeightSpan.WithDensity {
+        private final android.text.style.LineHeightSpan inner;
+        private final float ratio;
+        private final TextPaint basis;
+
+        ScaledLineHeight(android.text.style.LineHeightSpan inner, float ratio, TextPaint basis) {
+            this.inner = inner;
+            this.ratio = ratio;
+            this.basis = basis;
+        }
+
+        @Override public void chooseHeight(CharSequence text, int start, int end, int spanstartv, int lineHeight,
+                                           android.graphics.Paint.FontMetricsInt fm) {
+            chooseHeight(text, start, end, spanstartv, lineHeight, fm, null);
+        }
+
+        @Override public void chooseHeight(CharSequence text, int start, int end, int spanstartv, int lineHeight,
+                                           android.graphics.Paint.FontMetricsInt fm, TextPaint paint) {
+            // The metrics arrive for the chosen size: bring them to PineDrama's, let its span
+            // decide there with a paint at its size, and take the answer back up.
+            fm.top = Math.round(fm.top / ratio);
+            fm.ascent = Math.round(fm.ascent / ratio);
+            fm.descent = Math.round(fm.descent / ratio);
+            fm.bottom = Math.round(fm.bottom / ratio);
+            int v = Math.round(spanstartv / ratio);
+            int height = Math.round(lineHeight / ratio);
+            if (inner instanceof android.text.style.LineHeightSpan.WithDensity) {
+                ((android.text.style.LineHeightSpan.WithDensity) inner).chooseHeight(text, start, end, v, height, fm, basis);
+            } else {
+                inner.chooseHeight(text, start, end, v, height, fm);
+            }
+            fm.top = Math.round(fm.top * ratio);
+            fm.ascent = Math.round(fm.ascent * ratio);
+            fm.descent = Math.round(fm.descent * ratio);
+            fm.bottom = Math.round(fm.bottom * ratio);
+        }
     }
 
     /** The widest line's drawn width, trailing spaces left out. */

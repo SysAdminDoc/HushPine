@@ -96,6 +96,46 @@ public class CaptionToolsTest {
         assertSame(original, CaptionStyle.layout(original));
     }
     /**
+     * PineDrama's caption text carries a span that fixes each line's height for its own size
+     * (X.0IWf on 48.3.4, the same rule as LineHeightSpan.Standard below). A bigger Caption size
+     * kept that height, and on the emulator a 48 sp caption drew 148 px letters on 71 px lines.
+     */
+    @Test public void aBiggerCaptionScalesPineDramasFixedLineHeight() {
+        TextPaint paint = new TextPaint();
+        paint.setTextSize(16);
+        android.text.SpannableString text = new android.text.SpannableString(
+                "A longer caption that wraps over several lines at this width");
+        text.setSpan(new FixedLineHeight(22), 0, text.length(), android.text.Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+        Layout original = new StaticLayout(text, paint, 180, Layout.Alignment.ALIGN_CENTER, 1, 0, true);
+        assertTrue(original.getLineCount() >= 3);
+        assertEquals(22, original.getLineBottom(1) - original.getLineTop(1));
+        Settings.CAPTION_TEXT_SIZE.save(32);
+        Layout styled = CaptionStyle.layout(original);
+        assertTrue(styled.getLineCount() >= 3);
+        int line = styled.getLineBottom(1) - styled.getLineTop(1);
+        // Twice the size gets twice PineDrama's line height, which clears the bigger letters.
+        assertEquals(44, line, 1);
+        android.graphics.Paint.FontMetricsInt letters = styled.getPaint().getFontMetricsInt();
+        assertTrue(line >= letters.descent - letters.ascent);
+        assertEquals(text.toString(), styled.getText().toString());
+        // The caption PineDrama holds keeps its own span.
+        assertTrue(text.getSpans(0, text.length(), Object.class)[0] instanceof FixedLineHeight);
+        Settings.CAPTION_TEXT_SIZE.save(0);
+        assertSame(original, CaptionStyle.layout(original));
+    }
+    /** LineHeightSpan.Standard's rule, which needs API 29. */
+    private static final class FixedLineHeight implements android.text.style.LineHeightSpan {
+        private final int height;
+        FixedLineHeight(int height) { this.height = height; }
+        @Override public void chooseHeight(CharSequence text, int start, int end, int spanstartv, int lineHeight,
+                                           android.graphics.Paint.FontMetricsInt fm) {
+            int origin = fm.descent - fm.ascent;
+            if (origin <= 0) return;
+            fm.descent = Math.round(fm.descent * (height * 1f / origin));
+            fm.ascent = fm.descent - height;
+        }
+    }
+    /**
      * #158: TikTok's caption strip is a rounded rectangle, and a Dark or Black background put a
      * plain color in its place, so the strip came out with square corners. The chosen color now
      * fills a copy of PineDrama's own shape, and PineDrama's shape itself is left as it was.
