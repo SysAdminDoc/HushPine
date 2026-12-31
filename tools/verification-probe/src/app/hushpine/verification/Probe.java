@@ -1469,6 +1469,15 @@ public final class Probe extends Instrumentation {
                             }
                             clicked = target == null ? " clicked=no clickable ancestor" : " clicked=" + target.performClick();
                         }
+                        // -e touch true: a press and release at the match's center through its own
+                        // window. PineDrama 48.3.4's comment box answers performClick with true but
+                        // only takes focus (and builds its tool row) on a touch.
+                        if ("true".equals(intent.getStringExtra("touch"))) {
+                            int[] inWindow = new int[2];
+                            found.getLocationInWindow(inWindow);
+                            tap(found.getRootView(), inWindow[0] + found.getWidth() / 2f, inWindow[1] + found.getHeight() / 2f);
+                            clicked += " touched=true";
+                        }
                         if (holdMs > 0) {
                             android.view.View root = found.getRootView();
                             int[] inWindow = new int[2];

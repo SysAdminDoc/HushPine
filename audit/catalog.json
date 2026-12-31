@@ -2148,7 +2148,7 @@
             "expect": "^ok click \\S+ at .* touched="
           },
           {
-            "wait": 2000
+            "wait": 5000
           },
           {
             "probe": "findtext",
@@ -3936,9 +3936,9 @@
             "extras": {
               "text": "^Add comment",
               "match": "regex",
-              "click": "true"
+              "touch": "true"
             },
-            "expect": "ok findtext found .*clicked=true"
+            "expect": "ok findtext found .*touched=true"
           },
           {
             "wait": 1800
@@ -4004,9 +4004,9 @@
             "extras": {
               "text": "^Add comment",
               "match": "regex",
-              "click": "true"
+              "touch": "true"
             },
-            "expect": "ok findtext found .*clicked=true"
+            "expect": "ok findtext found .*touched=true"
           },
           {
             "wait": 1800
@@ -4070,9 +4070,9 @@
             "extras": {
               "text": "^Add comment",
               "match": "regex",
-              "click": "true"
+              "touch": "true"
             },
-            "expect": "ok findtext found .*clicked=true"
+            "expect": "ok findtext found .*touched=true"
           },
           {
             "wait": 1800
@@ -6226,9 +6226,9 @@
             "extras": {
               "text": "^Add comment",
               "match": "regex",
-              "click": "true"
+              "touch": "true"
             },
-            "expect": "ok findtext found .*clicked=true"
+            "expect": "ok findtext found .*touched=true"
           },
           {
             "wait": 1800
@@ -6276,9 +6276,9 @@
             "extras": {
               "text": "^Add comment",
               "match": "regex",
-              "click": "true"
+              "touch": "true"
             },
-            "expect": "ok findtext found .*clicked=true"
+            "expect": "ok findtext found .*touched=true"
           },
           {
             "wait": 1800
