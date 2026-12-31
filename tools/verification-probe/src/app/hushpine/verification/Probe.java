@@ -2771,11 +2771,10 @@ public final class Probe extends Instrumentation {
                     }
                     case "holdslide": {
                         // A press held still long enough for PineDrama's hold gesture, then a slide
-                        // and a release. Injected through the input system like a finger (an app
-                        // may inject into its own windows), from a thread of its own because
-                        // each injection waits for the main thread to take it. Separate "input
-                        // motionevent" calls from adb arrive a process launch apart, and the
-                        // feed took that slow drag as a scroll.
+                        // and a release, handed to the visible window (touchInWindow), from a
+                        // thread of its own because each touch waits for the main thread to take
+                        // it. Separate "input motionevent" calls from adb arrive a process launch
+                        // apart, and the feed took that slow drag as a scroll.
                         float x = Float.parseFloat(required(intent, "x"));
                         float y = Float.parseFloat(required(intent, "y"));
                         float dy = Float.parseFloat(required(intent, "dy"));
@@ -2785,25 +2784,20 @@ public final class Probe extends Instrumentation {
                         long slide = slideText == null ? 600L : Long.parseLong(slideText);
                         new Thread(() -> {
                             try {
-                                Instrumentation input = new Instrumentation();
                                 long down = android.os.SystemClock.uptimeMillis();
-                                input.sendPointerSync(android.view.MotionEvent.obtain(
-                                        down, down, android.view.MotionEvent.ACTION_DOWN, x, y, 0));
+                                touchInWindow(loader, android.view.MotionEvent.ACTION_DOWN, down, x, y);
                                 android.os.SystemClock.sleep(hold);
                                 int steps = 24;
                                 for (int step = 1; step <= steps; step++) {
-                                    input.sendPointerSync(android.view.MotionEvent.obtain(down,
-                                            android.os.SystemClock.uptimeMillis(),
-                                            android.view.MotionEvent.ACTION_MOVE, x, y + dy * step / steps, 0));
+                                    touchInWindow(loader, android.view.MotionEvent.ACTION_MOVE, down,
+                                            x, y + dy * step / steps);
                                     android.os.SystemClock.sleep(slide / steps);
                                 }
                                 android.os.SystemClock.sleep(300);
-                                input.sendPointerSync(android.view.MotionEvent.obtain(down,
-                                        android.os.SystemClock.uptimeMillis(),
-                                        android.view.MotionEvent.ACTION_UP, x, y + dy, 0));
+                                touchInWindow(loader, android.view.MotionEvent.ACTION_UP, down, x, y + dy);
                                 Log.i(TAG, "ok holdslide at " + x + "," + y + " by " + dy + " after "
                                         + hold + "ms, sliding " + slide + "ms");
-                            } catch (RuntimeException error) {
+                            } catch (RuntimeException | ReflectiveOperationException | InterruptedException error) {
                                 Log.e(TAG, "failed holdslide", error);
                             }
                         }, "hushpine-probe-holdslide").start();
@@ -2820,22 +2814,18 @@ public final class Probe extends Instrumentation {
                         Class<?> hud = loader.loadClass("app.morphe.extension.pinedrama.speed.HoldSpeedHud");
                         new Thread(() -> {
                             try {
-                                Instrumentation input = new Instrumentation();
                                 float[] at = holdPoint(points[0]);
                                 long down = android.os.SystemClock.uptimeMillis();
-                                input.sendPointerSync(android.view.MotionEvent.obtain(
-                                        down, down, android.view.MotionEvent.ACTION_DOWN, at[0], at[1], 0));
+                                touchInWindow(loader, android.view.MotionEvent.ACTION_DOWN, down, at[0], at[1]);
                                 android.os.SystemClock.sleep((long) at[2]);
                                 Log.i(TAG, "ok holdpath 0 at " + at[0] + "," + at[1] + " " + holdState(hud));
                                 for (int point = 1; point < points.length; point++) {
                                     float[] to = holdPoint(points[point]);
                                     int steps = Math.max(1, (int) (to[2] / 16));
                                     for (int step = 1; step <= steps; step++) {
-                                        input.sendPointerSync(android.view.MotionEvent.obtain(down,
-                                                android.os.SystemClock.uptimeMillis(),
-                                                android.view.MotionEvent.ACTION_MOVE,
+                                        touchInWindow(loader, android.view.MotionEvent.ACTION_MOVE, down,
                                                 at[0] + (to[0] - at[0]) * step / steps,
-                                                at[1] + (to[1] - at[1]) * step / steps, 0));
+                                                at[1] + (to[1] - at[1]) * step / steps);
                                         android.os.SystemClock.sleep((long) (to[2] / steps));
                                     }
                                     android.os.SystemClock.sleep(250);
@@ -2843,12 +2833,10 @@ public final class Probe extends Instrumentation {
                                     Log.i(TAG, "ok holdpath " + point + " at " + at[0] + "," + at[1] + " "
                                             + holdState(hud));
                                 }
-                                input.sendPointerSync(android.view.MotionEvent.obtain(down,
-                                        android.os.SystemClock.uptimeMillis(),
-                                        android.view.MotionEvent.ACTION_UP, at[0], at[1], 0));
+                                touchInWindow(loader, android.view.MotionEvent.ACTION_UP, down, at[0], at[1]);
                                 android.os.SystemClock.sleep(400);
                                 Log.i(TAG, "ok holdpath released " + holdState(hud));
-                            } catch (RuntimeException | ReflectiveOperationException error) {
+                            } catch (RuntimeException | ReflectiveOperationException | InterruptedException error) {
                                 Log.e(TAG, "failed holdpath", error);
                             }
                         }, "hushpine-probe-holdpath").start();
@@ -4813,6 +4801,42 @@ public final class Probe extends Instrumentation {
         }
 
         /** One holdpath waypoint, "x,y,ms". */
+        /**
+         * One finger event handed to the visible activity on the main thread. Instrumentation's
+         * sendPointerSync waits for the window to finish each event, and a hold that opens
+         * PineDrama's long-press menu kept the main thread busy long enough that no hold check
+         * answered (HushPine_API36, 2026-12-31). The press and the release are waited for, so the
+         * hold is timed from a press PineDrama has taken; the moves queue behind whatever the main
+         * thread is doing, the way a finger's do. Screen and window coordinates match, since
+         * PineDrama's player screens fill the display.
+         */
+        private static void touchInWindow(ClassLoader loader, int action, long down, float x, float y)
+                throws ReflectiveOperationException, InterruptedException {
+            android.app.Activity activity = (android.app.Activity) loader.loadClass(UTILS)
+                    .getMethod("getVisibleActivity").invoke(null);
+            if (activity == null) throw new IllegalStateException("no visible activity to touch");
+            android.view.MotionEvent event = android.view.MotionEvent.obtain(down,
+                    android.os.SystemClock.uptimeMillis(), action, x, y, 0);
+            event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            java.util.concurrent.CountDownLatch taken = new java.util.concurrent.CountDownLatch(1);
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                try {
+                    activity.dispatchTouchEvent(event);
+                } finally {
+                    event.recycle();
+                    taken.countDown();
+                }
+            });
+            if (action != android.view.MotionEvent.ACTION_MOVE
+                    && !taken.await(5, java.util.concurrent.TimeUnit.SECONDS)) {
+                // Where the main thread is instead, since a busy window and a stuck one look alike.
+                StringBuilder at = new StringBuilder();
+                StackTraceElement[] frames = android.os.Looper.getMainLooper().getThread().getStackTrace();
+                for (int i = 0; i < Math.min(frames.length, 14); i++) at.append("\n  at ").append(frames[i]);
+                throw new IllegalStateException("the main thread never took the touch" + at);
+            }
+        }
+
         private static float[] holdPoint(String point) {
             String[] parts = point.trim().split(",");
             if (parts.length != 3) throw new IllegalArgumentException("waypoint is not x,y,ms: " + point);
