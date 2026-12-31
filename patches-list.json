@@ -10060,6 +10060,45 @@
       ]
     },
     {
+      "name": "Turn profiles and comment pictures on tablets",
+      "description": "On a tablet where PineDrama lets its main screen turn, a profile opened from search and a comment's picture turn with it instead of flipping the screen to portrait. Works as soon as you patch it in, with no switch.",
+      "category": "Interface",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.ss.android.ttmd.video": [
+          "48.3.4"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "PineDrama",
+          "packageName": "com.ss.android.ttmd.video",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "e97ca0c8835c5a9e4f7702a0382b103ede9c5d51e5194c8db54f4c8833f54e18"
+          ],
+          "targets": [
+            {
+              "version": "48.3.4",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803040,
+                "ARMEABI_V7A": 2024803040,
+                "X86": 2024803040,
+                "X86_64": 2024803040
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "UI scale",
       "description": "Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. Starts at 100%, which changes nothing. Pick a size in HushPine settings > App, then restart PineDrama.",
       "category": "Interface",

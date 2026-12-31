@@ -5505,6 +5505,32 @@
     "notes": "The server's search_vertical_tab_config can name a tab with an unfilled template such as ${drama_tab_name}, which only some accounts receive. Owed natural check: on such an account, search results show the Drama tab under its real name."
   },
   {
+    "name": "Turn profiles and comment pictures on tablets",
+    "category": "Interface",
+    "default": true,
+    "kind": "infrastructure",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/misc/foldable/TabletRotationPatch.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/foldable/TabletRotation.java"
+    ],
+    "settings": [],
+    "surface": "other",
+    "checks": [
+      {
+        "id": "registered",
+        "what": "The patch applied: it registered itself with the build details.",
+        "steps": [
+          {
+            "probe": "report",
+            "expect": "registered_switches:[^\\n]*\\btabletRotation\\b"
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed. The extension's pineDramaSupportsLandscape stub is rewritten as a call to PineDrama's own landscape check (X.0cxV.LIZ on 48.3.4, found by its ' supportLandscape: false, r: device not tablet' log line). UserProfileHostActivity.onCreate asks to follow the device on its way out, and PhotoDetailActivityV2's setRequestedOrientation override (two superclass requests on 48.3.4) asks the extension first, while its LLLLLJLJLL helper's direct portrait request goes through that override. On a phone or an upright tablet nothing changes. Owed natural check, on a tablet PineDrama lets turn (Android 15 or lower): in landscape, open a profile from search and a comment's picture, and neither flips the screen to portrait."
+  },
+  {
     "name": "Foldable split comment view",
     "category": "Comments",
     "default": true,

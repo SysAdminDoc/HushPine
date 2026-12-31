@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 155 patches. That's v0.7.0's set plus eight ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment`, `Group likes per comment` and `Paused video buttons`.
+The main branch contains 156 patches. That's v0.7.0's set plus nine ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment`, `Group likes per comment`, `Paused video buttons` and `Turn profiles and comment pictures on tablets`.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 155 patches.
+There are 156 patches.
 
 | Patch | What it does |
 |---|---|
@@ -211,6 +211,7 @@ There are 155 patches.
 | `Trust user certificates` | Lets PineDrama trust security certificates you install yourself, so a tool like mitmproxy can show what the app sends. The risk: anyone who gets a certificate onto your phone can read PineDrama's traffic too. Use it only on a test phone. Expert mode only. |
 | `Turn off haptics` | Stops the little vibrations PineDrama makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in HushPine settings > App. |
 | `Turn off screen transitions` | Opens and closes PineDrama's screens without the sliding animation, so moving around feels quicker. Swipes still follow your finger. Starts off. Turn it on in HushPine settings > App. |
+| `Turn profiles and comment pictures on tablets` | On a tablet where PineDrama lets its main screen turn, a profile opened from search and a comment's picture turn with it instead of flipping the screen to portrait. Works as soon as you patch it in, with no switch. |
 | `UI scale` | Makes PineDrama's whole interface smaller, text and buttons alike, so more fits on screen. Starts at 100%, which changes nothing. Pick a size in HushPine settings > App, then restart PineDrama. |
 | `Use non-personalized search` | Shows search results that aren't tailored to your account. Starts off. Turn it on in HushPine settings > App. |
 | `Use system font` | Shows PineDrama's text in your phone's own font or in a .ttf or .otf font file you import, instead of PineDrama's, and can use your phone's emoji too. Starts off. Turn it on in HushPine settings > App, then restart PineDrama. |

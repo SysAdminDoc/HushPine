@@ -789,6 +789,8 @@ public class SettingsStatus {
     public static void enableSettings() { settingsEnabled = true; }
     public static boolean noScreenCaptureDetectionEnabled = false;
     public static void enableNoScreenCaptureDetection() { noScreenCaptureDetectionEnabled = true; }
+    public static boolean tabletRotationEnabled = false;
+    public static void enableTabletRotation() { tabletRotationEnabled = true; }
     public static boolean noLoginRequirementEnabled = false;
     public static void enableNoLoginRequirement() { noLoginRequirementEnabled = true; }
     public static boolean googleLoginFixEnabled = false;
