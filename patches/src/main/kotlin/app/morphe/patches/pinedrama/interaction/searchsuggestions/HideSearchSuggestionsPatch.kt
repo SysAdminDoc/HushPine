@@ -32,6 +32,7 @@ import app.morphe.util.getReference
 import app.morphe.util.numberOfParameterRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -284,26 +285,33 @@ private object DefaultSearchHintFingerprint : Fingerprint(
     custom = { method, _ -> isDefaultSearchHint(method) },
 )
 
-private const val DRAMA_SEARCH_PAGE = "Lcom/ss/android/ugc/aweme/drama/search/middle/DramaSearchIntermediateBase;"
-private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
+private const val DRAMA_SEARCH_FRAGMENT =
+    "Lcom/ss/android/ugc/aweme/drama/search/middle/DramaSearchIntermediateFragment;"
+private const val BOARD_LOAD_FAILED = "container_load_failed: "
 
 /**
- * The drama search page's board container getter (`GG` on 48.3.4), the page's one no-argument
- * instance method returning a ViewGroup. The board under your history ("Top genres", "Top
- * searches", "Top hits", "Just in") loads into what it returns (X/0Gu0, built in the fragment's
- * initView), and the fragment asks for it again before each show or hide (DH, GH, HH, onResume,
- * the scroll ability's Yh). None of the hooks above reach that board.
+ * The drama search page's board loader (`X/0Gu0.LIZ(JSONObject)` on 48.3.4). It builds the board
+ * under your history ("Top genres", "Top searches", "Top hits", "Just in") from its data, adds it
+ * to the page's board container (`jxw`) and sets that container visible and wrap_content, so the
+ * container can't be hidden from outside. The fragment calls it from `RH` and `onResume`; the
+ * class's other methods (transfer quit, release, visibility) return early until it has built
+ * the board. Its class is renamed per build: it is the one class holding the drama search
+ * fragment whose one-JSONObject void method logs `container_load_failed: ` (two lambdas in
+ * another dex log it too). None of the hooks above reach that board.
  */
-internal fun isDramaSearchBoardGetter(method: Method): Boolean =
-    method.definingClass == DRAMA_SEARCH_PAGE && method.returnType == VIEW_GROUP &&
-        method.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(method.accessFlags) &&
-        method.implementation != null
+internal fun isDramaSearchBoardLoader(method: Method, classDef: ClassDef): Boolean =
+    method.returnType == "V" && !AccessFlags.STATIC.isSet(method.accessFlags) &&
+        method.parameterTypes.map(CharSequence::toString) == listOf("Lorg/json/JSONObject;") &&
+        classDef.fields.any { it.type == DRAMA_SEARCH_FRAGMENT } &&
+        method.implementation?.instructions?.any {
+            it.getReference<StringReference>()?.string == BOARD_LOAD_FAILED
+        } == true
 
-private object DramaSearchBoardFingerprint : Fingerprint(
-    definingClass = DRAMA_SEARCH_PAGE,
-    returnType = VIEW_GROUP,
-    parameters = emptyList(),
-    custom = { method, _ -> isDramaSearchBoardGetter(method) },
+private object DramaSearchBoardLoaderFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Lorg/json/JSONObject;"),
+    strings = listOf(BOARD_LOAD_FAILED),
+    custom = { method, classDef -> isDramaSearchBoardLoader(method, classDef) },
 )
 
 /**
@@ -336,7 +344,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         }
         val hintApplier = SearchHintApplierFingerprint.method
         val defaultHint = DefaultSearchHintFingerprint.method
-        val board = DramaSearchBoardFingerprint.method
+        val boardLoader = DramaSearchBoardLoaderFingerprint.method
         val hintModel = hintApplier.parameterTypes.single().toString()
         if (classDefBy(hintModel).methods.none {
                 it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
@@ -371,22 +379,13 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         LynxFirstScreenCacheFingerprint.method.hookFirstScreenCache()
         LynxParameterFingerprint.method.hookInitialLynxParameter()
         SearchReentryFingerprint.method.hookReentryVisibility()
-        board.hookSearchBoard()
+        boardLoader.guardDramaSearchBoard()
     }
 }
 
-internal fun MutableMethod.hookSearchBoard() {
-    implementation!!.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
-        .map { it.index }.asReversed().forEach { index ->
-            val register = getInstruction<OneRegisterInstruction>(index).registerA
-            addInstructionsAtControlFlowLabel(
-                index,
-                "invoke-static/range {v$register .. v$register}, " +
-                    "$EXTENSION->filterBoard($VIEW_GROUP)$VIEW_GROUP\n" +
-                    "move-result-object v$register",
-            )
-        }
-}
+/** The board loader returns before building anything while the switch is on. */
+internal fun MutableMethod.guardDramaSearchBoard() =
+    guardAtEntry("Hide search suggestions", "invoke-static {}, $EXTENSION->shouldHide()Z", "return-void")
 
 internal fun MutableMethod.hookFirstScreenCache() {
     implementation!!.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN }

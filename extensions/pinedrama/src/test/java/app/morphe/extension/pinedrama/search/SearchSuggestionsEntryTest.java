@@ -2,14 +2,8 @@ package app.morphe.extension.pinedrama.search;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -161,35 +155,6 @@ public class SearchSuggestionsEntryTest {
             assertSame(value, parameters.get("history_setting"));
             assertSame(value, parameters.get(null));
         }
-    }
-
-    /**
-     * The drama search page's board container (`jxw` in a LinearLayout on 48.3.4) gets no height
-     * while the switch is on, keeps it after PineDrama shows it again, and gets its own height back
-     * once the switch is off. The page's visibility stays PineDrama's to set.
-     */
-    @Test
-    public void theDramaSearchBoardGetsNoHeightOnlyWhileHidden() {
-        Context context = RuntimeEnvironment.getApplication();
-        LinearLayout page = new LinearLayout(context);
-        LinearLayout board = new LinearLayout(context);
-        page.addView(board, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        assertSame(board, SearchSuggestions.filterBoard(board));
-        assertEquals(0, board.getLayoutParams().height);
-        board.setVisibility(View.INVISIBLE);
-        board.setVisibility(View.VISIBLE);
-        assertSame(board, SearchSuggestions.filterBoard(board));
-        assertEquals("a second ask lost the kept height", 0, board.getLayoutParams().height);
-        assertEquals(View.VISIBLE, board.getVisibility());
-        Settings.HIDE_SEARCH_SUGGESTIONS.save(false);
-        SearchSuggestions.filterBoard(board);
-        assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, board.getLayoutParams().height);
-        LinearLayout untouched = new LinearLayout(context);
-        page.addView(untouched, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 300));
-        SearchSuggestions.filterBoard(untouched);
-        assertEquals("a board the switch never hid changed", 300, untouched.getLayoutParams().height);
-        assertNull(SearchSuggestions.filterBoard(null));
     }
 
     /**

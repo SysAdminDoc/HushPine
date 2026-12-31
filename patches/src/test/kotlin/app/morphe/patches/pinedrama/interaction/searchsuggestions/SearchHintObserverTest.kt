@@ -6,8 +6,7 @@ import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -61,32 +60,31 @@ class SearchHintObserverTest {
         }
 
     /**
-     * The drama search page has one getter for the board under your history, and every answer it
-     * gives goes through the extension before it returns.
+     * The drama search page's board loader is one method, and with the guard it asks the switch
+     * first and returns before building the board, while a no lands on the host's own first
+     * instruction.
      */
     @Test
-    fun `the drama search board getter stays one method and every return is filtered`() =
+    fun `the drama search board loader stays one method and returns first while hidden`() =
         Fixtures.forEachDeclared { apk ->
             val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
-            val getters = container.dexEntryNames.asSequence()
+            val loaders = container.dexEntryNames.asSequence()
                 .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }
-                .flatMap { it.methods.asSequence() }
-                .filter(::isDramaSearchBoardGetter).toList()
-            assertEquals("drama search board getters ${getters.map { it.name }}", 1, getters.size)
-            val getter = MutableMethod(getters.single())
-            val stockReturns = getter.implementation!!.instructions.count { it.opcode == Opcode.RETURN_OBJECT }
-            getter.hookSearchBoard()
-            val instructions = getter.implementation!!.instructions.toList()
-            val returns = instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
-            assertEquals(stockReturns, returns.size)
-            returns.forEach { (index, ret) ->
-                val register = (ret as OneRegisterInstruction).registerA
-                val call = instructions[index - 2].getReference<MethodReference>()
-                assertEquals("filterBoard", call?.name)
-                assertEquals("Lapp/morphe/extension/pinedrama/search/SearchSuggestions;", call?.definingClass)
-                assertEquals(register, (instructions[index - 2] as RegisterRangeInstruction).startRegister)
-                assertEquals(Opcode.MOVE_RESULT_OBJECT, instructions[index - 1].opcode)
-                assertEquals(register, (instructions[index - 1] as OneRegisterInstruction).registerA)
-            }
+                .flatMap { classDef -> classDef.methods.asSequence().filter { isDramaSearchBoardLoader(it, classDef) } }
+                .toList()
+            assertEquals("drama search board loaders ${loaders.map { "${it.definingClass}->${it.name}" }}", 1, loaders.size)
+            val loader = MutableMethod(loaders.single())
+            val stockFirst = loader.implementation!!.instructions.first().opcode
+            loader.guardDramaSearchBoard()
+            val instructions = loader.implementation!!.instructions.toList()
+            val ask = instructions[0].getReference<MethodReference>()
+            assertEquals("shouldHide", ask?.name)
+            assertEquals("Lapp/morphe/extension/pinedrama/search/SearchSuggestions;", ask?.definingClass)
+            assertEquals(Opcode.MOVE_RESULT, instructions[1].opcode)
+            assertEquals(Opcode.IF_EQZ, instructions[2].opcode)
+            assertEquals(Opcode.RETURN_VOID, instructions[3].opcode)
+            val through = (instructions[2] as BuilderOffsetInstruction).target.location.index
+            assertEquals(Opcode.NOP, instructions[through].opcode)
+            assertEquals(stockFirst, instructions[through + 1].opcode)
         }
 }

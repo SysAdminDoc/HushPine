@@ -6,52 +6,13 @@
  */
 package app.morphe.extension.pinedrama.search;
 
-import android.view.View;
-import android.view.ViewGroup;
-
-import java.util.Map;
-import java.util.WeakHashMap;
-
 import app.morphe.extension.pinedrama.settings.Settings;
 import app.morphe.extension.pinedrama.settings.SettingsStatus;
-import app.morphe.extension.shared.Logger;
 
 /** Whether the search page's suggested words are asked for and shown. */
 @SuppressWarnings("unused")
 public final class SearchSuggestions {
-    /** Each board this hid, with the height PineDrama gave it. Main thread only. */
-    private static final Map<View, Integer> hiddenBoards = new WeakHashMap<>();
-
     private SearchSuggestions() {
-    }
-
-    /**
-     * The drama search page's board ("Top genres", "Top searches", "Top hits", "Just in"), handed
-     * over each time the page asks for its container. The page shows and hides that container
-     * itself as you type, so this leaves its visibility alone and gives it no height instead, which
-     * keeps every later show empty. Turning the switch off gives the height back.
-     */
-    public static ViewGroup filterBoard(ViewGroup board) {
-        try {
-            if (board == null) return null;
-            ViewGroup.LayoutParams params = board.getLayoutParams();
-            if (params == null) return board;
-            Integer kept = hiddenBoards.get(board);
-            if (shouldHide()) {
-                if (kept == null) {
-                    hiddenBoards.put(board, params.height);
-                    params.height = 0;
-                    board.setLayoutParams(params);
-                }
-            } else if (kept != null) {
-                hiddenBoards.remove(board);
-                params.height = kept;
-                board.setLayoutParams(params);
-            }
-        } catch (Throwable failure) {
-            Logger.printException(() -> "Could not hide the search board", failure);
-        }
-        return board;
     }
 
     public static boolean shouldHide() {
