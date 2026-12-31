@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 147 patches, the same set as v0.7.0.
+The main branch contains 152 patches. That's v0.7.0's set plus five ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list` and `Smaller text sizes`.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -333,7 +333,7 @@ HushPine stands on a lot of other people's work, and the licence asks that this 
 - [na-x-ril/onlynazril-patches](https://github.com/na-x-ril/onlynazril-patches) for Show commenter handle and region, the imported font in Use system font, and Profile background.
 - [@lyyako](https://github.com/lyyako) for the sanitize sharing links hook, the seekbar patch, the anti-recording patch, `Open external links directly` and `Always show publish date`.
 - [@oscski](https://github.com/oscski) for `Disable the long press repost`.
-- [@inxomnyaa](https://github.com/inxomnyaa) for `UI scale`, which came to HushPine through Hushfeed.
+- [@inxomnyaa](https://github.com/inxomnyaa) for `UI scale` and `Smaller text sizes`, which came to HushPine through Hushfeed.
 - The [Morphe](https://github.com/MorpheApp) team for the patcher, the manager and the patches template.
 
 Files that came from another project keep their original notices, and files written here say so in their header. The notices are also in the app, under HushPine settings > About HushPine > Licenses, because Morphe asks that they reach whoever uses the software as well as whoever reads the source.

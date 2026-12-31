@@ -8,6 +8,11 @@
 * `Report a problem`, `Export settings` and `Import settings` show just their names. What each one does is behind its `?`.
 * The status card and HushPine's dialogs lost their outlines, and buttons like Diagnostics and Close are plain text now.
 * With Clean full screen on, the full screen viewer no longer shows the title and uploader for three seconds each time it opens or a new episode starts. A tap on the video still brings them up (#15).
+* New patch, `Hide TikTok's sticker sets`. It takes the sets TikTok adds for you, and any from its sticker store, out of the sticker panel in comments and chats. Sets you made yourself stay. Like the other sticker patches it needs PineDrama from Google Play, since the APKMirror bundle has no sticker panel. Ported from Hushfeed.
+* New patch, `Hide hashtag page button`, for the camera button at the bottom of a hashtag page. Ported from Hushfeed.
+* New patch, `Hide caption extras`, with three switches under Feed screen. One turns the words PineDrama marks for a search back into plain text. Another leaves the hashtags out of captions on videos and photo posts (mentions stay), and the third hides the See translation link. Ported from Hushfeed.
+* New patch, `Split activity list`. The Inbox's Activity page shows your newest comments on top and likes underneath, each scrolling on its own. A bar between them swaps the two lists or hides the lower one. Ported from Hushfeed.
+* New patch, `Smaller text sizes`. PineDrama's own Text size slider, under Settings and privacy > Accessibility, gets three more stops below its smallest, so more fits on screen. Ported from Hushfeed.
 * **Tooling:** The bug report form sends people to Pause and diagnostics for the diagnostic report. It still named the old Diagnostics page.
 * **Tooling:** The repo's own release script is gone. Releases now run through the shared Hush release driver, which shipped 0.7.0.
 
