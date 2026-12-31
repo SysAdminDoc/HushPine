@@ -1994,13 +1994,13 @@ PineDrama's size	Dimensione di PineDrama
 %1$s point	%1$s punto
 %1$s points	%1$s punti
 Caption height	Altezza dei sottotitoli
-Lifts spoken captions above PineDrama's spot while the phone is upright. Use 0 for PineDrama's spot, or up to %1$d.	Alza i sottotitoli parlati sopra la posizione di PineDrama con il telefono in verticale. Usa 0 per la posizione di PineDrama, o fino a %1$d.
+Moves spoken captions up from PineDrama's spot while the phone is upright, or down with a minus number. Use 0 for PineDrama's spot, or -%1$d to %1$d.	Sposta i sottotitoli parlati in su dalla posizione di PineDrama con il telefono in verticale, o in giù con un numero negativo. Usa 0 per la posizione di PineDrama, oppure da -%1$d a %1$d.
 Caption height in landscape	Altezza dei sottotitoli in orizzontale
-Lifts spoken captions above PineDrama's spot while the phone is sideways. Use 0 for PineDrama's spot, or up to %1$d.	Alza i sottotitoli parlati sopra la posizione di PineDrama con il telefono in orizzontale. Usa 0 per la posizione di PineDrama, o fino a %1$d.
+Moves spoken captions up from PineDrama's spot while the phone is sideways, or down with a minus number. Use 0 for PineDrama's spot, or -%1$d to %1$d.	Sposta i sottotitoli parlati in su dalla posizione di PineDrama con il telefono in orizzontale, o in giù con un numero negativo. Usa 0 per la posizione di PineDrama, oppure da -%1$d a %1$d.
 Keep captions in Clear display	Mantieni i sottotitoli nella vista pulita
 Show the current spoken caption while the other controls are hidden.	Mostra il sottotitolo attualmente recitato mentre gli altri controlli sono nascosti.
 Caption height in Clear display	Altezza dei sottotitoli nella vista pulita
-Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.	Alza il sottotitolo mantenuto nella vista pulita sopra la sua posizione abituale. Usa 0 per la posizione abituale, o fino a %1$d.
+Moves the kept caption up from its usual spot in Clear display, or down with a minus number. Use 0 for the usual spot, or -%1$d to %1$d.	Sposta il sottotitolo mantenuto nella vista pulita in su dalla sua posizione abituale, o in giù con un numero negativo. Usa 0 per la posizione abituale, oppure da -%1$d a %1$d.
 Caption boldness	Spessore dei sottotitoli
 Light	Sottile
 Normal	Normale
@@ -2009,6 +2009,17 @@ Semi-bold	Semigrassetto
 Bold	Grassetto
 Extra bold	Extra grassetto
 Caption background	Sfondo dei sottotitoli
+Caption color	Colore dei sottotitoli
+White	Bianco
+Yellow	Giallo
+Cyan	Ciano
+Green	Verde
+Pink	Rosa
+Orange	Arancione
+Caption outline	Contorno dei sottotitoli
+Draws a black edge around each letter. Use 0 for none, or 1 to %1$d for a thicker edge. Applies to the next caption.	Disegna un bordo nero attorno a ogni lettera. Usa 0 per nessuno, oppure da 1 a %1$d per un bordo più spesso. Si applica dal prossimo sottotitolo.
+%1$s step	%1$s livello
+%1$s steps	%1$s livelli
 Transparent	Trasparente
 Dark	Scuro
 Black	Nero

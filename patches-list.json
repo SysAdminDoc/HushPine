@@ -9760,6 +9760,24 @@
           "values": null
         },
         {
+          "key": "caption_text_color",
+          "title": "Default: caption text color",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "default",
+          "values": null
+        },
+        {
+          "key": "caption_outline",
+          "title": "Default: caption outline",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 0,
+          "values": null
+        },
+        {
           "key": "keep_captions_clear_display",
           "title": "Default: keep captions clear display",
           "description": null,

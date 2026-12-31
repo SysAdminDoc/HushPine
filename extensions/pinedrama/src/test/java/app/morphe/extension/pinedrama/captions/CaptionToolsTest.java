@@ -44,6 +44,8 @@ public class CaptionToolsTest {
         Settings.CAPTION_TEXT_SIZE.save(0);
         Settings.CAPTION_BACKGROUND.save("default");
         Settings.CAPTION_FONT_WEIGHT.save("default");
+        Settings.CAPTION_TEXT_COLOR.save("default");
+        Settings.CAPTION_OUTLINE.save(0);
         Settings.CAPTION_BOTTOM_OFFSET.save(0);
         Settings.CAPTION_LANDSCAPE_OFFSET.save(0);
         Settings.CAPTION_CLEAR_DISPLAY_OFFSET.save(0);
@@ -284,6 +286,88 @@ public class CaptionToolsTest {
         Settings.CAPTION_LANDSCAPE_OFFSET.save(80);
         CaptionStyle.apply(root);
         assertEquals(-20, root.getTranslationY(), 0.01f);
+    }
+
+    /** #19: a height below zero lowers the caption, and the groups it pokes out the bottom of stop cutting it off. */
+    @Test public void aCaptionHeightBelowZeroLowersTheContainerAndUnclipsItsBottom() {
+        FrameLayout window = new FrameLayout(Utils.getContext());
+        FrameLayout page = new FrameLayout(Utils.getContext());
+        FrameLayout wrapper = new FrameLayout(Utils.getContext());
+        FrameLayout root = new FrameLayout(Utils.getContext());
+        window.addView(page);
+        page.addView(wrapper);
+        wrapper.addView(root);
+        wrapper.setPadding(0, 0, 0, 8);
+        page.layout(0, 0, 1080, 2000);
+        wrapper.layout(0, 1000, 1080, 1208);
+        root.layout(0, 0, 1080, 200);
+        root.setTranslationY(-10);
+
+        Settings.CAPTION_BOTTOM_OFFSET.save(-50);
+        CaptionStyle.apply(root);
+        assertEquals(-10 + Math.round(dp(50)), root.getTranslationY(), 0.01f);
+        assertEquals(-Math.round(dp(50)), CaptionStyle.liftOf(root));
+        assertFalse("the wrapper still clips at its bottom padding", wrapper.getClipToPadding());
+        assertFalse("the wrapper's parent still cuts the lowered caption off", page.getClipChildren());
+        assertTrue("the window was unclipped with room to spare", window.getClipChildren());
+
+        Settings.CAPTION_BOTTOM_OFFSET.save(0);
+        CaptionStyle.apply(root);
+        assertEquals(-10, root.getTranslationY(), 0.01f);
+        assertTrue(page.getClipChildren() && wrapper.getClipToPadding());
+        assertEquals(-300, CaptionStyle.clampHeight(-500));
+    }
+
+    /**
+     * #19: Caption color and Caption outline on a normal video's caption, read off what the layout
+     * draws. The caption view draws its layout with draw(Canvas), and the outlined layout strokes
+     * the letters in black there before filling them in the chosen color.
+     */
+    @Test public void captionOutlineDrawsABlackEdgeUnderTheChosenColor() {
+        TextPaint paint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+        paint.setTextSize(48);
+        paint.setColor(Color.WHITE);
+        Layout original = new StaticLayout("HEM", paint, 300, Layout.Alignment.ALIGN_CENTER, 1, 0, true);
+        Settings.CAPTION_TEXT_COLOR.save("yellow");
+        Layout colored = CaptionStyle.layout(original);
+        assertEquals(0xFFFFE600, colored.getPaint().getColor());
+        assertEquals("PineDrama's own layout keeps its paint", Color.WHITE, original.getPaint().getColor());
+        int[] plain = inks(colored);
+        assertTrue("yellow letters", plain[1] > 50);
+        assertEquals("no black edge with the outline off", 0, plain[0]);
+
+        Settings.CAPTION_OUTLINE.save(2);
+        Layout outlined = CaptionStyle.layout(original);
+        int[] edged = inks(outlined);
+        assertTrue("a black edge, " + edged[0] + " pixels", edged[0] > 50);
+        assertTrue("yellow letters over it, " + edged[1] + " pixels", edged[1] > 50);
+        assertTrue("room for the edge beside the letters", outlined.getWidth() >= colored.getWidth() + Math.round(dp(3)));
+        assertEquals("the stroke pass gives its paint back",
+                android.graphics.Paint.Style.FILL, outlined.getPaint().getStyle());
+        assertEquals(0xFFFFE600, outlined.getPaint().getColor());
+
+        Settings.CAPTION_TEXT_COLOR.save("default");
+        Settings.CAPTION_OUTLINE.save(0);
+        assertSame(original, CaptionStyle.layout(original));
+    }
+
+    /** Opaque black pixels, then opaque yellow ones, in what this layout draws on a clear bitmap. */
+    private static int[] inks(Layout layout) {
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
+                layout.getWidth() + 20, layout.getHeight() + 20, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+        canvas.translate(10, 10);
+        layout.draw(canvas);
+        int black = 0, yellow = 0;
+        for (int y = 0; y < bitmap.getHeight(); y++) {
+            for (int x = 0; x < bitmap.getWidth(); x++) {
+                int pixel = bitmap.getPixel(x, y);
+                if (Color.alpha(pixel) < 250) continue;
+                if (Color.red(pixel) < 30 && Color.green(pixel) < 30 && Color.blue(pixel) < 30) black++;
+                else if (Color.red(pixel) > 230 && Color.green(pixel) > 200 && Color.blue(pixel) < 40) yellow++;
+            }
+        }
+        return new int[]{black, yellow};
     }
 
     /**
