@@ -56,6 +56,8 @@ public class SettingsStatus {
     public static void enableBlockAuthor() { blockAuthorEnabled = true; }
     public static boolean feedMuteEnabled;
     public static void enableFeedMute() { feedMuteEnabled = true; }
+    public static boolean pausedVideoButtonsEnabled;
+    public static void enablePausedVideoButtons() { pausedVideoButtonsEnabled = true; }
     public static boolean notInterestedEnabled;
     public static void enableNotInterested() { notInterestedEnabled = true; }
     public static boolean seenVideoFilterEnabled;

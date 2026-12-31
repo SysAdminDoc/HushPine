@@ -10371,6 +10371,46 @@
     "notes": "Issue #191. PineDrama sizes the sheet from a server mode: 68 or 73 percent of the content view, a config ratio, or a fixed dimen when the mode is 0. The patch answers the height method with the content view's full height and lifts a mode of 0 to 1 so the panel asks for it. The height is cached in a static field, which the switch bypasses rather than clears, so flipping it needs no restart. Whether the sheet reaches the top and still drags down to close is a look on the phone, which the log line stands in for."
   },
   {
+    "name": "Paused video buttons",
+    "category": "Interface",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/pausedbuttons/PausedVideoButtonsPatch.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/videooverlays/PauseIcon.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/interaction/PausedVideoButtons.java",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/interaction/PictureTranslate.java"
+    ],
+    "settings": [
+      {
+        "key": "paused_translate",
+        "default": false,
+        "type": "bool",
+        "row": "Show Translate on paused videos"
+      }
+    ],
+    "surface": "feed",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.pausedVideoButtonsEnabled is true, so both play button components' fade-in hooks went in and the extension loaded them.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "pausedVideoButtonsEnabled"
+            },
+            "expect": "\\bpausedVideoButtonsEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Paused video buttons, Translate only. PlayButtonComponent and PlayButtonComponentTemp (48.3.4 hB0 in each) hand their icon to PausedVideoButtons.shown once it is VISIBLE and before View.animate() fades it in; the Translate button follows the icon and leaves with it. A tap reads the paused frame through FrameSaver.onScreen and hands a JPEG from the cache picture/ folder, which 48.3.4's com.ss.android.ttmd.video.fileprovider shares, to Google Translate, the Google app (Lens) or a chooser. Left out from Hushfeed: Find song (HushPine has no Shazam lookup), the crop screen's Translate button (VisualSearchDetailSingleActivity is only a router entry in PineDrama's base APK) and photo posts' pictures. Judged by hand: with paused_translate on, tap a playing drama to pause it, Translate shows right of the play icon, tapping it opens Google Translate or Lens with the frame, and tapping the play icon plays the video again."
+  },
+  {
     "name": "Picture-in-picture",
     "category": "Playback",
     "default": true,

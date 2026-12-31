@@ -2136,3 +2136,7 @@ Comment translation languages	Sprachen für Kommentarübersetzungen
 Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.	Gib Sprachcodes wie es, en ein. Tippe unter einem Kommentar oder einer Antwort auf Übersetzen, um jede Sprache zu sehen. Zum Ausschalten leer lassen.
 Group likes per comment	Likes pro Kommentar bündeln
 Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.	Zeigt eine Zeile pro Kommentar oder Video, das Leuten gefällt, und zählt alle mit, die es geliked haben, statt alle paar Likes eine neue Zeile. Gilt beim nächsten Laden der Likes-Liste.
+Show Translate on paused videos	„Übersetzen“ auf pausierten Videos anzeigen
+The picture couldn't be read. Try again.	Bild nicht lesbar. Versuch es noch mal.
+No app here reads pictures. Install the Google app.	Keine App hier liest Bilder. Installiere die Google-App.
+Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.	Fügt neben dem Wiedergabesymbol eine Schaltfläche „Übersetzen“ hinzu, solange ein Video pausiert ist. Das Bild öffnet sich in Google Übersetzer oder Google Lens und geht damit an Google.

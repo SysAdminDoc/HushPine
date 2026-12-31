@@ -139,6 +139,7 @@ Active,Active
 Activity,Activity
 Activity center (PIA),Activity center (PIA)
 Add,Add
+"Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.","Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google."
 Add a button beside the block control that turns the feed's sound off and on.,Add a button beside the block control that turns the feed's sound off and on.
 Add a button beside the block control to send feedback about the current video.,Add a button beside the block control to send feedback about the current video.
 Add a button that hides the current creator on this phone without blocking them.,Add a button that hides the current creator on this phone without blocking them.
@@ -994,6 +995,7 @@ Next message: today at %1$s.,Next message: today at %1$s.
 Next message: tomorrow at %1$s.,Next message: tomorrow at %1$s.
 No,No
 No Wi-Fi for 30 minutes. Save again on Wi-Fi.,No Wi-Fi for 30 minutes. Save again on Wi-Fi.
+No app here reads pictures. Install the Google app.,No app here reads pictures. Install the Google app.
 No app on this phone opens that file,No app on this phone opens that file
 No app on this phone opens web links,No app on this phone opens web links
 "No chat with @%1$s turned up on this account. Open your chat with them once, then try again.","No chat with @%1$s turned up on this account. Open your chat with them once, then try again."
@@ -1511,6 +1513,7 @@ Show PineDrama's feed buttons,Show PineDrama's feed buttons
 Show PineDrama's own progress bar on videos where it's normally hidden.,Show PineDrama's own progress bar on videos where it's normally hidden.
 Show See translation,Show See translation
 "Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts PineDrama hasn't turned them on for. PineDrama's servers may still refuse to post one. Restart PineDrama to apply this.","Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts PineDrama hasn't turned them on for. PineDrama's servers may still refuse to post one. Restart PineDrama to apply this."
+Show Translate on paused videos,Show Translate on paused videos
 Show a progress bar while a video saves.,Show a progress bar while a video saves.
 Show a video preview thumbnail while dragging the progress bar.,Show a video preview thumbnail while dragging the progress bar.
 Show all settings as a list,Show all settings as a list
@@ -1795,6 +1798,7 @@ The network proxy from that file is off. Check its address before you turn it on
 "The override couldn't be applied: %1$s. Edit the field values, or reset the override.","The override couldn't be applied: %1$s. Edit the field values, or reset the override."
 "The override doesn't say what list to return. Edit the field values, or reset the override.","The override doesn't say what list to return. Edit the field values, or reset the override."
 The partial file couldn't be removed. Delete it from the folder you chose.,The partial file couldn't be removed. Delete it from the folder you chose.
+The picture couldn't be read. Try again.,The picture couldn't be read. Try again.
 "The port the proxy listens on, like 8080 or 1080.","The port the proxy listens on, like 8080 or 1080."
 The presets couldn't load. Open the Lab again.,The presets couldn't load. Open the Lab again.
 The profile picture couldn't be saved. Try again.,The profile picture couldn't be saved. Try again.

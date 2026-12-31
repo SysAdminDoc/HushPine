@@ -2274,3 +2274,7 @@ Comment translation languages	Языки перевода комментарие
 Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.	Введите коды языков, например es, en. Нажмите «Перевести» под комментарием или ответом, чтобы увидеть перевод на каждом языке. Оставьте поле пустым для отключения.
 Group likes per comment	Группировать лайки по комментариям
 Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.	Показывает одну строку для каждого комментария или видео, которое понравилось людям, и учитывает всех, кто поставил лайк, вместо новой строки на каждые несколько лайков. Применяется при следующей загрузке списка лайков.
+Show Translate on paused videos	Показывать «Перевести» на видео на паузе
+The picture couldn't be read. Try again.	Не удалось прочитать картинку. Повторите.
+No app here reads pictures. Install the Google app.	Нет приложения для картинок. Установите Google.
+Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.	Добавляет кнопку «Перевести» рядом со значком воспроизведения, пока видео на паузе. Картинка открывается в Google Переводчике или Google Объективе, то есть попадает в Google.

@@ -2060,3 +2060,7 @@ Comment translation languages,Bahasa terjemahan komentar
 "Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.","Masukkan kode seperti es, en. Ketuk Terjemahkan di bawah komentar atau balasan untuk melihat setiap bahasa. Kosongkan untuk menonaktifkannya."
 Group likes per comment,Kelompokkan suka per komentar
 "Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.","Menampilkan satu baris untuk setiap komentar atau video yang disukai orang, dengan semua yang menyukainya terhitung, bukan baris baru setiap beberapa suka. Berlaku saat daftar Suka dimuat berikutnya."
+Show Translate on paused videos,Tampilkan Terjemahkan di video yang dijeda
+The picture couldn't be read. Try again.,Gambar tidak bisa dibaca. Coba lagi.
+No app here reads pictures. Install the Google app.,Tak ada pembaca gambar. Pasang aplikasi Google.
+"Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.","Menambahkan tombol Terjemahkan di samping ikon putar saat video dijeda. Gambar dibuka di Google Terjemahan atau Google Lens, jadi gambarnya dikirim ke Google."

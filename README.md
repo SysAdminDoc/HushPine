@@ -22,7 +22,7 @@ Most switches start off, so a freshly patched PineDrama looks and works the way 
 
 HushPine v0.7.0 contains 147 patches for PineDrama 48.3.4. New in this one: Support for PineDrama 48.3.4 and 35 new patches, with `App lock`, `Block popups`, `Screen time` and `UI scale` among them, plus picking episodes to save from an episode list. It needs Morphe Manager 2.13.0 or newer.
 
-The main branch contains 154 patches. That's v0.7.0's set plus seven ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment` and `Group likes per comment`.
+The main branch contains 155 patches. That's v0.7.0's set plus eight ported from Hushfeed: `Hide TikTok's sticker sets`, `Hide hashtag page button`, `Hide caption extras`, `Split activity list`, `Smaller text sizes`, `Translate one comment`, `Group likes per comment` and `Paused video buttons`.
 
 **[Add HushPine to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushPine)**
 
@@ -55,7 +55,7 @@ The page comes in English, German, Spanish, Italian, Indonesian, Brazilian Portu
 
 ## Patches
 
-There are 154 patches.
+There are 155 patches.
 
 | Patch | What it does |
 |---|---|
@@ -160,6 +160,7 @@ There are 154 patches.
 | `Open external links directly` | Opens website links from profiles and stories in your phone's own browser instead of PineDrama's built-in one. On by default. Turn it off in HushPine settings > Privacy. |
 | `Open on Home` | Starts PineDrama on Home every time. PineDrama sometimes starts on Discover instead, like in the first days after an install. On by default. Turn it off in HushPine settings > App, then restart PineDrama. |
 | `Open the comments at full height` | Opens the comment sheet at the full height of the screen instead of part way up. Starts off. Turn it on in HushPine settings > Comments. |
+| `Paused video buttons` | Adds a Translate button beside the play icon while a video is paused. It opens the frame in Google Translate or Google Lens, so you can read a drama's subtitles in your language. The picture goes to Google. Starts off. Turn it on in HushPine settings > Feed screen. |
 | `Picture-in-picture` | Keeps the video playing in a small window when you leave PineDrama, so you can keep watching while you use other apps. Starts off. Turn it on in HushPine settings > Playback. |
 | `Play SDR instead of HDR` | Plays the normal version of HDR videos, so your screen doesn't suddenly jump to full brightness. Starts off. Turn it on in HushPine settings > Playback. |
 | `Playback quality` | Lets you choose the video quality, like highest, lowest or 720p, and set a lower quality for mobile data to use less data. Starts off. Pick a quality in HushPine settings > Playback. |

@@ -817,6 +817,8 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting FEED_MUTED = new BooleanSetting("feed_muted", FALSE, false, false);
     public static final BooleanSetting FEED_MUTE_BUTTON = new BooleanSetting("feed_mute_button", FALSE);
+    /** Translate beside the play icon while a video is paused. */
+    public static final BooleanSetting PAUSED_TRANSLATE = new BooleanSetting("paused_translate", FALSE);
     /** Native description and creator name, independently of spoken subtitles. Zero keeps PineDrama's size. */
     public static final IntegerSetting FEED_DESCRIPTION_TEXT_SIZE =
             new IntegerSetting("feed_description_text_size", 0).withRange(0, 48);

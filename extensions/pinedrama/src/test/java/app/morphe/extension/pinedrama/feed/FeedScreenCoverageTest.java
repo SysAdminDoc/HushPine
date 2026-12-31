@@ -133,6 +133,9 @@ public class FeedScreenCoverageTest {
         put("feed_mute_button", YES, YES, NONE);
         // The same overlay again, and BlockAuthorOverlay hides it over a LIVE preview.
         put("not_interested_button", YES, YES, NONE);
+        // Beside the play icon of whichever cell just paused, in either window. Both pagers' cells
+        // build the same play button component.
+        put("paused_translate", YES, YES, NONE);
 
         // The creator row component both pagers' cells build, watched in MainActivity and DetailActivity.
         put("feed_description_text_size", YES, YES, NONE);

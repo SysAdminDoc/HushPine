@@ -454,6 +454,9 @@
     "Open the comments at full height": [
       "comments_full_height"
     ],
+    "Paused video buttons": [
+      "paused_translate"
+    ],
     "Picture-in-picture": [
       "picture_in_picture"
     ],
@@ -2665,6 +2668,12 @@
     "pause_first_video": {
       "field": "PAUSE_FIRST_VIDEO",
       "key": "pause_first_video",
+      "type": "boolean",
+      "default": false
+    },
+    "paused_translate": {
+      "field": "PAUSED_TRANSLATE",
+      "key": "paused_translate",
       "type": "boolean",
       "default": false
     },

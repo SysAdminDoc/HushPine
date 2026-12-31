@@ -2133,3 +2133,7 @@ Comment translation languages	Yorum çeviri dilleri
 Enter codes like es, en. Tap Translate under a comment or reply to see each language. Leave blank to turn it off.	es, en gibi kodlar girin. Her dili görmek için yorumun veya yanıtın altındaki Çevir seçeneğine dokunun. Kapatmak için boş bırakın.
 Group likes per comment	Beğenileri yoruma göre grupla
 Show one row for each comment or video people liked, with everyone who liked it counted, instead of a new row for every few likes. Applies the next time the Likes list loads.	Beğenilen her yorum veya video için tek bir satır gösterir ve beğenen herkesi sayar; birkaç beğenide bir yeni satır açılmaz. Beğeniler listesi bir sonraki yüklendiğinde geçerli olur.
+Show Translate on paused videos	Duraklatılan videolarda Çevir düğmesini göster
+The picture couldn't be read. Try again.	Görüntü okunamadı. Tekrar dene.
+No app here reads pictures. Install the Google app.	Görüntü okuyan uygulama yok. Google uygulamasını yükle.
+Add a Translate button beside the play icon while a video is paused. The picture opens in Google Translate or Google Lens, so it goes to Google.	Video duraklatılmışken oynatma simgesinin yanına bir Çevir düğmesi ekler. Görüntü Google Çeviri veya Google Lens'te açılır, yani Google'a gider.

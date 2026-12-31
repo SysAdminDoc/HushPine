@@ -95,6 +95,7 @@ final class PatchOwners {
             {"Open external links directly", "open_external_links"},
             {"Open on Home", "open_on_home"},
             {"Open the comments at full height", "comments_full_height"},
+            {"Paused video buttons", "paused_translate"},
             {"Picture-in-picture", "picture_in_picture"},
             {"Play SDR instead of HDR", "play_sdr"},
             {"Playback quality", "playback_quality", "playback_quality_metered"},

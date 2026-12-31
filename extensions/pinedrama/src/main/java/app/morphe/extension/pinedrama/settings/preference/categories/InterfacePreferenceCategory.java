@@ -52,6 +52,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.feedTextSizeEnabled
                 || SettingsStatus.hideCaptionExtrasEnabled
                 || SettingsStatus.blockAuthorEnabled
+                || SettingsStatus.pausedVideoButtonsEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
                 || SettingsStatus.keepSearchButtonEnabled
                 || SettingsStatus.videoOverlaysEnabled
@@ -151,7 +152,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
      * and Playback, so nobody could see in one place which of them would show up. Each starts off.
      */
     private void addButtonsOnVideos(Context context) {
-        boolean any = SettingsStatus.blockAuthorEnabled;
+        boolean any = SettingsStatus.blockAuthorEnabled || SettingsStatus.pausedVideoButtonsEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Buttons on videos"));
         addPreference(new TogglePreference(
@@ -186,6 +187,13 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
             addPreference(new TogglePreference(context, "Show the mute button on videos",
                     "Add a button beside the block control that turns the feed's sound off and on.",
                     Settings.FEED_MUTE_BUTTON));
+        }
+        // Only shows while a video is paused, beside the play icon.
+        if (SettingsStatus.pausedVideoButtonsEnabled) {
+            addPreference(new TogglePreference(context, "Show Translate on paused videos",
+                    "Add a Translate button beside the play icon while a video is paused. "
+                            + "The picture opens in Google Translate or Google Lens, so it goes to Google.",
+                    Settings.PAUSED_TRANSLATE));
         }
     }
 
