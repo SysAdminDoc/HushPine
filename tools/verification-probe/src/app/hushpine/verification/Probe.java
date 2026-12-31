@@ -752,6 +752,17 @@ public final class Probe extends Instrumentation {
                         Log.i(TAG, "ok feedpager\n" + out);
                         break;
                     }
+                    case "dramaid": {
+                        // The current drama's collection id, the catalog id PineDrama's drama
+                        // detail page opens with (paidcontent/collections/detail?collection_id=).
+                        // A drama's id, never a person's: 0 when the video isn't part of one.
+                        Object aweme = currentAweme();
+                        if (aweme == null) throw new IllegalStateException("no current video");
+                        Object paid = optional(aweme, "getMPaidContentInfo");
+                        Object collection = optional(paid, "getPaidCollectionId");
+                        Log.i(TAG, "ok dramaid collection=" + (collection == null ? 0 : collection));
+                        break;
+                    }
                     case "videoinfo": {
                         // Technical facts about the current video that decide which surfaces
                         // PineDrama offers on it: the caption's language code and whether PineDrama
