@@ -13,6 +13,11 @@
 * New patch, `Hide caption extras`, with three switches under Feed screen. One turns the words PineDrama marks for a search back into plain text. Another leaves the hashtags out of captions on videos and photo posts (mentions stay), and the third hides the See translation link. Ported from Hushfeed.
 * New patch, `Split activity list`. The Inbox's Activity page shows your newest comments on top and likes underneath, each scrolling on its own. A bar between them swaps the two lists or hides the lower one. Ported from Hushfeed.
 * New patch, `Smaller text sizes`. PineDrama's own Text size slider, under Settings and privacy > Accessibility, gets three more stops below its smallest, so more fits on screen. Ported from Hushfeed.
+* `Advanced downloads` lets you pick episodes in the player's numbered episode grid too. Save loads each picked episode first, and a locked paid episode never gets a circle.
+* New patch, `Translate one comment`. It adds Translate under each comment and reply and shows the comment in every language you list in HushPine settings > Comments. Ported from Hushfeed.
+* New patch, `Group likes per comment`. The Inbox's Likes list gets one row for each comment or video people liked, with everyone counted, instead of a new row every few likes. Ported from Hushfeed.
+* New patch, `Paused video buttons`. While a video is paused, a Translate button sits beside the play icon and opens the frame in Google Translate or Google Lens. Ported from Hushfeed.
+* New patch, `Turn profiles and comment pictures on tablets`. On a tablet where PineDrama's main screen turns, a profile opened from search and a comment's picture turn with it instead of flipping to portrait. Ported from Hushfeed.
 * **Tooling:** The bug report form sends people to Pause and diagnostics for the diagnostic report. It still named the old Diagnostics page.
 * **Tooling:** The repo's own release script is gone. Releases now run through the shared Hush release driver, which shipped 0.7.0.
 
