@@ -2035,7 +2035,7 @@ Dubs	Озвучка
 Dub priority	Приоритет озвучки
 Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.	Коды языков в нужном порядке через запятую, например en, original. original означает собственный звук видео. Применяется, когда видео начинает воспроизводиться.
 Force dub	Принудительная озвучка
-Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Всегда использует первую озвучку из вашего списка, которая есть у видео, даже если озвучка выключена. Видео без неё воспроизводится как обычно.
+Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.	Всегда использует первую озвучку из вашего списка, которая есть у видео, даже если озвучка выключена. Видео без неё воспроизводится как обычно. Если первым в вашем списке стоит язык, дорамы приходят на этом языке, с озвучкой и субтитрами, начиная со следующих загруженных.
 Force original dub	Принудительно оригинальный звук
 Always play the video's own audio, never an AI dub.	Всегда воспроизводит собственный звук видео, а не озвучку ИИ.
 Original voices on dubbed copies	Оригинальные голоса в дублированных копиях

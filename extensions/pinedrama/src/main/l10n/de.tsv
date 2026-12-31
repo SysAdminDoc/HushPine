@@ -1900,7 +1900,7 @@ Dubs	Synchronfassungen
 Dub priority	Synchron-Reihenfolge
 Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.	Sprachcodes in der gewünschten Reihenfolge, durch Kommas getrennt, zum Beispiel en, original. original steht für den eigenen Ton des Videos. Gilt, wenn ein Video startet.
 Force dub	Synchronfassung erzwingen
-Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Verwendet immer die erste Synchronfassung deiner Liste, die ein Video hat, auch wenn die Synchronisierung aus ist. Ein Video ohne diese Fassungen läuft wie gewohnt.
+Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.	Verwendet immer die erste Synchronfassung deiner Liste, die ein Video hat, auch wenn die Synchronisierung aus ist. Ein Video ohne diese Fassungen läuft wie gewohnt. Steht eine Sprache an erster Stelle, kommen Dramen in dieser Sprache, mit Stimme und Untertiteln, ab den nächsten, die geladen werden.
 Force original dub	Originalton erzwingen
 Always play the video's own audio, never an AI dub.	Spielt immer den eigenen Ton des Videos ab, nie eine KI-Synchronfassung.
 Original voices on dubbed copies	Originalstimmen bei synchronisierten Fassungen

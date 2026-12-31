@@ -1861,7 +1861,7 @@ Dubs,配音
 Dub priority,配音优先顺序
 "Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.","按想要的顺序填写语言代码,用逗号分隔,例如 en, original。original 表示视频自带的音频。在视频开始播放时使用."
 Force dub,强制配音
-"Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.","即使配音已关闭,也始终使用视频拥有的、你的列表中的第一个配音。没有这些配音的视频照常播放."
+"Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.","即使配音已关闭,也始终使用视频拥有的、你的列表中的第一个配音。没有这些配音的视频照常播放. 列表第一项是某种语言时,短剧会以该语言播放,包括配音和字幕,从接下来加载的短剧开始."
 Force original dub,强制原始音频
 "Always play the video's own audio, never an AI dub.","始终播放视频自带的音频,绝不使用 AI 配音."
 Original voices on dubbed copies,配音副本播放原声

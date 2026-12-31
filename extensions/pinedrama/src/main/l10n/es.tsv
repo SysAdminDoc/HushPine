@@ -1897,7 +1897,7 @@ Dubs	Doblajes
 Dub priority	Prioridad de doblaje
 Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.	Códigos de idioma en el orden que quieras, separados por comas, como en, original. original es el audio propio del video. Se usa cuando empieza un video.
 Force dub	Forzar doblaje
-Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Usa siempre el primer doblaje de tu lista que tenga el video, aunque el doblaje esté desactivado. Un video sin ninguno se reproduce como siempre.
+Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.	Usa siempre el primer doblaje de tu lista que tenga el video, aunque el doblaje esté desactivado. Un video sin ninguno se reproduce como siempre. Con un idioma primero en tu lista, los dramas llegan en ese idioma, con voz y subtítulos, a partir de los siguientes que se carguen.
 Force original dub	Forzar audio original
 Always play the video's own audio, never an AI dub.	Reproduce siempre el audio propio del video, nunca un doblaje con IA.
 Original voices on dubbed copies	Voces originales en copias dobladas

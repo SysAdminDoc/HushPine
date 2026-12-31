@@ -1897,7 +1897,7 @@ Dubs	Dublajlar
 Dub priority	Dublaj önceliği
 Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.	İstediğin sırada dil kodları, virgülle ayrılmış, örneğin en, original. original videonun kendi sesi demektir. Video oynamaya başladığında kullanılır.
 Force dub	Dublajı zorla
-Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.	Dublaj kapalı olsa bile videoda bulunan, listendeki ilk dublajı her zaman kullanır. Hiçbiri olmayan video normal oynar.
+Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.	Dublaj kapalı olsa bile videoda bulunan, listendeki ilk dublajı her zaman kullanır. Hiçbiri olmayan video normal oynar. Listenin başında bir dil varsa diziler o dilde, sesiyle ve altyazısıyla, yüklenecek sonrakilerden itibaren gelir.
 Force original dub	Orijinal sesi zorla
 Always play the video's own audio, never an AI dub.	Her zaman videonun kendi sesini oynatır, asla yapay zeka dublajını değil.
 Original voices on dubbed copies	Dublajlı kopyalarda orijinal sesler

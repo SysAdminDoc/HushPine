@@ -1861,7 +1861,7 @@ Dubs,Sulih suara
 Dub priority,Prioritas sulih suara
 "Language codes in the order you want them, separated by commas, like en, original. original means the video's own audio. Used when a video starts playing.","Kode bahasa sesuai urutan yang Anda mau, dipisahkan koma, seperti en, original. original berarti audio asli video. Dipakai saat video mulai diputar."
 Force dub,Paksa sulih suara
-"Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual.","Selalu pakai sulih suara pertama di daftar Anda yang dimiliki video, meski sulih suara nonaktif. Video tanpa sulih suara itu diputar seperti biasa."
+"Always use the first dub on your list that a video has, even with dubbing off. A video with none of them plays as usual. With a language first on your list, dramas come in that language, voice and subtitles, starting with the next ones to load.","Selalu pakai sulih suara pertama di daftar Anda yang dimiliki video, meski sulih suara nonaktif. Video tanpa sulih suara itu diputar seperti biasa. Jika ada bahasa di urutan pertama daftar Anda, drama tampil dalam bahasa itu, dengan suara dan subtitelnya, mulai dari yang dimuat berikutnya."
 Force original dub,Paksa audio asli
 "Always play the video's own audio, never an AI dub.","Selalu putar audio asli video, bukan sulih suara AI."
 Original voices on dubbed copies,Suara asli pada salinan sulih suara

@@ -19,6 +19,7 @@
 * New patch, `Paused video buttons`. While a video is paused, a Translate button sits beside the play icon and opens the frame in Google Translate or Google Lens. Ported from Hushfeed.
 * New patch, `Turn profiles and comment pictures on tablets`. On a tablet where PineDrama's main screen turns, a profile opened from search and a comment's picture turn with it instead of flipping to portrait. Ported from Hushfeed.
 * New patch, `Account cleanup`, under HushPine settings > Privacy. It can remove all your reposts, clear your Favorites or remove all your notifications, and a date range limits it to older or newer items. Each run counts down first so you can cancel, then removes things one at a time with a pause between each. Ported from Hushfeed.
+* `Force dub` reaches dramas now. Dramas never carry separate dub tracks, since PineDrama sends each language as its own copy with the voice and subtitles built in, so the dub list had nothing to pick from. With Force dub on and a language first in `Dub priority`, the drama feed asks for that language's copies while the rest of PineDrama stays in your app language. It starts with the next dramas to load. (#18)
 * **Tooling:** The bug report form sends people to Pause and diagnostics for the diagnostic report. It still named the old Diagnostics page.
 * **Tooling:** The repo's own release script is gone. Releases now run through the shared Hush release driver, which shipped 0.7.0.
 
