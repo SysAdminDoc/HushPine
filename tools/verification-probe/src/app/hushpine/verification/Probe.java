@@ -4773,9 +4773,24 @@ public final class Probe extends Instrumentation {
             String weight = face == null ? "none" : android.os.Build.VERSION.SDK_INT >= 28
                     ? String.valueOf(face.getWeight()) : face.isBold() ? "bold" : "normal";
             String variation = android.os.Build.VERSION.SDK_INT >= 26 ? paint.getFontVariationSettings() : null;
+            // How tall each line came out against the paint's own font height, and the span types
+            // in the text (never the text): a span that fixes the line height for PineDrama's size
+            // packs a bigger caption's lines on top of each other.
+            java.util.TreeSet<String> spans = new java.util.TreeSet<>();
+            if (text instanceof android.text.Spanned) {
+                for (Object span : ((android.text.Spanned) text).getSpans(0, text.length(), Object.class)) {
+                    spans.add(span.getClass().getName());
+                }
+            }
+            android.graphics.Paint.FontMetricsInt metrics = paint.getFontMetricsInt();
             return "lines" + layout.getLineCount() + "/w" + layout.getWidth() + "/inWords" + inWords
                     + "/weight" + weight + "/fakeBold" + paint.isFakeBoldText()
-                    + "/var" + (variation == null ? "none" : variation.replace(' ', '_'));
+                    + "/var" + (variation == null ? "none" : variation.replace(' ', '_'))
+                    + "/class" + layout.getClass().getName() + "/h" + layout.getHeight()
+                    + "/line0h" + (layout.getLineCount() > 0 ? layout.getLineBottom(0) - layout.getLineTop(0) : -1)
+                    + "/fontH" + (metrics.descent - metrics.ascent)
+                    + "/mult" + layout.getSpacingMultiplier() + "/add" + layout.getSpacingAdd()
+                    + "/spans" + String.join(",", spans);
         }
 
         private static Object staticField(Class<?> owner, String name) throws ReflectiveOperationException {
