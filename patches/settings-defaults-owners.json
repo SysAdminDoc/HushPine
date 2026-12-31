@@ -558,6 +558,10 @@
     "Skip update checks": [
       "SKIP_UPDATE_CHECKS"
     ],
+    "Smaller text sizes": [
+      "SMALLER_TEXT_SIZES",
+      "SMALLER_TEXT_SIZE_LEVEL"
+    ],
     "Split activity list": [
       "SPLIT_ACTIVITY_LIST"
     ],

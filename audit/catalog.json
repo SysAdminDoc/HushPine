@@ -14186,6 +14186,46 @@
     "notes": "One of the two tasks runs when the phone boots, which the audit cannot trigger. The in-app update prompt that the description says may stop is server-driven and not reproducible. skip_update_checks is restart-gated."
   },
   {
+    "name": "Smaller text sizes",
+    "category": "Interface",
+    "default": true,
+    "kind": "runtime",
+    "source": [
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/textsize/SmallerTextSizesPatch.kt",
+      "patches/src/main/kotlin/app/morphe/patches/pinedrama/interaction/textsize/TextSizeSites.kt",
+      "extensions/pinedrama/src/main/java/app/morphe/extension/pinedrama/font/SmallerTextSizes.java"
+    ],
+    "settings": [
+      {
+        "key": "smaller_text_sizes",
+        "default": false,
+        "type": "bool",
+        "row": "Smaller text sizes",
+        "restart": true
+      }
+    ],
+    "surface": "other",
+    "checks": [
+      {
+        "id": "patch-applied",
+        "what": "SettingsStatus.smallerTextSizesEnabled is true, so every hook point was found and the extension loaded it.",
+        "steps": [
+          {
+            "probe": "fields",
+            "extras": {
+              "class": "app.morphe.extension.pinedrama.settings.SettingsStatus",
+              "names": "smallerTextSizesEnabled"
+            },
+            "expect": "\\bsmallerTextSizesEnabled=true\\b",
+            "waitMs": 1500
+          }
+        ],
+        "auto": true
+      }
+    ],
+    "notes": "Ported from Hushfeed's Smaller text sizes (#476 there, inxomnyaa's pull request). PineDrama keeps TikTok's Text size page (Settings and privacy > Accessibility, DynamicFontSizeFragment), a mode from 0 to 3 under dynamic_font_mode, and X.0XM3's LIZ()F and LIZJ()F turn it into the factor its density rewrites scale the whole interface by, 1.0 for mode 0 (48.3.4). With the switch on the slider (X.0M3n) gets three positions below mode 0, smaller_text_size_level keeps the one confirmed (factors 0.93, 0.87 and 0.8) and PineDrama still stores mode 0. The switch has a row; the level has none, the slider writes it. UI scale reads the same manager but scales the factor at each rewrite's read, after LIZ()F answers, so with both on the sizes multiply. Check on a phone: switch on, restart, open Text size, confirm the leftmost stop, restart, and everything is smaller than at PineDrama's smallest; with UI size below 100 as well it's smaller again; switch off and restart, and PineDrama's smallest is back."
+  },
+  {
     "name": "Split activity list",
     "category": "Inbox",
     "default": true,

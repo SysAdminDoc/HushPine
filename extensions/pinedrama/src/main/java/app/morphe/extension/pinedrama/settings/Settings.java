@@ -135,6 +135,14 @@ public class Settings extends BaseSettings {
     // UI scale: the percent PineDrama's density factor is scaled by. 100 changes nothing.
     public static final IntegerSetting UI_SCALE_PERCENT =
             new IntegerSetting("ui_scale_percent", 100, true).withRange(50, 100);
+    /** Three stops below the smallest size on PineDrama's own Text size slider (Hushfeed #476). */
+    public static final BooleanSetting SMALLER_TEXT_SIZES = new BooleanSetting("smaller_text_sizes", FALSE, true);
+    /**
+     * Which of those stops the slider was last confirmed on: 0 for none of them, 1 to 3 from the
+     * one next to PineDrama's smallest down. No row: the slider writes it (SmallerTextSizes).
+     */
+    public static final IntegerSetting SMALLER_TEXT_SIZE_LEVEL =
+            new IntegerSetting("smaller_text_size_level", 0).withRange(0, 3);
     // Off by default, so AMOLED dark theme can be one of Morphe's default picks without turning
     // every dark mode black. Off keeps PineDrama's own dark grays. Read once per process.
     public static final BooleanSetting AMOLED_DARK_MODE = new BooleanSetting("amoled_dark_mode", FALSE, true);

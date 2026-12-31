@@ -153,6 +153,7 @@ Added %1$s,Added %1$s
 "Adds PineDrama's translate button next to the comment count. One tap translates every comment, and another shows the originals again.","Adds PineDrama's translate button next to the comment count. One tap translates every comment, and another shows the originals again."
 "Adds Save cover next to Download when you share a video, so you save the cover only when you want it. While this is on, Download saves just the video, even with Save the cover as well on.","Adds Save cover next to Download when you share a video, so you save the cover only when you want it. While this is on, Download saves just the video, even with Save the cover as well on."
 "Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama.","Adds a search box that finds comments already loaded on this video, by words or username. It doesn't search all of PineDrama."
+"Adds three stops below the smallest size on PineDrama's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart PineDrama.","Adds three stops below the smallest size on PineDrama's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart PineDrama."
 Ads,Ads
 Advanced,Advanced
 Advanced JSON value,Advanced JSON value
@@ -1587,6 +1588,7 @@ Skipped a creator pattern that's too long: %1$s,Skipped a creator pattern that's
 Skipping videos with %1$s,Skipping videos with %1$s
 Sleep timer off,Sleep timer off
 Slide to change the hold speed,Slide to change the hold speed
+Smaller text sizes,Smaller text sizes
 "Some are still there. Open your Inbox, then try again.","Some are still there. Open your Inbox, then try again."
 Some of these notes are in English.,Some of these notes are in English.
 Something is missing from %1$s. Tap for the whole report.,Something is missing from %1$s. Tap for the whole report.

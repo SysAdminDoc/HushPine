@@ -2110,7 +2110,7 @@ PineDrama puts a dotted line under some words in a caption, and tapping one open
 Hide hashtags in captions	Başlıqlardakı heşteqləri gizlədin
 Leave the hashtags out of captions, on videos and photo posts. The rest of the text stays, and a caption with nothing but hashtags takes no room.	Videolarda və foto paylaşımlarında heşteqləri başlıqdan çıxarın. Mətnin qalanı yerində qalır, yalnız heşteqlərdən ibarət başlıq isə yer tutmur.
 Hide See translation under captions	Başlığın altındakı “Tərcüməyə bax” keçidini gizlədin
-Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Videolarda və foto paylaşımlarında başlığın altındakı “Tərcüməyə bax” keçidini və onun yerinə çıxan “Tərcümə edilir” və “Orijinala baxın” yazılarını gizlədin. PineDrama-un özü tərcümə etdiyi başlıq yenə tərcümədə görünür.
+Hide the See translation link under captions, on videos and photo posts, and the Translating and See original texts that take its place. A caption PineDrama translates by itself still shows translated.	Videolarda və foto paylaşımlarında başlığın altındakı “Tərcüməyə bax” keçidini və onun yerinə çıxan “Tərcümə edilir” və “Orijinala baxın” yazılarını gizlədin. PineDrama-nın özü tərcümə etdiyi başlıq yenə tərcümədə görünür.
 
 Split the Activity page	Fəaliyyət səhifəsini böl
 Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.	Fəaliyyət səhifəsinin yuxarısında ən yeni şərhlərini, altında isə bəyənmələri göstərir, hər biri ayrıca sürüşdürülür. Aradakı zolaq iki siyahının yerini dəyişir və ya sən geri qaytarana qədər aşağıdakını gizlədir. Fəaliyyət bölməsindən başqa siyahı seçsən, yalnız o siyahı göstərilir. Səhifə növbəti dəfə açılanda tətbiq olunur.
@@ -2120,3 +2120,6 @@ Hide comments	Şərhləri gizlət
 Hide likes	Bəyənmələri gizlət
 Show comments	Şərhləri göstər
 Show likes	Bəyənmələri göstər
+
+Smaller text sizes	Daha kiçik mətn ölçüləri
+Adds three stops below the smallest size on PineDrama's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart PineDrama.	PineDrama-nın Parametrlər və məxfilik > Əlçatanlıq bölməsindəki öz Mətn ölçüsü sürgüsünə ən kiçik ölçüdən aşağı üç pillə əlavə edir. Orada birini seçin, sonra PineDrama-nı yenidən başladın.
