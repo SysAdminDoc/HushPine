@@ -173,7 +173,7 @@
     },
     {
       "name": "Advanced downloads",
-      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story or a video's cover from the share sheet, and pick videos on a profile grid or episodes in a drama's episode list to save in one run. Starts off. Turn it on in HushPine settings > Downloads.",
+      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story or a video's cover from the share sheet, and pick videos on a profile grid or episodes in a drama's episode list or grid to save in one run. Starts off. Turn it on in HushPine settings > Downloads.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
